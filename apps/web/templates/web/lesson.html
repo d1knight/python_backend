@@ -1,0 +1,212 @@
+{% extends "web/base.html" %}
+{% load web_extras static %}
+{% block title %}{{ lesson.title_ru }}{% endblock %}
+{% block content %}
+<nav class="crumbs">
+  <a class="back-btn" href="{% url 'module' lesson.module.slug %}" aria-label="Back">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </a>
+  <a href="{% url 'home' %}">{% bi "Главная" "Bas bet" %}</a>
+  <span class="crumbs__sep">›</span>
+  <a href="{% url 'module' lesson.module.slug %}">{% tr lesson.module "title" %}</a>
+  <span class="crumbs__sep">›</span>
+  <span>{{ lesson.slug|upper }}</span>
+</nav>
+
+<article class="lesson">
+  <header class="lesson__head">
+    <div class="lesson__title-row">
+      <h1>{% tr lesson "title" %}</h1>
+      {% if not lesson.is_published %}<span class="badge">draft</span>{% endif %}
+      {% if quiz_passed %}<span class="badge badge--ok">✓ {% bi "Тест сдан" "Test tapsırıldı" %}</span>{% endif %}
+    </div>
+
+    <nav class="lesson-nav" aria-label="Lesson sections">
+      <a class="lesson-nav__item is-active" href="#sec-analogy" data-section-link="sec-analogy">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2.3h6c0-1.1.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>
+        </svg>
+        <span>{% bi "Аналогия" "Mısal" %}</span>
+      </a>
+      <a class="lesson-nav__item" href="#sec-diagram" data-section-link="sec-diagram">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/>
+        </svg>
+        <span>{% bi "Схема" "Sxema" %}</span>
+      </a>
+      <a class="lesson-nav__item" href="#sec-theory" data-section-link="sec-theory">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>{% bi "Теория" "Teoriya" %}</span>
+      </a>
+      <a class="lesson-nav__item" href="#sec-walkthrough" data-section-link="sec-walkthrough">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span>{% bi "Разбор кода" "Kod" %}</span>
+      </a>
+      <a class="lesson-nav__item" href="#exercises" data-section-link="exercises">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/>
+        </svg>
+        <span>{% bi "Задания (8)" "Tapsırmalar (8)" %}</span>
+      </a>
+      <a class="lesson-nav__item" href="#quiz" data-section-link="quiz">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>{% bi "Тест (10)" "Test (10)" %}</span>
+      </a>
+    </nav>
+  </header>
+
+  <section id="sec-analogy" class="callout callout--analogy">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2.3h6c0-1.1.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>
+        </svg>
+      </span>
+      {% bi "Аналогия из жизни" "Kúndelikli turmıstaǵı mısal" %}
+    </h2>
+    {% bihtml analogy_ru analogy_qq %}
+  </section>
+
+  <section id="sec-diagram">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/>
+        </svg>
+      </span>
+      {% bi "Схема" "Sxema" %}
+    </h2>
+    {% if lesson.diagram_format == "svg" %}
+      <div class="diagram-svg">{{ lesson.diagram|safe }}</div>
+    {% elif lesson.diagram_format == "mermaid" %}
+      <pre class="mermaid">{{ lesson.diagram }}</pre>
+    {% else %}
+      <pre class="diagram">{{ lesson.diagram }}</pre>
+    {% endif %}
+  </section>
+
+  <section id="sec-theory" class="prose">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </span>
+      {% bi "Теория" "Teoriya" %}
+    </h2>
+    {% bihtml theory_ru theory_qq %}
+  </section>
+
+  <section id="sec-walkthrough" class="prose">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+      </span>
+      {% bi "Разбор кода по строкам" "Kodtı qatarlar boyınsha túsindiriw" %}
+    </h2>
+    {% bihtml code_ru code_qq %}
+    {% bihtml walkthrough_ru walkthrough_qq %}
+  </section>
+
+  <section id="sec-mistakes" class="callout callout--warn">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--warn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </span>
+      {% bi "Типичные ошибки" "Kóp ushırasatuǵın qátelikler" %}
+    </h2>
+    {% bihtml mistakes_ru mistakes_qq %}
+  </section>
+
+  <!-- ===== Упражнения ===== -->
+  <section id="exercises" class="exercises" data-solution-confirm-ru="Решение откроется, а задача не будет засчитана. Продолжить?" data-solution-confirm-qq="Sheshim ashıladı, biraq tapsırma esapqa alınbaydı. Dawam etemiz be?">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/>
+        </svg>
+      </span>
+      {% bi "Упражнения" "Shınıǵıwlar" %}
+    </h2>
+    {% if not user.is_authenticated %}
+      <p class="notice">{% bi "Войдите, чтобы выполнять упражнения и сохранять прогресс." "Shınıǵıwlardı orınlaw hám rawajlanıwdı saqlaw ushın sistemaǵa kiriń." %}
+        <a href="{% url 'login' %}?next={{ request.path }}">{% bi "Войти" "Kiriw" %}</a></p>
+    {% endif %}
+    <div class="tabs" role="tablist">
+      {% for ex in exercises %}
+      <button type="button" role="tab" class="tab{% if forloop.first %} is-active{% endif %}{% if ex.my_progress.solved %} is-solved{% endif %}" data-tab="{{ ex.difficulty }}" id="tab-{{ ex.difficulty }}">{{ ex.difficulty }}</button>
+      {% endfor %}
+    </div>
+    {% for ex in exercises %}
+    <div class="panel{% if forloop.first %} is-active{% endif %}" data-panel="{{ ex.difficulty }}" role="tabpanel"
+         data-hint-url="{% url 'api_hint' ex.id %}" data-solution-url="{% url 'api_solution' ex.id %}" data-check-url="{% url 'api_check' ex.id %}">
+      <div class="panel__meta">
+        <span class="badge badge--level-{{ ex.level }}">
+          {% if ex.level == "warmup" %}{% bi "Разминка" "Qızıw" %}{% elif ex.level == "base" %}{% bi "База" "Tiykar" %}{% elif ex.level == "applied" %}{% bi "Прикладной кейс" "Ámeliy másele" %}{% else %}{% bi "Логика" "Logika" %}{% endif %}
+        </span>
+        <span class="muted small">{% bi "Задача" "Tapsırma" %} {{ ex.difficulty }}/8</span>
+      </div>
+      <div class="prose">{% bihtml ex.statement_ru_html ex.statement_qq_html %}</div>
+      <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10" data-placeholder-ru="Напишите код здесь…" data-placeholder-qq="Kodtı usı jerge jazıń…">{{ ex.starter }}</textarea>
+      <div class="actions">
+        <button type="button" class="btn btn--soft" data-act="hint">{% bi "Подсказка" "Kórsetpe" %}</button>
+        <button type="button" class="btn" data-act="check">▶ {% bi "Проверить" "Tekseriw" %}</button>
+        <button type="button" class="btn btn--ghost" data-act="solution">{% bi "Показать решение" "Sheshimdi kórsetiw" %}</button>
+      </div>
+      <div class="out" data-out hidden></div>
+      <div class="hintbox callout" data-hint hidden></div>
+      <div class="solution prose" data-solution hidden></div>
+    </div>
+    {% empty %}
+    <p class="muted">{% bi "Упражнения скоро появятся." "Shınıǵıwlar tez arada payda boladı." %}</p>
+    {% endfor %}
+  </section>
+
+  <!-- ===== Тест ===== -->
+  <section id="quiz" class="quiz" data-start-url="{% url 'api_quiz_start' lesson.slug %}" data-threshold="{{ pass_threshold }}" data-auth="{{ user.is_authenticated|yesno:'1,0' }}">
+    <h2 class="sec-title">
+      <span class="sec-ico sec-ico--blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </span>
+      {% bi "Тест по уроку" "Sabaq boyınsha test" %}
+    </h2>
+    <p class="muted">{% bi "10 вопросов. Для зачёта нужно не менее 8 правильных ответов." "10 soraw. Esapqa alınıwı ushın keminde 8 durıs juwap kerek." %}
+      {% if quiz_passed %}<span class="badge badge--ok">✓ {% bi "Тест сдан" "Test tapsırıldı" %}</span>{% endif %}</p>
+    {% if user.is_authenticated %}
+      <button type="button" class="btn" id="quiz-start">{% bi "Начать тест" "Testti baslaw" %}</button>
+    {% else %}
+      <p class="notice">{% bi "Войдите, чтобы пройти тест." "Test tapsırıw ushın sistemaǵa kiriń." %}
+        <a href="{% url 'login' %}?next={{ request.path }}">{% bi "Войти" "Kiriw" %}</a></p>
+    {% endif %}
+    <div id="quiz-body"></div>
+  </section>
+
+  <nav class="pager">
+    {% if prev_lesson %}<a class="btn btn--soft" href="{% url 'lesson' prev_lesson.slug %}">← {% bi "Предыдущий урок" "Aldınǵı sabaq" %}</a>{% else %}<span></span>{% endif %}
+    {% if next_lesson %}<a class="btn" href="{% url 'lesson' next_lesson.slug %}">{% bi "Следующий урок" "Keyingi sabaq" %} →</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}
+
+{% block scripts %}
+{% if lesson.diagram_format == "mermaid" %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad: true, theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default'});</script>
+{% endif %}
+<script src="{% static 'web/lesson.js' %}?v=4"></script>
+{% endblock %}

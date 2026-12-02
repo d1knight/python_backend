@@ -1,4 +1,4 @@
-﻿.venv/
+.venv/
 venv/
 __pycache__/
 *.py[cod]
@@ -7,3 +7,8 @@ db.sqlite3
 media/
 staticfiles/
 .DS_Store
+.pytest_cache/
+.vscode/
+.idea/
+*.log
+*.dump

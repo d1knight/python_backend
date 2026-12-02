@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l25",
+    "order": 25,
+    "title_ru": "Работа с файлами: with, pathlib, CSV и JSON",
+    "title_qq": "Fayllar menen islew: with, pathlib, CSV hám JSON",
+    "analogy_ru": "Всё, что программа хранит в переменных, исчезает, как только она завершается — как записи мелом на доске после урока. Чтобы данные **сохранились**, их записывают в **файл** — как в тетрадь, которая лежит в шкафу.\n\nС тетрадью можно работать по-разному:\n- **читать** (`\"r\"`) — открыть и посмотреть, что написано;\n- **писать с чистого листа** (`\"w\"`) — вырвать старые страницы и написать заново;\n- **дописывать** (`\"a\"`) — продолжить с того места, где закончили.\n\nКонструкция **`with`** — это аккуратный библиотекарь: он сам вернёт тетрадь на полку (закроет файл), даже если вы споткнулись по дороге (произошла ошибка).\n\nА **CSV** и **JSON** — два популярных «формата записи»: CSV — это таблица в клетку, JSON — анкета с подписанными полями.",
+    "analogy_qq": "Baǵdarlama ózgeriwshilerde saqlaǵan nárseniń bári ol tawsılıwı menen joǵaladı — sabaqtan keyin taxtadaǵı bor menen jazılǵan jazıwlar sıyaqlı. Maǵlıwmat **saqlanıwı** ushın onı **faylǵa** jazadı — shkafta jatqan dápterge jazǵanday.\n\nDápter menen ártúrli islewge boladı:\n- **oqıw** (`\"r\"`) — ashıp, ne jazılǵanına qaraw;\n- **taza betten jazıw** (`\"w\"`) — eski betlerdi jırtıp, jańadan jazıw;\n- **qosıp jazıw** (`\"a\"`) — toqtaǵan jerden dawam etiw.\n\n**`with`** dúzilisi — uqıplı kitapxanashı: jolda súrinip ketseńiz de (qátelik bolsa da), ol dápterdi sórege ózi qaytaradı (fayldı jabadı).\n\nAl **CSV** hám **JSON** — eki keń tarqalǵan «jazıw formatı»: CSV — kletkalı keste, JSON — maydanları jazılǵan anketa.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 360\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"file modes, with statement, csv and json\"><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Файлы: режимы открытия, with, форматы CSV и JSON</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Fayllar: ashıw rejimleri, with, CSV hám JSON formatları</text><rect x=\"20\" y=\"40\" width=\"130\" height=\"104\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"40\" width=\"130\" height=\"32\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"85\" y=\"62\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">\"r\"</text><text data-l=\"ru\" x=\"85\" y=\"98\" text-anchor=\"middle\" class=\"dg-cap2\">читать</text><text data-l=\"qq\" x=\"85\" y=\"98\" text-anchor=\"middle\" class=\"dg-cap2\">oqıw</text><text data-l=\"ru\" x=\"85\" y=\"124\" text-anchor=\"middle\" class=\"dg-cap2\">файл должен быть</text><text data-l=\"qq\" x=\"85\" y=\"124\" text-anchor=\"middle\" class=\"dg-cap2\">fayl bolıwı kerek</text><rect x=\"160\" y=\"40\" width=\"130\" height=\"104\" rx=\"12\" class=\"dg-card\"/><rect x=\"160\" y=\"40\" width=\"130\" height=\"32\" rx=\"12\" class=\"dg-box dg-bool\"/><text x=\"225\" y=\"62\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">\"w\"</text><text data-l=\"ru\" x=\"225\" y=\"98\" text-anchor=\"middle\" class=\"dg-cap2\">записать заново</text><text data-l=\"qq\" x=\"225\" y=\"98\" text-anchor=\"middle\" class=\"dg-cap2\">jańadan jazıw</text><text data-l=\"ru\" x=\"225\" y=\"124\" text-anchor=\"middle\" class=\"dg-cap2\">старое стирается!</text><text data-l=\"qq\" x=\"225\" y=\"124\" text-anchor=\"middle\" class=\"dg-cap2\">eskisi óshiriledi!</text><rect x=\"300\" y=\"40\" width=\"130\" height=\"104\" rx=\"12\" class=\"dg-card\"/><rect x=\"300\" y=\"40\" width=\"130\" height=\"32\" rx=\"12\" class=\"dg-box dg-int\"/><text x=\"365\" y=\"62\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">\"a\"</text><text data-l=\"ru\" x=\"365\" y=\"98\" text-anchor=\"middle\" class=\"dg-cap2\">дописать в конец</text><text data-l=\"qq\" x=\"365\" y=\"98\" text-anchor=\"middle\" class=\"dg-cap2\">aqırına qosıw</text><text data-l=\"ru\" x=\"365\" y=\"124\" text-anchor=\"middle\" class=\"dg-cap2\">старое остаётся</text><text data-l=\"qq\" x=\"365\" y=\"124\" text-anchor=\"middle\" class=\"dg-cap2\">eskisi qaladı</text><rect x=\"450\" y=\"40\" width=\"290\" height=\"104\" rx=\"12\" class=\"dg-box dg-none\"/><text x=\"464\" y=\"64\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">with open(path, \"a\",</text><text x=\"464\" y=\"84\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">          encoding=\"utf-8\") as f:</text><text x=\"464\" y=\"104\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    f.write(\"...\\n\")</text><text data-l=\"ru\" x=\"464\" y=\"130\" text-anchor=\"start\" class=\"dg-cap2\">файл закроется сам, даже при ошибке</text><text data-l=\"qq\" x=\"464\" y=\"130\" text-anchor=\"start\" class=\"dg-cap2\">fayl ózi jabıladı, qátelikte de</text><line x1=\"20\" y1=\"160\" x2=\"740\" y2=\"160\" class=\"dg-line\"/><rect x=\"20\" y=\"174\" width=\"350\" height=\"140\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"174\" width=\"350\" height=\"30\" rx=\"12\" class=\"dg-box dg-float\"/><text x=\"195\" y=\"195\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">grades.csv</text><text x=\"36\" y=\"230\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">name,score</text><text x=\"36\" y=\"252\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">Neslixan,92</text><text x=\"36\" y=\"274\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">Maman,85</text><text data-l=\"ru\" x=\"36\" y=\"300\" text-anchor=\"start\" class=\"dg-cap2\">таблица: строки и столбцы через запятую</text><text data-l=\"qq\" x=\"36\" y=\"300\" text-anchor=\"start\" class=\"dg-cap2\">keste: qatarlar hám útir arqalı baǵanalar</text><rect x=\"390\" y=\"174\" width=\"350\" height=\"140\" rx=\"12\" class=\"dg-card\"/><rect x=\"390\" y=\"174\" width=\"350\" height=\"30\" rx=\"12\" class=\"dg-box dg-int\"/><text x=\"565\" y=\"195\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">profile.json</text><text x=\"406\" y=\"230\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">{\"name\": \"Gulnara\",</text><text x=\"406\" y=\"252\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\"> \"skills\": [\"python\", \"sql\"],</text><text x=\"406\" y=\"274\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\"> \"active\": true}</text><text data-l=\"ru\" x=\"406\" y=\"300\" text-anchor=\"start\" class=\"dg-cap2\">словари и списки, как в Python</text><text data-l=\"qq\" x=\"406\" y=\"300\" text-anchor=\"start\" class=\"dg-cap2\">Python daǵıday sózlikler hám dizimler</text><text data-l=\"ru\" x=\"380\" y=\"344\" text-anchor=\"middle\" class=\"dg-cap\">Всегда указывайте encoding=\"utf-8\" — иначе кириллица и á, ǵ, ń могут сломаться</text><text data-l=\"qq\" x=\"380\" y=\"344\" text-anchor=\"middle\" class=\"dg-cap\">Hár dayım encoding=\"utf-8\" kórsetiń — bolmasa kirillica hám á, ǵ, ń buzılıwı múmkin</text></svg>",
+    "theory_ru": "## Открыть, прочитать, закрыть\n\n```python\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Привет, файл!\\n\")\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:   # режим \"r\" — по умолчанию\n    text = f.read()\nprint(text)          # Привет, файл!\n```\n\n`open` возвращает объект файла `f`. Конструкция `with` гарантирует, что файл **закроется** сам, когда блок закончится, — даже если внутри произошла ошибка. Писать `f.close()` вручную не нужно.\n\n## Режимы открытия\n\n| Режим | Что делает | Если файла нет |\n|---|---|---|\n| `\"r\"` | чтение (по умолчанию) | `FileNotFoundError` |\n| `\"w\"` | запись **с нуля**: старое содержимое стирается | создаётся |\n| `\"a\"` | дописывание в **конец** | создаётся |\n| `\"x\"` | запись только в **новый** файл | создаётся (если есть — ошибка) |\n\nРежим `\"w\"` безжалостен: открыв так существующий файл, вы сразу теряете всё, что в нём было.\n\n## Всегда указывайте кодировку\n\n```python\nopen(\"notes.txt\", encoding=\"utf-8\")\n```\n\nБез `encoding` Python берёт кодировку операционной системы. На Windows это часто не UTF-8 — и кириллица или каракалпакские `á, ǵ, ń, ú` превращаются в «кракозябры» или вызывают `UnicodeDecodeError`. Правило простое: **в каждом `open` — `encoding=\"utf-8\"`**.\n\n## Чтение\n\n```python\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    text = f.read()             # весь файл одной строкой\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:              # построчно — экономно даже для огромных файлов\n        print(line.strip())     # strip убирает \\n в конце строки\n```\n\nКаждая прочитанная строка заканчивается символом `\\n` — поэтому почти всегда нужен `strip()`.\n\n## Запись\n\n```python\nwith open(\"list.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Maman\\n\")                 # write НЕ добавляет перевод строки сам\n    print(\"Ruslan\", file=f)            # print в файл — с переводом строки\n```\n\n## `pathlib` — пути как объекты\n\n```python\nfrom pathlib import Path\n\nfolder = Path(\"data\")\nfolder.mkdir(exist_ok=True)            # создать папку, если её нет\nreport = folder / \"report.txt\"         # оператор / склеивает части пути\nprint(report)                          # data/report.txt (на Windows — data\\report.txt)\nprint(report.name, report.stem, report.suffix)   # report.txt report .txt\nprint(report.exists())                 # False — пока не создан\n\nreport.write_text(\"Готово\\n\", encoding=\"utf-8\")   # открыть, записать, закрыть — одной строкой\nprint(report.read_text(encoding=\"utf-8\"))\nfor p in folder.glob(\"*.txt\"):         # все .txt в папке\n    print(p.name)\n```\n\n`Path` сам учитывает различия Windows и Linux в разделителях пути.\n\n## CSV — таблицы\n\nCSV — текстовый формат таблиц: строки — это строки файла, столбцы разделены запятыми. Его открывает Excel и Google Таблицы.\n\n```python\nimport csv\n\nwith open(\"grades.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"score\"])\n    writer.writerow([\"Neslixan\", 92])\n\nwith open(\"grades.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    for row in csv.DictReader(f):        # каждая строка — словарь по заголовкам\n        print(row[\"name\"], int(row[\"score\"]))\n```\n\n- `newline=\"\"` при работе с CSV обязателен — иначе на Windows появятся пустые строки.\n- Все значения из CSV — **строки**: числа нужно превращать через `int()` или `float()`.\n- Модуль `csv` сам правильно обработает запятые и кавычки внутри значений, поэтому не разбирайте CSV через `split(\",\")`.\n\n## JSON — данные со структурой\n\nJSON выглядит почти как словари и списки Python. Это главный формат обмена данными в интернете — его возвращают API (модули 4–5).\n\n```python\nimport json\n\nprofile = {\"name\": \"Gulnara\", \"city\": \"Нукус\", \"skills\": [\"python\", \"sql\"], \"active\": True}\n\nwith open(\"profile.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(profile, f, ensure_ascii=False, indent=2)\n\nwith open(\"profile.json\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\nprint(loaded[\"skills\"][0])        # python\n```\n\n- `ensure_ascii=False` сохраняет буквы как есть (`Нукус`), а не в виде `\\u041d\\u0443…`.\n- `indent=2` делает файл читаемым для человека.\n- `json.dumps` / `json.loads` работают со **строками** вместо файлов.\n\n| Python | JSON |\n|---|---|\n| `dict` | объект `{...}` |\n| `list`, `tuple` | массив `[...]` |\n| `str` | строка в двойных кавычках |\n| `True` / `False` / `None` | `true` / `false` / `null` |\n\nКортеж после сохранения и загрузки вернётся **списком**, а ключи словаря в JSON — всегда строки.",
+    "theory_qq": "## Ashıw, oqıw, jabıw\n\n```python\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Sálem, fayl!\\n\")\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:   # \"r\" rejimi — ádette\n    text = f.read()\nprint(text)          # Sálem, fayl!\n```\n\n`open` `f` fayl obyektin qaytaradı. `with` dúzilisi blok tawsılǵanda fayldıń ózi **jabılıwın** kepillendiredi — ishinde qátelik bolsa da. `f.close()` ti qolda jazıwdıń keregi joq.\n\n## Ashıw rejimleri\n\n| Rejim | Ne isleydi | Fayl joq bolsa |\n|---|---|---|\n| `\"r\"` | oqıw (ádette) | `FileNotFoundError` |\n| `\"w\"` | **nolden** jazıw: eski mazmunı óshiriledi | jaratıladı |\n| `\"a\"` | **aqırına** qosıp jazıw | jaratıladı |\n| `\"x\"` | tek **jańa** faylǵa jazıw | jaratıladı (bar bolsa — qátelik) |\n\n`\"w\"` rejimi ayawsız: bar fayldı usılay ashsańız, ondaǵınıń bárin birden joǵaltasız.\n\n## Kodlawdı hár dayım kórsetiń\n\n```python\nopen(\"notes.txt\", encoding=\"utf-8\")\n```\n\n`encoding` siz Python operaciyalıq sistemanıń kodlawın aladı. Windows ta bul kóbinese UTF-8 emes — hám kirillica yamasa qaraqalpaq tiliniń `á, ǵ, ń, ú` háripleri túsiniksiz belgilerge aylanadı yamasa `UnicodeDecodeError` beredi. Qaǵıyda ápiwayı: **hár `open` da — `encoding=\"utf-8\"`**.\n\n## Oqıw\n\n```python\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    text = f.read()             # pútkil fayl bir qatar bolıp\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:              # qatar-qatar — úlken fayllar ushın da únemli\n        print(line.strip())     # strip qatar aqırındaǵı \\n di alıp taslaydı\n```\n\nOqılǵan hár qatar `\\n` belgisi menen tawsıladı — sonlıqtan derlik hár dayım `strip()` kerek.\n\n## Jazıw\n\n```python\nwith open(\"list.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Maman\\n\")                 # write jańa qatardı ózi qospaydı\n    print(\"Ruslan\", file=f)            # faylǵa print — jańa qatar menen\n```\n\n## `pathlib` — jollar obyekt retinde\n\n```python\nfrom pathlib import Path\n\nfolder = Path(\"data\")\nfolder.mkdir(exist_ok=True)            # papka joq bolsa, jaratıw\nreport = folder / \"report.txt\"         # / operatorı jol bóleklerin biriktiredi\nprint(report)                          # data/report.txt (Windows ta — data\\report.txt)\nprint(report.name, report.stem, report.suffix)   # report.txt report .txt\nprint(report.exists())                 # False — ele jaratılmaǵan\n\nreport.write_text(\"Tayın\\n\", encoding=\"utf-8\")   # ashıw, jazıw, jabıw — bir qatarda\nprint(report.read_text(encoding=\"utf-8\"))\nfor p in folder.glob(\"*.txt\"):         # papkadaǵı barlıq .txt\n    print(p.name)\n```\n\n`Path` jol ayırǵıshlarındaǵı Windows hám Linux ayırmashılıqların ózi esapqa aladı.\n\n## CSV — kesteler\n\nCSV — kestelerdiń tekst formatı: qatarlar — fayl qatarları, baǵanalar útir menen ajıratılǵan. Onı Excel hám Google Sheets ashadı.\n\n```python\nimport csv\n\nwith open(\"grades.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"score\"])\n    writer.writerow([\"Neslixan\", 92])\n\nwith open(\"grades.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    for row in csv.DictReader(f):        # hár qatar — atamalar boyınsha sózlik\n        print(row[\"name\"], int(row[\"score\"]))\n```\n\n- CSV menen islegende `newline=\"\"` mindetli — bolmasa Windows ta bos qatarlar payda boladı.\n- CSV daǵı barlıq mánler — **qatarlar**: sanlardı `int()` yamasa `float()` arqalı aylandırıw kerek.\n- `csv` moduli mánler ishindegi útirler menen tırnaqshalardı ózi durıs isleydi, sonlıqtan CSV dı `split(\",\")` arqalı talqılamań.\n\n## JSON — dúzilisli maǵlıwmat\n\nJSON derlik Python sózlikleri hám dizimleri sıyaqlı kórinedi. Bul internettegi maǵlıwmat almasıwdıń bas formatı — onı API lar qaytaradı (4–5-moduller).\n\n```python\nimport json\n\nprofile = {\"name\": \"Gulnara\", \"city\": \"Nókis\", \"skills\": [\"python\", \"sql\"], \"active\": True}\n\nwith open(\"profile.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(profile, f, ensure_ascii=False, indent=2)\n\nwith open(\"profile.json\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\nprint(loaded[\"skills\"][0])        # python\n```\n\n- `ensure_ascii=False` háriplerdi `\\u00f3…` túrinde emes, sol kúyinde saqlaydı (`Nókis`).\n- `indent=2` fayldı adam ushın oqılatuǵın etedi.\n- `json.dumps` / `json.loads` fayllar ornına **qatarlar** menen isleydi.\n\n| Python | JSON |\n|---|---|\n| `dict` | `{...}` obyekti |\n| `list`, `tuple` | `[...]` massivi |\n| `str` | qos tırnaqshadaǵı qatar |\n| `True` / `False` / `None` | `true` / `false` / `null` |\n\nKortej saqlanıp, qayta júklengennen keyin **dizim** bolıp qaytadı, al JSON daǵı sózlik giltleri — hár dayım qatarlar.",
+    "code_example_ru": "from pathlib import Path\nimport csv\nimport json\n\nfolder = Path(\"data\")\nfolder.mkdir(exist_ok=True)\n\nnotes = folder / \"notes.txt\"\nwith open(notes, \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Купить хлеб\\n\")\n    f.write(\"Позвонить Ruslan\\n\")\nwith open(notes, \"a\", encoding=\"utf-8\") as f:\n    print(\"Повторить урок 25\", file=f)\n\nwith open(notes, encoding=\"utf-8\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, line.strip())\n\ngrades = folder / \"grades.csv\"\nwith open(grades, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"score\"])\n    writer.writerow([\"Neslixan\", 92])\n    writer.writerow([\"Maman\", 85])\n\nwith open(grades, encoding=\"utf-8\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\naverage = sum(int(r[\"score\"]) for r in rows) / len(rows)\nprint(len(rows), average)\n\nprofile = {\"name\": \"Gulnara\", \"city\": \"Нукус\", \"skills\": [\"python\", \"sql\"]}\npath = folder / \"profile.json\"\npath.write_text(json.dumps(profile, ensure_ascii=False, indent=2), encoding=\"utf-8\")\nloaded = json.loads(path.read_text(encoding=\"utf-8\"))\nprint(loaded[\"city\"], loaded[\"skills\"][0], notes.name, notes.suffix)",
+    "code_example_qq": "from pathlib import Path\nimport csv\nimport json\n\nfolder = Path(\"data\")\nfolder.mkdir(exist_ok=True)\n\nnotes = folder / \"notes.txt\"\nwith open(notes, \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Nan satıp alıw\\n\")\n    f.write(\"Ruslanǵa qońıraw etiw\\n\")\nwith open(notes, \"a\", encoding=\"utf-8\") as f:\n    print(\"25-sabaqtı qaytalaw\", file=f)\n\nwith open(notes, encoding=\"utf-8\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, line.strip())\n\ngrades = folder / \"grades.csv\"\nwith open(grades, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"score\"])\n    writer.writerow([\"Neslixan\", 92])\n    writer.writerow([\"Maman\", 85])\n\nwith open(grades, encoding=\"utf-8\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\naverage = sum(int(r[\"score\"]) for r in rows) / len(rows)\nprint(len(rows), average)\n\nprofile = {\"name\": \"Gulnara\", \"city\": \"Nókis\", \"skills\": [\"python\", \"sql\"]}\npath = folder / \"profile.json\"\npath.write_text(json.dumps(profile, ensure_ascii=False, indent=2), encoding=\"utf-8\")\nloaded = json.loads(path.read_text(encoding=\"utf-8\"))\nprint(loaded[\"city\"], loaded[\"skills\"][0], notes.name, notes.suffix)",
+    "code_walkthrough_ru": "1. `folder = Path(\"data\")` и `folder.mkdir(exist_ok=True)` — папка для файлов; `exist_ok=True` не даёт ошибки, если она уже есть.\n2. `notes = folder / \"notes.txt\"` — путь склеивается оператором `/`.\n3. `with open(notes, \"w\", encoding=\"utf-8\") as f:` — открываем на запись с нуля. Два `f.write(...)` записывают строки; `\\n` в конце добавляем сами.\n4. `with open(notes, \"a\", ...)` и `print(\"Повторить урок 25\", file=f)` — дописываем третью строку в конец, старые две не трогаем.\n5. `for number, line in enumerate(f, start=1):` — читаем файл построчно; `strip()` убирает `\\n`. Вывод: `1 Купить хлеб`, `2 Позвонить Ruslan`, `3 Повторить урок 25`.\n6. `csv.writer(f)` и `writerow(...)` — записываем таблицу: заголовок и две строки. `newline=\"\"` обязателен для CSV.\n7. `list(csv.DictReader(f))` — каждая строка становится словарём `{\"name\": ..., \"score\": ...}`; значения — строки, поэтому `int(r[\"score\"])`.\n8. `print(len(rows), average)` — две записи, среднее `(92 + 85) / 2`: `2 88.5`.\n9. `json.dumps(profile, ensure_ascii=False, indent=2)` — словарь превращается в текст JSON; `ensure_ascii=False` сохраняет слово `Нукус` буквами. `write_text` записывает его одной строкой кода.\n10. `json.loads(path.read_text(...))` — обратно в словарь. Последняя строка выводит `Нукус python notes.txt .txt`: поле из JSON, первый навык, имя файла и его расширение.",
+    "code_walkthrough_qq": "1. `folder = Path(\"data\")` hám `folder.mkdir(exist_ok=True)` — fayllar ushın papka; `exist_ok=True` ol bar bolsa, qátelik bermeydi.\n2. `notes = folder / \"notes.txt\"` — jol `/` operatorı menen biriktiriledi.\n3. `with open(notes, \"w\", encoding=\"utf-8\") as f:` — nolden jazıwǵa ashamız. Eki `f.write(...)` qatarlardı jazadı; aqırındaǵı `\\n` di ózimiz qosamız.\n4. `with open(notes, \"a\", ...)` hám `print(\"25-sabaqtı qaytalaw\", file=f)` — úshinshi qatardı aqırına qosamız, eski ekewine tiymeymiz.\n5. `for number, line in enumerate(f, start=1):` — fayldı qatar-qatar oqıymız; `strip()` `\\n` di alıp taslaydı. Shıǵarıw: `1 Nan satıp alıw`, `2 Ruslanǵa qońıraw etiw`, `3 25-sabaqtı qaytalaw`.\n6. `csv.writer(f)` hám `writerow(...)` — kesteni jazamız: atama hám eki qatar. CSV ushın `newline=\"\"` mindetli.\n7. `list(csv.DictReader(f))` — hár qatar `{\"name\": ..., \"score\": ...}` sózligine aylanadı; mánler qatarlar, sonlıqtan `int(r[\"score\"])`.\n8. `print(len(rows), average)` — eki jazba, ortasha `(92 + 85) / 2`: `2 88.5`.\n9. `json.dumps(profile, ensure_ascii=False, indent=2)` — sózlik JSON tekstine aylanadı; `ensure_ascii=False` `Nókis` sózin háripler menen saqlaydı. `write_text` onı bir qatar kod penen jazadı.\n10. `json.loads(path.read_text(...))` — keri sózlikke. Sońǵı qatar `Nókis python notes.txt .txt` shıǵaradı: JSON daǵı maydan, birinshi kónlikpe, fayl atı hám onıń keńeytpesi.",
+    "common_mistakes_ru": "1. **Нет `encoding=\"utf-8\"`:** на Windows кириллица и `á, ǵ, ń` ломаются или вызывают `UnicodeDecodeError`.\n2. **`\"w\"` вместо `\"a\"`:** файл молча очищается, данные пропадают. Для журнала и добавления записей — `\"a\"`.\n3. **Ожидают перевод строки от `write`:** `f.write(\"a\"); f.write(\"b\")` даст `ab`. Добавляйте `\\n` или используйте `print(..., file=f)`.\n4. **Забыли `strip()` при чтении:** строки содержат `\\n`, и сравнение `line == \"Maman\"` не срабатывает.\n5. **Работа с файлом после `with`:** за пределами блока файл закрыт — `ValueError: I/O operation on closed file`.\n6. **`FileNotFoundError`:** чтение несуществующего файла. Проверьте `Path(...).exists()` или обработайте ошибку (урок 26).\n7. **CSV через `split(\",\")`:** ломается на значениях с запятой в кавычках. Используйте модуль `csv`.\n8. **Числа из CSV считают числами:** все значения — строки, `\"92\" + \"85\"` = `\"9285\"`.\n9. **CSV без `newline=\"\"`:** на Windows между строками появляются пустые.\n10. **`json.dump` без `ensure_ascii=False`:** в файле вместо букв `\\u041d\\u0443…` — данные верны, но читать неудобно.",
+    "common_mistakes_qq": "1. **`encoding=\"utf-8\"` joq:** Windows ta kirillica hám `á, ǵ, ń` buzıladı yamasa `UnicodeDecodeError` beredi.\n2. **`\"a\"` dıń ornına `\"w\"`:** fayl únsiz tazalanadı, maǵlıwmat joǵaladı. Jurnal hám jazba qosıw ushın — `\"a\"`.\n3. **`write` tan jańa qatar kútiw:** `f.write(\"a\"); f.write(\"b\")` `ab` beredi. `\\n` qosıń yamasa `print(..., file=f)` qollanıń.\n4. **Oqıwda `strip()` umıtılǵan:** qatarlarda `\\n` bar hám `line == \"Maman\"` salıstırıwı islemeydi.\n5. **`with` tan keyin fayl menen islew:** bloktan tısqarı fayl jabıq — `ValueError: I/O operation on closed file`.\n6. **`FileNotFoundError`:** joq fayldı oqıw. `Path(...).exists()` ti tekseriń yamasa qátelikti isleń (26-sabaq).\n7. **CSV dı `split(\",\")` arqalı oqıw:** tırnaqshadaǵı útirli mánlerde buzıladı. `csv` modulin qollanıń.\n8. **CSV daǵı sanlardı san dep esaplaw:** barlıq mánler — qatarlar, `\"92\" + \"85\"` = `\"9285\"`.\n9. **`newline=\"\"` siz CSV:** Windows ta qatarlar arasında boslar payda boladı.\n10. **`ensure_ascii=False` siz `json.dump`:** faylda háriplerdiń ornına `\\u00f3…` — maǵlıwmat durıs, biraq oqıw qolaysız."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Напишите `count_lines(path)` — сколько строк в текстовом файле. Файл читайте в кодировке UTF-8.",
+      "statement_qq": "`count_lines(path)` funkciyasın jazıń — tekst faylında neshe qatar bar. Fayldı UTF-8 kodlawında oqıń.",
+      "hint_ru": "`with open(path, encoding=\"utf-8\") as f:` и цикл `for line in f:` со счётчиком (или `sum(1 for _ in f)`).",
+      "hint_qq": "`with open(path, encoding=\"utf-8\") as f:` hám sanawıshlı `for line in f:` cikli (yamasa `sum(1 for _ in f)`).",
+      "starter_code": "def count_lines(path):\n    # open the file with encoding=\"utf-8\"\n    pass\n",
+      "test_code": "from pathlib import Path\nPath(\"t1.txt\").write_text(\"Maman\\nRuslan\\nGulzira\\n\", encoding=\"utf-8\")\nassert count_lines(\"t1.txt\") == 3\nPath(\"t2.txt\").write_text(\"bir\\neki\", encoding=\"utf-8\")\nassert count_lines(\"t2.txt\") == 2\nPath(\"t3.txt\").write_text(\"\", encoding=\"utf-8\")\nassert count_lines(\"t3.txt\") == 0\n",
+      "solution_code": "def count_lines(path):\n    count = 0\n    with open(path, encoding=\"utf-8\") as f:\n        for line in f:\n            count += 1\n    return count\n",
+      "solution_explanation_ru": "Перебор файла построчно не загружает его целиком в память — так можно посчитать строки даже в гигабайтном журнале. Последняя строка без `\\n` тоже считается (второй тест).",
+      "solution_explanation_qq": "Fayldı qatar-qatar aylanıw onı yadqa tolıq júklemeydi — usılay gigabaytlıq jurnalda da qatarlardı sanawǵa boladı. `\\n` siz sońǵı qatar da esaplanadı (ekinshi test)."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Напишите `save_list(path, items)`, которая записывает элементы списка в файл, каждый на своей строке (с `\\n` после каждого). Если файл уже был, его содержимое заменяется.",
+      "statement_qq": "`save_list(path, items)` funkciyasın jazıń, ol dizim elementlerin faylǵa hár birin óz qatarına (hár birinen keyin `\\n` penen) jazsın. Fayl burın bolǵan bolsa, onıń mazmunı almastırıladı.",
+      "hint_ru": "Режим `\"w\"`: `with open(path, \"w\", encoding=\"utf-8\") as f:` и для каждого элемента `f.write(item + \"\\n\")`.",
+      "hint_qq": "`\"w\"` rejimi: `with open(path, \"w\", encoding=\"utf-8\") as f:` hám hár element ushın `f.write(item + \"\\n\")`.",
+      "starter_code": "def save_list(path, items):\n    # write each item on its own line\n    pass\n",
+      "test_code": "from pathlib import Path\nsave_list(\"names.txt\", [\"Neslixan\", \"Ernazar\"])\nassert Path(\"names.txt\").read_text(encoding=\"utf-8\") == \"Neslixan\\nErnazar\\n\"\nsave_list(\"names.txt\", [\"Gulnara\"])\nassert Path(\"names.txt\").read_text(encoding=\"utf-8\") == \"Gulnara\\n\"\nsave_list(\"empty.txt\", [])\nassert Path(\"empty.txt\").read_text(encoding=\"utf-8\") == \"\"\n",
+      "solution_code": "def save_list(path, items):\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        for item in items:\n            f.write(item + \"\\n\")\n",
+      "solution_explanation_ru": "Второй вызов проверяет, что режим `\"w\"` **заменяет** содержимое: от первого списка ничего не остаётся. `write` сам перевод строки не добавляет.",
+      "solution_explanation_qq": "Ekinshi shaqırıw `\"w\"` rejimi mazmundı **almastıratuǵının** tekseredi: birinshi dizimnen hesh nárse qalmaydı. `write` jańa qatardı ózi qospaydı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "**Журнал.** Напишите `append_log(path, message)`, которая **дописывает** строку `message` в конец файла (с `\\n`). Если файла нет — он создаётся; старые записи сохраняются.",
+      "statement_qq": "**Jurnal.** `append_log(path, message)` funkciyasın jazıń, ol `message` qatarın fayl aqırına (`\\n` penen) **qosıp jazsın**. Fayl joq bolsa — ol jaratıladı; eski jazbalar saqlanadı.",
+      "hint_ru": "Режим `\"a\"`: `with open(path, \"a\", encoding=\"utf-8\") as f: f.write(message + \"\\n\")`.",
+      "hint_qq": "`\"a\"` rejimi: `with open(path, \"a\", encoding=\"utf-8\") as f: f.write(message + \"\\n\")`.",
+      "starter_code": "def append_log(path, message):\n    # add a line to the end of the file\n    pass\n",
+      "test_code": "from pathlib import Path\nappend_log(\"app.log\", \"start\")\nappend_log(\"app.log\", \"login Maman\")\nassert Path(\"app.log\").read_text(encoding=\"utf-8\") == \"start\\nlogin Maman\\n\"\nPath(\"old.log\").write_text(\"09:00 boot\\n\", encoding=\"utf-8\")\nappend_log(\"old.log\", \"09:05 ready\")\nassert Path(\"old.log\").read_text(encoding=\"utf-8\") == \"09:00 boot\\n09:05 ready\\n\"\n",
+      "solution_code": "def append_log(path, message):\n    with open(path, \"a\", encoding=\"utf-8\") as f:\n        f.write(message + \"\\n\")\n",
+      "solution_explanation_ru": "Режим `\"a\"` — основа любых журналов (логов): серверы постоянно дописывают события, не трогая прошлые. Второй тест проверяет, что существующие записи не стираются.",
+      "solution_explanation_qq": "`\"a\"` rejimi — qálegen jurnallardıń (loglardıń) tiykarı: serverler ótkenlerine tiymey, waqıyalardı úzliksiz qosıp jazadı. Ekinshi test bar jazbalardıń óshirilmeytuǵının tekseredi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Напишите `longest_line(path)` — самая длинная строка файла без `\\n` на конце (если таких несколько — первая). Файл может содержать кириллицу и каракалпакские буквы.",
+      "statement_qq": "`longest_line(path)` funkciyasın jazıń — fayldıń aqırında `\\n` siz eń uzın qatarı (bunday qatarlar birneshe bolsa — birinshisi). Faylda kirillica hám qaraqalpaq háripleri bolıwı múmkin.",
+      "hint_ru": "Прочитайте строки, уберите `\\n` через `strip()` и выберите самую длинную: `max(lines, key=len)` (урок 20) берёт первую из равных.",
+      "hint_qq": "Qatarlardı oqıp, `strip()` arqalı `\\n` di alıp taslań hám eń uzının tańlań: `max(lines, key=len)` (20-sabaq) teńlerdiń birinshisin aladı.",
+      "starter_code": "def longest_line(path):\n    # return the longest line without \\n\n    pass\n",
+      "test_code": "from pathlib import Path\nPath(\"ru.txt\").write_text(\"кот\\nмолоко\\nсок\\n\", encoding=\"utf-8\")\nassert longest_line(\"ru.txt\") == \"молоко\"\nPath(\"qq.txt\").write_text(\"shay\\nsút\\nkofe\\n\", encoding=\"utf-8\")\nassert longest_line(\"qq.txt\") == \"shay\"\nPath(\"one.txt\").write_text(\"Qaraqalpaqstan\", encoding=\"utf-8\")\nassert longest_line(\"one.txt\") == \"Qaraqalpaqstan\"\n",
+      "solution_code": "def longest_line(path):\n    with open(path, encoding=\"utf-8\") as f:\n        lines = [line.strip() for line in f]\n    return max(lines, key=len)\n",
+      "solution_explanation_ru": "Без `strip()` длины сравнивались бы вместе с `\\n` и ответ содержал бы лишний символ. Без `encoding=\"utf-8\"` на некоторых системах кириллица прочиталась бы неверно — тесты специально содержат такие буквы.",
+      "solution_explanation_qq": "`strip()` siz uzınlıqlar `\\n` penen birge salıstırılar edi hám juwapta artıq belgi bolar edi. `encoding=\"utf-8\"` siz geybir sistemalarda kirillica nadurıs oqılar edi — testlerde arnawlı usınday háripler bar."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Напишите `csv_average(path, column)` — среднее значение числового столбца `column` в CSV-файле с заголовком, округлённое до 2 знаков. Используйте `csv.DictReader`.",
+      "statement_qq": "`csv_average(path, column)` funkciyasın jazıń — atamalı CSV faylındaǵı `column` sanlı baǵanasınıń 2 xanaǵa shekem dóńgelekletilgen ortasha mánisi. `csv.DictReader` qollanıń.",
+      "hint_ru": "`with open(path, encoding=\"utf-8\", newline=\"\") as f:` и `values = [float(row[column]) for row in csv.DictReader(f)]`. Значения в CSV — строки, поэтому `float`.",
+      "hint_qq": "`with open(path, encoding=\"utf-8\", newline=\"\") as f:` hám `values = [float(row[column]) for row in csv.DictReader(f)]`. CSV daǵı mánler — qatarlar, sonlıqtan `float`.",
+      "starter_code": "import csv\n\ndef csv_average(path, column):\n    # use csv.DictReader\n    pass\n",
+      "test_code": "from pathlib import Path\nPath(\"g.csv\").write_text(\"name,score,age\\nNeslixan,92,17\\nMaman,85,18\\nRuslan,78,16\\n\", encoding=\"utf-8\")\nassert csv_average(\"g.csv\", \"score\") == 85.0\nassert csv_average(\"g.csv\", \"age\") == 17.0\nPath(\"p.csv\").write_text('item,price\\n\"tea, green\",12000\\nmilk,9500\\n', encoding=\"utf-8\")\nassert csv_average(\"p.csv\", \"price\") == 10750.0\n",
+      "solution_code": "import csv\n\ndef csv_average(path, column):\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        values = [float(row[column]) for row in csv.DictReader(f)]\n    return round(sum(values) / len(values), 2)\n",
+      "solution_explanation_ru": "`DictReader` позволяет обращаться к столбцам по названию, а не по номеру. Последний тест содержит значение `\"tea, green\"` с запятой внутри кавычек: модуль `csv` разбирает его правильно, а `split(\",\")` сломался бы.",
+      "solution_explanation_qq": "`DictReader` baǵanalardı nomeri boyınsha emes, atı boyınsha alıwǵa múmkinshilik beredi. Sońǵı testte tırnaqsha ishinde útiri bar `\"tea, green\"` mánisi bar: `csv` moduli onı durıs talqılaydı, al `split(\",\")` buzılar edi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Список дел в JSON.** Напишите `add_task(path, title)`: загрузите список задач из JSON-файла (если файла нет — начните с пустого списка), добавьте задачу `{\"title\": title, \"done\": false}`, сохраните обратно и верните количество задач. Буквы сохраняйте как есть (`ensure_ascii=False`).",
+      "statement_qq": "**JSON daǵı isler dizimi.** `add_task(path, title)` funkciyasın jazıń: tapsırmalar dizimin JSON faylınan júkleń (fayl joq bolsa — bos dizimnen baslań), `{\"title\": title, \"done\": false}` tapsırmasın qosıń, keri saqlań hám tapsırmalar sanın qaytarıń. Háriplerdi sol kúyinde saqlań (`ensure_ascii=False`).",
+      "hint_ru": "`p = Path(path)`; `tasks = json.loads(p.read_text(encoding=\"utf-8\")) if p.exists() else []`. Затем `tasks.append({\"title\": title, \"done\": False})` и `p.write_text(json.dumps(tasks, ensure_ascii=False), encoding=\"utf-8\")`.",
+      "hint_qq": "`p = Path(path)`; `tasks = json.loads(p.read_text(encoding=\"utf-8\")) if p.exists() else []`. Keyin `tasks.append({\"title\": title, \"done\": False})` hám `p.write_text(json.dumps(tasks, ensure_ascii=False), encoding=\"utf-8\")`.",
+      "starter_code": "import json\nfrom pathlib import Path\n\ndef add_task(path, title):\n    # load, append, save, return count\n    pass\n",
+      "test_code": "import json\nfrom pathlib import Path\nassert add_task(\"tasks.json\", \"Купить хлеб\") == 1\nassert add_task(\"tasks.json\", \"Nan satıp alıw\") == 2\ndata = json.loads(Path(\"tasks.json\").read_text(encoding=\"utf-8\"))\nassert data == [{\"title\": \"Купить хлеб\", \"done\": False}, {\"title\": \"Nan satıp alıw\", \"done\": False}]\nraw = Path(\"tasks.json\").read_text(encoding=\"utf-8\")\nassert \"Купить хлеб\" in raw and \"satıp\" in raw and \"false\" in raw\n",
+      "solution_code": "import json\nfrom pathlib import Path\n\ndef add_task(path, title):\n    p = Path(path)\n    if p.exists():\n        tasks = json.loads(p.read_text(encoding=\"utf-8\"))\n    else:\n        tasks = []\n    tasks.append({\"title\": title, \"done\": False})\n    p.write_text(json.dumps(tasks, ensure_ascii=False, indent=2), encoding=\"utf-8\")\n    return len(tasks)\n",
+      "solution_explanation_ru": "Шаблон «загрузить → изменить → сохранить» — основа итогового проекта модуля (урок 32). Тест читает файл как текст и ищет буквы как есть — без `ensure_ascii=False` там были бы коды `\\u041a…`. Python-`False` в JSON записывается как `false`.",
+      "solution_explanation_qq": "«Júklew → ózgertiw → saqlaw» úlgisi — moduldiń juwmaqlawshı proektiniń tiykarı (32-sabaq). Test fayldı tekst retinde oqıp, háriplerdi sol kúyinde izleydi — `ensure_ascii=False` siz onda `\\u041a…` kodları bolar edi. Python `False` JSON da `false` bolıp jazıladı."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Отчёт о продажах.** Файл `in_path` — CSV со столбцами `product,qty,price` (товар может повторяться). Напишите `sales_report(in_path, out_path)`: посчитайте выручку по каждому товару (`qty * price`), запишите в `out_path` CSV со столбцами `product,total`, отсортированный по выручке по убыванию (при равенстве — по названию), и верните общую выручку.",
+      "statement_qq": "**Satıwlar esabatı.** `in_path` faylı — `product,qty,price` baǵanalı CSV (tovar qaytalanıwı múmkin). `sales_report(in_path, out_path)` funkciyasın jazıń: hár tovar boyınsha túsimdi (`qty * price`) esaplań, `out_path` qa túsim boyınsha kemeyiw tártibinde (teń bolǵanda — atı boyınsha) tártiplengen `product,total` baǵanalı CSV jazıń hám ulıwma túsimdi qaytarıń.",
+      "hint_ru": "Чтение: `csv.DictReader`, суммы в словаре `totals[p] = totals.get(p, 0) + qty * price`. Сортировка: `sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))`. Запись: `csv.writer`, сначала строка заголовка.",
+      "hint_qq": "Oqıw: `csv.DictReader`, qosındılar sózlikte `totals[p] = totals.get(p, 0) + qty * price`. Tártiplew: `sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))`. Jazıw: `csv.writer`, aldın atama qatarı.",
+      "starter_code": "import csv\n\ndef sales_report(in_path, out_path):\n    # read, aggregate, write sorted report, return grand total\n    pass\n",
+      "test_code": "import csv\nfrom pathlib import Path\nPath(\"sales.csv\").write_text(\"product,qty,price\\ntea,2,12000\\nmilk,3,9000\\ntea,1,12000\\nbread,5,4000\\nrice,1,20000\\n\", encoding=\"utf-8\")\nassert sales_report(\"sales.csv\", \"report.csv\") == 103000\nwith open(\"report.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    rows = list(csv.reader(f))\nassert rows == [[\"product\", \"total\"], [\"tea\", \"36000\"], [\"milk\", \"27000\"], [\"bread\", \"20000\"], [\"rice\", \"20000\"]]\n",
+      "solution_code": "import csv\n\ndef sales_report(in_path, out_path):\n    totals = {}\n    with open(in_path, encoding=\"utf-8\", newline=\"\") as f:\n        for row in csv.DictReader(f):\n            amount = int(row[\"qty\"]) * int(row[\"price\"])\n            totals[row[\"product\"]] = totals.get(row[\"product\"], 0) + amount\n    ranking = sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))\n    with open(out_path, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.writer(f)\n        writer.writerow([\"product\", \"total\"])\n        for product, total in ranking:\n            writer.writerow([product, total])\n    return sum(totals.values())\n",
+      "solution_explanation_ru": "Полный конвейер обработки данных: прочитать файл → сгруппировать (урок 17) → отсортировать по двум признакам (урок 20) → записать новый файл. У `bread` и `rice` выручка одинаковая (20000), поэтому порядок решает алфавит. При чтении обратно числа — снова строки.",
+      "solution_explanation_qq": "Maǵlıwmattı islewdiń tolıq konveyeri: fayldı oqıw → toparlaw (17-sabaq) → eki belgi boyınsha tártiplew (20-sabaq) → jańa fayl jazıw. `bread` hám `rice` tıń túsimi birdey (20000), sonlıqtan tártipti álipbe sheshedi. Keri oqıǵanda sanlar jáne qatarlar boladı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Самый долгий перерыв.** В файле журнала каждая строка — `ЧЧ:ММ событие`, строки идут по времени. Напишите `longest_break(path)`, которая находит двух **соседних** событий с самым большим промежутком между ними и возвращает кортеж их времён, например `(\"10:15\", \"12:40\")`. При равных промежутках — более ранний. В файле минимум две строки.",
+      "statement_qq": "**Eń uzaq úzilis.** Jurnal faylında hár qatar — `SS:MM waqıya`, qatarlar waqıt boyınsha keledi. `longest_break(path)` funkciyasın jazıń, ol arasındaǵı aralıq eń úlken bolǵan eki **qońsı** waqıyanı tawıp, olardıń waqıtlarınıń kortejin qaytarsın, mısalı `(\"10:15\", \"12:40\")`. Aralıqlar teń bolǵanda — ertegisi. Faylda keminde eki qatar bar.",
+      "hint_ru": "Время из строки — `line.split()[0]`. Переведите `\"ЧЧ:ММ\"` в минуты: `h, m = t.split(\":\")` → `int(h) * 60 + int(m)`. Затем пройдите пары соседних (`zip(times, times[1:])`) и запоминайте пару с наибольшей разностью; строгое `>` оставит более раннюю.",
+      "hint_qq": "Qatardan waqıt — `line.split()[0]`. `\"SS:MM\"` di minutlarǵa aylandırıń: `h, m = t.split(\":\")` → `int(h) * 60 + int(m)`. Keyin qońsı juplardı (`zip(times, times[1:])`) aylanıp, ayırması eń úlken juptı este saqlań; qatań `>` ertegisin qaldıradı.",
+      "starter_code": "def longest_break(path):\n    # return (start_time, end_time) of the longest gap\n    pass\n",
+      "test_code": "from pathlib import Path\nPath(\"day.log\").write_text(\"09:00 start\\n09:40 coffee\\n10:15 meeting\\n12:40 lunch\\n13:30 code\\n\", encoding=\"utf-8\")\nassert longest_break(\"day.log\") == (\"10:15\", \"12:40\")\nPath(\"eq.log\").write_text(\"08:00 a\\n08:30 b\\n09:00 c\\n\", encoding=\"utf-8\")\nassert longest_break(\"eq.log\") == (\"08:00\", \"08:30\")\nPath(\"two.log\").write_text(\"23:00 deploy\\n23:59 done\\n\", encoding=\"utf-8\")\nassert longest_break(\"two.log\") == (\"23:00\", \"23:59\")\n",
+      "solution_code": "def longest_break(path):\n    with open(path, encoding=\"utf-8\") as f:\n        times = [line.split()[0] for line in f if line.strip()]\n\n    def minutes(t):\n        h, m = t.split(\":\")\n        return int(h) * 60 + int(m)\n\n    best = None\n    best_gap = -1\n    for a, b in zip(times, times[1:]):\n        gap = minutes(b) - minutes(a)\n        if gap > best_gap:\n            best, best_gap = (a, b), gap\n    return best\n",
+      "solution_explanation_ru": "Логика без формул: время удобно сравнивать, переведя его в минуты от полуночи. Пары соседей даёт `zip(times, times[1:])` — первый с вторым, второй с третьим и так далее (урок 20). Вспомогательная функция `minutes` объявлена внутри — она нужна только здесь (урок 23).",
+      "solution_explanation_qq": "Formulasız logika: waqıttı túnniń yarımınan baslap minutlarǵa aylandırıp salıstırǵan qolaylı. Qońsı juplardı `zip(times, times[1:])` beredi — birinshisi ekinshisi menen, ekinshisi úshinshisi menen hám taǵı basqa (20-sabaq). `minutes` járdemshi funkciyası ishte járiyalanǵan — ol tek usı jerde kerek (23-sabaq)."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что произойдёт с содержимым существующего файла при `open(path, \"w\")`?",
+      "text_qq": "`open(path, \"w\")` de bar fayldıń mazmunı menen ne boladı?",
+      "options_ru": [
+        "Новые данные допишутся в конец",
+        "Ничего, пока не вызвать `write`",
+        "Содержимое сразу сотрётся",
+        "Будет `FileExistsError`"
+      ],
+      "options_qq": [
+        "Jańa maǵlıwmat aqırına qosıladı",
+        "`write` shaqırılmaǵansha hesh nárse",
+        "Mazmunı birden óshiriledi",
+        "`FileExistsError` boladı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Режим `\"w\"` очищает файл в момент открытия — даже если вы так ничего и не запишете. Для дописывания нужен `\"a\"`.",
+      "explanation_qq": "`\"w\"` rejimi fayldı ashılǵan waqıtta tazalaydı — hesh nárse jazbasańız da. Qosıp jazıw ushın `\"a\"` kerek."
+    },
+    {
+      "number": 2,
+      "text_ru": "Какой режим нужен, чтобы добавить строку в конец журнала, сохранив старые записи?",
+      "text_qq": "Eski jazbalardı saqlap, jurnal aqırına qatar qosıw ushın qaysı rejim kerek?",
+      "options_ru": [
+        "`\"a\"`",
+        "`\"w\"`",
+        "`\"r\"`",
+        "`\"x\"`"
+      ],
+      "options_qq": [
+        "`\"a\"`",
+        "`\"w\"`",
+        "`\"r\"`",
+        "`\"x\"`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`\"a\"` (append) открывает файл для дописывания в конец, а если файла нет — создаёт его.",
+      "explanation_qq": "`\"a\"` (append) fayldı aqırına qosıp jazıw ushın ashadı, al fayl joq bolsa — onı jaratadı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Главное преимущество `with open(...) as f:`?",
+      "text_qq": "`with open(...) as f:` tıń bas artıqmashılıǵı?",
+      "options_ru": [
+        "Файл читается быстрее",
+        "Файл закрывается автоматически, даже при ошибке",
+        "Не нужно указывать имя файла",
+        "Файл автоматически создаётся в UTF-8"
+      ],
+      "options_qq": [
+        "Fayl tezirek oqıladı",
+        "Fayl qátelikte de avtomat jabıladı",
+        "Fayl atın kórsetiw kerek emes",
+        "Fayl avtomat UTF-8 te jaratıladı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`with` гарантирует закрытие файла при выходе из блока любым путём. Кодировку при этом всё равно нужно указывать самому.",
+      "explanation_qq": "`with` bloktan qálegen jol menen shıqqanda fayldıń jabılıwın kepillendiredi. Bunda kodlawdı báribir ózińiz kórsetiwińiz kerek."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что будет в файле после двух вызовов `f.write(\"a\")` и `f.write(\"b\")`?",
+      "text_qq": "`f.write(\"a\")` hám `f.write(\"b\")` eki shaqırıwınan keyin faylda ne boladı?",
+      "options_ru": [
+        "Две строки: `a` и `b`",
+        "`a b`",
+        "`ba`",
+        "`ab` — в одной строке"
+      ],
+      "options_qq": [
+        "Eki qatar: `a` hám `b`",
+        "`a b`",
+        "`ba`",
+        "`ab` — bir qatarda"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`write` записывает ровно то, что передали, без перевода строки. Нужен `\\n` в конце или `print(..., file=f)`.",
+      "explanation_qq": "`write` jańa qatarsız, dál berilgen nárseni jazadı. Aqırında `\\n` yamasa `print(..., file=f)` kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что произойдёт при `open(\"missing.txt\", encoding=\"utf-8\")`, если файла нет?",
+      "text_qq": "Fayl joq bolsa, `open(\"missing.txt\", encoding=\"utf-8\")` de ne boladı?",
+      "options_ru": [
+        "Создастся пустой файл",
+        "`FileNotFoundError`",
+        "Вернётся `None`",
+        "Вернётся пустая строка"
+      ],
+      "options_qq": [
+        "Bos fayl jaratıladı",
+        "`FileNotFoundError`",
+        "`None` qaytadı",
+        "Bos qatar qaytadı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Режим по умолчанию — `\"r\"` (чтение), а читать несуществующий файл нельзя. Создают файл только режимы `\"w\"`, `\"a\"`, `\"x\"`.",
+      "explanation_qq": "Ádettegi rejim — `\"r\"` (oqıw), al joq fayldı oqıwǵa bolmaydı. Fayldı tek `\"w\"`, `\"a\"`, `\"x\"` rejimleri jaratadı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Зачем указывать `encoding=\"utf-8\"`?",
+      "text_qq": "`encoding=\"utf-8\"` ne ushın kórsetiledi?",
+      "options_ru": [
+        "Чтобы файл был меньше",
+        "Чтобы файл открывался быстрее",
+        "Без этого нельзя писать числа",
+        "Чтобы кириллица и буквы `á, ǵ, ń` читались и писались правильно на любой системе"
+      ],
+      "options_qq": [
+        "Fayl kishirek bolıwı ushın",
+        "Fayl tezirek ashılıwı ushın",
+        "Onsız sanlardı jazıwǵa bolmaydı",
+        "Kirillica hám `á, ǵ, ń` háripleri qálegen sistemada durıs oqılıwı hám jazılıwı ushın"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Без явной кодировки Python берёт кодировку системы. На Windows она часто не UTF-8, и не-латинские буквы портятся.",
+      "explanation_qq": "Anıq kodlawsız Python sistemanıń kodlawın aladı. Windows ta ol kóbinese UTF-8 emes hám latın emes háripler buzıladı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что получится: `Path(\"data\") / \"scores.txt\"`?",
+      "text_qq": "Ne shıǵadı: `Path(\"data\") / \"scores.txt\"`?",
+      "options_ru": [
+        "Путь `data/scores.txt`",
+        "Ошибка: строки нельзя делить",
+        "Число",
+        "Строка `\"datascores.txt\"`"
+      ],
+      "options_qq": [
+        "`data/scores.txt` jolı",
+        "Qátelik: qatarlardı bóliwge bolmaydı",
+        "San",
+        "`\"datascores.txt\"` qatarı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Для объектов `Path` оператор `/` означает «склеить части пути» с правильным разделителем для текущей ОС.",
+      "explanation_qq": "`Path` obyektleri ushın `/` operatorı házirgi OS ushın durıs ayırǵısh penen «jol bóleklerin biriktiriw» degendi bildiredi."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что вернёт `Path(\"report.csv\").suffix`?",
+      "text_qq": "`Path(\"report.csv\").suffix` neni qaytaradı?",
+      "options_ru": [
+        "`\"report\"`",
+        "`\"csv\"`",
+        "`\".csv\"`",
+        "`\"report.csv\"`"
+      ],
+      "options_qq": [
+        "`\"report\"`",
+        "`\"csv\"`",
+        "`\".csv\"`",
+        "`\"report.csv\"`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`suffix` — расширение вместе с точкой. Имя без расширения — `stem` (`\"report\"`), полное имя — `name`.",
+      "explanation_qq": "`suffix` — noqatı menen birge keńeytpe. Keńeytpesiz at — `stem` (`\"report\"`), tolıq at — `name`."
+    },
+    {
+      "number": 9,
+      "text_ru": "Какого типа значения в строках `csv.DictReader`?",
+      "text_qq": "`csv.DictReader` qatarlarındaǵı mánler qanday túrde?",
+      "options_ru": [
+        "Числа там, где цифры",
+        "Всегда строки",
+        "Всегда `float`",
+        "Тип угадывается по заголовку"
+      ],
+      "options_qq": [
+        "Cifrlar bar jerde sanlar",
+        "Hár dayım qatarlar",
+        "Hár dayım `float`",
+        "Túri atama boyınsha boljanadı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "CSV — текстовый формат без типов, поэтому все значения приходят строками. Числа нужно превращать самостоятельно: `int(row[\"score\"])`.",
+      "explanation_qq": "CSV — túrleri joq tekst formatı, sonlıqtan barlıq mánler qatar bolıp keledi. Sanlardı ózińiz aylandırıwıńız kerek: `int(row[\"score\"])`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что вернёт `json.dumps({\"a\": None, \"b\": True})`?",
+      "text_qq": "`json.dumps({\"a\": None, \"b\": True})` neni qaytaradı?",
+      "options_ru": [
+        "`'{\"a\": null, \"b\": true}'`",
+        "`'{\"a\": None, \"b\": True}'`",
+        "Словарь `{'a': None, 'b': True}`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`'{\"a\": null, \"b\": true}'`",
+        "`'{\"a\": None, \"b\": True}'`",
+        "`{'a': None, 'b': True}` sózligi",
+        "`TypeError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`dumps` возвращает **строку** в формате JSON, где `None` записывается как `null`, а `True` — как `true` (с маленькой буквы).",
+      "explanation_qq": "`dumps` JSON formatındaǵı **qatar** qaytaradı, onda `None` `null` bolıp, al `True` — `true` bolıp (kishi háripten) jazıladı."
+    }
+  ]
+}

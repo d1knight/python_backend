@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l04",
+    "order": 4,
+    "title_ru": "Типы данных вглубь: числа, bool и преобразования",
+    "title_qq": "Maǵlıwmat túrleri tereńirek: sanlar, bool hám túrdi ózgertiw",
+    "analogy_ru": "Типы данных похожи на **вилки и розетки**: у каждой своя форма. Чтобы подключить прибор с другой вилкой, нужен **переходник**. В Python роль переходников играют функции `int()`, `float()`, `str()` и `bool()`.\n\nБывает, что переходника нет: из `\"abc\"` число не получится (`int(\"abc\")` — `ValueError`). Бывает, что переходник «срезает штырь»: `int(3.9)` отбрасывает дробную часть и даёт `3`.\n\nА `bool` — это **корзина**: пустая корзина означает `False`, а если в ней лежит хоть что-нибудь, это `True`. Пустая строка, ноль и `None` — пустые корзины. Строка `\"0\"` уже не пустая: в ней лежит символ, поэтому `bool(\"0\")` — `True`.",
+    "analogy_qq": "Maǵlıwmat túrleri **shtepsel hám rozetkaǵa** uqsaydı: hár birewiniń óz formasi bar. Basqa shtepselli aspaptı qosıw ushın **ótkizgish** kerek. Python da ótkizgish wazıypasın `int()`, `float()`, `str()` hám `bool()` funkciyaları atqaradı.\n\nAyırım waqıtta ótkizgish bolmaydı: `\"abc\"` tan san shıqpaydı (`int(\"abc\")` — `ValueError`). Ayırım waqıtta ótkizgish bir bólegin «kesip taslaydı»: `int(3.9)` bólshek bólegin taslap, `3` beredi.\n\n`bool` bolsa **sebet** sıyaqlı: bos sebet `False` ti bildiredi, al ishinde azıraq bolsa da nárse bolsa, ol `True`. Bos qatar, nol hám `None` — bos sebetler. `\"0\"` qatarı bos emes: onıń ishinde belgi bar, sonlıqtan `bool(\"0\")` — `True`.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 430\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"type conversions\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Переходники между типами: функции int(), float(), str(), bool()</text><text data-l=\"qq\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Túrler arasındaǵı ótkizgishler: int(), float(), str(), bool() funkciyaları</text><rect x=\"170\" y=\"70\" width=\"130\" height=\"70\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"235.0\" y=\"113.0\" text-anchor=\"middle\" class=\"dg-val\">int</text><rect x=\"460\" y=\"70\" width=\"130\" height=\"70\" rx=\"14\" class=\"dg-box dg-float\"/><text x=\"525.0\" y=\"113.0\" text-anchor=\"middle\" class=\"dg-val\">float</text><rect x=\"170\" y=\"260\" width=\"130\" height=\"70\" rx=\"14\" class=\"dg-box dg-str\"/><text x=\"235.0\" y=\"303.0\" text-anchor=\"middle\" class=\"dg-val\">str</text><rect x=\"460\" y=\"260\" width=\"130\" height=\"70\" rx=\"14\" class=\"dg-box dg-bool\"/><text x=\"525.0\" y=\"303.0\" text-anchor=\"middle\" class=\"dg-val\">bool</text><line x1=\"305\" y1=\"90\" x2=\"455\" y2=\"90\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"380\" y=\"80\" text-anchor=\"middle\" class=\"dg-mono-s\" style=\"font-size:13px\">float(5) → 5.0</text><line x1=\"455\" y1=\"122\" x2=\"305\" y2=\"122\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"380\" y=\"142\" text-anchor=\"middle\" class=\"dg-mono-s\" style=\"font-size:13px\">int(3.9) → 3</text><line x1=\"205\" y1=\"145\" x2=\"205\" y2=\"255\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"195\" y=\"205\" text-anchor=\"end\" class=\"dg-mono-s\" style=\"font-size:13px\">str(5) → '5'</text><line x1=\"265\" y1=\"255\" x2=\"265\" y2=\"145\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"275\" y=\"205\" text-anchor=\"start\" class=\"dg-mono-s\" style=\"font-size:13px\">int('5') → 5</text><line x1=\"305\" y1=\"295\" x2=\"455\" y2=\"295\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"380\" y=\"285\" text-anchor=\"middle\" class=\"dg-mono-s\" style=\"font-size:13px\">bool('') → False</text><line x1=\"525\" y1=\"145\" x2=\"525\" y2=\"255\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"535\" y=\"205\" text-anchor=\"start\" class=\"dg-mono-s\" style=\"font-size:13px\">bool(0.0) → False</text><line x1=\"40\" y1=\"352\" x2=\"720\" y2=\"352\" class=\"dg-line\"/><text data-l=\"ru\" x=\"380\" y=\"382\" text-anchor=\"middle\" class=\"dg-cap2\">Ложь (False): 0, 0.0, \"\", None, False. Всё остальное — True.</text><text data-l=\"qq\" x=\"380\" y=\"382\" text-anchor=\"middle\" class=\"dg-cap2\">Jalǵan (False): 0, 0.0, \"\", None, False. Qalǵanlarınıń hámmesi — True.</text><text data-l=\"ru\" x=\"380\" y=\"406\" text-anchor=\"middle\" class=\"dg-cap2\">True и False тоже числа: int(True) = 1, int(False) = 0.</text><text data-l=\"qq\" x=\"380\" y=\"406\" text-anchor=\"middle\" class=\"dg-cap2\">True hám False ta sanlar: int(True) = 1, int(False) = 0.</text></svg>",
+    "theory_ru": "## Целые числа: `int`\n\nЦелые числа в Python могут быть **сколь угодно большими**: `2 ** 100` не вызовет переполнения. Для удобства чтения в длинных числах можно ставить подчёркивания: `1_000_000` — это просто `1000000`.\n\n## Дробные числа: `float`\n\nДробь записывается через **точку**: `3.14`. Научная запись `2e3` означает `2 · 10³`, то есть `2000.0`, и тоже имеет тип `float`.\n\nДробные числа хранятся **приблизительно** (в двоичном виде), поэтому возможны сюрпризы:\n\n```python\nprint(0.1 + 0.2)              # 0.30000000000000004\nprint(0.1 + 0.2 == 0.3)       # False\nprint(round(0.1 + 0.2, 2))    # 0.3\n```\n\nНе сравнивайте дроби через `==` напрямую: сначала округлите через `round(число, знаков)` или сравнивайте с допуском: `abs(a - b) < 0.001`.\n\n## Преобразование типов\n\n| Выражение | Результат | Комментарий |\n|---|---|---|\n| `int(3.9)` | `3` | дробная часть **отбрасывается**, а не округляется |\n| `int(\"42\")` | `42` | текст из цифр → число |\n| `int(\"3.5\")` | `ValueError` | сначала `float(\"3.5\")`, потом `int(...)` |\n| `float(\"3.5\")` | `3.5` | |\n| `float(2)` | `2.0` | |\n| `str(12)` | `\"12\"` | число → текст |\n| `bool(5)` | `True` | см. ниже |\n\nЕсли текст нельзя превратить в число (`int(\"abc\")`, `float(\"1,5\")` с запятой), Python вызовет `ValueError`.\n\n## `bool` — тоже число\n\n`True` равно `1`, а `False` равно `0`. Поэтому с ними можно считать: `True + True` даёт `2`. Это удобно, когда нужно посчитать, сколько условий выполнено.\n\n## Истинность значений\n\nФункция `bool(x)` отвечает на вопрос «пустая корзина или нет?».\n\n**Ложными** (`False`) считаются: `0`, `0.0`, пустая строка `\"\"`, `None` и сам `False`. **Всё остальное — `True`**: `1`, `-1`, `\"0\"`, `\" \"` (пробел), `\"False\"`.\n\n## Округление\n\n`round(3.14159, 2)` даёт `3.14`. Без второго аргумента `round` округляет до целого, причём «ровно половину» — до ближайшего **чётного**: `round(2.5)` → `2`, `round(3.5)` → `4`. Такое правило называют «банковским округлением».\n\n## `type()` и `isinstance()`\n\n`type(x)` возвращает точный тип. Проверка `isinstance(x, int)` отвечает «является ли `x` целым числом». Учтите: `isinstance(True, int)` тоже даёт `True`, потому что `bool` — подвид `int`.",
+    "theory_qq": "## Pútin sanlar: `int`\n\nPython daǵı pútin sanlar **qálegenshe úlken** bola aladı: `2 ** 100` tasıp ketiwge alıp kelmeydi. Uzın sanlardı oqıwǵa qolaylı etiw ushın tómengi sızıq qoyıwǵa boladı: `1_000_000` — bul tek `1000000`.\n\n## Bólshek sanlar: `float`\n\nBólshek **noqat** penen jazıladı: `3.14`. `2e3` ilimiy jazıwı `2 · 10³` ti, yaǵnıy `2000.0` di ańlatadı hám ol da `float` túrinde.\n\nBólshek sanlar **shama menen** (eki tiykarlı kóriniste) saqlanadı, sonıń ushın kútilmegen nátiyjeler bolıwı múmkin:\n\n```python\nprint(0.1 + 0.2)              # 0.30000000000000004\nprint(0.1 + 0.2 == 0.3)       # False\nprint(round(0.1 + 0.2, 2))    # 0.3\n```\n\nBólshek sanlardı `==` penen tikkeley salıstırmań: aldın `round(san, xanalar)` penen jaqınlastırıń yamasa shama menen salıstırıń: `abs(a - b) < 0.001`.\n\n## Túrdi ózgertiw\n\n| Ańlatpa | Nátiyje | Túsinik |\n|---|---|---|\n| `int(3.9)` | `3` | bólshek bólegi **taslanadı**, jaqınlastırılmaydı |\n| `int(\"42\")` | `42` | cifrlardan ibarat tekst → san |\n| `int(\"3.5\")` | `ValueError` | aldın `float(\"3.5\")`, keyin `int(...)` |\n| `float(\"3.5\")` | `3.5` | |\n| `float(2)` | `2.0` | |\n| `str(12)` | `\"12\"` | san → tekst |\n| `bool(5)` | `True` | tómenge qarań |\n\nTekstti sanǵa aylandırıw múmkin bolmasa (`int(\"abc\")`, útirli `float(\"1,5\")`), Python `ValueError` beredi.\n\n## `bool` — ol da san\n\n`True` `1` ge, `False` bolsa `0` ge teń. Sonlıqtan olar menen esaplawǵa boladı: `True + True` `2` ni beredi. Bul neshe shárt orınlanǵanın sanaw kerek bolǵanda qolaylı.\n\n## Mánlerdiń haqıyqıylıǵı\n\n`bool(x)` funkciyası «sebet bos pa, joq pa?» degen sorawǵa juwap beredi.\n\n**Jalǵan** (`False`) dep esaplanadı: `0`, `0.0`, bos qatar `\"\"`, `None` hám `False` tıń ózi. **Qalǵanlarınıń hámmesi — `True`**: `1`, `-1`, `\"0\"`, `\" \"` (probel), `\"False\"`.\n\n## Jaqınlastırıw\n\n`round(3.14159, 2)` `3.14` ti beredi. Ekinshi argumentsiz `round` pútin sanǵa shekem jaqınlastıradı, dál jarımı bolsa — eń jaqın **jup** sanǵa: `round(2.5)` → `2`, `round(3.5)` → `4`. Bunday qaǵıydanı «bank jaqınlastırıwı» dep ataydı.\n\n## `type()` hám `isinstance()`\n\n`type(x)` dál túrdi qaytaradı. `isinstance(x, int)` tekseriwi «`x` pútin san ba?» degen sorawǵa juwap beredi. Itibar beriń: `isinstance(True, int)` de `True` beredi, sebebi `bool` — `int` tiń túrshesi.",
+    "code_example_ru": "big = 1_000_000                       # подчёркивания только для удобства чтения\nprice = 9.99\nprint(int(price))                     # 9: дробная часть отбрасывается\nprint(0.1 + 0.2)                      # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))            # 0.3\nprint(True + True)                    # 2: bool — тоже число\nprint(bool(0), bool(\"0\"), bool(\"\"), bool(None))   # False True False False\nage = int(\"17\")                       # текст -> число\nprint(age + 1)                        # 18",
+    "code_example_qq": "big = 1_000_000                       # tómengi sızıqlar tek oqıwdı jeńillestiredi\nprice = 9.99\nprint(int(price))                     # 9: bólshek bólegi taslanadı\nprint(0.1 + 0.2)                      # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))            # 0.3\nprint(True + True)                    # 2: bool — bul da san\nprint(bool(0), bool(\"0\"), bool(\"\"), bool(None))   # False True False False\nage = int(\"17\")                       # tekst -> san\nprint(age + 1)                        # 18",
+    "code_walkthrough_ru": "1. `big = 1_000_000` — подчёркивания Python игнорирует, число равно `1000000`.\n2. `price = 9.99` — дробное число (`float`).\n3. `print(int(price))` — `int()` отбрасывает дробную часть: выводится `9`, а не `10`.\n4. `print(0.1 + 0.2)` — из-за двоичного хранения получается `0.30000000000000004`.\n5. `print(round(0.1 + 0.2, 2))` — округляем до двух знаков: `0.3`.\n6. `print(True + True)` — `bool` ведёт себя как число: `1 + 1 = 2`.\n7. `print(bool(0), bool(\"0\"), bool(\"\"), bool(None))` — `0`, пустая строка и `None` дают `False`, а `\"0\"` (в ней есть символ) — `True`.\n8. `age = int(\"17\")` — текст из цифр превращается в число `17`.\n9. `print(age + 1)` — теперь это число, и сложение даёт `18`. С текстом `\"17\" + 1` была бы ошибка.",
+    "code_walkthrough_qq": "1. `big = 1_000_000` — tómengi sızıqlardı Python itibarǵa almaydı, san `1000000` ǵa teń.\n2. `price = 9.99` — bólshek san (`float`).\n3. `print(int(price))` — `int()` bólshek bólegin taslaydı: `10` emes, `9` shıǵadı.\n4. `print(0.1 + 0.2)` — eki tiykarlı saqlaw sebepli `0.30000000000000004` shıǵadı.\n5. `print(round(0.1 + 0.2, 2))` — eki xanaǵa shekem jaqınlastıramız: `0.3`.\n6. `print(True + True)` — `bool` san sıyaqlı isleydi: `1 + 1 = 2`.\n7. `print(bool(0), bool(\"0\"), bool(\"\"), bool(None))` — `0`, bos qatar hám `None` `False` beredi, al `\"0\"` (onıń ishinde belgi bar) — `True`.\n8. `age = int(\"17\")` — cifrlardan ibarat tekst `17` sanına aylanadı.\n9. `print(age + 1)` — endi bul san, sonlıqtan qosıw `18` di beredi. `\"17\" + 1` bolsa qátelik berer edi.",
+    "common_mistakes_ru": "1. **Считают `int()` округлением:** `int(3.9)` даёт `3`, а не `4`. Для округления используйте `round()`.\n2. **`int(\"3.5\")`:** `int` не понимает текст с точкой → `ValueError`. Правильно: `int(float(\"3.5\"))`.\n3. **Сравнивают дроби через `==`:** `0.1 + 0.2 == 0.3` — `False`. Округляйте или сравнивайте с допуском.\n4. **Думают, что `bool(\"False\")` — это `False`:** любая непустая строка истинна, включая `\"False\"` и `\"0\"`.\n5. **Запятая вместо точки:** `float(\"1,5\")` → `ValueError`; в Python дробная часть отделяется точкой.\n6. **Складывают текст с числом:** `\"5\" + 3` → `TypeError`; нужно `int(\"5\") + 3` или `\"5\" + str(3)`.\n7. **Удивляются `round(2.5)`:** получается `2`, потому что «ровно половина» округляется до чётного.\n8. **Забывают, что `/` всегда даёт `float`:** `10 / 5` равно `2.0`, а не `2`.\n9. **Пробелы и посторонние символы:** `int(\"4 2\")` и `int(\"12abc\")` не работают; пробелы по краям (`\" 42 \"`) допустимы.",
+    "common_mistakes_qq": "1. **`int()` di jaqınlastırıw dep oylaydı:** `int(3.9)` `4` emes, `3` beredi. Jaqınlastırıw ushın `round()` qollanıń.\n2. **`int(\"3.5\")`:** `int` noqatlı tekstti túsinbeydi → `ValueError`. Durısı: `int(float(\"3.5\"))`.\n3. **Bólshekti `==` penen salıstıradı:** `0.1 + 0.2 == 0.3` — `False`. Jaqınlastırıń yamasa shama menen salıstırıń.\n4. **`bool(\"False\")` `False` dep oylaydı:** hár qanday bos emes qatar haqıyqıy, `\"False\"` hám `\"0\"` da.\n5. **Noqattıń ornına útir:** `float(\"1,5\")` → `ValueError`; Python da bólshek bólek noqat penen ajıratıladı.\n6. **Tekstti san menen qosadı:** `\"5\" + 3` → `TypeError`; `int(\"5\") + 3` yamasa `\"5\" + str(3)` kerek.\n7. **`round(2.5)` ke tańlanadı:** `2` shıǵadı, sebebi «dál jarım» jup sanǵa jaqınlastırıladı.\n8. **`/` hár dayım `float` beredi:** `10 / 5` `2` emes, `2.0` ge teń.\n9. **Probeller hám artıq belgiler:** `int(\"4 2\")` hám `int(\"12abc\")` islemeydi; shetindegi probeller (`\" 42 \"`) múmkin."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Запишите в `big` число один миллион с подчёркиваниями для читаемости (`1_000_000`), а в `sci` — число `2000.0` в научной записи (`2e3`).",
+      "statement_qq": "`big` ke oqıwǵa qolaylı bolıwı ushın tómengi sızıqlı bir million sanın (`1_000_000`), al `sci` ǵa ilimiy jazıwdaǵı `2000.0` sanın (`2e3`) jazıń.",
+      "hint_ru": "Подчёркивания Python игнорирует. Научная запись `2e3` значит «2 умножить на 10 в степени 3».",
+      "hint_qq": "Tómengi sızıqlardı Python itibarǵa almaydı. `2e3` ilimiy jazıwı «2 di 10 nıń 3 dárejesine kóbeytiw» degen ibara.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert big == 1000000 and type(big) is int\nassert sci == 2000.0 and type(sci) is float",
+      "solution_code": "big = 1_000_000\nsci = 2e3\n",
+      "solution_explanation_ru": "`1_000_000` — это обычное целое `1000000`, подчёркивания нужны только человеку. Запись `2e3` всегда даёт `float`, даже если результат выглядит целым: `2000.0`.",
+      "solution_explanation_qq": "`1_000_000` — ádettegi pútin `1000000`, tómengi sızıqlar tek adam ushın kerek. `2e3` jazıwı nátiyje pútin kórinse de, hár dayım `float` beredi: `2000.0`."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Дана цена `price = 9.99`. Запишите в `whole` целую часть цены, превратив число в `int`.",
+      "statement_qq": "`price = 9.99` bahası berilgen. Sanníń `int` ke aylandırıp, bahanıń pútin bólegin `whole` ǵa jazıń.",
+      "hint_ru": "Функция `int(...)` принимает дробное число и отбрасывает всё после точки.",
+      "hint_qq": "`int(...)` funkciyası bólshek sandı qabıl etip, noqattan keyingi hámmesin taslaydı.",
+      "starter_code": "price = 9.99\n# write your code below\n",
+      "test_code": "assert whole == 9 and type(whole) is int",
+      "solution_code": "price = 9.99\nwhole = int(price)\n",
+      "solution_explanation_ru": "`int(9.99)` не округляет до 10, а просто отбрасывает дробную часть. Получается `9` — именно поэтому `int()` нельзя использовать для округления.",
+      "solution_explanation_qq": "`int(9.99)` 10 ǵa jaqınlastırmaydı, al bólshek bólegin tek taslaydı. `9` shıǵadı — sonıń ushın `int()` di jaqınlastırıw ushın qollanıwǵa bolmaydı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Дано `a = 0.1 + 0.2`. Запишите в `exact` результат сравнения `a == 0.3`, а в `rounded` — результат сравнения `round(a, 2) == 0.3`.",
+      "statement_qq": "`a = 0.1 + 0.2` berilgen. `exact` ǵa `a == 0.3` salıstırıwınıń nátiyjesin, al `rounded` ke `round(a, 2) == 0.3` salıstırıwınıń nátiyjesin jazıń.",
+      "hint_ru": "Сравнение — это выражение, результат которого `bool`. Просто положите его в переменную: `exact = a == 0.3`.",
+      "hint_qq": "Salıstırıw — nátiyjesi `bool` bolatuǵın ańlatpa. Onı ózgeriwshige salıń: `exact = a == 0.3`.",
+      "starter_code": "a = 0.1 + 0.2\n# write your code below\n",
+      "test_code": "assert exact is False\nassert rounded is True",
+      "solution_code": "a = 0.1 + 0.2\nexact = a == 0.3\nrounded = round(a, 2) == 0.3\n",
+      "solution_explanation_ru": "`0.1 + 0.2` на самом деле равно `0.30000000000000004`, поэтому точное сравнение даёт `False`. После `round(a, 2)` получается `0.3`, и сравнение становится `True`.",
+      "solution_explanation_qq": "`0.1 + 0.2` dál `0.30000000000000004` ke teń, sonlıqtan dál salıstırıw `False` beredi. `round(a, 2)` den keyin `0.3` shıǵadı hám salıstırıw `True` boladı."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Запишите в переменные `t0`, `t1`, `t2`, `t3`, `t4`, `t5` результат функции `bool(...)` для значений `0`, `\"0\"`, `\"\"`, `None`, `\" \"` (строка из одного пробела), `-1` соответственно.",
+      "statement_qq": "`t0`, `t1`, `t2`, `t3`, `t4`, `t5` ózgeriwshilerine sáykes túrde `0`, `\"0\"`, `\"\"`, `None`, `\" \"` (bir probeldan ibarat qatar), `-1` mánleri ushın `bool(...)` funkciyasınıń nátiyjesin jazıń.",
+      "hint_ru": "Вспомните корзину: пустая — `False`, непустая — `True`. Строка с пробелом не пустая. Ноль — пустая корзина, а `-1` — нет.",
+      "hint_qq": "Sebetti eske túsiriń: bos — `False`, bos emes — `True`. Probelli qatar bos emes. Nol — bos sebet, al `-1` — bos emes.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert t0 is False and t1 is True and t2 is False\nassert t3 is False and t4 is True and t5 is True",
+      "solution_code": "t0 = bool(0)\nt1 = bool(\"0\")\nt2 = bool(\"\")\nt3 = bool(None)\nt4 = bool(\" \")\nt5 = bool(-1)\n",
+      "solution_explanation_ru": "Ложными являются только `0`, `\"\"` и `None` из этого списка. `\"0\"` и `\" \"` — непустые строки, `-1` — ненулевое число, поэтому все они истинны.",
+      "solution_explanation_qq": "Bul dizimdegi tek `0`, `\"\"` hám `None` jalǵan. `\"0\"` hám `\" \"` — bos emes qatarlar, `-1` — nol emes san, sonlıqtan olardıń hámmesi haqıyqıy."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Даны четыре флага: `a = True`, `b = False`, `c = True`, `d = True`. Посчитайте, сколько из них истинны, сложив их, и запишите результат в `count`.",
+      "statement_qq": "Tórt bayraq berilgen: `a = True`, `b = False`, `c = True`, `d = True`. Olardı qosıp, neshewi haqıyqıy ekenin sanań hám nátiyjeni `count` qa jazıń.",
+      "hint_ru": "`True` равно `1`, `False` равно `0`, поэтому их можно просто складывать: `a + b + c + d`.",
+      "hint_qq": "`True` `1` ge, `False` `0` ge teń, sonlıqtan olardı tikkeley qosıwǵa boladı: `a + b + c + d`.",
+      "starter_code": "a = True\nb = False\nc = True\nd = True\n# write your code below\n",
+      "test_code": "assert count == 3 and type(count) is int",
+      "solution_code": "a = True\nb = False\nc = True\nd = True\ncount = a + b + c + d\n",
+      "solution_explanation_ru": "`True + False + True + True` = `1 + 0 + 1 + 1` = `3`. Результат сложения `bool` — обычное целое число `int`. Таким приёмом считают, сколько условий выполнилось.",
+      "solution_explanation_qq": "`True + False + True + True` = `1 + 0 + 1 + 1` = `3`. `bool` lardı qosıw nátiyjesi — ádettegi pútin `int` sanı. Neshe shárttiń orınlanǵanın usılay sanaydı."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Анкета.** Из формы пришли тексты: `age_text = \"17\"`, `height_text = \"1.65\"`, `weight_text = \"64\"`. Преобразуйте их в `age` (int), `height` (float), `weight` (int), посчитайте индекс массы тела `bmi = weight / (height * height)`, округлите его до одного знака в `bmi_rounded`, а в `is_adult` запишите, исполнилось ли 18 лет (`age >= 18`).",
+      "statement_qq": "**Anketa.** Formadan tekstler keldi: `age_text = \"17\"`, `height_text = \"1.65\"`, `weight_text = \"64\"`. Olardı `age` (int), `height` (float), `weight` (int) ke aylandırıń, deneniń massa indeksin `bmi = weight / (height * height)` dep esaplań, onı bir xanaǵa shekem `bmi_rounded` ke jaqınlastırıń, al `is_adult` qa 18 jasqa tolıwın (`age >= 18`) jazıń.",
+      "hint_ru": "Данные из форм всегда приходят текстом, поэтому сначала `int(...)` и `float(...)`, и только потом арифметика. Округление: `round(bmi, 1)`.",
+      "hint_qq": "Formalardan mánler hár dayım tekst bolıp keledi, sonlıqtan aldın `int(...)` hám `float(...)`, tek keyin arifmetika. Jaqınlastırıw: `round(bmi, 1)`.",
+      "starter_code": "age_text = \"17\"\nheight_text = \"1.65\"\nweight_text = \"64\"\n# write your code below\n",
+      "test_code": "assert age == 17 and type(age) is int\nassert height == 1.65 and type(height) is float\nassert weight == 64 and type(weight) is int\nassert bmi_rounded == 23.5\nassert is_adult is False",
+      "solution_code": "age_text = \"17\"\nheight_text = \"1.65\"\nweight_text = \"64\"\nage = int(age_text)\nheight = float(height_text)\nweight = int(weight_text)\nbmi = weight / (height * height)\nbmi_rounded = round(bmi, 1)\nis_adult = age >= 18\n",
+      "solution_explanation_ru": "Текст `\"17\"` нельзя использовать в вычислениях, пока он не превращён в число. `64 / (1.65 * 1.65)` даёт примерно `23.5078`, после `round(..., 1)` остаётся `23.5`. Сравнение `17 >= 18` — это `False`.",
+      "solution_explanation_qq": "`\"17\"` teksti sanǵa aylandırılmaǵansha esaplawlarda qollanılmaydı. `64 / (1.65 * 1.65)` shama menen `23.5078` di beredi, `round(..., 1)` den keyin `23.5` qaladı. `17 >= 18` salıstırıwı — `False`."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Корзина.** Цены пришли текстом: `p1 = \"12.50\"`, `p2 = \"7.25\"`, `p3 = \"3\"`. Преобразуйте каждую в `float`, сложите в `total` и составьте строку `report` в точности вида `Total: 22.75` (f-строка).",
+      "statement_qq": "**Sebet.** Bahalar tekst bolıp keldi: `p1 = \"12.50\"`, `p2 = \"7.25\"`, `p3 = \"3\"`. Hár birin `float` ke aylandırıń, `total` ǵa qosıń hám `Total: 22.75` kóriniste `report` qatarın jasań (f-qatar).",
+      "hint_ru": "`float(\"3\")` тоже работает и даёт `3.0`. Итоговую строку составьте как `f\"Total: {total}\"`.",
+      "hint_qq": "`float(\"3\")` de isleydi hám `3.0` beredi. Juwmaqlawshı qatardı `f\"Total: {total}\"` dep jasań.",
+      "starter_code": "p1 = \"12.50\"\np2 = \"7.25\"\np3 = \"3\"\n# write your code below\n",
+      "test_code": "assert total == 22.75 and type(total) is float\nassert report == \"Total: 22.75\"",
+      "solution_code": "p1 = \"12.50\"\np2 = \"7.25\"\np3 = \"3\"\ntotal = float(p1) + float(p2) + float(p3)\nreport = f\"Total: {total}\"\n",
+      "solution_explanation_ru": "Без `float()` оператор `+` склеил бы тексты в `\"12.507.253\"`. После преобразования получаем `12.5 + 7.25 + 3.0 = 22.75`. f-строка сама превращает число в текст.",
+      "solution_explanation_qq": "`float()` siz `+` operatorı tekstlerdi `\"12.507.253\"` ke jalǵar edi. Ózgertiwden keyin `12.5 + 7.25 + 3.0 = 22.75` alamız. f-qatar sandı ózi tekstke aylandıradı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Сколько «непустых корзин»?** Запишите в `truthy_count` выражение, которое складывает результаты `bool(...)` для значений `0`, `1`, `\"\"`, `\"0\"`, `None`, `0.0`, `\" \"`. Подсчитайте в уме, сколько из них истинны, и убедитесь запуском.",
+      "statement_qq": "**Neshe «bos emes sebet»?** `truthy_count` qa `0`, `1`, `\"\"`, `\"0\"`, `None`, `0.0`, `\" \"` mánleri ushın `bool(...)` nátiyjelerin qosatuǵın ańlatpanı jazıń. Olardıń neshewi haqıyqıy ekenin oyıńızda sanań hám iske túsirip tekserip kóriń.",
+      "hint_ru": "Каждое `bool(...)` — это `0` или `1`. Запишите семь слагаемых через `+`. Ложные: `0`, `\"\"`, `None`, `0.0`.",
+      "hint_qq": "Hár `bool(...)` — `0` yamasa `1`. Jeti qosılıwshını `+` penen jazıń. Jalǵanları: `0`, `\"\"`, `None`, `0.0`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert truthy_count == 3 and type(truthy_count) is int",
+      "solution_code": "truthy_count = bool(0) + bool(1) + bool(\"\") + bool(\"0\") + bool(None) + bool(0.0) + bool(\" \")\n",
+      "solution_explanation_ru": "Истинны только `1`, `\"0\"` (в строке есть символ) и `\" \"` (пробел — тоже символ): `0 + 1 + 0 + 1 + 0 + 0 + 1 = 3`. Задача объединяет два факта: истинность значений и то, что `bool` складывается как число.",
+      "solution_explanation_qq": "Tek `1`, `\"0\"` (qatarda belgi bar) hám `\" \"` (probel de belgi) haqıyqıy: `0 + 1 + 0 + 1 + 0 + 0 + 1 = 3`. Másele eki faktti birlestiredi: mánlerdiń haqıyqıylıǵı hám `bool` dıń san sıyaqlı qosılıwı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Чему равно `int(3.9)`?",
+      "text_qq": "`int(3.9)` nege teń?",
+      "options_ru": [
+        "`4`",
+        "`3`",
+        "`3.9`",
+        "Будет ошибка"
+      ],
+      "options_qq": [
+        "`4`",
+        "`3`",
+        "`3.9`",
+        "Qátelik boladı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`int()` отбрасывает дробную часть, а не округляет: получается `3`. Чтобы округлить до ближайшего целого, используйте `round(3.9)` → `4`.",
+      "explanation_qq": "`int()` bólshek bólegin taslaydı, jaqınlastırmaydı: `3` shıǵadı. Eń jaqın pútin sanǵa jaqınlastırıw ushın `round(3.9)` → `4` qollanıladı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Чему равно `0.1 + 0.2 == 0.3`?",
+      "text_qq": "`0.1 + 0.2 == 0.3` nege teń?",
+      "options_ru": [
+        "`False`",
+        "`True`",
+        "Ошибка `ValueError`",
+        "`None`"
+      ],
+      "options_qq": [
+        "`False`",
+        "`True`",
+        "`ValueError` qátesi",
+        "`None`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Дроби хранятся приблизительно: `0.1 + 0.2` равно `0.30000000000000004`, а это не то же самое, что `0.3`. Поэтому результат `False`.",
+      "explanation_qq": "Bólshekler shama menen saqlanadı: `0.1 + 0.2` `0.30000000000000004` ke teń, al bul `0.3` penen birdey emes. Sonlıqtan nátiyje `False`."
+    },
+    {
+      "number": 3,
+      "text_ru": "Чему равно `bool(\"0\")`?",
+      "text_qq": "`bool(\"0\")` nege teń?",
+      "options_ru": [
+        "`None`",
+        "Ошибка `ValueError`",
+        "`False`, потому что внутри ноль",
+        "`True`, потому что строка непустая"
+      ],
+      "options_qq": [
+        "`None`",
+        "`ValueError` qátesi",
+        "`False`, sebebi ishinde nol",
+        "`True`, sebebi qatar bos emes"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Для строк важно только, пустая она или нет. В `\"0\"` есть один символ, значит это непустая строка и результат `True`. Ложной будет только `\"\"`.",
+      "explanation_qq": "Qatarlar ushın tek bos yamasa bos emesligi áhmiyetli. `\"0\"` de bir belgi bar, demek bul bos emes qatar hám nátiyje `True`. Tek `\"\"` jalǵan boladı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет `print(True + True)`?",
+      "text_qq": "`print(True + True)` ne shıǵaradı?",
+      "options_ru": [
+        "`True`",
+        "`TrueTrue`",
+        "`2`",
+        "Ошибку `TypeError`"
+      ],
+      "options_qq": [
+        "`True`",
+        "`TrueTrue`",
+        "`2`",
+        "`TypeError` qátesin"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`bool` — подтип `int`: `True` равно 1, поэтому `True + True` даёт число `2`. Никакой ошибки нет.",
+      "explanation_qq": "`bool` — `int` tiń túrshesi: `True` 1 ge teń, sonlıqtan `True + True` `2` sanın beredi. Hesh qanday qátelik joq."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что произойдёт при выполнении `int(\"3.5\")`?",
+      "text_qq": "`int(\"3.5\")` orınlanǵanda ne boladı?",
+      "options_ru": [
+        "Получится `3`",
+        "Получится `4`",
+        "Получится `3.5`",
+        "Будет ошибка `ValueError`"
+      ],
+      "options_qq": [
+        "`3` shıǵadı",
+        "`4` shıǵadı",
+        "`3.5` shıǵadı",
+        "`ValueError` qátesi boladı"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`int` принимает текст только в виде целого числа. Для `\"3.5\"` нужен промежуточный шаг: `int(float(\"3.5\"))` → `3`.",
+      "explanation_qq": "`int` tekstti tek pútin san kórinisinde qabıl etedi. `\"3.5\"` ushın aralıq qádem kerek: `int(float(\"3.5\"))` → `3`."
+    },
+    {
+      "number": 6,
+      "text_ru": "Какого типа результат `10 / 5`?",
+      "text_qq": "`10 / 5` nátiyjesi qanday túrde boladı?",
+      "options_ru": [
+        "`int`, потому что деление нацело",
+        "`float` — результат `2.0`",
+        "`str`",
+        "`bool`"
+      ],
+      "options_qq": [
+        "`int`, sebebi pútin bóliw",
+        "`float` — nátiyje `2.0`",
+        "`str`",
+        "`bool`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Оператор `/` всегда возвращает `float`, даже если деление без остатка: `10 / 5` равно `2.0`. Для целого результата существует `//`.",
+      "explanation_qq": "`/` operatorı hár dayım `float` qaytaradı, bóliw qaldıqsız bolsa da: `10 / 5` `2.0` ge teń. Pútin nátiyje ushın `//` bar."
+    },
+    {
+      "number": 7,
+      "text_ru": "Чему равно `bool(None)`?",
+      "text_qq": "`bool(None)` nege teń?",
+      "options_ru": [
+        "`False`",
+        "`True`",
+        "`None`",
+        "Ошибка"
+      ],
+      "options_qq": [
+        "`False`",
+        "`True`",
+        "`None`",
+        "Qátelik"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`None` означает «нет значения» и считается ложным. Ложными также являются `0`, `0.0`, `\"\"` и `False`.",
+      "explanation_qq": "`None` «mán joq» degendi ańlatadı hám jalǵan dep esaplanadı. `0`, `0.0`, `\"\"` hám `False` ta jalǵan."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что получится при выполнении `str(12) + \"3\"`?",
+      "text_qq": "`str(12) + \"3\"` orınlanǵanda ne shıǵadı?",
+      "options_ru": [
+        "Число `15`",
+        "Число `123`",
+        "Ошибка `TypeError`",
+        "Строка `\"123\"`"
+      ],
+      "options_qq": [
+        "`15` sanı",
+        "`123` sanı",
+        "`TypeError` qátesi",
+        "`\"123\"` qatarı"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`str(12)` даёт текст `\"12\"`, и `+` склеивает два текста: `\"123\"`. Это строка, а не число, поэтому сложения не произошло.",
+      "explanation_qq": "`str(12)` `\"12\"` tekstin beredi, al `+` eki tekstti jalǵaydı: `\"123\"`. Bul qatar, san emes, sonlıqtan qosıw bolmadı."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что означает запись `1_000_000` в Python?",
+      "text_qq": "Python da `1_000_000` jazıwı ne ańlatadı?",
+      "options_ru": [
+        "Синтаксическую ошибку",
+        "Кортеж из трёх чисел",
+        "Число 1000000: подчёркивания нужны только для читаемости",
+        "Текст из символов"
+      ],
+      "options_qq": [
+        "Sintaksis qátesin",
+        "Úsh sannan ibarat kortej",
+        "1000000 sanı: tómengi sızıqlar tek oqıwǵa qolaylılıq ushın",
+        "Belgilerden ibarat tekst"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Подчёркивания внутри числового литерала Python игнорирует: это просто `1000000`. Они помогают быстрее считывать разряды.",
+      "explanation_qq": "Sanlıq jazıw ishindegi tómengi sızıqlardı Python itibarǵa almaydı: bul tek `1000000`. Olar razryadlardı tezirek oqıwǵa járdem beredi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Чему равно `round(3.14159, 2)`?",
+      "text_qq": "`round(3.14159, 2)` nege teń?",
+      "options_ru": [
+        "`3.14`",
+        "`3.1`",
+        "`3.15`",
+        "`3`"
+      ],
+      "options_qq": [
+        "`3.14`",
+        "`3.1`",
+        "`3.15`",
+        "`3`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Второй аргумент задаёт число знаков после точки. Третья цифра после точки — `1`, она меньше 5, поэтому остаётся `3.14`.",
+      "explanation_qq": "Ekinshi argument noqattan keyingi xanalar sanın belgileydi. Noqattan keyingi úshinshi cifr — `1`, ol 5 ten kishi, sonlıqtan `3.14` qaladı."
+    }
+  ]
+}

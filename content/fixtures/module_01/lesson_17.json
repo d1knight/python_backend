@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l17",
+    "order": 17,
+    "title_ru": "Словари (dict)",
+    "title_qq": "Sózlikler (dict)",
+    "analogy_ru": "Представьте **гардероб в театре**. Вы сдаёте пальто и получаете номерок. Чтобы забрать пальто, гардеробщик не перебирает все вешалки по порядку — он сразу идёт к вешалке с вашим номером.\n\nСловарь устроен так же: **ключ** (номерок) → **значение** (пальто). Вы спрашиваете по ключу и сразу получаете значение: `scores[\"Neslixan\"]` → `92`.\n\nВажные свойства гардероба:\n- номерки **не повторяются**: два пальто на один номер повесить нельзя — новое заменит старое;\n- спросить по несуществующему номерку — ошибка (`KeyError`), если заранее не договориться «а если нет — верни 0» (`get`).\n\nСписок отвечает на вопрос «что лежит на месте №3?», а словарь — «что связано с именем Neslixan?».",
+    "analogy_qq": "**Teatrdaǵı kiyim ilgishti** (garderob) kóz aldıńızǵa keltiriń. Siz paltonı tapsırıp, nomershe alasız. Paltonı alıw ushın garderobshı barlıq ilgishlerdi tártip penen aqtarıp shıqpaydı — ol birden siziń nomerińiz jazılǵan ilgishke baradı.\n\nSózlik te usılay dúzilgen: **gilt** (nomershe) → **mán** (palto). Siz gilt boyınsha soraysız hám birden mándi alasız: `scores[\"Neslixan\"]` → `92`.\n\nGarderobtıń áhmiyetli qásiyetleri:\n- nomershe **qaytalanbaydı**: bir nomerge eki paltonı ilip bolmaydı — jańası eskisin almastıradı;\n- joq nomershe boyınsha soraw — qátelik (`KeyError`), eger aldınnan «joq bolsa — 0 qaytar» dep kelisilmese (`get`).\n\nDizim «3-orında ne tur?» degen sorawǵa juwap beredi, al sózlik — «Neslixan atı menen ne baylanıslı?» degen sorawǵa.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"dictionary: keys map to values\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Словарь: по ключу сразу находим значение</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Sózlik: gilt boyınsha mándi birden tabamız</text><text data-l=\"ru\" x=\"95\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">ключ (уникальный)</text><text data-l=\"qq\" x=\"95\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">gilt (qaytalanbaydı)</text><text data-l=\"ru\" x=\"307\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">значение</text><text data-l=\"qq\" x=\"307\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">mán</text><rect x=\"20\" y=\"66\" width=\"150\" height=\"38\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"95\" y=\"91\" text-anchor=\"middle\" class=\"dg-name\">\"Neslixan\"</text><line x1=\"172\" y1=\"85\" x2=\"228\" y2=\"85\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"232\" y=\"66\" width=\"150\" height=\"38\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"307\" y=\"91\" text-anchor=\"middle\" class=\"dg-name\">92</text><rect x=\"20\" y=\"114\" width=\"150\" height=\"38\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"95\" y=\"139\" text-anchor=\"middle\" class=\"dg-name\">\"Ruslan\"</text><line x1=\"172\" y1=\"133\" x2=\"228\" y2=\"133\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"232\" y=\"114\" width=\"150\" height=\"38\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"307\" y=\"139\" text-anchor=\"middle\" class=\"dg-name\">78</text><rect x=\"20\" y=\"162\" width=\"150\" height=\"38\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"95\" y=\"187\" text-anchor=\"middle\" class=\"dg-name\">\"Gulzira\"</text><line x1=\"172\" y1=\"181\" x2=\"228\" y2=\"181\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"232\" y=\"162\" width=\"150\" height=\"38\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"307\" y=\"187\" text-anchor=\"middle\" class=\"dg-name\">85</text><rect x=\"410\" y=\"48\" width=\"330\" height=\"152\" rx=\"12\" class=\"dg-card\"/><text x=\"426\" y=\"80\" text-anchor=\"start\" class=\"dg-mono-s\">d[\"Ernazar\"] = 70</text><text data-l=\"ru\" x=\"608\" y=\"80\" text-anchor=\"start\" class=\"dg-cap2\">→ добавить</text><text data-l=\"qq\" x=\"608\" y=\"80\" text-anchor=\"start\" class=\"dg-cap2\">→ qosıw</text><text x=\"426\" y=\"114\" text-anchor=\"start\" class=\"dg-mono-s\">d.get(\"Maman\", 0)</text><text data-l=\"ru\" x=\"608\" y=\"114\" text-anchor=\"start\" class=\"dg-cap2\">→ 0</text><text data-l=\"qq\" x=\"608\" y=\"114\" text-anchor=\"start\" class=\"dg-cap2\">→ 0</text><text x=\"426\" y=\"148\" text-anchor=\"start\" class=\"dg-mono-s\">\"Neslixan\" in d</text><text data-l=\"ru\" x=\"608\" y=\"148\" text-anchor=\"start\" class=\"dg-cap2\">→ True</text><text data-l=\"qq\" x=\"608\" y=\"148\" text-anchor=\"start\" class=\"dg-cap2\">→ True</text><text x=\"426\" y=\"182\" text-anchor=\"start\" class=\"dg-mono-s\">d[\"Maman\"]</text><text data-l=\"ru\" x=\"608\" y=\"182\" text-anchor=\"start\" class=\"dg-cap2\">→ KeyError</text><text data-l=\"qq\" x=\"608\" y=\"182\" text-anchor=\"start\" class=\"dg-cap2\">→ KeyError</text><line x1=\"20\" y1=\"218\" x2=\"740\" y2=\"218\" class=\"dg-line\"/><text data-l=\"ru\" x=\"20\" y=\"244\" text-anchor=\"start\" class=\"dg-cap2\">Главный шаблон — подсчёт:</text><text data-l=\"qq\" x=\"20\" y=\"244\" text-anchor=\"start\" class=\"dg-cap2\">Bas úlgi — sanaw:</text><text x=\"20\" y=\"270\" text-anchor=\"start\" class=\"dg-mono-s\">counts[w] = counts.get(w, 0) + 1</text><text x=\"20\" y=\"298\" text-anchor=\"start\" class=\"dg-mono-s\">\"to be or not to be\" → {\"to\": 2, \"be\": 2, \"or\": 1, \"not\": 1}</text><text data-l=\"ru\" x=\"380\" y=\"328\" text-anchor=\"middle\" class=\"dg-cap\">Ключи не повторяются; in и for работают с ключами</text><text data-l=\"qq\" x=\"380\" y=\"328\" text-anchor=\"middle\" class=\"dg-cap\">Giltler qaytalanbaydı; in hám for giltler menen isleydi</text></svg>",
+    "theory_ru": "## Создание словаря\n\n```python\nscores = {\"Neslixan\": 92, \"Ruslan\": 78, \"Gulzira\": 85}\nempty = {}\nprint(len(scores))      # 3 — количество пар «ключ: значение»\n```\n\nСловарь пишется в **фигурных скобках**, каждая пара — `ключ: значение`, пары через запятую.\n\n## Чтение по ключу\n\n```python\nprint(scores[\"Neslixan\"])          # 92\nprint(scores[\"Maman\"])            # KeyError: 'Maman'\nprint(scores.get(\"Maman\"))        # None — без ошибки\nprint(scores.get(\"Maman\", 0))     # 0 — значение по умолчанию\n```\n\nКвадратные скобки — когда вы **уверены**, что ключ есть. `get` — когда ключа может не быть.\n\n## Добавление и изменение\n\n```python\nscores[\"Ernazar\"] = 70     # нового ключа не было — пара добавилась\nscores[\"Ruslan\"] = 80     # ключ уже был — значение заменилось\n```\n\nКлючи в словаре **уникальны**: запись по существующему ключу перезаписывает старое значение. Даже `{\"a\": 1, \"a\": 2}` превратится в `{\"a\": 2}`.\n\n## Удаление\n\n```python\ndel scores[\"Gulzira\"]               # KeyError, если ключа нет\nx = scores.pop(\"Ernazar\")          # удалить и вернуть значение\ny = scores.pop(\"Maman\", None)      # с запасным значением — без ошибки\n```\n\n## Проверка `in` — только по ключам\n\n```python\nprint(\"Neslixan\" in scores)    # True\nprint(92 in scores)         # False — 92 это значение, а не ключ\nprint(92 in scores.values())   # True\n```\n\n## Перебор словаря\n\n```python\nfor name in scores:                  # перебираются КЛЮЧИ\n    print(name, scores[name])\n\nfor name, score in scores.items():   # пары (ключ, значение) — распаковка из урока 16\n    print(f\"{name}: {score}\")\n\nprint(list(scores.keys()))     # ['Neslixan', 'Ruslan']\nprint(list(scores.values()))   # [92, 80]\n```\n\nНачиная с Python 3.7 словарь **помнит порядок добавления**: перебор идёт в том порядке, в котором ключи появились.\n\n## Каким может быть ключ\n\nКлюч должен быть **неизменяемым**: строка, число, кортеж. Список ключом быть не может:\n\n```python\ngrid = {(0, 0): \"старт\", (2, 3): \"финиш\"}   # кортеж — можно\nbad = {[1, 2]: \"x\"}                          # TypeError: unhashable type: 'list'\n```\n\nЗначения могут быть любыми: числами, строками, списками и даже другими словарями.\n\n## Шаблон №1: подсчёт\n\nСамая частая задача со словарём — посчитать, сколько раз встречается каждый элемент:\n\n```python\ncounts = {}\nfor word in \"to be or not to be\".split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)    # {'to': 2, 'be': 2, 'or': 1, 'not': 1}\n```\n\n`counts.get(word, 0)` даёт текущее количество (или `0`, если слово встретилось впервые), к нему прибавляется 1.\n\n## Шаблон №2: группировка\n\nЗначением может быть список — так собирают элементы по группам:\n\n```python\ngroups = {}\nfor name in [\"Gulnara\", \"Ruslan\", \"Gulzira\", \"Suliwxan\", \"Shaxsanem\"]:\n    letter = name[0]\n    if letter not in groups:\n        groups[letter] = []\n    groups[letter].append(name)\nprint(groups)   # {'G': ['Gulnara', 'Gulzira'], 'R': ['Ruslan'], 'S': ['Suliwxan', 'Shaxsanem']}\n```\n\n## Записи: словарь вместо кортежа\n\nКогда у записи много полей, словарь читается лучше кортежа — поля названы:\n\n```python\nstudent = {\"name\": \"Neslixan\", \"age\": 17, \"city\": \"Nukus\"}\nprint(student[\"city\"])\n```\n\nСписок таких словарей — это почти JSON: именно в таком виде данные приходят из API (модули 4–5).\n\n## Сортировка по значению\n\nОтсортировать сами ключи просто: `names = list(scores); names.sort()`. Чтобы упорядочить по **значению**, используйте приём из урока 16 — список кортежей:\n\n```python\npairs = []\nfor name, score in scores.items():\n    pairs.append((-score, name))\npairs.sort()           # по убыванию баллов, при равенстве — по имени\n```\n\n## Почему словарь быстрый\n\nЧтобы найти элемент в списке, Python проверяет элементы один за другим. В словаре поиск по ключу происходит почти мгновенно, даже если в нём миллион пар: Python по ключу сразу вычисляет, где лежит значение. Поэтому `x in dict` быстрее, чем `x in list`.",
+    "theory_qq": "## Sózlik jaratıw\n\n```python\nscores = {\"Neslixan\": 92, \"Ruslan\": 78, \"Gulzira\": 85}\nempty = {}\nprint(len(scores))      # 3 — «gilt: mán» jupları sanı\n```\n\nSózlik **figuralı qawsırmalarda** jazıladı, hár jup — `gilt: mán`, juplar útir arqalı.\n\n## Gilt boyınsha oqıw\n\n```python\nprint(scores[\"Neslixan\"])          # 92\nprint(scores[\"Maman\"])            # KeyError: 'Maman'\nprint(scores.get(\"Maman\"))        # None — qáteliksiz\nprint(scores.get(\"Maman\", 0))     # 0 — ádettegi mán\n```\n\nKvadrat qawsırmalar — gilt bar ekenine **isengende**. `get` — gilt bolmawı múmkin bolǵanda.\n\n## Qosıw hám ózgertiw\n\n```python\nscores[\"Ernazar\"] = 70     # jańa gilt joq edi — jup qosıldı\nscores[\"Ruslan\"] = 80     # gilt bar edi — mán almastırıldı\n```\n\nSózliktegi giltler **qaytalanbaydı**: bar gilt boyınsha jazıw eski mándi qayta jazadı. Hátte `{\"a\": 1, \"a\": 2}` `{\"a\": 2}` ge aylanadı.\n\n## Óshiriw\n\n```python\ndel scores[\"Gulzira\"]               # gilt joq bolsa, KeyError\nx = scores.pop(\"Ernazar\")          # óshirip, mándi qaytarıw\ny = scores.pop(\"Maman\", None)      # qosımsha mán menen — qáteliksiz\n```\n\n## `in` tekseriwi — tek giltler boyınsha\n\n```python\nprint(\"Neslixan\" in scores)    # True\nprint(92 in scores)         # False — 92 bul gilt emes, mán\nprint(92 in scores.values())   # True\n```\n\n## Sózlikti aylanıp shıǵıw\n\n```python\nfor name in scores:                  # GILTLER aylanıp shıǵıladı\n    print(name, scores[name])\n\nfor name, score in scores.items():   # (gilt, mán) jupları — 16-sabaqtaǵı tarqatıw\n    print(f\"{name}: {score}\")\n\nprint(list(scores.keys()))     # ['Neslixan', 'Ruslan']\nprint(list(scores.values()))   # [92, 80]\n```\n\nPython 3.7 den baslap sózlik **qosılıw tártibin este saqlaydı**: aylanıp shıǵıw giltler payda bolǵan tártipte júredi.\n\n## Gilt qanday bolıwı múmkin\n\nGilt **ózgermeytuǵın** bolıwı kerek: qatar, san, kortej. Dizim gilt bola almaydı:\n\n```python\ngrid = {(0, 0): \"baslanıw\", (2, 3): \"juwmaq\"}   # kortej — boladı\nbad = {[1, 2]: \"x\"}                          # TypeError: unhashable type: 'list'\n```\n\nMánler qálegen bolıwı múmkin: sanlar, qatarlar, dizimler hám hátte basqa sózlikler.\n\n## №1 úlgi: sanaw\n\nSózlik penen eń kóp ushırasatuǵın másele — hár elementtiń neshe ret ushırasatuǵının sanaw:\n\n```python\ncounts = {}\nfor word in \"to be or not to be\".split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)    # {'to': 2, 'be': 2, 'or': 1, 'not': 1}\n```\n\n`counts.get(word, 0)` házirgi sandı beredi (yamasa sóz birinshi ret ushırasqan bolsa, `0`), oǵan 1 qosıladı.\n\n## №2 úlgi: toparlaw\n\nMán dizim bolıwı múmkin — elementler toparlar boyınsha usılay jıynaladı:\n\n```python\ngroups = {}\nfor name in [\"Gulnara\", \"Ruslan\", \"Gulzira\", \"Suliwxan\", \"Shaxsanem\"]:\n    letter = name[0]\n    if letter not in groups:\n        groups[letter] = []\n    groups[letter].append(name)\nprint(groups)   # {'G': ['Gulnara', 'Gulzira'], 'R': ['Ruslan'], 'S': ['Suliwxan', 'Shaxsanem']}\n```\n\n## Jazbalar: kortejdiń ornına sózlik\n\nJazbanıń maydanları kóp bolǵanda, sózlik kortejden túsiniklirek oqıladı — maydanlardıń atı bar:\n\n```python\nstudent = {\"name\": \"Neslixan\", \"age\": 17, \"city\": \"Nukus\"}\nprint(student[\"city\"])\n```\n\nUsınday sózlikler dizimi — derlik JSON: API den maǵlıwmat dál usınday túrde keledi (4–5-modullerde).\n\n## Mán boyınsha tártiplew\n\nGiltlerdiń ózin tártiplew ańsat: `names = list(scores); names.sort()`. **Mán** boyınsha tártiplew ushın 16-sabaqtaǵı usıldı — kortejler dizimin qollanıń:\n\n```python\npairs = []\nfor name, score in scores.items():\n    pairs.append((-score, name))\npairs.sort()           # ballardıń kemeyiwi boyınsha, teń bolǵanda — at boyınsha\n```\n\n## Sózlik ne ushın tez\n\nDizimnen elementti tabıw ushın Python elementlerdi birim-birim tekseredi. Sózlikte gilt boyınsha izlew, hátte onda million jup bolsa da, derlik birden boladı: Python gilt boyınsha mánniń qay jerde turǵanın birden esaplaydı. Sonlıqtan `x in dict` `x in list` ten tezirek.",
+    "code_example_ru": "counts = {}\nfor word in input().split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)\n\nfor word, n in counts.items():\n    print(f\"{word}: {n}\")\n\nprint(\"to\" in counts, counts.get(\"кот\", 0))\n\npairs = []\nfor word, n in counts.items():\n    pairs.append((-n, word))\npairs.sort()\ntop_n, top_word = pairs[0]\nprint(\"Чаще всего:\", top_word, -top_n)",
+    "code_example_qq": "counts = {}\nfor word in input().split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)\n\nfor word, n in counts.items():\n    print(f\"{word}: {n}\")\n\nprint(\"to\" in counts, counts.get(\"pishiq\", 0))\n\npairs = []\nfor word, n in counts.items():\n    pairs.append((-n, word))\npairs.sort()\ntop_n, top_word = pairs[0]\nprint(\"Eń kóp:\", top_word, -top_n)",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `to be or not to be`.\n\n1. `counts = {}` — пустой словарь-счётчик.\n2. `for word in input().split():` — перебираем слова: `to`, `be`, `or`, `not`, `to`, `be`.\n3. `counts[word] = counts.get(word, 0) + 1` — для нового слова `get` вернёт `0`, и запишется `1`; для повторного — текущее число плюс один.\n4. `print(counts)` — `{'to': 2, 'be': 2, 'or': 1, 'not': 1}`. Ключи идут в порядке первого появления.\n5. `for word, n in counts.items():` — `items()` даёт пары, которые сразу распаковываются. Вывод: `to: 2`, `be: 2`, `or: 1`, `not: 1`.\n6. `print(\"to\" in counts, counts.get(\"кот\", 0))` — `in` проверяет ключ: `True`; слова `кот` нет, `get` вернёт запасное `0`. Вывод: `True 0`.\n7. `pairs.append((-n, word))` — превращаем словарь в список кортежей «минус количество, слово».\n8. `pairs.sort()` — по возрастанию `-n`, то есть по убыванию количества; при равенстве (`to` и `be` — по 2) решает алфавит: `\"be\" < \"to\"`.\n9. `top_n, top_word = pairs[0]` — распаковываем первый кортеж `(-2, 'be')`.\n10. `print(\"Чаще всего:\", top_word, -top_n)` — `Чаще всего: be 2`.",
+    "code_walkthrough_qq": "Paydalanıwshı `to be or not to be` kirgizdi dep esaplayıq.\n\n1. `counts = {}` — bos sózlik-sanawısh.\n2. `for word in input().split():` — sózlerdi aylanıp shıǵamız: `to`, `be`, `or`, `not`, `to`, `be`.\n3. `counts[word] = counts.get(word, 0) + 1` — jańa sóz ushın `get` `0` qaytaradı hám `1` jazıladı; qaytalanǵanı ushın — házirgi san plyus bir.\n4. `print(counts)` — `{'to': 2, 'be': 2, 'or': 1, 'not': 1}`. Giltler birinshi ret payda bolıw tártibinde turadı.\n5. `for word, n in counts.items():` — `items()` juplardı beredi, olar birden tarqatıladı. Shıǵarıw: `to: 2`, `be: 2`, `or: 1`, `not: 1`.\n6. `print(\"to\" in counts, counts.get(\"pishiq\", 0))` — `in` giltti tekseredi: `True`; `pishiq` sózi joq, `get` qosımsha `0` di qaytaradı. Shıǵarıw: `True 0`.\n7. `pairs.append((-n, word))` — sózlikti «minus sanı, sóz» kortejleriniń dizimine aylandıramız.\n8. `pairs.sort()` — `-n` ósiwi boyınsha, yaǵnıy sannıń kemeyiwi boyınsha; teń bolǵanda (`to` hám `be` — 2 den) álipbe sheshedi: `\"be\" < \"to\"`.\n9. `top_n, top_word = pairs[0]` — birinshi `(-2, 'be')` kortejin tarqatamız.\n10. `print(\"Eń kóp:\", top_word, -top_n)` — `Eń kóp: be 2`.",
+    "common_mistakes_ru": "1. **`KeyError` при чтении:** `d[\"x\"]` падает, если ключа нет. Используйте `d.get(\"x\", запасное)` или сначала `if \"x\" in d`.\n2. **`counts[w] += 1` для нового ключа:** тоже `KeyError` — ключа ещё нет. Нужен `counts[w] = counts.get(w, 0) + 1`.\n3. **Ожидают, что `in` ищет по значениям:** `in` проверяет только ключи. Для значений — `x in d.values()`.\n4. **Список в роли ключа:** `TypeError: unhashable type: 'list'`. Используйте кортеж.\n5. **Дубликаты ключей:** вторая запись с тем же ключом молча заменяет первую — данные теряются.\n6. **`for x in d` и ждут пары:** перебираются только ключи. Для пар — `d.items()`.\n7. **Изменение размера словаря во время перебора:** добавление или удаление ключей внутри `for k in d` → `RuntimeError`. Перебирайте копию: `for k in list(d):`.\n8. **Путают `{}` и `set`:** `{}` — пустой **словарь**, а не множество (о множествах — в уроке 18).\n9. **Ключи-числа из `input()`:** `d[\"5\"]` и `d[5]` — разные ключи. Приводите типы к одному виду.",
+    "common_mistakes_qq": "1. **Oqıwda `KeyError`:** gilt joq bolsa, `d[\"x\"]` toqtaydı. `d.get(\"x\", qosımsha)` yamasa aldın `if \"x\" in d` qollanıń.\n2. **Jańa gilt ushın `counts[w] += 1`:** bul da `KeyError` — gilt ele joq. `counts[w] = counts.get(w, 0) + 1` kerek.\n3. **`in` mánler boyınsha izleydi dep kútiw:** `in` tek giltlerdi tekseredi. Mánler ushın — `x in d.values()`.\n4. **Gilt retinde dizim:** `TypeError: unhashable type: 'list'`. Kortej qollanıń.\n5. **Qaytalanatuǵın giltler:** sol gilt penen ekinshi jazba birinshisin únsiz almastıradı — maǵlıwmat joǵaladı.\n6. **`for x in d` hám juplardı kútiw:** tek giltler aylanıp shıǵıladı. Juplar ushın — `d.items()`.\n7. **Aylanıp shıǵıw waqtında sózlik ólshemin ózgertiw:** `for k in d` ishinde gilt qosıw yamasa óshiriw → `RuntimeError`. Kóshirmesin aylanıń: `for k in list(d):`.\n8. **`{}` hám `set` ti shatastırıw:** `{}` — bos **sózlik**, toplam emes (toplamlar haqqında — 18-sabaqta).\n9. **`input()` tan alınǵan san-giltler:** `d[\"5\"]` hám `d[5]` — ártúrli giltler. Túrlerdi bir kóriniske keltiriń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Создайте в программе словарь цен: `apple` — 12000, `banana` — 15000, `milk` — 9000, `bread` — 4000. Считайте название товара и выведите его цену или `Not found`, если такого товара нет.",
+      "statement_qq": "Baǵdarlamada bahalar sózligin jaratıń: `apple` — 12000, `banana` — 15000, `milk` — 9000, `bread` — 4000. Tovar atın oqıń hám onıń bahasın, al bunday tovar joq bolsa `Not found` shıǵarıń.",
+      "hint_ru": "`prices = {\"apple\": 12000, ...}`. Затем `if item in prices: print(prices[item])`, иначе `Not found`. Можно и одной строкой: `print(prices.get(item, \"Not found\"))`.",
+      "hint_qq": "`prices = {\"apple\": 12000, ...}`. Keyin `if item in prices: print(prices[item])`, bolmasa `Not found`. Bir qatar menen de boladı: `print(prices.get(item, \"Not found\"))`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: milk\nassert output == '9000\\n'\n#---\n# stdin: apple\nassert output == '12000\\n'\n#---\n# stdin: cola\nassert output == 'Not found\\n'\n#---\n# stdin: Milk\nassert output == 'Not found\\n'\n",
+      "solution_code": "prices = {\"apple\": 12000, \"banana\": 15000, \"milk\": 9000, \"bread\": 4000}\nitem = input()\nprint(prices.get(item, \"Not found\"))\n",
+      "solution_explanation_ru": "`get` с запасным значением избавляет от `KeyError` и от отдельного `if`. Тест `Milk` показывает, что ключи-строки чувствительны к регистру.",
+      "solution_explanation_qq": "Qosımsha mánli `get` `KeyError` dan hám bólek `if` ten qutqaradı. `Milk` testi qatar-giltlerdiń registrge sezgir ekenin kórsetedi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "**Телефонная книга.** Сначала вводится `n`, затем `n` строк `<имя> <номер>`, затем одно имя для поиска. Выведите номер или `Unknown`.",
+      "statement_qq": "**Telefon kitabı.** Aldın `n`, keyin `<at> <nomer>` túrindegi `n` qatar, keyin izlew ushın bir at kirgiziledi. Nomerdi yamasa `Unknown` shıǵarıń.",
+      "hint_ru": "Пустой словарь, в цикле `name, phone = input().split()` и `book[name] = phone`. В конце `book.get(query, \"Unknown\")`.",
+      "hint_qq": "Bos sózlik, cikl ishinde `name, phone = input().split()` hám `book[name] = phone`. Aqırında `book.get(query, \"Unknown\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: Neslixan 901112233\n# stdin: Ruslan 912223344\n# stdin: Gulzira 933334455\n# stdin: Ruslan\nassert output == '912223344\\n'\n#---\n# stdin: 2\n# stdin: Neslixan 901112233\n# stdin: Gulzira 933334455\n# stdin: Ernazar\nassert output == 'Unknown\\n'\n#---\n# stdin: 2\n# stdin: Neslixan 111\n# stdin: Neslixan 222\n# stdin: Neslixan\nassert output == '222\\n'\n",
+      "solution_code": "n = int(input())\nbook = {}\nfor _ in range(n):\n    name, phone = input().split()\n    book[name] = phone\nquery = input()\nprint(book.get(query, \"Unknown\"))\n",
+      "solution_explanation_ru": "Номер храним строкой: это идентификатор, а не число для вычислений. Последний тест показывает уникальность ключей: второй номер Neslixan перезаписал первый.",
+      "solution_explanation_qq": "Nomerdi qatar retinde saqlaymız: bul esaplaw ushın san emes, identifikator. Sońǵı test giltlerdiń qaytalanbaytuǵının kórsetedi: Neslixan nıń ekinshi nomeri birinshisin qayta jazdı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Считайте слово и выведите, сколько раз встречается каждая буква, в порядке первого появления. Формат: `<буква>: <количество>`, каждая на своей строке.",
+      "statement_qq": "Sózdi oqıń hám hár hárip neshe ret ushırasatuǵının birinshi ret payda bolıw tártibinde shıǵarıń. Format: `<hárip>: <sanı>`, hár biri óz qatarında.",
+      "hint_ru": "Шаблон подсчёта: `counts[ch] = counts.get(ch, 0) + 1`. Потом `for ch, n in counts.items():`.",
+      "hint_qq": "Sanaw úlgisi: `counts[ch] = counts.get(ch, 0) + 1`. Keyin `for ch, n in counts.items():`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: banana\nassert output == 'b: 1\\na: 3\\nn: 2\\n'\n#---\n# stdin: abc\nassert output == 'a: 1\\nb: 1\\nc: 1\\n'\n#---\n# stdin: Mississippi\nassert output == 'M: 1\\ni: 4\\ns: 4\\np: 2\\n'\n",
+      "solution_code": "word = input()\ncounts = {}\nfor ch in word:\n    counts[ch] = counts.get(ch, 0) + 1\nfor ch, n in counts.items():\n    print(f\"{ch}: {n}\")\n",
+      "solution_explanation_ru": "Словарь сохраняет порядок добавления, поэтому буквы выводятся в порядке первого появления без дополнительных усилий. Для `Mississippi` `M` и `i` — разные ключи.",
+      "solution_explanation_qq": "Sózlik qosılıw tártibin saqlaydı, sonlıqtan háripler qosımsha háreketsiz birinshi payda bolıw tártibinde shıǵadı. `Mississippi` ushın `M` hám `i` — ártúrli giltler."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте строку слов и выведите самое частое слово и сколько раз оно встретилось (через пробел). Если таких слов несколько, выведите то, которое появилось в тексте раньше.",
+      "statement_qq": "Sózler qatarın oqıń hám eń kóp ushırasatuǵın sózdi hám onıń neshe ret ushırasqanın (probel arqalı) shıǵarıń. Eger bunday sózler birneshe bolsa, tekstte aldınıraq payda bolǵanın shıǵarıń.",
+      "hint_ru": "Сначала посчитайте частоты в словаре. Затем пройдите `counts.items()` и запоминайте лучшее в кортеже `best`, заменяя его только при **строго** большем количестве.",
+      "hint_qq": "Aldın sózlikte jiyilikti sanań. Keyin `counts.items()` ti aylanıp shıǵıp, eń jaqsısın `best` kortejinde este saqlań hám onı tek sanı **qatań** kóp bolǵanda almastırıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: to be or not to be\nassert output == 'to 2\\n'\n#---\n# stdin: a b c b c c\nassert output == 'c 3\\n'\n#---\n# stdin: hello\nassert output == 'hello 1\\n'\n",
+      "solution_code": "words = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nbest_word = words[0]\nbest_n = counts[best_word]\nfor w, n in counts.items():\n    if n > best_n:\n        best_word, best_n = w, n\nprint(best_word, best_n)\n",
+      "solution_explanation_ru": "Два прохода: сначала считаем, потом ищем максимум. Так как ключи хранятся в порядке появления, строгое `>` оставляет первое из равных: для `to be or not to be` это `to`, а не `be`.",
+      "solution_explanation_qq": "Eki ótiw: aldın sanaymız, keyin eń úlkenin izleymiz. Giltler payda bolıw tártibinde saqlanǵanlıqtan, qatań `>` teńlerdiń birinshisin qaldıradı: `to be or not to be` ushın bul `be` emes, `to`."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "**Переводчик.** Сначала вводится `n`, затем `n` строк `<слово> <перевод>`, затем предложение. Замените каждое слово предложения его переводом, а неизвестные слова оставьте как есть. Выведите результат через пробел.",
+      "statement_qq": "**Awdarmashı.** Aldın `n`, keyin `<sóz> <awdarma>` túrindegi `n` qatar, keyin gáp kirgiziledi. Gáptegi hár sózdi onıń awdarması menen almastırıń, al belgisiz sózlerdi ózgerissiz qaldırıń. Nátiyjeni probel arqalı shıǵarıń.",
+      "hint_ru": "Соберите словарь переводов. Для каждого слова предложения: `result.append(dictionary.get(w, w))` — если перевода нет, запасным значением будет само слово. В конце `\" \".join(result)`.",
+      "hint_qq": "Awdarmalar sózligin jıynań. Gáptiń hár sózi ushın: `result.append(dictionary.get(w, w))` — awdarma joq bolsa, qosımsha mán sózdiń ózi boladı. Aqırında `\" \".join(result)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: i men\n# stdin: love jaqsı_kóremen\n# stdin: python Python\n# stdin: i love python\nassert output == 'men jaqsı_kóremen Python\\n'\n#---\n# stdin: 1\n# stdin: cat pishiq\n# stdin: my cat is big\nassert output == 'my pishiq is big\\n'\n",
+      "solution_code": "n = int(input())\ndictionary = {}\nfor _ in range(n):\n    word, translation = input().split()\n    dictionary[word] = translation\nresult = []\nfor w in input().split():\n    result.append(dictionary.get(w, w))\nprint(\" \".join(result))\n",
+      "solution_explanation_ru": "Приём `get(w, w)` — «верни перевод, а если его нет — само слово» — заменяет четыре строки с `if/else`. Так работают простые словари-автозамены и подстановка шаблонов.",
+      "solution_explanation_qq": "`get(w, w)` usılı — «awdarmanı qaytar, al ol joq bolsa — sózdiń ózin» — `if/else` penen tórt qatardı almastıradı. Ápiwayı avtoalmastırıw sózlikleri hám úlgi qoyıw usılay isleydi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Журнал оценок.** Сначала вводится `n`, затем `n` строк `<имя> <предмет> <балл>`. У одного ученика может быть несколько строк. Выведите средний балл каждого ученика с одним знаком после точки, в порядке первого появления: `<имя>: <среднее>`.",
+      "statement_qq": "**Bahalar jurnalı.** Aldın `n`, keyin `<at> <pán> <ball>` túrindegi `n` qatar kirgiziledi. Bir oqıwshınıń birneshe qatarı bolıwı múmkin. Hár oqıwshınıń ortasha ballın noqattan keyin bir xana menen, birinshi payda bolıw tártibinde shıǵarıń: `<at>: <ortasha>`.",
+      "hint_ru": "Шаблон группировки: словарь `имя → список баллов`. Если имени ещё нет — `grades[name] = []`, затем `grades[name].append(score)`. Среднее — `sum(lst) / len(lst)`.",
+      "hint_qq": "Toparlaw úlgisi: `at → ballar dizimi` sózligi. Eger at ele joq bolsa — `grades[name] = []`, keyin `grades[name].append(score)`. Ortasha — `sum(lst) / len(lst)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\n# stdin: Neslixan math 90\n# stdin: Ruslan math 70\n# stdin: Neslixan physics 85\n# stdin: Ruslan history 80\n# stdin: Neslixan art 100\nassert output == 'Neslixan: 91.7\\nRuslan: 75.0\\n'\n#---\n# stdin: 1\n# stdin: Gulzira math 77\nassert output == 'Gulzira: 77.0\\n'\n",
+      "solution_code": "n = int(input())\ngrades = {}\nfor _ in range(n):\n    name, subject, score = input().split()\n    if name not in grades:\n        grades[name] = []\n    grades[name].append(int(score))\nfor name, scores in grades.items():\n    print(f\"{name}: {sum(scores) / len(scores):.1f}\")\n",
+      "solution_explanation_ru": "Значение словаря — список, который растёт. Так данные «плоского» ввода собираются в группы по ключу — это основа отчётов и аналитики. Предмет здесь не нужен, но его всё равно приходится распаковать, чтобы строка разделилась на три части.",
+      "solution_explanation_qq": "Sózlik mánisi — ósetuǵın dizim. «Tegis» kirgiziw maǵlıwmatları usılay gilt boyınsha toparlarǵa jıynaladı — bul esabatlar hám analitikanıń tiykarı. Pán bul jerde kerek emes, biraq qatar úsh bólekke bóliniwi ushın onı báribir tarqatıwǵa tuwra keledi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Склад.** Программа читает команды до `end`:\n\n- `add <товар> <кол-во>` — привезли товар;\n- `sell <товар> <кол-во>` — продать; если товара меньше, чем нужно, ничего не меняйте и сразу выведите `Not enough <товар>`.\n\nПосле `end` выведите остатки товаров с количеством больше 0 **по алфавиту** в виде `<товар>: <кол-во>` или `Empty`, если ничего не осталось.",
+      "statement_qq": "**Sklad.** Baǵdarlama `end` ke shekem buyrıqlardı oqıydı:\n\n- `add <tovar> <sanı>` — tovar ákelindi;\n- `sell <tovar> <sanı>` — satıw; tovar kerekliden az bolsa, hesh nárseni ózgertpeń hám birden `Not enough <tovar>` shıǵarıń.\n\n`end` ten keyin sanı 0 den kóp tovarlar qaldıǵın **álipbe boyınsha** `<tovar>: <sanı>` túrinde, al hesh nárse qalmasa `Empty` shıǵarıń.",
+      "hint_ru": "`op, item, qty = line.split()`. Для `add`: `stock[item] = stock.get(item, 0) + qty`. Для `sell`: сравните `stock.get(item, 0)` с `qty`. Для вывода соберите список ключей с положительным остатком и вызовите `.sort()`.",
+      "hint_qq": "`op, item, qty = line.split()`. `add` ushın: `stock[item] = stock.get(item, 0) + qty`. `sell` ushın: `stock.get(item, 0)` di `qty` penen salıstırıń. Shıǵarıw ushın qaldıǵı oń giltlerdiń dizimin jıynap, `.sort()` shaqırıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: add milk 10\n# stdin: add bread 5\n# stdin: sell milk 3\n# stdin: sell bread 9\n# stdin: end\nassert output == 'Not enough bread\\nbread: 5\\nmilk: 7\\n'\n#---\n# stdin: add tea 2\n# stdin: sell tea 2\n# stdin: sell sugar 1\n# stdin: end\nassert output == 'Not enough sugar\\nEmpty\\n'\n#---\n# stdin: add zucchini 1\n# stdin: add apple 4\n# stdin: add apple 1\n# stdin: end\nassert output == 'apple: 5\\nzucchini: 1\\n'\n",
+      "solution_code": "stock = {}\nwhile True:\n    line = input()\n    if line == \"end\":\n        break\n    op, item, qty = line.split()\n    qty = int(qty)\n    if op == \"add\":\n        stock[item] = stock.get(item, 0) + qty\n    elif stock.get(item, 0) >= qty:\n        stock[item] -= qty\n    else:\n        print(f\"Not enough {item}\")\nnames = []\nfor item, qty in stock.items():\n    if qty > 0:\n        names.append(item)\nnames.sort()\nif names:\n    for item in names:\n        print(f\"{item}: {stock[item]}\")\nelse:\n    print(\"Empty\")\n",
+      "solution_explanation_ru": "`stock.get(item, 0)` одинаково работает для известного и для незнакомого товара (`sugar`), поэтому `KeyError` невозможен. Товар с нулевым остатком (`tea`) остаётся в словаре, но фильтруется при выводе.",
+      "solution_explanation_qq": "`stock.get(item, 0)` belgili hám belgisiz tovar (`sugar`) ushın birdey isleydi, sonlıqtan `KeyError` múmkin emes. Qaldıǵı nol tovar (`tea`) sózlikte qaladı, biraq shıǵarıwda súzip alınadı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Анаграммы.** Считайте два слова (каждое на своей строке) и выведите `Yes`, если одно получается из другого перестановкой букв (`listen` и `silent`), иначе `No`. Регистр учитывается.",
+      "statement_qq": "**Anagrammalar.** Eki sózdi oqıń (hár biri óz qatarında) hám biri ekinshisinen háriplerdiń ornın almastırıw arqalı alınsa (`listen` hám `silent`), `Yes`, bolmasa `No` shıǵarıń. Registr esapqa alınadı.",
+      "hint_ru": "Посчитайте буквы каждого слова в отдельный словарь. Словари можно сравнить напрямую: `counts_a == counts_b` — `True`, если у них одинаковые пары, порядок неважен.",
+      "hint_qq": "Hár sózdiń háriplerin bólek sózlikke sanań. Sózliklerdi tuwrıdan-tuwrı salıstırıwǵa boladı: `counts_a == counts_b` — eger juplar birdey bolsa `True`, tártip áhmiyetli emes.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: listen\n# stdin: silent\nassert output == 'Yes\\n'\n#---\n# stdin: abc\n# stdin: abd\nassert output == 'No\\n'\n#---\n# stdin: aab\n# stdin: abb\nassert output == 'No\\n'\n#---\n# stdin: abc\n# stdin: ab\nassert output == 'No\\n'\n#---\n# stdin: a\n# stdin: a\nassert output == 'Yes\\n'\n",
+      "solution_code": "a = input()\nb = input()\ncounts_a = {}\nfor ch in a:\n    counts_a[ch] = counts_a.get(ch, 0) + 1\ncounts_b = {}\nfor ch in b:\n    counts_b[ch] = counts_b.get(ch, 0) + 1\nif counts_a == counts_b:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+      "solution_explanation_ru": "Анаграммы — это слова с одинаковым «составом» букв. Словарь частот и есть такой состав. Сравнение `==` учитывает и набор ключей, и значения, но не порядок. Тест `aab`/`abb` ловит решение, которое проверяет только набор букв без количества.",
+      "solution_explanation_qq": "Anagrammalar — háripleriniń «quramı» birdey sózler. Jiyilik sózligi — sol quram. `==` salıstırıwı giltler toplamın da, mánlerdi de esapqa aladı, biraq tártipti emes. `aab`/`abb` testi tek háripler toplamın tekserip, olardıń sanın tekserbeytuǵın sheshimdi tutadı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет код?\n\nd = {\"a\": 1, \"b\": 2}\nprint(d[\"b\"])",
+      "text_qq": "Kod ne shıǵaradı?\n\nd = {\"a\": 1, \"b\": 2}\nprint(d[\"b\"])",
+      "options_ru": [
+        "`1`",
+        "`2`",
+        "`\"b\"`",
+        "`KeyError`"
+      ],
+      "options_qq": [
+        "`1`",
+        "`2`",
+        "`\"b\"`",
+        "`KeyError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "По ключу `\"b\"` словарь возвращает связанное с ним значение `2`. Индексов по порядку у словаря нет — только ключи.",
+      "explanation_qq": "`\"b\"` gilti boyınsha sózlik onıń menen baylanıslı `2` mánin qaytaradı. Sózlikte tártip boyınsha indeksler joq — tek giltler."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что произойдёт при `d[\"z\"]`, если ключа `\"z\"` в словаре нет?",
+      "text_qq": "Sózlikte `\"z\"` gilti bolmasa, `d[\"z\"]` te ne boladı?",
+      "options_ru": [
+        "Вернётся `None`",
+        "Вернётся `0`",
+        "Ключ создастся автоматически",
+        "`KeyError`"
+      ],
+      "options_qq": [
+        "`None` qaytadı",
+        "`0` qaytadı",
+        "Gilt avtomat jaratıladı",
+        "`KeyError`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Чтение по несуществующему ключу в квадратных скобках вызывает `KeyError`. `None` вернул бы `d.get(\"z\")`, а ключ создаётся только присваиванием `d[\"z\"] = ...`.",
+      "explanation_qq": "Kvadrat qawsırmada joq gilt boyınsha oqıw `KeyError` beredi. `None` di `d.get(\"z\")` qaytarar edi, al gilt tek `d[\"z\"] = ...` mán beriw arqalı jaratıladı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт `{\"a\": 1}.get(\"z\", 0)`?",
+      "text_qq": "`{\"a\": 1}.get(\"z\", 0)` neni qaytaradı?",
+      "options_ru": [
+        "`0`",
+        "`None`",
+        "`KeyError`",
+        "`1`"
+      ],
+      "options_qq": [
+        "`0`",
+        "`None`",
+        "`KeyError`",
+        "`1`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Второй аргумент `get` — значение по умолчанию, которое возвращается, если ключа нет. Без него вернулся бы `None`.",
+      "explanation_qq": "`get` tiń ekinshi argumenti — gilt joq bolǵanda qaytarılatuǵın ádettegi mán. Onsız `None` qaytar edi."
+    },
+    {
+      "number": 4,
+      "text_ru": "Каким будет словарь?\n\nd = {\"a\": 1, \"a\": 2}",
+      "text_qq": "Sózlik qanday boladı?\n\nd = {\"a\": 1, \"a\": 2}",
+      "options_ru": [
+        "`{\"a\": 1, \"a\": 2}`",
+        "`{\"a\": 1}`",
+        "`{\"a\": 2}`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`{\"a\": 1, \"a\": 2}`",
+        "`{\"a\": 1}`",
+        "`{\"a\": 2}`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Ключи уникальны. Вторая пара с тем же ключом перезаписывает первую, ошибки нет. Остаётся `{\"a\": 2}`.",
+      "explanation_qq": "Giltler qaytalanbaydı. Sol gilt penen ekinshi jup birinshisin qayta jazadı, qátelik joq. `{\"a\": 2}` qaladı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет `print(1 in {\"a\": 1})`?",
+      "text_qq": "`print(1 in {\"a\": 1})` ne shıǵaradı?",
+      "options_ru": [
+        "`True`",
+        "`False`",
+        "`KeyError`",
+        "`1`"
+      ],
+      "options_qq": [
+        "`True`",
+        "`False`",
+        "`KeyError`",
+        "`1`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`in` для словаря проверяет только **ключи**. `1` — значение, а ключ здесь `\"a\"`. Для поиска среди значений — `1 in d.values()`.",
+      "explanation_qq": "Sózlik ushın `in` tek **giltlerdi** tekseredi. `1` — mán, al bul jerde gilt `\"a\"`. Mánler arasınan izlew ushın — `1 in d.values()`."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что перебирает цикл `for x in d:`, где `d` — словарь?",
+      "text_qq": "`d` — sózlik bolsa, `for x in d:` cikli neni aylanıp shıǵadı?",
+      "options_ru": [
+        "Ключи",
+        "Значения",
+        "Пары (ключ, значение)",
+        "Индексы 0, 1, 2…"
+      ],
+      "options_qq": [
+        "Giltlerdi",
+        "Mánlerdi",
+        "(gilt, mán) jupların",
+        "0, 1, 2… indekslerin"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Перебор словаря напрямую идёт по ключам. Значения — `d.values()`, пары — `d.items()`.",
+      "explanation_qq": "Sózlikti tuwrıdan-tuwrı aylanıp shıǵıw giltler boyınsha júredi. Mánler — `d.values()`, juplar — `d.items()`."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что из этого **не может** быть ключом словаря?",
+      "text_qq": "Bulardıń qaysısı sózlik gilti **bola almaydı**?",
+      "options_ru": [
+        "`\"name\"`",
+        "`42`",
+        "`(1, 2)`",
+        "`[1, 2]`"
+      ],
+      "options_qq": [
+        "`\"name\"`",
+        "`42`",
+        "`(1, 2)`",
+        "`[1, 2]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Ключ должен быть неизменяемым. Список изменяемый, поэтому `{[1, 2]: \"x\"}` → `TypeError: unhashable type: 'list'`. Кортеж `(1, 2)` подходит.",
+      "explanation_qq": "Gilt ózgermeytuǵın bolıwı kerek. Dizim ózgeriwshi, sonlıqtan `{[1, 2]: \"x\"}` → `TypeError: unhashable type: 'list'`. `(1, 2)` korteji sáykes keledi."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что даёт `d.items()` при переборе?",
+      "text_qq": "Aylanıp shıǵıwda `d.items()` neni beredi?",
+      "options_ru": [
+        "Только ключи",
+        "Только значения",
+        "Пары `(ключ, значение)`",
+        "Количество элементов"
+      ],
+      "options_qq": [
+        "Tek giltlerdi",
+        "Tek mánlerdi",
+        "`(gilt, mán)` jupların",
+        "Elementler sanın"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`items()` возвращает пары-кортежи, которые удобно сразу распаковать: `for k, v in d.items():`.",
+      "explanation_qq": "`items()` jup-kortejlerdi qaytaradı, olardı birden tarqatqan qolaylı: `for k, v in d.items():`."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\ncounts = {}\nfor ch in \"aba\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+      "text_qq": "Kod ne shıǵaradı?\n\ncounts = {}\nfor ch in \"aba\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
+      "options_ru": [
+        "`{'a': 1, 'b': 1}`",
+        "`{'a': 2, 'b': 1}`",
+        "`{'b': 1, 'a': 2}`",
+        "`KeyError`"
+      ],
+      "options_qq": [
+        "`{'a': 1, 'b': 1}`",
+        "`{'a': 2, 'b': 1}`",
+        "`{'b': 1, 'a': 2}`",
+        "`KeyError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`a` встречается дважды, `b` — один раз. `get(ch, 0)` защищает от `KeyError` для новых букв. Ключи стоят в порядке первого появления: сначала `a`.",
+      "explanation_qq": "`a` eki ret, `b` — bir ret ushırasadı. `get(ch, 0)` jańa háripler ushın `KeyError` dan qorǵaydı. Giltler birinshi payda bolıw tártibinde turadı: aldın `a`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет код?\n\nd = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nd[\"a\"] = 10\nprint(d)",
+      "text_qq": "Kod ne shıǵaradı?\n\nd = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nd[\"a\"] = 10\nprint(d)",
+      "options_ru": [
+        "`{'b': 2, 'c': 3, 'a': 10}`",
+        "`{'a': 1, 'b': 2, 'c': 3, 'a': 10}`",
+        "`KeyError`",
+        "`{'a': 10, 'b': 2, 'c': 3}`"
+      ],
+      "options_qq": [
+        "`{'b': 2, 'c': 3, 'a': 10}`",
+        "`{'a': 1, 'b': 2, 'c': 3, 'a': 10}`",
+        "`KeyError`",
+        "`{'a': 10, 'b': 2, 'c': 3}`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Новый ключ `c` добавляется в конец. Изменение существующего `a` меняет только значение, а его место в порядке остаётся прежним — первым.",
+      "explanation_qq": "Jańa `c` gilti aqırına qosıladı. Bar `a` nı ózgertiw tek mánin ózgertedi, al onıń tártiptegi ornı burınǵıday — birinshi bolıp qaladı."
+    }
+  ]
+}

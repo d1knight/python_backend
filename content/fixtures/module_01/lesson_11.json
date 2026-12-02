@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l11",
+    "order": 11,
+    "title_ru": "Цикл while, break и continue",
+    "title_qq": "while cikli, break hám continue",
+    "analogy_ru": "Вы едите суп и действуете по простому правилу: **пока** в тарелке есть суп — зачерпни ложку и съешь. Перед каждой ложкой вы смотрите в тарелку: если суп остался, повторяете действие; если тарелка пуста — заканчиваете и идёте дальше.\n\nЭто и есть цикл `while`: **проверка → действие → снова проверка**. Важно, что каждое действие что-то меняет (супа становится меньше), иначе вы ели бы вечно.\n\nДва особых случая:\n- позвонили в дверь — вы **бросаете** еду совсем и уходите: это `break`;\n- в ложке попался лук — вы **пропускаете** эту ложку и сразу берёте следующую: это `continue`.",
+    "analogy_qq": "Siz sorpa ishesiz hám ápiwayı qaǵıyda boyınsha háreket etesiz: tarelkada sorpa **bar bolǵansha** — bir qasıq alıp, ishesiz. Hár qasıqtan aldın tarelkaǵa qaraysız: sorpa qalǵan bolsa, háreketti qaytalaysız; tarelka bos bolsa — toqtap, ári qaray ketesiz.\n\nBul — `while` cikli: **tekseriw → háreket → qaytadan tekseriw**. Hár háreket bir nárseni ózgertiwi áhmiyetli (sorpa azayadı), bolmasa siz máńgi ishe berer edińiz.\n\nEki ayrıqsha jaǵday:\n- esikti qaǵıp qaldı — siz awqattı **pútkilley taslap** ketesiz: bul `break`;\n- qasıqqa piyaz tústi — siz bul qasıqtı **ótkizip jiberip**, birden keyingisin alasız: bul `continue`.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"while loop flow with break and continue\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Цикл while: проверка → тело → снова проверка</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">while cikli: tekseriw → dene → qaytadan tekseriw</text><rect x=\"245\" y=\"36\" width=\"110\" height=\"36\" rx=\"10\" class=\"dg-card\"/><text x=\"300\" y=\"61\" text-anchor=\"middle\" class=\"dg-mono-s\">n = 3</text><line x1=\"300\" y1=\"74\" x2=\"300\" y2=\"90\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><polygon points=\"215,132 300,93 385,132 300,171\" class=\"dg-box dg-bool\"/><text x=\"300\" y=\"139\" text-anchor=\"middle\" class=\"dg-code\">n &gt; 0</text><line x1=\"300\" y1=\"173\" x2=\"300\" y2=\"203\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"308\" y=\"194\" text-anchor=\"start\" class=\"dg-cap2\">True</text><rect x=\"215\" y=\"206\" width=\"170\" height=\"68\" rx=\"12\" class=\"dg-box dg-int\"/><text x=\"300\" y=\"234\" text-anchor=\"middle\" class=\"dg-mono-s\">print(n)</text><text x=\"300\" y=\"258\" text-anchor=\"middle\" class=\"dg-mono-s\">n -= 1</text><path d=\"M215,240 H150 V132 H211\" fill=\"none\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"145\" y=\"190\" text-anchor=\"end\" class=\"dg-cap2\">повтор</text><text data-l=\"qq\" x=\"145\" y=\"190\" text-anchor=\"end\" class=\"dg-cap2\">qaytalaw</text><line x1=\"387\" y1=\"132\" x2=\"508\" y2=\"132\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"447\" y=\"122\" text-anchor=\"middle\" class=\"dg-cap2\">False</text><rect x=\"512\" y=\"110\" width=\"220\" height=\"44\" rx=\"12\" class=\"dg-box dg-none\"/><text data-l=\"ru\" x=\"622\" y=\"137\" text-anchor=\"middle\" class=\"dg-cap2\">код после цикла</text><text data-l=\"qq\" x=\"622\" y=\"137\" text-anchor=\"middle\" class=\"dg-cap2\">cikldan keyingi kod</text><rect x=\"430\" y=\"186\" width=\"310\" height=\"92\" rx=\"12\" class=\"dg-card\"/><text x=\"446\" y=\"212\" text-anchor=\"start\" class=\"dg-name\">break</text><text data-l=\"ru\" x=\"540\" y=\"212\" text-anchor=\"start\" class=\"dg-cap2\">→ сразу выход из цикла</text><text data-l=\"qq\" x=\"540\" y=\"212\" text-anchor=\"start\" class=\"dg-cap2\">→ birden cikldan shıǵıw</text><text x=\"446\" y=\"238\" text-anchor=\"start\" class=\"dg-name\">continue</text><text data-l=\"ru\" x=\"540\" y=\"238\" text-anchor=\"start\" class=\"dg-cap2\">→ сразу к проверке</text><text data-l=\"qq\" x=\"540\" y=\"238\" text-anchor=\"start\" class=\"dg-cap2\">→ birden tekseriwge</text><text x=\"446\" y=\"264\" text-anchor=\"start\" class=\"dg-name\">while True</text><text data-l=\"ru\" x=\"540\" y=\"264\" text-anchor=\"start\" class=\"dg-cap2\">+ break: выход из середины</text><text data-l=\"qq\" x=\"540\" y=\"264\" text-anchor=\"start\" class=\"dg-cap2\">+ break: ortasınan shıǵıw</text><text data-l=\"ru\" x=\"380\" y=\"318\" text-anchor=\"middle\" class=\"dg-cap\">Вывод: 3, 2, 1 — затем n = 0, условие False, цикл закончен</text><text data-l=\"qq\" x=\"380\" y=\"318\" text-anchor=\"middle\" class=\"dg-cap\">Shıǵarıw: 3, 2, 1 — keyin n = 0, shárt False, cikl tawsıldı</text></svg>",
+    "theory_ru": "## `while` — повторять, пока условие истинно\n\n```python\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Старт!\")\n```\n\nФорма записи такая же, как у `if`: слово `while`, условие, двоеточие и блок с отступом — **тело цикла**. Разница в том, что после выполнения тела Python **возвращается** к условию и проверяет его снова. Один проход тела называется **итерацией**.\n\n## Трассировка: следим за переменными\n\nЧтобы понять цикл, полезно выписать значения по шагам:\n\n| Шаг | `n` перед проверкой | `n > 0` | Что выводится |\n|---|---|---|---|\n| 1 | 3 | `True` | `3` |\n| 2 | 2 | `True` | `2` |\n| 3 | 1 | `True` | `1` |\n| 4 | 0 | `False` | цикл закончен, затем `Старт!` |\n\nОбратите внимание:\n- условие проверяется **перед** каждой итерацией;\n- если оно ложно с самого начала, тело не выполнится **ни разу**;\n- после цикла `n` равно `0` — значению, при котором условие стало ложным.\n\n## Тело должно менять условие\n\n```python\nn = 3\nwhile n > 0:\n    print(n)      # n никогда не меняется → бесконечный цикл\n```\n\nЕсли внутри цикла ничего не приближает условие к `False`, цикл никогда не закончится. Остановить зависшую программу в терминале можно сочетанием **Ctrl+C**.\n\n## Счётчик и накопитель\n\nДва самых частых приёма в циклах:\n\n```python\nn = 5\ni = 1          # счётчик: какой сейчас шаг\ntotal = 0      # накопитель: собираем результат\nwhile i <= n:\n    total += i\n    i += 1\nprint(total)   # 15 = 1 + 2 + 3 + 4 + 5\n```\n\nНакопитель создаётся **до** цикла со «нейтральным» значением: `0` для суммы, `1` для произведения.\n\n## Когда число повторений заранее неизвестно\n\n`while` особенно хорош, когда мы не знаем, сколько будет шагов, а знаем только условие остановки. Например, отрезаем у числа последнюю цифру, пока оно не кончится:\n\n```python\nn = 4096\ndigits = 0\nwhile n > 0:\n    n //= 10       # 4096 → 409 → 40 → 4 → 0\n    digits += 1\nprint(digits)      # 4\n```\n\n## `break` — немедленный выход из цикла\n\n`break` прерывает цикл сразу, даже если условие ещё истинно. Код после `break` в теле не выполняется, программа переходит к первой строке **после** цикла.\n\nЧастый шаблон — «бесконечный» цикл `while True` с выходом из середины. Он удобен, когда условие выхода становится известно только внутри тела:\n\n```python\nwhile True:\n    word = input()\n    if word == \"стоп\":\n        break\n    print(\"Вы сказали:\", word)\nprint(\"Пока\")\n```\n\n## `continue` — перейти к следующей итерации\n\n`continue` пропускает **остаток текущей итерации** и сразу возвращает к проверке условия:\n\n```python\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue       # 3 пропускаем\n    print(i)           # 1 2 4 5\n```\n\n**Ловушка:** если счётчик меняется **после** `continue`, при пропуске он не изменится, и цикл станет бесконечным. Меняйте счётчик до `continue`, как в примере выше.\n\n## `while ... else`\n\nУ цикла может быть блок `else`. Он выполняется, если цикл закончился **сам** (условие стало ложным), и **не** выполняется, если цикл прерван через `break`:\n\n```python\nattempts = 0\nwhile attempts < 3:\n    if input() == \"1234\":\n        print(\"OK\")\n        break\n    attempts += 1\nelse:\n    print(\"Заблокировано\")    # только если 3 раза подряд ошиблись\n```\n\nЭто удобно для поиска: «нашли — `break`; не нашли за все попытки — `else`».",
+    "theory_qq": "## `while` — shárt haqıyqat bolǵansha qaytalaw\n\n```python\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Kettik!\")\n```\n\nJazıw forması `if` tiki sıyaqlı: `while` sózi, shárt, qos noqat hám sheginisli blok — **cikl denesi**. Ayırmashılıǵı: deneni orınlaǵannan keyin Python shártke **qaytadı** hám onı qaytadan tekseredi. Deneniń bir ret ótiliwi **iteraciya** dep ataladı.\n\n## Izge túsiriw: ózgeriwshilerdi baqlaymız\n\nCikldı túsiniw ushın mánlerdi qádemler boyınsha jazıp shıǵıw paydalı:\n\n| Qádem | Tekseriwden aldın `n` | `n > 0` | Ne shıǵadı |\n|---|---|---|---|\n| 1 | 3 | `True` | `3` |\n| 2 | 2 | `True` | `2` |\n| 3 | 1 | `True` | `1` |\n| 4 | 0 | `False` | cikl tawsıldı, keyin `Kettik!` |\n\nItibar beriń:\n- shárt hár iteraciyadan **aldın** tekseriledi;\n- eger ol basınan-aq jalǵan bolsa, dene **bir ret te** orınlanbaydı;\n- cikldan keyin `n` `0` ge teń — shárt jalǵan bolǵan mánge.\n\n## Dene shártti ózgertiwi kerek\n\n```python\nn = 3\nwhile n > 0:\n    print(n)      # n hesh qashan ózgermeydi → sheksiz cikl\n```\n\nEger cikl ishinde hesh nárse shártti `False` qa jaqınlastırmasa, cikl hesh qashan tawsılmaydı. Terminalda qatıp qalǵan baǵdarlamanı **Ctrl+C** penen toqtatıwǵa boladı.\n\n## Sanawısh hám jıynaǵısh\n\nCikllardaǵı eń kóp ushırasatuǵın eki usıl:\n\n```python\nn = 5\ni = 1          # sanawısh: házir qaysı qádem\ntotal = 0      # jıynaǵısh (akkumulyator): nátiyjeni jıynaymız\nwhile i <= n:\n    total += i\n    i += 1\nprint(total)   # 15 = 1 + 2 + 3 + 4 + 5\n```\n\nJıynaǵısh cikldan **aldın** «neytral» mán menen jaratıladı: qosındı ushın `0`, kóbeyme ushın `1`.\n\n## Qaytalanıwlar sanı aldınnan belgisiz bolǵanda\n\n`while` ásirese qádemler sanın bilmey, tek toqtaw shártin bilgende qolaylı. Mısalı, sannıń sońǵı cifrın ol tawsılǵansha kesip alamız:\n\n```python\nn = 4096\ndigits = 0\nwhile n > 0:\n    n //= 10       # 4096 → 409 → 40 → 4 → 0\n    digits += 1\nprint(digits)      # 4\n```\n\n## `break` — cikldan dárhal shıǵıw\n\n`break` shárt ele haqıyqat bolsa da, cikldı birden toqtatadı. Denede `break` ten keyingi kod orınlanbaydı, baǵdarlama cikldan **keyingi** birinshi qatarǵa ótedi.\n\nKóp ushırasatuǵın úlgi — ortasınan shıǵatuǵın «sheksiz» `while True` cikli. Shıǵıw shárti tek dene ishinde belgili bolǵanda ol qolaylı:\n\n```python\nwhile True:\n    word = input()\n    if word == \"toqta\":\n        break\n    print(\"Siz ayttıńız:\", word)\nprint(\"Saw bolıń\")\n```\n\n## `continue` — keyingi iteraciyaǵa ótiw\n\n`continue` **házirgi iteraciyanıń qalǵan bólimin** ótkizip jiberedi hám birden shárt tekseriwine qaytaradı:\n\n```python\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue       # 3 ti ótkizip jiberemiz\n    print(i)           # 1 2 4 5\n```\n\n**Qaqpan:** eger sanawısh `continue` ten **keyin** ózgerse, ótkizip jibergende ol ózgermeydi hám cikl sheksiz boladı. Joqarıdaǵı mısaldaǵıday, sanawıshtı `continue` ten aldın ózgertiń.\n\n## `while ... else`\n\nCikldıń `else` blogı bolıwı múmkin. Ol cikl **ózi** tawsılǵanda (shárt jalǵan bolǵanda) orınlanadı hám cikl `break` penen úzilse, orınlanbaydı:\n\n```python\nattempts = 0\nwhile attempts < 3:\n    if input() == \"1234\":\n        print(\"OK\")\n        break\n    attempts += 1\nelse:\n    print(\"Bloklandı\")    # tek izbe-iz 3 ret qátelesse\n```\n\nBul izlew ushın qolaylı: «taptıq — `break`; barlıq urınıwlarda tappadıq — `else`».",
+    "code_example_ru": "total = 0\ncount = 0\n\nwhile True:\n    number = int(input())\n    if number == 0:\n        break\n    if number < 0:\n        continue\n    total += number\n    count += 1\n\nprint(\"Количество:\", count)\nprint(\"Сумма:\", total)",
+    "code_example_qq": "total = 0\ncount = 0\n\nwhile True:\n    number = int(input())\n    if number == 0:\n        break\n    if number < 0:\n        continue\n    total += number\n    count += 1\n\nprint(\"Sanı:\", count)\nprint(\"Jámi:\", total)",
+    "code_walkthrough_ru": "Пусть пользователь вводит по очереди `5`, `-2`, `3`, `0`.\n\n1. `total = 0`, `count = 0` — накопитель суммы и счётчик создаются **до** цикла.\n2. `while True:` — условие всегда истинно; выходить будем через `break` изнутри.\n3. `number = int(input())` — каждая итерация читает одно новое число.\n4. `if number == 0: break` — ноль означает «конец ввода»: цикл прерывается, программа переходит к `print` после цикла.\n5. `if number < 0: continue` — отрицательные числа пропускаем: строки ниже в этой итерации не выполняются, сразу начинается следующая.\n6. `total += number` и `count += 1` — выполняются только для положительных чисел.\n7. Итерация 1: `5` → `total = 5`, `count = 1`. Итерация 2: `-2` → `continue`, ничего не меняется. Итерация 3: `3` → `total = 8`, `count = 2`. Итерация 4: `0` → `break`.\n8. `print(\"Количество:\", count)` и `print(\"Сумма:\", total)` — выводят `Количество: 2` и `Сумма: 8`.\n\nПорядок проверок важен: `break` по нулю стоит **перед** `continue`, иначе ноль считался бы обычным числом.",
+    "code_walkthrough_qq": "Paydalanıwshı gezek penen `5`, `-2`, `3`, `0` kirgizedi dep esaplayıq.\n\n1. `total = 0`, `count = 0` — qosındı jıynaǵıshı hám sanawısh cikldan **aldın** jaratıladı.\n2. `while True:` — shárt hár dayım haqıyqat; ishten `break` arqalı shıǵamız.\n3. `number = int(input())` — hár iteraciya bir jańa sandı oqıydı.\n4. `if number == 0: break` — nol «kirgiziw tawsıldı» degen mánis: cikl úziledi, baǵdarlama cikldan keyingi `print` ke ótedi.\n5. `if number < 0: continue` — teris sanlardı ótkizip jiberemiz: usı iteraciyada tómendegi qatarlar orınlanbaydı, birden keyingisi baslanadı.\n6. `total += number` hám `count += 1` — tek oń sanlar ushın orınlanadı.\n7. 1-iteraciya: `5` → `total = 5`, `count = 1`. 2-iteraciya: `-2` → `continue`, hesh nárse ózgermeydi. 3-iteraciya: `3` → `total = 8`, `count = 2`. 4-iteraciya: `0` → `break`.\n8. `print(\"Sanı:\", count)` hám `print(\"Jámi:\", total)` — `Sanı: 2` hám `Jámi: 8` shıǵaradı.\n\nTekseriwler tártibi áhmiyetli: nol boyınsha `break` `continue` ten **aldın** tur, bolmasa nol ápiwayı san sıyaqlı esaplanar edi.",
+    "common_mistakes_ru": "1. **Бесконечный цикл:** забыли изменить переменную условия (`i += 1`). Программа «зависает»; остановить — Ctrl+C.\n2. **Изменение не в ту сторону:** `while i < 10: i -= 1` — `i` уходит от цели, цикл не закончится.\n3. **Ошибка на единицу:** `while i < n` и `while i <= n` дают разное число итераций. Проверяйте первую и последнюю итерацию трассировкой.\n4. **Накопитель внутри цикла:** `total = 0` внутри тела обнуляет сумму на каждой итерации. Создавайте его **до** цикла.\n5. **Счётчик после `continue`:** если `i += 1` стоит ниже `continue`, при пропуске счётчик не растёт → бесконечный цикл.\n6. **`break` не в том месте:** код после `break` в той же ветке не выполняется никогда.\n7. **Отступ тела:** строка без отступа уже не в цикле и выполнится один раз после него.\n8. **`while True` без `break`:** такой цикл действительно бесконечный. Убедитесь, что выход достижим.\n9. **Ожидают, что `else` цикла сработает после `break`:** не сработает — `else` выполняется только при «естественном» завершении цикла.\n10. **Чтение ввода не внутри цикла:** если `input()` стоит до цикла, на каждой итерации обрабатывается одно и то же значение.",
+    "common_mistakes_qq": "1. **Sheksiz cikl:** shárt ózgeriwshisin ózgertiwdi umıttı (`i += 1`). Baǵdarlama «qatıp qaladı»; toqtatıw — Ctrl+C.\n2. **Qáte tárepke ózgertiw:** `while i < 10: i -= 1` — `i` maqsetten alıslaydı, cikl tawsılmaydı.\n3. **Bir birlikke qátelik:** `while i < n` hám `while i <= n` ártúrli iteraciya sanın beredi. Birinshi hám sońǵı iteraciyanı izge túsiriw arqalı tekseriń.\n4. **Jıynaǵısh cikl ishinde:** dene ishindegi `total = 0` hár iteraciyada qosındını nolge túsiredi. Onı cikldan **aldın** jaratıń.\n5. **`continue` ten keyingi sanawısh:** eger `i += 1` `continue` ten tómende tursa, ótkizip jibergende sanawısh óspeydi → sheksiz cikl.\n6. **`break` qáte orında:** sol tarmaqta `break` ten keyingi kod hesh qashan orınlanbaydı.\n7. **Dene sheginisi:** sheginissiz qatar endi cikl ishinde emes hám onnan keyin bir ret orınlanadı.\n8. **`break` siz `while True`:** bunday cikl shınında da sheksiz. Shıǵıwǵa jetiwge bolatuǵının tekserip alıń.\n9. **Cikldıń `else` i `break` ten keyin isleydi dep kútiw:** islemeydi — `else` tek cikl «tábiyiy» tawsılǵanda orınlanadı.\n10. **Kirgiziwdi cikl ishinde oqımaw:** eger `input()` cikldan aldın tursa, hár iteraciyada bir mán islenedi."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте целое число `n` (не меньше 1) и с помощью `while` выведите числа от 1 до `n`, каждое на своей строке.",
+      "statement_qq": "`n` pútin sanın (1 den kem emes) oqıń hám `while` járdeminde 1 den `n` ge shekemgi sanlardı hár birin óz qatarında shıǵarıń.",
+      "hint_ru": "Заведите счётчик `i = 1`. Условие цикла — `i <= n`. В теле: `print(i)`, затем `i += 1`.",
+      "hint_qq": "`i = 1` sanawıshın jaratıń. Cikl shárti — `i <= n`. Denede: `print(i)`, keyin `i += 1`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '1\\n2\\n3\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 5\nassert output == '1\\n2\\n3\\n4\\n5\\n'\n",
+      "solution_code": "n = int(input())\ni = 1\nwhile i <= n:\n    print(i)\n    i += 1\n",
+      "solution_explanation_ru": "Знак `<=` включает `n` в вывод; с `<` последнее число потерялось бы. Без `i += 1` цикл стал бы бесконечным и проверка остановилась бы по тайм-ауту.",
+      "solution_explanation_qq": "`<=` belgisi `n` di shıǵarıwǵa qosadı; `<` penen sońǵı san joǵalıp keter edi. `i += 1` siz cikl sheksiz bolıp, tekseriw waqıt shegarası boyınsha toqtar edi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "**Обратный отсчёт.** Считайте целое `n` (не меньше 0) и выведите числа от `n` до 1, каждое на своей строке, а затем `Go!`. Для `0` выводится только `Go!`.",
+      "statement_qq": "**Keri sanaw.** `n` pútin sanın (0 den kem emes) oqıń hám `n` nen 1 ge shekemgi sanlardı hár birin óz qatarında, keyin `Go!` shıǵarıń. `0` ushın tek `Go!` shıǵadı.",
+      "hint_ru": "Условие `n > 0`, в теле `print(n)` и `n -= 1`. `print(\"Go!\")` — после цикла, без отступа.",
+      "hint_qq": "Shárt `n > 0`, denede `print(n)` hám `n -= 1`. `print(\"Go!\")` — cikldan keyin, sheginissiz.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '3\\n2\\n1\\nGo!\\n'\n#---\n# stdin: 1\nassert output == '1\\nGo!\\n'\n#---\n# stdin: 0\nassert output == 'Go!\\n'\n",
+      "solution_code": "n = int(input())\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Go!\")\n",
+      "solution_explanation_ru": "Для `0` условие ложно с самого начала, тело не выполняется ни разу — это нормально, и `Go!` всё равно выводится, потому что стоит после цикла.",
+      "solution_explanation_qq": "`0` ushın shárt basınan-aq jalǵan, dene bir ret te orınlanbaydı — bul ádettegi jaǵday, `Go!` báribir shıǵadı, sebebi ol cikldan keyin tur."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Считайте целое `n` (не меньше 0) и выведите сумму `1 + 2 + … + n`, посчитанную циклом `while`. Для `5` — `15`, для `0` — `0`.",
+      "statement_qq": "`n` pútin sanın (0 den kem emes) oqıń hám `while` cikli menen esaplanǵan `1 + 2 + … + n` qosındısın shıǵarıń. `5` ushın — `15`, `0` ushın — `0`.",
+      "hint_ru": "Нужны счётчик `i = 1` и накопитель `total = 0`, оба — до цикла. В теле: `total += i`, `i += 1`.",
+      "hint_qq": "`i = 1` sanawıshı hám `total = 0` jıynaǵıshı kerek, ekewi de — cikldan aldın. Denede: `total += i`, `i += 1`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\nassert output == '15\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 100\nassert output == '5050\\n'\n#---\n# stdin: 0\nassert output == '0\\n'\n",
+      "solution_code": "n = int(input())\ni = 1\ntotal = 0\nwhile i <= n:\n    total += i\n    i += 1\nprint(total)\n",
+      "solution_explanation_ru": "Классический шаблон «счётчик + накопитель». Накопитель стартует с `0` — нейтрального значения для суммы, поэтому при `n = 0` ответ корректный без отдельной проверки.",
+      "solution_explanation_qq": "Klassikalıq «sanawısh + jıynaǵısh» úlgisi. Jıynaǵısh `0` den — qosındı ushın neytral mánnen baslanadı, sonlıqtan `n = 0` bolǵanda bólek tekseriwsiz-aq juwap durıs."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте неотрицательное целое число и выведите, сколько в нём цифр. Не превращайте число в строку — используйте цикл и `// 10`. Учтите, что у числа `0` одна цифра.",
+      "statement_qq": "Teris emes pútin sandı oqıń hám onda neshe cifr barın shıǵarıń. Sandı qatarǵa aylandırmań — cikl hám `// 10` qollanıń. `0` sanında bir cifr bar ekenin esapqa alıń.",
+      "hint_ru": "Удобно начать с `count = 1` и отрезать цифры, пока число двузначное или больше: `while n >= 10: n //= 10; count += 1`.",
+      "hint_qq": "`count = 1` den baslap, san eki xanalı yamasa onnan úlken bolǵansha cifrlardı kesken qolaylı: `while n >= 10: n //= 10; count += 1`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 12345\nassert output == '5\\n'\n#---\n# stdin: 7\nassert output == '1\\n'\n#---\n# stdin: 1000\nassert output == '4\\n'\n#---\n# stdin: 0\nassert output == '1\\n'\n#---\n# stdin: 10\nassert output == '2\\n'\n",
+      "solution_code": "n = int(input())\ncount = 1\nwhile n >= 10:\n    n //= 10\n    count += 1\nprint(count)\n",
+      "solution_explanation_ru": "Вариант из теории (`while n > 0`, `count = 0`) даёт для `0` ответ `0` — неверный. Здесь мы считаем первую цифру сразу, а цикл отрезает только «лишние». Тесты `10` и `1000` проверяют числа с нулями на конце.",
+      "solution_explanation_qq": "Teoriyadaǵı variant (`while n > 0`, `count = 0`) `0` ushın `0` juwabın beredi — bul qáte. Bul jerde birinshi cifrdı birden sanaymız, al cikl tek «artıqların» kesedi. `10` hám `1000` testleri aqırında nolleri bar sanlardı tekseredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Программа читает целые числа, каждое на своей строке, пока не встретит `0` (сам ноль не учитывается). Выведите сумму только **положительных** чисел: отрицательные пропустите с помощью `continue`. Для `5`, `-3`, `2`, `0` — `7`.",
+      "statement_qq": "Baǵdarlama `0` ushıraspaǵansha hár biri óz qatarındaǵı pútin sanlardı oqıydı (noldıń ózi esapqa alınbaydı). Tek **oń** sanlardıń qosındısın shıǵarıń: terislerin `continue` járdeminde ótkizip jiberiń. `5`, `-3`, `2`, `0` ushın — `7`.",
+      "hint_ru": "Шаблон `while True:` → прочитать число → `if x == 0: break` → `if x < 0: continue` → `total += x`. Печать — после цикла.",
+      "hint_qq": "`while True:` úlgisi → sandı oqıw → `if x == 0: break` → `if x < 0: continue` → `total += x`. Shıǵarıw — cikldan keyin.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\n# stdin: -3\n# stdin: 2\n# stdin: 0\nassert output == '7\\n'\n#---\n# stdin: -1\n# stdin: -2\n# stdin: 0\nassert output == '0\\n'\n#---\n# stdin: 0\nassert output == '0\\n'\n#---\n# stdin: 10\n# stdin: 0\nassert output == '10\\n'\n",
+      "solution_code": "total = 0\nwhile True:\n    x = int(input())\n    if x == 0:\n        break\n    if x < 0:\n        continue\n    total += x\nprint(total)\n",
+      "solution_explanation_ru": "Количество чисел заранее неизвестно, поэтому `while True` с выходом по `break`. Проверка на ноль стоит первой. Здесь `continue` не создаёт бесконечного цикла, потому что новое значение читается в начале каждой итерации.",
+      "solution_explanation_qq": "Sanlar sanı aldınnan belgisiz, sonlıqtan `break` penen shıǵatuǵın `while True`. Nolge tekseriw birinshi tur. Bul jerde `continue` sheksiz cikl payda etpeydi, sebebi jańa mán hár iteraciyanıń basında oqıladı."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Банкомат.** Правильный PIN — `1234`. Программа читает попытки, каждую на своей строке, но не больше трёх. При верном PIN выведите `Access granted` и больше ничего не читайте. При неверном — `Wrong PIN`. Если все три попытки неверны, после третьего `Wrong PIN` выведите `Card blocked`.",
+      "statement_qq": "**Bankomat.** Durıs PIN — `1234`. Baǵdarlama urınıwlardı hár birin óz qatarında oqıydı, biraq úshewden artıq emes. PIN durıs bolsa, `Access granted` shıǵarıń hám basqa hesh nárse oqımań. Qáte bolsa — `Wrong PIN`. Barlıq úsh urınıw qáte bolsa, úshinshi `Wrong PIN` nen keyin `Card blocked` shıǵarıń.",
+      "hint_ru": "Счётчик попыток и условие `attempts < 3`. При верном PIN — `break`. `Card blocked` удобно вывести в блоке `else` цикла: он сработает, только если `break` не было.",
+      "hint_qq": "Urınıwlar sanawıshı hám `attempts < 3` shárti. PIN durıs bolsa — `break`. `Card blocked` ti cikldıń `else` blogında shıǵarǵan qolaylı: ol tek `break` bolmaǵanda isleydi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 1111\n# stdin: 1234\nassert output == 'Wrong PIN\\nAccess granted\\n'\n#---\n# stdin: 1234\nassert output == 'Access granted\\n'\n#---\n# stdin: 1\n# stdin: 2\n# stdin: 3\nassert output == 'Wrong PIN\\nWrong PIN\\nWrong PIN\\nCard blocked\\n'\n#---\n# stdin: 0000\n# stdin: 9999\n# stdin: 1234\nassert output == 'Wrong PIN\\nWrong PIN\\nAccess granted\\n'\n",
+      "solution_code": "attempts = 0\nwhile attempts < 3:\n    pin = input()\n    if pin == \"1234\":\n        print(\"Access granted\")\n        break\n    print(\"Wrong PIN\")\n    attempts += 1\nelse:\n    print(\"Card blocked\")\n",
+      "solution_explanation_ru": "Цикл заканчивается двумя путями: через `break` (успех) или когда `attempts` дошёл до 3 (неудача). `while ... else` различает их без лишних переменных. Можно и без `else`: после цикла проверить `if attempts == 3:`. Последний тест убеждается, что верный PIN на третьей попытке не блокирует карту.",
+      "solution_explanation_qq": "Cikl eki jol menen tawsıladı: `break` arqalı (tabıs) yamasa `attempts` 3 ke jetkende (sátsizlik). `while ... else` olardı artıq ózgeriwshilersiz ajıratadı. `else` siz de boladı: cikldan keyin `if attempts == 3:` tekseriw. Sońǵı test úshinshi urınıwdaǵı durıs PIN kartanı bloklamaytuǵının tekseredi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Вклад.** Считайте начальную сумму (дробное), годовой процент (целое) и целевую сумму (дробное), каждое на своей строке. Каждый год сумма увеличивается на процент: `balance = balance * (100 + rate) / 100`. Выведите, сколько **полных лет** нужно, чтобы сумма стала не меньше цели, и итоговый баланс с двумя знаками:\n\n```\nYears: 8\nBalance: 2143588.81\n```\n\nЕсли цель уже достигнута, лет — `0`.",
+      "statement_qq": "**Depozit.** Baslanǵısh summanı (bólshek), jıllıq procentti (pútin) hám maqset summanı (bólshek) oqıń, hár biri óz qatarında. Hár jılı summa procentke artadı: `balance = balance * (100 + rate) / 100`. Summa maqsetten kem bolmawı ushın neshe **tolıq jıl** kerek ekenin hám nátiyjeli balanstı eki xana menen shıǵarıń:\n\n```\nYears: 8\nBalance: 2143588.81\n```\n\nEger maqsetke áldeqashan jetken bolsa, jıllar — `0`.",
+      "hint_ru": "Условие цикла: `balance < target`. В теле пересчитайте баланс и увеличьте счётчик лет. Вывод: `print(f\"Years: {years}\")` и `print(f\"Balance: {balance:.2f}\")`.",
+      "hint_qq": "Cikl shárti: `balance < target`. Denede balanstı qayta esaplań hám jıllar sanawıshın arttırıń. Shıǵarıw: `print(f\"Years: {years}\")` hám `print(f\"Balance: {balance:.2f}\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 1000000\n# stdin: 10\n# stdin: 2000000\nassert output == 'Years: 8\\nBalance: 2143588.81\\n'\n#---\n# stdin: 500\n# stdin: 20\n# stdin: 1000\nassert output == 'Years: 4\\nBalance: 1036.80\\n'\n#---\n# stdin: 1000\n# stdin: 5\n# stdin: 1000\nassert output == 'Years: 0\\nBalance: 1000.00\\n'\n#---\n# stdin: 100\n# stdin: 50\n# stdin: 101\nassert output == 'Years: 1\\nBalance: 150.00\\n'\n",
+      "solution_code": "balance = float(input())\nrate = int(input())\ntarget = float(input())\nyears = 0\nwhile balance < target:\n    balance = balance * (100 + rate) / 100\n    years += 1\nprint(f\"Years: {years}\")\nprint(f\"Balance: {balance:.2f}\")\n",
+      "solution_explanation_ru": "Число лет заранее неизвестно — это идеальный случай для `while`. Если цель уже достигнута (`1000` при цели `1000`), условие `1000 < 1000` ложно, тело не выполняется, и ответ `0` лет получается сам собой. Процент начисляется на уже выросшую сумму (сложный процент), поэтому для удвоения при 10% нужно 8 лет, а не 10.",
+      "solution_explanation_qq": "Jıllar sanı aldınnan belgisiz — bul `while` ushın eń qolaylı jaǵday. Eger maqsetke jetken bolsa (`1000` maqset `1000` bolǵanda), `1000 < 1000` shárti jalǵan, dene orınlanbaydı hám `0` jıl juwabı óz-ózinen shıǵadı. Procent ósken summaǵa esaplanadı (quramalı procent), sonlıqtan 10% te eki ese artıw ushın 10 emes, 8 jıl kerek."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Гипотеза Коллатца.** Считайте целое `n` (не меньше 1). Повторяйте, пока `n` не станет равным 1: если `n` чётное — разделите его на 2 (`n // 2`), иначе — замените на `3 * n + 1`. Выведите количество шагов. Для `6`: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1, ответ `8`. Для `1` — `0`.",
+      "statement_qq": "**Kollatc gipotezası.** `n` pútin sanın (1 den kem emes) oqıń. `n` 1 ge teń bolǵansha qaytalań: `n` jup bolsa — onı 2 ge bóliń (`n // 2`), bolmasa — `3 * n + 1` ge almastırıń. Qádemler sanın shıǵarıń. `6` ushın: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1, juwap `8`. `1` ushın — `0`.",
+      "hint_ru": "Цикл `while n != 1:`, внутри — `if / else` по чётности и `steps += 1`. Для деления используйте `//`, чтобы `n` оставалось целым.",
+      "hint_qq": "`while n != 1:` cikli, ishinde — juplıq boyınsha `if / else` hám `steps += 1`. `n` pútin bolıp qalıwı ushın bóliwde `//` qollanıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 6\nassert output == '8\\n'\n#---\n# stdin: 1\nassert output == '0\\n'\n#---\n# stdin: 7\nassert output == '16\\n'\n#---\n# stdin: 27\nassert output == '111\\n'\n#---\n# stdin: 16\nassert output == '4\\n'\n",
+      "solution_code": "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n //= 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)\n",
+      "solution_explanation_ru": "Здесь число шагов невозможно угадать заранее: для `27` их `111`, хотя для `16` — всего `4`. Это задача ровно для `while`. С обычным делением `/` число стало бы дробным (`3.0`), и вывод испортился бы. Интересный факт: никто до сих пор не доказал, что последовательность всегда приходит к 1, но для всех проверенных чисел это так.",
+      "solution_explanation_qq": "Bul jerde qádemler sanın aldınnan boljaw múmkin emes: `27` ushın olar `111`, al `16` ushın — tek `4`. Bul dál `while` ushın tapsırma. Ádettegi `/` bóliw menen san bólshek bolıp (`3.0`), shıǵarıw buzılar edi. Qızıqlı fakt: izbe-izliktiń hár dayım 1 ge keliwin ele hesh kim dálillegen joq, biraq tekserilgen barlıq sanlar ushın bul solay."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Сколько раз выполнится тело цикла?\n\ni = 0\nwhile i < 3:\n    i += 1",
+      "text_qq": "Cikl denesi neshe ret orınlanadı?\n\ni = 0\nwhile i < 3:\n    i += 1",
+      "options_ru": [
+        "2",
+        "3",
+        "4",
+        "Бесконечно"
+      ],
+      "options_qq": [
+        "2",
+        "3",
+        "4",
+        "Sheksiz"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`i` принимает значения 0, 1, 2 перед проверками, которые проходят; после третьей итерации `i = 3`, и `3 < 3` ложно. Итого 3 итерации.",
+      "explanation_qq": "Ótetuǵın tekseriwlerden aldın `i` 0, 1, 2 mánlerin aladı; úshinshi iteraciyadan keyin `i = 3`, al `3 < 3` jalǵan. Jámi 3 iteraciya."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет код?\n\nn = 5\nwhile n > 10:\n    print(n)",
+      "text_qq": "Kod ne shıǵaradı?\n\nn = 5\nwhile n > 10:\n    print(n)",
+      "options_ru": [
+        "`5`",
+        "`5` бесконечно",
+        "Ошибку",
+        "Ничего"
+      ],
+      "options_qq": [
+        "`5`",
+        "Sheksiz `5`",
+        "Qátelik",
+        "Hesh nárse"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Условие проверяется **до** первой итерации. `5 > 10` ложно сразу, поэтому тело не выполняется ни разу и ничего не выводится.",
+      "explanation_qq": "Shárt birinshi iteraciyadan **aldın** tekseriledi. `5 > 10` birden jalǵan, sonlıqtan dene bir ret te orınlanbaydı hám hesh nárse shıqpaydı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Почему этот цикл никогда не закончится?\n\ni = 0\nwhile i < 5:\n    print(i)",
+      "text_qq": "Bul cikl ne sebepten hesh qashan tawsılmaydı?\n\ni = 0\nwhile i < 5:\n    print(i)",
+      "options_ru": [
+        "`i` не меняется внутри цикла",
+        "В цикле нет `break`",
+        "Условие надо писать в скобках",
+        "`print` нельзя вызывать в цикле"
+      ],
+      "options_qq": [
+        "`i` cikl ishinde ózgermeydi",
+        "Ciklda `break` joq",
+        "Shártti qawsırmada jazıw kerek",
+        "`print` ti cikl ishinde shaqırıwǵa bolmaydı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Условие `i < 5` всегда остаётся `0 < 5`, потому что `i` не меняется. Нужно `i += 1` в теле. `break` не обязателен, скобки вокруг условия не нужны.",
+      "explanation_qq": "`i` ózgermeytuǵın bolǵanlıqtan, `i < 5` shárti hár dayım `0 < 5` bolıp qaladı. Denede `i += 1` kerek. `break` mindetli emes, shárt átirapında qawsırma kerek emes."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет код?\n\ni = 0\nwhile True:\n    i += 1\n    if i == 3:\n        break\nprint(i)",
+      "text_qq": "Kod ne shıǵaradı?\n\ni = 0\nwhile True:\n    i += 1\n    if i == 3:\n        break\nprint(i)",
+      "options_ru": [
+        "`2`",
+        "`4`",
+        "`3`",
+        "Ничего: цикл бесконечный"
+      ],
+      "options_qq": [
+        "`2`",
+        "`4`",
+        "`3`",
+        "Hesh nárse: cikl sheksiz"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "На третьей итерации `i` становится `3`, срабатывает `break`, и цикл прерывается. Значение `i` сохраняется, после цикла выводится `3`. `while True` не бесконечен, потому что есть достижимый `break`.",
+      "explanation_qq": "Úshinshi iteraciyada `i` `3` ke teń boladı, `break` isleydi hám cikl úziledi. `i` mánisi saqlanadı, cikldan keyin `3` shıǵadı. `while True` sheksiz emes, sebebi jetiwge bolatuǵın `break` bar."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет код (каждое число на своей строке)?\n\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue\n    print(i)",
+      "text_qq": "Kod ne shıǵaradı (hár san óz qatarında)?\n\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue\n    print(i)",
+      "options_ru": [
+        "1 2 3 4 5",
+        "1 2 4 5",
+        "1 2",
+        "1 2 4"
+      ],
+      "options_qq": [
+        "1 2 3 4 5",
+        "1 2 4 5",
+        "1 2",
+        "1 2 4"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "При `i == 3` срабатывает `continue`: `print` в этой итерации пропускается, но цикл продолжается. Поэтому выводится всё, кроме 3. Если бы там был `break`, вывод был бы `1 2`.",
+      "explanation_qq": "`i == 3` bolǵanda `continue` isleydi: bul iteraciyada `print` ótkizip jiberiledi, biraq cikl dawam etedi. Sonlıqtan 3 ten basqasınıń bári shıǵadı. Eger onda `break` bolǵanda, `1 2` shıǵar edi."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что произойдёт при запуске?\n\ni = 0\nwhile i < 5:\n    if i == 3:\n        continue\n    print(i)\n    i += 1",
+      "text_qq": "Iske túsirgende ne boladı?\n\ni = 0\nwhile i < 5:\n    if i == 3:\n        continue\n    print(i)\n    i += 1",
+      "options_ru": [
+        "Выведется 0 1 2 4",
+        "Выведется 0 1 2 3 4",
+        "Выведется 0 1 2, затем программа зависнет",
+        "Ошибка: `continue` нельзя в `if`"
+      ],
+      "options_qq": [
+        "0 1 2 4 shıǵadı",
+        "0 1 2 3 4 shıǵadı",
+        "0 1 2 shıǵadı, keyin baǵdarlama qatıp qaladı",
+        "Qátelik: `if` ishinde `continue` qa bolmaydı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Когда `i` становится `3`, `continue` возвращает к проверке, **пропуская** `i += 1`. `i` навсегда остаётся `3` — бесконечный цикл. Счётчик нужно менять до `continue`.",
+      "explanation_qq": "`i` `3` ke teń bolǵanda, `continue` `i += 1` di **ótkizip jiberip**, tekseriwge qaytaradı. `i` máńgi `3` bolıp qaladı — sheksiz cikl. Sanawıshtı `continue` ten aldın ózgertiw kerek."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что делает `break` внутри цикла `while`?",
+      "text_qq": "`while` cikli ishindegi `break` ne isleydi?",
+      "options_ru": [
+        "Пропускает остаток текущей итерации",
+        "Завершает всю программу",
+        "Перезапускает цикл с начала",
+        "Немедленно выходит из цикла"
+      ],
+      "options_qq": [
+        "Házirgi iteraciyanıń qalǵan bólimin ótkizip jiberedi",
+        "Pútkil baǵdarlamanı tawsadı",
+        "Cikldı basınan qayta baslaydı",
+        "Cikldan dárhal shıǵadı"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`break` прерывает цикл, и выполнение продолжается с первой строки после него. Пропуск остатка итерации — это `continue`. Программа после `break` не завершается.",
+      "explanation_qq": "`break` cikldı úzedi hám orınlaw onnan keyingi birinshi qatardan dawam etedi. Iteraciyanıń qalǵan bólimin ótkizip jiberiw — bul `continue`. `break` ten keyin baǵdarlama tawsılmaydı."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что выведет код?\n\ns = 0\ni = 1\nwhile i <= 4:\n    s += i\n    i += 1\nprint(s)",
+      "text_qq": "Kod ne shıǵaradı?\n\ns = 0\ni = 1\nwhile i <= 4:\n    s += i\n    i += 1\nprint(s)",
+      "options_ru": [
+        "`6`",
+        "`10`",
+        "`4`",
+        "`15`"
+      ],
+      "options_qq": [
+        "`6`",
+        "`10`",
+        "`4`",
+        "`15`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Накопитель `s` собирает `1 + 2 + 3 + 4 = 10`. Условие `<=` включает 4. С `<` получилось бы `6`, а `15` — это сумма до 5.",
+      "explanation_qq": "`s` jıynaǵıshı `1 + 2 + 3 + 4 = 10` dı jıynaydı. `<=` shárti 4 ti óz ishine aladı. `<` penen `6` shıǵar edi, al `15` — 5 ke shekemgi qosındı."
+    },
+    {
+      "number": 9,
+      "text_ru": "Чему равно `n` после цикла?\n\nn = 1\nwhile n < 100:\n    n *= 2",
+      "text_qq": "Cikldan keyin `n` nege teń?\n\nn = 1\nwhile n < 100:\n    n *= 2",
+      "options_ru": [
+        "`64`",
+        "`100`",
+        "`256`",
+        "`128`"
+      ],
+      "options_qq": [
+        "`64`",
+        "`100`",
+        "`256`",
+        "`128`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`n` удваивается: 1, 2, 4, …, 64, 128. При `n = 64` условие `64 < 100` истинно, и `n` становится `128`. Проверка `128 < 100` ложна — цикл заканчивается. После `while` переменная равна первому значению, при котором условие стало ложным.",
+      "explanation_qq": "`n` eki ese artadı: 1, 2, 4, …, 64, 128. `n = 64` bolǵanda `64 < 100` shárti haqıyqat hám `n` `128` ge aylanadı. `128 < 100` tekseriwi jalǵan — cikl tawsıladı. `while` ten keyin ózgeriwshi shárt jalǵan bolǵan birinshi mánge teń."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет код?\n\ni = 0\nwhile i < 3:\n    i += 1\nelse:\n    print(\"done\")",
+      "text_qq": "Kod ne shıǵaradı?\n\ni = 0\nwhile i < 3:\n    i += 1\nelse:\n    print(\"done\")",
+      "options_ru": [
+        "`done`",
+        "Ничего",
+        "Ошибку: у `while` не бывает `else`",
+        "`done` три раза"
+      ],
+      "options_qq": [
+        "`done`",
+        "Hesh nárse",
+        "Qátelik: `while` te `else` bolmaydı",
+        "Úsh ret `done`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "У `while` может быть блок `else`. Он выполняется один раз, когда цикл закончился сам (условие стало ложным), а не через `break`. Здесь `break` нет, поэтому выводится `done`.",
+      "explanation_qq": "`while` tiń `else` blogı bolıwı múmkin. Ol cikl `break` arqalı emes, ózi tawsılǵanda (shárt jalǵan bolǵanda) bir ret orınlanadı. Bul jerde `break` joq, sonlıqtan `done` shıǵadı."
+    }
+  ]
+}

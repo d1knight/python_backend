@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l13",
+    "order": 13,
+    "title_ru": "Вложенные циклы и паттерны",
+    "title_qq": "Ishki cikllar hám úlgiler",
+    "analogy_ru": "Посмотрите на **часы со стрелками**. Пока часовая стрелка стоит на одном часе, минутная успевает пройти **полный круг** — все 60 минут. Только после этого часовая сдвигается на следующий час, и минутная снова начинает с нуля.\n\nВложенный цикл устроен так же: **внешний** цикл — часовая стрелка, **внутренний** — минутная. На каждом шаге внешнего цикла внутренний проходит **от начала до конца**. За 3 часа минутная стрелка сделает 3 × 60 = 180 шагов — так и тело вложенного цикла выполняется «внешнее × внутреннее» раз.\n\nТак же устроены таблицы: строки — внешний цикл, клетки в строке — внутренний. Поэтому вложенные циклы рисуют прямоугольники, треугольники, шахматные доски и таблицы умножения.",
+    "analogy_qq": "**Tilli saatqa** qarań. Saat tili bir saatta turǵanda, minut tili **tolıq aylanıp** — barlıq 60 minuttı ótip úlgeredi. Tek sonnan keyin saat tili keyingi saatqa jıljıydı hám minut tili qaytadan nolden baslaydı.\n\nIshki cikl de solay dúzilgen: **sırtqı** cikl — saat tili, **ishki** cikl — minut tili. Sırtqı cikldıń hár qádeminde ishki cikl **basınan aqırına shekem** ótedi. 3 saatta minut tili 3 × 60 = 180 qádem jasaydı — ishki cikldıń denesi de «sırtqı × ishki» ret orınlanadı.\n\nKesteler de usılay dúzilgen: qatarlar — sırtqı cikl, qatardaǵı kletkalar — ishki cikl. Sonlıqtan ishki cikllar tuwrı múyeshlikler, úshmúyeshlikler, shaxmat taxtaları hám kóbeytiw kestelerin sızadı.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"nested loop execution order\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Внутренний цикл проходит целиком на каждом шаге внешнего</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Ishki cikl sırtqınıń hár qádeminde tolıq ótedi</text><rect x=\"20\" y=\"44\" width=\"250\" height=\"84\" rx=\"12\" class=\"dg-card\"/><text x=\"34\" y=\"70\" text-anchor=\"start\" class=\"dg-mono-s\">for i in range(3):</text><text x=\"34\" y=\"94\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    for j in range(4):</text><text x=\"34\" y=\"118\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">        body(i, j)</text><text x=\"412\" y=\"58\" text-anchor=\"middle\" class=\"dg-name\">j = 0</text><text x=\"497\" y=\"58\" text-anchor=\"middle\" class=\"dg-name\">j = 1</text><text x=\"582\" y=\"58\" text-anchor=\"middle\" class=\"dg-name\">j = 2</text><text x=\"667\" y=\"58\" text-anchor=\"middle\" class=\"dg-name\">j = 3</text><text x=\"366\" y=\"99\" text-anchor=\"end\" class=\"dg-name\">i = 0</text><rect x=\"380\" y=\"70\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"412\" y=\"100\" text-anchor=\"middle\" class=\"dg-val\">1</text><line x1=\"446\" y1=\"92\" x2=\"463\" y2=\"92\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"465\" y=\"70\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"497\" y=\"100\" text-anchor=\"middle\" class=\"dg-val\">2</text><line x1=\"531\" y1=\"92\" x2=\"548\" y2=\"92\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"550\" y=\"70\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"582\" y=\"100\" text-anchor=\"middle\" class=\"dg-val\">3</text><line x1=\"616\" y1=\"92\" x2=\"633\" y2=\"92\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"635\" y=\"70\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"667\" y=\"100\" text-anchor=\"middle\" class=\"dg-val\">4</text><path d=\"M667,116 V127 H412 V136\" fill=\"none\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\" stroke-dasharray=\"6 5\"/><text x=\"366\" y=\"169\" text-anchor=\"end\" class=\"dg-name\">i = 1</text><rect x=\"380\" y=\"140\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"412\" y=\"170\" text-anchor=\"middle\" class=\"dg-val\">5</text><line x1=\"446\" y1=\"162\" x2=\"463\" y2=\"162\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"465\" y=\"140\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"497\" y=\"170\" text-anchor=\"middle\" class=\"dg-val\">6</text><line x1=\"531\" y1=\"162\" x2=\"548\" y2=\"162\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"550\" y=\"140\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"582\" y=\"170\" text-anchor=\"middle\" class=\"dg-val\">7</text><line x1=\"616\" y1=\"162\" x2=\"633\" y2=\"162\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"635\" y=\"140\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"667\" y=\"170\" text-anchor=\"middle\" class=\"dg-val\">8</text><path d=\"M667,186 V197 H412 V206\" fill=\"none\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\" stroke-dasharray=\"6 5\"/><text x=\"366\" y=\"239\" text-anchor=\"end\" class=\"dg-name\">i = 2</text><rect x=\"380\" y=\"210\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"412\" y=\"240\" text-anchor=\"middle\" class=\"dg-val\">9</text><line x1=\"446\" y1=\"232\" x2=\"463\" y2=\"232\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"465\" y=\"210\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"497\" y=\"240\" text-anchor=\"middle\" class=\"dg-val\">10</text><line x1=\"531\" y1=\"232\" x2=\"548\" y2=\"232\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"550\" y=\"210\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"582\" y=\"240\" text-anchor=\"middle\" class=\"dg-val\">11</text><line x1=\"616\" y1=\"232\" x2=\"633\" y2=\"232\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"635\" y=\"210\" width=\"64\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"667\" y=\"240\" text-anchor=\"middle\" class=\"dg-val\">12</text><text data-l=\"ru\" x=\"20\" y=\"168\" text-anchor=\"start\" class=\"dg-cap2\">числа в клетках — порядок</text><text data-l=\"qq\" x=\"20\" y=\"168\" text-anchor=\"start\" class=\"dg-cap2\">kletkalardaǵı sanlar —</text><text data-l=\"ru\" x=\"20\" y=\"188\" text-anchor=\"start\" class=\"dg-cap2\">выполнения тела цикла</text><text data-l=\"qq\" x=\"20\" y=\"188\" text-anchor=\"start\" class=\"dg-cap2\">dene orınlanıw tártibi</text><text data-l=\"ru\" x=\"20\" y=\"226\" text-anchor=\"start\" class=\"dg-cap2\">строка i = 1 выделена:</text><text data-l=\"qq\" x=\"20\" y=\"226\" text-anchor=\"start\" class=\"dg-cap2\">i = 1 qatarı ajıratılǵan:</text><text data-l=\"ru\" x=\"20\" y=\"246\" text-anchor=\"start\" class=\"dg-cap2\">j снова идёт от 0 до 3</text><text data-l=\"qq\" x=\"20\" y=\"246\" text-anchor=\"start\" class=\"dg-cap2\">j qaytadan 0 den 3 ke júredi</text><text data-l=\"ru\" x=\"380\" y=\"316\" text-anchor=\"middle\" class=\"dg-cap\">внешний 3 × внутренний 4 = 12 выполнений тела</text><text data-l=\"qq\" x=\"380\" y=\"316\" text-anchor=\"middle\" class=\"dg-cap\">sırtqı 3 × ishki 4 = deneniń 12 ret orınlanıwı</text></svg>",
+    "theory_ru": "## Цикл внутри цикла\n\nТело цикла может содержать что угодно — в том числе другой цикл:\n\n```python\nfor i in range(3):\n    for j in range(4):\n        print(i, j)\n```\n\nОтступы показывают вложенность: тело внешнего цикла — 4 пробела, тело внутреннего — 8. Внутренний цикл **целиком** выполняется на каждой итерации внешнего, поэтому `print` сработает `3 × 4 = 12` раз.\n\n## Трассировка\n\n| Внешний `i` | Внутренний `j` | Вывод |\n|---|---|---|\n| 0 | 0, 1, 2, 3 | `0 0`, `0 1`, `0 2`, `0 3` |\n| 1 | 0, 1, 2, 3 | `1 0`, `1 1`, `1 2`, `1 3` |\n| 2 | 0, 1, 2, 3 | `2 0`, `2 1`, `2 2`, `2 3` |\n\nОбратите внимание: `j` **начинается заново** с 0 для каждого `i`. Пока внутренний цикл не закончится, внешний не сделает следующий шаг.\n\n## Рисуем строку за строкой\n\nПочти все «паттерны» строятся по одной схеме:\n\n```python\nrows = 3\ncols = 5\nfor i in range(rows):          # внешний цикл — строки\n    for j in range(cols):      # внутренний — символы в строке\n        print(\"#\", end=\"\")     # без перевода строки\n    print()                    # строка готова — переходим на новую\n```\n\n```\n#####\n#####\n#####\n```\n\nДве детали, без которых ничего не выйдет:\n- `end=\"\"` во внутреннем цикле — символы печатаются **в одну строку**;\n- пустой `print()` **после** внутреннего цикла, на уровне тела внешнего — завершает строку.\n\n## Внутренний цикл может зависеть от внешнего\n\nЕсли граница внутреннего цикла использует `i`, строки получаются разной длины:\n\n```python\nn = 4\nfor i in range(1, n + 1):\n    for j in range(i):         # в строке i — ровно i звёзд\n        print(\"*\", end=\"\")\n    print()\n```\n\n```\n*\n**\n***\n****\n```\n\nДля простых фигур есть короткий путь — умножение строки (урок 6): `print(\"*\" * i)`. Но вложенный цикл нужен, когда символ зависит от позиции, например в шахматной доске.\n\n## Символ зависит от позиции `(i, j)`\n\n```python\nn = 4\nfor i in range(n):\n    for j in range(n):\n        if (i + j) % 2 == 0:\n            print(\"#\", end=\"\")\n        else:\n            print(\".\", end=\"\")\n    print()\n```\n\n```\n#.#.\n.#.#\n#.#.\n.#.#\n```\n\nЗдесь `i` — номер строки, `j` — номер столбца, а условие выбирает символ для каждой клетки.\n\n## Таблицы с выравниванием\n\nФорматирование из урока 7 делает колонки ровными: `f\"{x:4}\"` занимает 4 символа.\n\n```python\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(f\"{i * j:4}\", end=\"\")\n    print()\n```\n\n```\n   1   2   3\n   2   4   6\n   3   6   9\n```\n\n## Перебор пар без повторов\n\nЧтобы перебрать все пары `(i, j)`, где `i < j` (каждая пара один раз), внутренний цикл начинают с `i + 1`:\n\n```python\nn = 4\nfor i in range(1, n + 1):\n    for j in range(i + 1, n + 1):\n        print(i, j)     # 1 2, 1 3, 1 4, 2 3, 2 4, 3 4\n```\n\nТак считают матчи турнира «каждый с каждым» или рукопожатия.\n\n## `break` выходит только из одного цикла\n\n`break` во внутреннем цикле прерывает **только его**; внешний продолжает работу:\n\n```python\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)     # 0 0, 1 0, 2 0\n```\n\nЧтобы остановить оба цикла, используют флаг:\n\n```python\nfound = False\nfor i in range(1, 10):\n    for j in range(1, 10):\n        if i * j == 24:\n            found = True\n            break\n    if found:\n        break\nprint(i, j)             # 3 8\n```\n\n## Осторожно: число шагов растёт быстро\n\nДва вложенных цикла по `n` дают `n × n` шагов: для `n = 10` — 100, для `n = 1000` — уже **миллион**, для трёх уровней вложенности — миллиард. Если программа «думает» слишком долго, первым делом посмотрите, сколько уровней вложенности в ней и насколько велики диапазоны.",
+    "theory_qq": "## Cikl ishindegi cikl\n\nCikl denesinde qálegen nárse bolıwı múmkin — basqa cikl da:\n\n```python\nfor i in range(3):\n    for j in range(4):\n        print(i, j)\n```\n\nSheginisler ishme-ishlikti kórsetedi: sırtqı cikl denesi — 4 probel, ishki cikl denesi — 8. Ishki cikl sırtqınıń hár iteraciyasında **tolıq** orınlanadı, sonlıqtan `print` `3 × 4 = 12` ret isleydi.\n\n## Izge túsiriw\n\n| Sırtqı `i` | Ishki `j` | Shıǵarıw |\n|---|---|---|\n| 0 | 0, 1, 2, 3 | `0 0`, `0 1`, `0 2`, `0 3` |\n| 1 | 0, 1, 2, 3 | `1 0`, `1 1`, `1 2`, `1 3` |\n| 2 | 0, 1, 2, 3 | `2 0`, `2 1`, `2 2`, `2 3` |\n\nItibar beriń: `j` hár `i` ushın 0 den **qaytadan baslanadı**. Ishki cikl tawsılmaǵansha, sırtqı cikl keyingi qádemdi jasamaydı.\n\n## Qatar-qatar menen sızamız\n\nDerlik barlıq «úlgiler» bir sxema boyınsha dúziledi:\n\n```python\nrows = 3\ncols = 5\nfor i in range(rows):          # sırtqı cikl — qatarlar\n    for j in range(cols):      # ishki — qatardaǵı belgiler\n        print(\"#\", end=\"\")     # jańa qatarǵa ótpey\n    print()                    # qatar tayın — jańasına ótemiz\n```\n\n```\n#####\n#####\n#####\n```\n\nOlarsız hesh nárse shıqpaytuǵın eki detal:\n- ishki cikldaǵı `end=\"\"` — belgiler **bir qatarǵa** basıladı;\n- ishki cikldan **keyin**, sırtqı cikl denesi dárejesindegi bos `print()` — qatardı tawsadı.\n\n## Ishki cikl sırtqıǵa baylanıslı bolıwı múmkin\n\nEger ishki cikldıń shegarası `i` di qollansa, qatarlar ártúrli uzınlıqta shıǵadı:\n\n```python\nn = 4\nfor i in range(1, n + 1):\n    for j in range(i):         # i-qatarda — dál i juldızsha\n        print(\"*\", end=\"\")\n    print()\n```\n\n```\n*\n**\n***\n****\n```\n\nÁpiwayı figuralar ushın qısqa jol bar — qatardı kóbeytiw (6-sabaq): `print(\"*\" * i)`. Biraq belgi orınǵa baylanıslı bolǵanda, mısalı shaxmat taxtasında, ishki cikl kerek.\n\n## Belgi `(i, j)` ornına baylanıslı\n\n```python\nn = 4\nfor i in range(n):\n    for j in range(n):\n        if (i + j) % 2 == 0:\n            print(\"#\", end=\"\")\n        else:\n            print(\".\", end=\"\")\n    print()\n```\n\n```\n#.#.\n.#.#\n#.#.\n.#.#\n```\n\nBul jerde `i` — qatar nomeri, `j` — baǵana nomeri, al shárt hár kletka ushın belgini tańlaydı.\n\n## Tegislengen kesteler\n\n7-sabaqtaǵı formatlaw baǵanalardı tegis etedi: `f\"{x:4}\"` 4 belgi orındı iyeleydi.\n\n```python\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(f\"{i * j:4}\", end=\"\")\n    print()\n```\n\n```\n   1   2   3\n   2   4   6\n   3   6   9\n```\n\n## Qaytalawsız juplıqlardı aylanıp shıǵıw\n\n`i < j` bolǵan barlıq `(i, j)` juplıqların (hár juplıq bir ret) aylanıp shıǵıw ushın ishki cikl `i + 1` den baslanadı:\n\n```python\nn = 4\nfor i in range(1, n + 1):\n    for j in range(i + 1, n + 1):\n        print(i, j)     # 1 2, 1 3, 1 4, 2 3, 2 4, 3 4\n```\n\n«Hár kim hár kim menen» turnirindegi oyınlardı yamasa qol alısıwlardı usılay sanaydı.\n\n## `break` tek bir cikldan shıǵadı\n\nIshki cikldaǵı `break` **tek sonı** úzedi; sırtqı cikl islewin dawam etedi:\n\n```python\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)     # 0 0, 1 0, 2 0\n```\n\nEki cikldı da toqtatıw ushın flag qollanıladı:\n\n```python\nfound = False\nfor i in range(1, 10):\n    for j in range(1, 10):\n        if i * j == 24:\n            found = True\n            break\n    if found:\n        break\nprint(i, j)             # 3 8\n```\n\n## Abaylı bolıń: qádemler sanı tez ósedi\n\n`n` boyınsha eki ishki cikl `n × n` qádem beredi: `n = 10` ushın — 100, `n = 1000` ushın — endi **million**, úsh dárejeli ishme-ishlik ushın — milliard. Eger baǵdarlama júdá uzaq «oylansa», eń aldın onda neshe dárejeli ishme-ishlik barın hám diapazonlar qanshelli úlken ekenin qarań.",
+    "code_example_ru": "n = int(input())\n\nfor i in range(1, n + 1):\n    for j in range(1, n + 1):\n        print(f\"{i * j:4}\", end=\"\")\n    print()\n\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()\n\npairs = 0\nfor i in range(1, n + 1):\n    for j in range(i + 1, n + 1):\n        pairs += 1\nprint(\"Пар:\", pairs)",
+    "code_example_qq": "n = int(input())\n\nfor i in range(1, n + 1):\n    for j in range(1, n + 1):\n        print(f\"{i * j:4}\", end=\"\")\n    print()\n\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()\n\npairs = 0\nfor i in range(1, n + 1):\n    for j in range(i + 1, n + 1):\n        pairs += 1\nprint(\"Juplar:\", pairs)",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3`.\n\n1. `n = int(input())` — `n = 3`.\n2. `for i in range(1, n + 1):` — внешний цикл по строкам: `i` = 1, 2, 3.\n3. `for j in range(1, n + 1):` — внутренний цикл по столбцам; для **каждого** `i` он заново проходит `j` = 1, 2, 3.\n4. `print(f\"{i * j:4}\", end=\"\")` — произведение в поле ширины 4, без перевода строки. За одну строку печатаются три числа.\n5. `print()` — стоит на уровне тела **внешнего** цикла (4 пробела): выполняется после окончания внутреннего и завершает строку таблицы. Получается сетка `1 2 3 / 2 4 6 / 3 6 9`.\n6. Второй блок: `for j in range(i):` — граница внутреннего цикла зависит от `i`, поэтому в строках 1, 2 и 3 звёзды: `*`, `**`, `***`.\n7. `pairs = 0` — счётчик пар создаётся до циклов.\n8. `for j in range(i + 1, n + 1):` — внутренний цикл начинается с `i + 1`, поэтому каждая пара берётся один раз и без пар вида `(2, 2)`.\n9. Для `i = 1` подходят `j = 2, 3`, для `i = 2` — `j = 3`, для `i = 3` — ничего (диапазон `range(4, 4)` пуст).\n10. `print(\"Пар:\", pairs)` — выводит `Пар: 3`.",
+    "code_walkthrough_qq": "Paydalanıwshı `3` kirgizdi dep esaplayıq.\n\n1. `n = int(input())` — `n = 3`.\n2. `for i in range(1, n + 1):` — qatarlar boyınsha sırtqı cikl: `i` = 1, 2, 3.\n3. `for j in range(1, n + 1):` — baǵanalar boyınsha ishki cikl; ol **hár bir** `i` ushın `j` = 1, 2, 3 ti qaytadan ótedi.\n4. `print(f\"{i * j:4}\", end=\"\")` — kóbeyme 4 keńliktegi orında, jańa qatarǵa ótpey. Bir qatarda úsh san basıladı.\n5. `print()` — **sırtqı** cikl denesi dárejesinde tur (4 probel): ishki cikl tawsılǵannan keyin orınlanadı hám keste qatarın tawsadı. `1 2 3 / 2 4 6 / 3 6 9` torı shıǵadı.\n6. Ekinshi blok: `for j in range(i):` — ishki cikldıń shegarası `i` ge baylanıslı, sonlıqtan 1, 2 hám 3-qatarlarda juldızshalar: `*`, `**`, `***`.\n7. `pairs = 0` — juplıqlar sanawıshı cikllardan aldın jaratıladı.\n8. `for j in range(i + 1, n + 1):` — ishki cikl `i + 1` den baslanadı, sonlıqtan hár juplıq bir ret hám `(2, 2)` sıyaqlı juplıqlarsız alınadı.\n9. `i = 1` ushın `j = 2, 3` sáykes keledi, `i = 2` ushın — `j = 3`, `i = 3` ushın — hesh nárse (`range(4, 4)` diapazonı bos).\n10. `print(\"Juplar:\", pairs)` — `Juplar: 3` shıǵaradı.",
+    "common_mistakes_ru": "1. **`print()` не на том уровне:** с отступом 8 пробелов он окажется во внутреннем цикле, и каждый символ встанет на свою строку; без отступа — выполнится один раз после всех циклов.\n2. **Забыли `end=\"\"`:** каждый символ печатается с новой строки, и фигура «рассыпается» в столбик.\n3. **Одинаковые имена переменных:** `for i …` внутри `for i …` затирает внешний счётчик. Используйте разные имена: `i` и `j`, `row` и `col`.\n4. **Ожидают, что внутренний цикл «продолжит» с места остановки:** он каждый раз начинается заново.\n5. **`break` должен остановить оба цикла:** он прерывает только внутренний. Для выхода из обоих нужен флаг.\n6. **Лишние пробелы в конце строки:** `print(\"*\", end=\" \")` оставляет пробел после последнего символа — при строгой проверке вывода это ошибка.\n7. **Ошибка на единицу в треугольниках:** `range(i)` при `i` от 0 даёт первую строку пустой. Проверьте первую и последнюю строку трассировкой.\n8. **Дублирующиеся пары:** если внутренний цикл начинается с 1, а не с `i + 1`, пара `(1, 2)` встретится ещё и как `(2, 1)`, а также появятся `(1, 1)`.\n9. **Слишком большие диапазоны:** вложенные циклы по миллиону элементов не закончатся за разумное время.",
+    "common_mistakes_qq": "1. **`print()` qáte dárejede:** 8 probel sheginis penen ol ishki cikl ishinde boladı hám hár belgi óz qatarına túsedi; sheginissiz — barlıq cikllardan keyin bir ret orınlanadı.\n2. **`end=\"\"` di umıtıw:** hár belgi jańa qatardan basıladı hám figura baǵanaǵa «shashılıp» ketedi.\n3. **Birdey ózgeriwshi atları:** `for i …` ishindegi `for i …` sırtqı sanawıshtı óshiredi. Ártúrli atlar qollanıń: `i` hám `j`, `row` hám `col`.\n4. **Ishki cikl toqtaǵan jerinen «dawam etedi» dep kútiw:** ol hár ret qaytadan baslanadı.\n5. **`break` eki cikldı da toqtatıwı kerek dep oylaw:** ol tek ishkisin úzedi. Ekewinen de shıǵıw ushın flag kerek.\n6. **Qatar aqırındaǵı artıq probeller:** `print(\"*\", end=\" \")` sońǵı belgiden keyin probel qaldıradı — shıǵarıwdı qatań tekseriwde bul qátelik.\n7. **Úshmúyeshliklerde bir birlikke qátelik:** `i` 0 den baslanǵanda `range(i)` birinshi qatardı bos etedi. Birinshi hám sońǵı qatardı izge túsiriw menen tekseriń.\n8. **Qaytalanatuǵın juplıqlar:** eger ishki cikl `i + 1` den emes, 1 den baslansa, `(1, 2)` juplıǵı `(2, 1)` retinde de ushırasadı, `(1, 1)` de payda boladı.\n9. **Júdá úlken diapazonlar:** million elementli ishki cikllar aqılǵa say waqıtta tawsılmaydı."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте два целых числа — количество строк и столбцов (каждое на своей строке) — и нарисуйте прямоугольник из символов `#`. Для `2` и `3`:\n\n```\n###\n###\n```",
+      "statement_qq": "Eki pútin sandı — qatarlar hám baǵanalar sanın (hár biri óz qatarında) oqıń hám `#` belgilerinen tuwrı múyeshlik sızıń. `2` hám `3` ushın:\n\n```\n###\n###\n```",
+      "hint_ru": "Внешний цикл по строкам, внутренний — по столбцам с `print(\"#\", end=\"\")`. После внутреннего цикла — пустой `print()`.",
+      "hint_qq": "Qatarlar boyınsha sırtqı cikl, baǵanalar boyınsha ishki cikl `print(\"#\", end=\"\")` penen. Ishki cikldan keyin — bos `print()`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 2\n# stdin: 3\nassert output == '###\\n###\\n'\n#---\n# stdin: 1\n# stdin: 1\nassert output == '#\\n'\n#---\n# stdin: 3\n# stdin: 5\nassert output == '#####\\n#####\\n#####\\n'\n",
+      "solution_code": "rows = int(input())\ncols = int(input())\nfor i in range(rows):\n    for j in range(cols):\n        print(\"#\", end=\"\")\n    print()\n",
+      "solution_explanation_ru": "Базовая схема всех паттернов: внутренний цикл печатает одну строку без переводов, `print()` на уровне внешнего цикла её завершает. Решение `print(\"#\" * cols)` тоже верное, но здесь тренируем саму схему вложенности.",
+      "solution_explanation_qq": "Barlıq úlgilerdiń tiykarǵı sxeması: ishki cikl bir qatardı jańa qatarǵa ótpey basadı, sırtqı cikl dárejesindegi `print()` onı tawsadı. `print(\"#\" * cols)` sheshimi de durıs, biraq bul jerde ishme-ishlik sxemasınıń ózin úyrenemiz."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте целое `n` (от 1 до 9) и выведите треугольник из цифр: в строке `i` — числа от 1 до `i` подряд, без пробелов. Для `3`:\n\n```\n1\n12\n123\n```",
+      "statement_qq": "`n` pútin sanın (1 den 9 ǵa shekem) oqıń hám cifrlardan úshmúyeshlik shıǵarıń: `i`-qatarda — 1 den `i` ge shekemgi sanlar izbe-iz, probelsiz. `3` ushın:\n\n```\n1\n12\n123\n```",
+      "hint_ru": "Внешний цикл: `for i in range(1, n + 1)`. Внутренний зависит от `i`: `for j in range(1, i + 1)` и `print(j, end=\"\")`.",
+      "hint_qq": "Sırtqı cikl: `for i in range(1, n + 1)`. Ishkisi `i` ge baylanıslı: `for j in range(1, i + 1)` hám `print(j, end=\"\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '1\\n12\\n123\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 5\nassert output == '1\\n12\\n123\\n1234\\n12345\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(1, i + 1):\n        print(j, end=\"\")\n    print()\n",
+      "solution_explanation_ru": "Граница внутреннего цикла `i + 1` растёт вместе с номером строки — отсюда «треугольная» форма. Здесь печатается `j`, а не постоянный символ, поэтому умножением строки уже не обойтись.",
+      "solution_explanation_qq": "Ishki cikldıń `i + 1` shegarası qatar nomeri menen birge ósedi — «úshmúyeshlik» forma usınnan. Bul jerde turaqlı belgi emes, `j` basıladı, sonlıqtan qatardı kóbeytiw menen shıǵıp bolmaydı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "**Таблица умножения.** Считайте `n` и выведите таблицу `n × n`: в строке `i`, столбце `j` — произведение `i * j`, каждое число в поле ширины 4 (`f\"{x:4}\"`). Для `3`:\n\n```\n   1   2   3\n   2   4   6\n   3   6   9\n```",
+      "statement_qq": "**Kóbeytiw kestesi.** `n` di oqıń hám `n × n` kestesin shıǵarıń: `i`-qatar, `j`-baǵanada — `i * j` kóbeymesi, hár san 4 keńliktegi orında (`f\"{x:4}\"`). `3` ushın:\n\n```\n   1   2   3\n   2   4   6\n   3   6   9\n```",
+      "hint_ru": "Оба цикла — `range(1, n + 1)`. Внутри: `print(f\"{i * j:4}\", end=\"\")`, после внутреннего цикла — `print()`.",
+      "hint_qq": "Eki cikl da — `range(1, n + 1)`. Ishinde: `print(f\"{i * j:4}\", end=\"\")`, ishki cikldan keyin — `print()`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '   1   2   3\\n   2   4   6\\n   3   6   9\\n'\n#---\n# stdin: 1\nassert output == '   1\\n'\n#---\n# stdin: 5\nassert output == '   1   2   3   4   5\\n   2   4   6   8  10\\n   3   6   9  12  15\\n   4   8  12  16  20\\n   5  10  15  20  25\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(1, n + 1):\n        print(f\"{i * j:4}\", end=\"\")\n    print()\n",
+      "solution_explanation_ru": "Ширина 4 выравнивает колонки: однозначные и двузначные числа занимают одинаковое место, поэтому столбцы стоят ровно. Тест с `5` проверяет двузначные `10`–`25`.",
+      "solution_explanation_qq": "4 keńlik baǵanalardı tegisleydi: bir xanalı hám eki xanalı sanlar birdey orın iyeleydi, sonlıqtan baǵanalar tegis turadı. `5` penen test eki xanalı `10`–`25` sanların tekseredi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "**Пирамида.** Считайте `n` и нарисуйте пирамиду высотой `n`: в строке `i` (от 1) сначала `n - i` пробелов, затем `2 * i - 1` звёзд. Пробелов в конце строк нет. Для `3`:\n\n```\n  *\n ***\n*****\n```",
+      "statement_qq": "**Piramida.** `n` di oqıń hám biyikligi `n` bolǵan piramida sızıń: `i`-qatarda (1 den) aldın `n - i` probel, keyin `2 * i - 1` juldızsha. Qatarlardıń aqırında probel joq. `3` ushın:\n\n```\n  *\n ***\n*****\n```",
+      "hint_ru": "В одной итерации внешнего цикла — **два** внутренних подряд: первый печатает пробелы `range(n - i)`, второй — звёзды `range(2 * i - 1)`. Затем `print()`.",
+      "hint_qq": "Sırtqı cikldıń bir iteraciyasında izbe-iz **eki** ishki cikl: birinshisi `range(n - i)` probellerdi, ekinshisi `range(2 * i - 1)` juldızshalardı basadı. Keyin `print()`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '  *\\n ***\\n*****\\n'\n#---\n# stdin: 1\nassert output == '*\\n'\n#---\n# stdin: 5\nassert output == '    *\\n   ***\\n  *****\\n *******\\n*********\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(n - i):\n        print(\" \", end=\"\")\n    for j in range(2 * i - 1):\n        print(\"*\", end=\"\")\n    print()\n",
+      "solution_explanation_ru": "Сначала полезно выписать таблицу «строка → пробелы → звёзды» (1 → 2 → 1, 2 → 1 → 3, 3 → 0 → 5) и найти закономерность — это и есть формулы `n - i` и `2 * i - 1`. Внутри одного внешнего цикла может стоять несколько внутренних подряд.",
+      "solution_explanation_qq": "Aldın «qatar → probeller → juldızshalar» kestesin (1 → 2 → 1, 2 → 1 → 3, 3 → 0 → 5) jazıp, nızamlılıqtı tabıw paydalı — bul `n - i` hám `2 * i - 1` formulaları. Bir sırtqı cikl ishinde izbe-iz birneshe ishki cikl turıwı múmkin."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "**Шахматная доска.** Считайте `n` и нарисуйте доску `n × n`: клетка в строке `i` и столбце `j` (нумерация с 0) — `#`, если `i + j` чётно, иначе `.`. Для `3`:\n\n```\n#.#\n.#.\n#.#\n```",
+      "statement_qq": "**Shaxmat taxtası.** `n` di oqıń hám `n × n` taxta sızıń: `i`-qatar hám `j`-baǵanadaǵı kletka (nomerlew 0 den) — `i + j` jup bolsa `#`, bolmasa `.`. `3` ushın:\n\n```\n#.#\n.#.\n#.#\n```",
+      "hint_ru": "Оба цикла — `range(n)`. Во внутреннем: `if (i + j) % 2 == 0:` печатаем `#`, иначе `.` — оба с `end=\"\"`.",
+      "hint_qq": "Eki cikl da — `range(n)`. Ishkisinde: `if (i + j) % 2 == 0:` bolsa `#`, bolmasa `.` basamız — ekewi de `end=\"\"` penen.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '#.#\\n.#.\\n#.#\\n'\n#---\n# stdin: 1\nassert output == '#\\n'\n#---\n# stdin: 4\nassert output == '#.#.\\n.#.#\\n#.#.\\n.#.#\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(n):\n    for j in range(n):\n        if (i + j) % 2 == 0:\n            print(\"#\", end=\"\")\n        else:\n            print(\".\", end=\"\")\n    print()\n",
+      "solution_explanation_ru": "Здесь символ зависит от **координат** клетки, поэтому без вложенного цикла и условия не обойтись. При переходе на следующую строку `i` растёт на 1, и чётность `i + j` меняется — так узор сдвигается.",
+      "solution_explanation_qq": "Bul jerde belgi kletkanıń **koordinatalarına** baylanıslı, sonlıqtan ishki cikl hám shártsiz bolmaydı. Keyingi qatarǵa ótkende `i` 1 ge artadı hám `i + j` tiń juplıǵı ózgeredi — naǵıs usılay jıljıydı."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Турнир «каждый с каждым».** Считайте число команд `n`. Выведите все матчи в виде `i vs j`, где `i < j` (каждая пара один раз, по порядку), а затем строку `Matches: <количество>`. Для `3`:\n\n```\n1 vs 2\n1 vs 3\n2 vs 3\nMatches: 3\n```",
+      "statement_qq": "**«Hár kim hár kim menen» turniri.** Komandalar sanı `n` di oqıń. Barlıq oyınlardı `i vs j` túrinde shıǵarıń, bunda `i < j` (hár juplıq bir ret, tártip penen), keyin `Matches: <sanı>` qatarın shıǵarıń. `3` ushın:\n\n```\n1 vs 2\n1 vs 3\n2 vs 3\nMatches: 3\n```",
+      "hint_ru": "Внутренний цикл начинается с `i + 1`: `for j in range(i + 1, n + 1)`. Счётчик матчей увеличивайте в теле внутреннего цикла.",
+      "hint_qq": "Ishki cikl `i + 1` den baslanadı: `for j in range(i + 1, n + 1)`. Oyınlar sanawıshın ishki cikl denesinde arttırıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\nassert output == '1 vs 2\\n1 vs 3\\n2 vs 3\\nMatches: 3\\n'\n#---\n# stdin: 2\nassert output == '1 vs 2\\nMatches: 1\\n'\n#---\n# stdin: 4\nassert output == '1 vs 2\\n1 vs 3\\n1 vs 4\\n2 vs 3\\n2 vs 4\\n3 vs 4\\nMatches: 6\\n'\n#---\n# stdin: 1\nassert output == 'Matches: 0\\n'\n",
+      "solution_code": "n = int(input())\nmatches = 0\nfor i in range(1, n + 1):\n    for j in range(i + 1, n + 1):\n        print(f\"{i} vs {j}\")\n        matches += 1\nprint(f\"Matches: {matches}\")\n",
+      "solution_explanation_ru": "Старт внутреннего цикла с `i + 1` убирает и повторы (`2 vs 1`), и «матч с собой» (`1 vs 1`). Для одной команды матчей нет: внешний цикл выполнится, но внутренний `range(2, 2)` пуст.",
+      "solution_explanation_qq": "Ishki cikldıń `i + 1` den baslanıwı qaytalawlardı da (`2 vs 1`), «óz-ózi menen oyındı» da (`1 vs 1`) alıp taslaydı. Bir komanda ushın oyın joq: sırtqı cikl orınlanadı, biraq ishki `range(2, 2)` bos."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Схема зала кинотеатра.** Считайте число рядов, число мест в ряду, а затем номер ряда и номер места одного купленного билета (4 целых числа, каждое на своей строке). Выведите схему: каждая строка — `Row <номер>: ` и символы мест подряд. Купленное место — `X`. Остальные места последнего ряда — VIP, `V`. Все остальные свободные места — `.`. Для `3`, `4`, `2`, `3`:\n\n```\nRow 1: ....\nRow 2: ..X.\nRow 3: VVVV\n```",
+      "statement_qq": "**Kinoteatr zalınıń sxeması.** Qatarlar sanın, qatardaǵı orınlar sanın, keyin satıp alınǵan bir biletiń qatar hám orın nomerin oqıń (4 pútin san, hár biri óz qatarında). Sxemanı shıǵarıń: hár qatar — `Row <nomer>: ` hám orınlardıń belgileri izbe-iz. Satıp alınǵan orın — `X`. Sońǵı qatardıń qalǵan orınları — VIP, `V`. Basqa barlıq bos orınlar — `.`. `3`, `4`, `2`, `3` ushın:\n\n```\nRow 1: ....\nRow 2: ..X.\nRow 3: VVVV\n```",
+      "hint_ru": "Ряды и места нумеруются с 1: `range(1, rows + 1)` и `range(1, cols + 1)`. Строку удобно собрать в переменную `line = \"\"`, добавляя символы через `+=`, а потом напечатать `print(f\"Row {r}: {line}\")`. Порядок проверок: сначала «куплено», затем «последний ряд».",
+      "hint_qq": "Qatarlar hám orınlar 1 den nomerlenedi: `range(1, rows + 1)` hám `range(1, cols + 1)`. Qatardı `line = \"\"` ózgeriwshisine `+=` arqalı belgiler qosıp jıynaǵan, keyin `print(f\"Row {r}: {line}\")` dep basqan qolaylı. Tekseriwler tártibi: aldın «satıp alınǵan», keyin «sońǵı qatar».",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: 4\n# stdin: 2\n# stdin: 3\nassert output == 'Row 1: ....\\nRow 2: ..X.\\nRow 3: VVVV\\n'\n#---\n# stdin: 2\n# stdin: 3\n# stdin: 2\n# stdin: 1\nassert output == 'Row 1: ...\\nRow 2: XVV\\n'\n#---\n# stdin: 1\n# stdin: 5\n# stdin: 1\n# stdin: 5\nassert output == 'Row 1: VVVVX\\n'\n#---\n# stdin: 4\n# stdin: 2\n# stdin: 1\n# stdin: 1\nassert output == 'Row 1: X.\\nRow 2: ..\\nRow 3: ..\\nRow 4: VV\\n'\n",
+      "solution_code": "rows = int(input())\ncols = int(input())\nbooked_row = int(input())\nbooked_seat = int(input())\nfor r in range(1, rows + 1):\n    line = \"\"\n    for c in range(1, cols + 1):\n        if r == booked_row and c == booked_seat:\n            line += \"X\"\n        elif r == rows:\n            line += \"V\"\n        else:\n            line += \".\"\n    print(f\"Row {r}: {line}\")\n",
+      "solution_explanation_ru": "Новый приём — строка-накопитель `line`: внутренний цикл «собирает» строку, а внешний печатает её целиком с подписью. `line = \"\"` стоит **внутри** внешнего цикла, иначе ряды склеились бы в одну длинную строку. Тест `2, 3, 2, 1` проверяет, что купленное VIP-место показывается как `X`, а не `V`, — для этого «куплено» проверяется первым.",
+      "solution_explanation_qq": "Jańa usıl — `line` qatar-jıynaǵısh: ishki cikl qatardı «jıynaydı», al sırtqı cikl onı jazıwı menen tolıq basadı. `line = \"\"` sırtqı cikldıń **ishinde** tur, bolmasa qatarlar bir uzın qatarǵa jabısıp keter edi. `2, 3, 2, 1` testi satıp alınǵan VIP orınnıń `V` emes, `X` bolıp kórsetiletuǵının tekseredi — bunıń ushın «satıp alınǵan» birinshi tekseriledi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Сумма цифр.** Считайте целое `k`. Выведите, сколько существует **трёхзначных** чисел (от 100 до 999), у которых сумма цифр равна `k`. Решите тремя вложенными циклами — по сотням, десяткам и единицам. Для `2` ответ `3` (это 101, 110, 200).",
+      "statement_qq": "**Cifrlar qosındısı.** `k` pútin sanın oqıń. Cifrlarınıń qosındısı `k` ǵa teń bolǵan neshe **úsh xanalı** san (100 den 999 ǵa shekem) bar ekenin shıǵarıń. Júzlikler, onlıqlar hám birlikler boyınsha úsh ishki cikl menen sheshiń. `2` ushın juwap `3` (bular 101, 110, 200).",
+      "hint_ru": "Первая цифра не может быть нулём: `for a in range(1, 10)`. Две другие — `range(10)`. В самом внутреннем цикле: `if a + b + c == k: count += 1`.",
+      "hint_qq": "Birinshi cifr nol bola almaydı: `for a in range(1, 10)`. Qalǵan ekewi — `range(10)`. Eń ishki ciklda: `if a + b + c == k: count += 1`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 2\nassert output == '3\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 27\nassert output == '1\\n'\n#---\n# stdin: 10\nassert output == '54\\n'\n#---\n# stdin: 28\nassert output == '0\\n'\n",
+      "solution_code": "k = int(input())\ncount = 0\nfor a in range(1, 10):\n    for b in range(10):\n        for c in range(10):\n            if a + b + c == k:\n                count += 1\nprint(count)\n",
+      "solution_explanation_ru": "Три цикла перебирают все `9 × 10 × 10 = 900` трёхзначных чисел — ни одно не пропущено и не повторено. Это метод полного перебора: когда вариантов немного, можно просто проверить все. Для `k = 28` ответ `0`: максимальная сумма цифр трёхзначного числа — `9 + 9 + 9 = 27`.",
+      "solution_explanation_qq": "Úsh cikl barlıq `9 × 10 × 10 = 900` úsh xanalı sanlardı aylanıp shıǵadı — hesh biri ótkizilmeydi hám qaytalanbaydı. Bul tolıq tańlap shıǵıw usılı: variantlar az bolǵanda, barlıǵın ápiwayı tekseriwge boladı. `k = 28` ushın juwap `0`: úsh xanalı sannıń cifrlarınıń eń úlken qosındısı — `9 + 9 + 9 = 27`."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Сколько раз выполнится `print`?\n\nfor i in range(3):\n    for j in range(4):\n        print(\"*\")",
+      "text_qq": "`print` neshe ret orınlanadı?\n\nfor i in range(3):\n    for j in range(4):\n        print(\"*\")",
+      "options_ru": [
+        "7",
+        "12",
+        "3",
+        "4"
+      ],
+      "options_qq": [
+        "7",
+        "12",
+        "3",
+        "4"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Внутренний цикл из 4 шагов выполняется целиком на каждой из 3 итераций внешнего: `3 × 4 = 12`. Числа не складываются, а умножаются.",
+      "explanation_qq": "4 qádemli ishki cikl sırtqınıń 3 iteraciyasınıń hár birinde tolıq orınlanadı: `3 × 4 = 12`. Sanlar qosılmaydı, kóbeytiledi."
+    },
+    {
+      "number": 2,
+      "text_ru": "В каком порядке выведутся пары?\n\nfor i in range(2):\n    for j in range(2):\n        print(i, j)",
+      "text_qq": "Juplıqlar qanday tártipte shıǵadı?\n\nfor i in range(2):\n    for j in range(2):\n        print(i, j)",
+      "options_ru": [
+        "0 0; 1 1",
+        "0 0; 1 0; 0 1; 1 1",
+        "0 1; 1 0",
+        "0 0; 0 1; 1 0; 1 1"
+      ],
+      "options_qq": [
+        "0 0; 1 1",
+        "0 0; 1 0; 0 1; 1 1",
+        "0 1; 1 0",
+        "0 0; 0 1; 1 0; 1 1"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Пока `i = 0`, внутренний цикл проходит `j = 0, 1`; затем `i = 1`, и `j` снова идёт `0, 1`. Быстрее всего меняется переменная **внутреннего** цикла — как минутная стрелка.",
+      "explanation_qq": "`i = 0` bolǵanda ishki cikl `j = 0, 1` di ótedi; keyin `i = 1` hám `j` qaytadan `0, 1` ge júredi. Eń tez **ishki** cikldıń ózgeriwshisi ózgeredi — minut tili sıyaqlı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет код?\n\nfor i in range(1, 4):\n    print(\"*\" * i)",
+      "text_qq": "Kod ne shıǵaradı?\n\nfor i in range(1, 4):\n    print(\"*\" * i)",
+      "options_ru": [
+        "Три строки: `*`, `**`, `***`",
+        "Три строки: `***`, `***`, `***`",
+        "Три строки: `*`, `*`, `*`",
+        "Три строки: `***`, `**`, `*`"
+      ],
+      "options_qq": [
+        "Úsh qatar: `*`, `**`, `***`",
+        "Úsh qatar: `***`, `***`, `***`",
+        "Úsh qatar: `*`, `*`, `*`",
+        "Úsh qatar: `***`, `**`, `*`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`\"*\" * i` повторяет звезду `i` раз, а `i` растёт 1, 2, 3. Получается треугольник. Умножение строки — короткая замена внутреннего цикла, когда символ одинаковый.",
+      "explanation_qq": "`\"*\" * i` juldızshanı `i` ret qaytalaydı, al `i` 1, 2, 3 bolıp ósedi. Úshmúyeshlik shıǵadı. Belgi birdey bolǵanda qatardı kóbeytiw — ishki cikldıń qısqa almastırıwı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что делает `break`, стоящий во внутреннем цикле?",
+      "text_qq": "Ishki cikldaǵı `break` ne isleydi?",
+      "options_ru": [
+        "Выходит из обоих циклов сразу",
+        "Пропускает текущую итерацию внешнего цикла",
+        "Выходит только из внутреннего цикла, внешний продолжается",
+        "Завершает программу"
+      ],
+      "options_qq": [
+        "Birden eki cikldan da shıǵadı",
+        "Sırtqı cikldıń házirgi iteraciyasın ótkizip jiberedi",
+        "Tek ishki cikldan shıǵadı, sırtqısı dawam etedi",
+        "Baǵdarlamanı tawsadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`break` прерывает ближайший цикл, в котором стоит, — внутренний. Внешний цикл переходит к следующей итерации, и внутренний начнётся заново. Для выхода из обоих нужен флаг.",
+      "explanation_qq": "`break` ózi turǵan eń jaqın cikldı — ishkisin úzedi. Sırtqı cikl keyingi iteraciyaǵa ótedi hám ishkisi qaytadan baslanadı. Ekewinen de shıǵıw ushın flag kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Сколько строк выведет код?\n\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)",
+      "text_qq": "Kod neshe qatar shıǵaradı?\n\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)",
+      "options_ru": [
+        "1",
+        "3",
+        "9",
+        "6"
+      ],
+      "options_qq": [
+        "1",
+        "3",
+        "9",
+        "6"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Для каждого `i` внутренний цикл успевает напечатать только `j = 0`, а на `j = 1` прерывается. Внешний цикл при этом продолжает работу: выводятся `0 0`, `1 0`, `2 0` — три строки.",
+      "explanation_qq": "Hár `i` ushın ishki cikl tek `j = 0` di basıp úlgeredi, al `j = 1` de úziledi. Bunda sırtqı cikl islewin dawam etedi: `0 0`, `1 0`, `2 0` shıǵadı — úsh qatar."
+    },
+    {
+      "number": 6,
+      "text_ru": "Чему равно `count` после выполнения?\n\ncount = 0\nfor i in range(4):\n    for j in range(i):\n        count += 1",
+      "text_qq": "Orınlanǵannan keyin `count` nege teń?\n\ncount = 0\nfor i in range(4):\n    for j in range(i):\n        count += 1",
+      "options_ru": [
+        "16",
+        "10",
+        "4",
+        "6"
+      ],
+      "options_qq": [
+        "16",
+        "10",
+        "4",
+        "6"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Внутренний цикл зависит от `i`: при `i = 0, 1, 2, 3` он делает 0, 1, 2, 3 шага. Сумма `0 + 1 + 2 + 3 = 6`. Ответ `16` был бы, если бы оба цикла были `range(4)`.",
+      "explanation_qq": "Ishki cikl `i` ge baylanıslı: `i = 0, 1, 2, 3` bolǵanda ol 0, 1, 2, 3 qádem jasaydı. Qosındı `0 + 1 + 2 + 3 = 6`. Eger eki cikl da `range(4)` bolǵanda, juwap `16` bolar edi."
+    },
+    {
+      "number": 7,
+      "text_ru": "Зачем нужен пустой `print()` после внутреннего цикла, где печать идёт с `end=\"\"`?",
+      "text_qq": "Ishki cikl `end=\"\"` penen basqanda, onnan keyingi bos `print()` ne ushın kerek?",
+      "options_ru": [
+        "Печатает слово `None`",
+        "Ни для чего, его можно удалить",
+        "Завершает текущую строку, чтобы следующая началась с новой",
+        "Очищает экран"
+      ],
+      "options_qq": [
+        "`None` sózin basadı",
+        "Hesh nárse ushın emes, onı óshiriwge boladı",
+        "Házirgi qatardı tawsadı, keyingisi jańa qatardan baslanıwı ushın",
+        "Ekrandı tazalaydı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Из-за `end=\"\"` внутренний цикл не переводит строку. Пустой `print()` печатает только символ перевода строки — без него все ряды фигуры слились бы в одну строку.",
+      "explanation_qq": "`end=\"\"` sebepli ishki cikl jańa qatarǵa ótpeydi. Bos `print()` tek jańa qatar belgisin basadı — onsız figuranıń barlıq qatarları bir qatarǵa qosılıp keter edi."
+    },
+    {
+      "number": 8,
+      "text_ru": "Сколько раз выполнится тело двух вложенных циклов `for i in range(1000)` и `for j in range(1000)`?",
+      "text_qq": "`for i in range(1000)` hám `for j in range(1000)` eki ishki cikliniń denesi neshe ret orınlanadı?",
+      "options_ru": [
+        "2 000",
+        "1 000",
+        "1 000 000",
+        "1 000 000 000"
+      ],
+      "options_qq": [
+        "2 000",
+        "1 000",
+        "1 000 000",
+        "1 000 000 000"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`1000 × 1000 = 1 000 000` — миллион. Число шагов вложенных циклов перемножается, поэтому оно растёт очень быстро. Миллиард получился бы при трёх уровнях вложенности.",
+      "explanation_qq": "`1000 × 1000 = 1 000 000` — million. Ishki cikllardıń qádemler sanı kóbeytiledi, sonlıqtan ol júdá tez ósedi. Milliard úsh dárejeli ishme-ishlikte shıǵar edi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\nfor i in range(2):\n    for j in range(3):\n        print(\"*\", end=\"\")\n    print(\"-\")",
+      "text_qq": "Kod ne shıǵaradı?\n\nfor i in range(2):\n    for j in range(3):\n        print(\"*\", end=\"\")\n    print(\"-\")",
+      "options_ru": [
+        "Две строки: `***-` и `***-`",
+        "Четыре строки: `***`, `-`, `***`, `-`",
+        "Одну строку: `******--`",
+        "Шесть строк: `*-` в каждой"
+      ],
+      "options_qq": [
+        "Eki qatar: `***-` hám `***-`",
+        "Tórt qatar: `***`, `-`, `***`, `-`",
+        "Bir qatar: `******--`",
+        "Altı qatar: hárbirinde `*-`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Внутренний цикл печатает `***` без перевода строки. `print(\"-\")` стоит на уровне тела внешнего цикла: дописывает `-` к той же строке и переводит строку. Так повторяется дважды.",
+      "explanation_qq": "Ishki cikl `***` ti jańa qatarǵa ótpey basadı. `print(\"-\")` sırtqı cikl denesi dárejesinde tur: sol qatarǵa `-` qosıp, jańa qatarǵa ótedi. Bul eki ret qaytalanadı."
+    },
+    {
+      "number": 10,
+      "text_ru": "Какие пары выведет код?\n\nfor i in range(3):\n    for j in range(i + 1, 3):\n        print(i, j)",
+      "text_qq": "Kod qanday juplıqlardı shıǵaradı?\n\nfor i in range(3):\n    for j in range(i + 1, 3):\n        print(i, j)",
+      "options_ru": [
+        "Все 9 пар от `0 0` до `2 2`",
+        "Три пары: `0 1`, `0 2`, `1 2`",
+        "Шесть пар, где `i` не равно `j`",
+        "Ничего: внутренний диапазон всегда пуст"
+      ],
+      "options_qq": [
+        "`0 0` den `2 2` ge shekemgi barlıq 9 juplıq",
+        "Úsh juplıq: `0 1`, `0 2`, `1 2`",
+        "`i` `j` ǵa teń bolmaǵan altı juplıq",
+        "Hesh nárse: ishki diapazon hár dayım bos"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Внутренний цикл начинается с `i + 1`, поэтому `j` всегда больше `i`: пары без повторов и без `(1, 1)`. При `i = 2` диапазон `range(3, 3)` пуст, но при `i = 0` и `i = 1` — нет.",
+      "explanation_qq": "Ishki cikl `i + 1` den baslanadı, sonlıqtan `j` hár dayım `i` den úlken: qaytalawsız hám `(1, 1)` siz juplıqlar. `i = 2` bolǵanda `range(3, 3)` diapazonı bos, biraq `i = 0` hám `i = 1` de bos emes."
+    }
+  ]
+}

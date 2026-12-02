@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l03",
+    "order": 3,
+    "title_ru": "Переменные и память: имена, присваивание, обмен значений",
+    "title_qq": "Ózgeriwshiler hám jadı: atlar, mán beriw, mánlerdi almastırıw",
+    "analogy_ru": "В первом уроке мы сравнили переменную с коробкой. Теперь уточним картинку: точнее, имя — это **наклейка на предмете**. Значение (число, текст) живёт само по себе, как вещь на полке, а имя — бумажная наклейка. Её можно наклеить, **перенести** на другую вещь или приклеить вторую наклейку на ту же вещь.\n\nКогда вы пишете `b = a`, вы не копируете вещь — вы клеите вторую наклейку на тот же предмет. А когда пишете `a = 10`, вы лишь переносите наклейку `a` на другую вещь, а `b` остаётся там, где была.",
+    "analogy_qq": "Birinshi sabaqta ózgeriwshini qutıǵa teńedik. Endi súwretti anıqlaymız: dálirek aytqanda, at — **zatqa jabıstırılǵan jazıw**. Mán (san, tekst) tekshedegi buyım sıyaqlı ózinshe turadı, at bolsa qaǵaz jazıw. Onı jabıstırıwǵa, basqa zatqa **kóshiriwge** yamasa sol zatqa ekinshi jazıwdı jabıstırıwǵa boladı.\n\n`b = a` dep jazǵanda zattı nusqalamaysız — sol zatqa ekinshi jazıwdı jabıstırasız. `a = 10` dep jazǵanda bolsa, tek `a` jazıwın basqa zatqa kóshiresiz, al `b` burınǵı orında qaladı.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 345\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"name = label on a value\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><rect x=\"10\" y=\"14\" width=\"240\" height=\"268\" rx=\"14\" class=\"dg-card\"/><text x=\"130\" y=\"44\" text-anchor=\"middle\" class=\"dg-code\" style=\"font-size:20px\">a = 5</text><rect x=\"260\" y=\"14\" width=\"240\" height=\"268\" rx=\"14\" class=\"dg-card\"/><text x=\"380\" y=\"44\" text-anchor=\"middle\" class=\"dg-code\" style=\"font-size:20px\">b = a</text><rect x=\"510\" y=\"14\" width=\"240\" height=\"268\" rx=\"14\" class=\"dg-card\"/><text x=\"630\" y=\"44\" text-anchor=\"middle\" class=\"dg-code\" style=\"font-size:20px\">a = 10</text><rect x=\"95\" y=\"150\" width=\"70\" height=\"56\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"130.0\" y=\"186.0\" text-anchor=\"middle\" class=\"dg-val\">5</text><rect x=\"88.0\" y=\"80\" width=\"84\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"130\" y=\"99\" text-anchor=\"middle\" class=\"dg-name\">a</text><line x1=\"130\" y1=\"108\" x2=\"130\" y2=\"150\" class=\"dg-link\"/><rect x=\"345\" y=\"150\" width=\"70\" height=\"56\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"380.0\" y=\"186.0\" text-anchor=\"middle\" class=\"dg-val\">5</text><rect x=\"298.0\" y=\"80\" width=\"64\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"330\" y=\"99\" text-anchor=\"middle\" class=\"dg-name\">a</text><rect x=\"398.0\" y=\"80\" width=\"64\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"430\" y=\"99\" text-anchor=\"middle\" class=\"dg-name\">b</text><line x1=\"330\" y1=\"108\" x2=\"365\" y2=\"150\" class=\"dg-link\"/><line x1=\"430\" y1=\"108\" x2=\"395\" y2=\"150\" class=\"dg-link\"/><rect x=\"535\" y=\"150\" width=\"80\" height=\"56\" rx=\"14\" class=\"dg-box dg-float\"/><text x=\"575.0\" y=\"186.0\" text-anchor=\"middle\" class=\"dg-val\">10</text><rect x=\"655\" y=\"150\" width=\"70\" height=\"56\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"690.0\" y=\"186.0\" text-anchor=\"middle\" class=\"dg-val\">5</text><rect x=\"543.0\" y=\"80\" width=\"64\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"575\" y=\"99\" text-anchor=\"middle\" class=\"dg-name\">a</text><rect x=\"658.0\" y=\"80\" width=\"64\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"690\" y=\"99\" text-anchor=\"middle\" class=\"dg-name\">b</text><line x1=\"575\" y1=\"108\" x2=\"575\" y2=\"150\" class=\"dg-link\"/><line x1=\"690\" y1=\"108\" x2=\"690\" y2=\"150\" class=\"dg-link\"/><text data-l=\"ru\" x=\"130\" y=\"240\" text-anchor=\"middle\" class=\"dg-cap2\">Наклейка a — на числе 5</text><text data-l=\"qq\" x=\"130\" y=\"240\" text-anchor=\"middle\" class=\"dg-cap2\">a jazıwı 5 sanında</text><text data-l=\"ru\" x=\"380\" y=\"240\" text-anchor=\"middle\" class=\"dg-cap2\">Вторая наклейка b —</text><text data-l=\"qq\" x=\"380\" y=\"240\" text-anchor=\"middle\" class=\"dg-cap2\">Ekinshi b jazıwı —</text><text data-l=\"ru\" x=\"380\" y=\"258\" text-anchor=\"middle\" class=\"dg-cap2\">на том же числе 5</text><text data-l=\"qq\" x=\"380\" y=\"258\" text-anchor=\"middle\" class=\"dg-cap2\">sol 5 sanında</text><text data-l=\"ru\" x=\"630\" y=\"240\" text-anchor=\"middle\" class=\"dg-cap2\">a переехала на 10,</text><text data-l=\"qq\" x=\"630\" y=\"240\" text-anchor=\"middle\" class=\"dg-cap2\">a 10 ǵa kóship ketti,</text><text data-l=\"ru\" x=\"630\" y=\"258\" text-anchor=\"middle\" class=\"dg-cap2\">b осталась на 5</text><text data-l=\"qq\" x=\"630\" y=\"258\" text-anchor=\"middle\" class=\"dg-cap2\">b 5 te qaldı</text><text data-l=\"ru\" x=\"380\" y=\"316\" text-anchor=\"middle\" class=\"dg-cap\">Имя — это наклейка на значении, а не коробка. Перенос наклейки не меняет само значение.</text><text data-l=\"qq\" x=\"380\" y=\"316\" text-anchor=\"middle\" class=\"dg-cap\">At — mánge jabıstırılǵan jazıw, qutı emes. Jazıwdı kóshiriw mánniń ózin ózgertpeydi.</text></svg>",
+    "theory_ru": "## Имя указывает на значение\n\nСтрока `a = 5` заставляет Python создать значение `5` и приклеить к нему имя `a`. Имя — не коробка, а **ссылка** на значение.\n\n```python\na = 5\nb = a          # вторая наклейка на то же значение\na = 10         # наклейка a переехала на 10\nprint(a, b)    # 10 5\n```\n\nПеременная `b` не изменилась: она по-прежнему приклеена к `5`. Присваивание `a = 10` ничего не делает с `b`.\n\n## Числа и строки неизменяемы\n\nНельзя «изменить пятёрку» — можно лишь получить другое значение. Выражение `x = x + 1` создаёт новое число, и наклейка `x` переезжает на него. Типы `int`, `float`, `str`, `bool` и `None` — **неизменяемые**. Благодаря этому две переменные, смотрящие на одно значение, не могут «испортить» друг другу данные.\n\n## Цепочки и множественное присваивание\n\n```python\na = b = c = 0       # три имени на одно значение 0\nx, y = 3, 4         # x = 3, y = 4 одной строкой\n```\n\nСлева и справа должно быть одинаковое число элементов, иначе будет `ValueError`: `a, b = 1, 2, 3`.\n\n## Обмен значений\n\n```python\na, b = b, a\n```\n\nСначала **целиком** вычисляется правая часть (пара `b, a`), и только потом значения раздаются именам. Поэтому ничего не теряется, и третья переменная не нужна. В других языках для обмена обычно заводят временную переменную `tmp`.\n\n## Составное присваивание\n\nЗапись `x += 3` — это сокращение для `x = x + 3`. Аналогично работают `-=`, `*=`, `/=`, `//=`, `%=`, `**=`.\n\n```python\nscore = 100\nscore += 25      # 125\nscore *= 2       # 250\n```\n\n## Константы\n\nВ Python нет настоящих констант. По договорённости имя из заглавных букв, например `MAX_USERS = 100`, означает «не меняйте это значение».\n\n## Удаление имени\n\n`del x` убирает наклейку `x`. Обращение к `x` после этого вызовет `NameError`. Само значение при этом удалится только тогда, когда на него не останется ни одной наклейки.\n\n## Сравнение: `==` и `is`\n\nДля сравнения значений используйте `==`. Оператор `is` проверяет, смотрят ли два имени на **один и тот же** объект; его используют в основном для `None`: `x is None`.",
+    "theory_qq": "## At mánge siltep turadı\n\n`a = 5` qatarı Python nı `5` mánin jaratıwǵa hám oǵan `a` atın jabıstırıwǵa májbúrleydi. At — qutı emes, mánge **siltew**.\n\n```python\na = 5\nb = a          # sol mánge ekinshi jazıw\na = 10         # a jazıwı 10 ǵa kóship ketti\nprint(a, b)    # 10 5\n```\n\n`b` ózgermedi: ol burınǵıday `5` ke jabıstırılǵan. `a = 10` mán beriwi `b` menen hesh nárse islemeydi.\n\n## Sanlar hám tekstler ózgermeydi\n\n«Bestiń ózin ózgertiw» múmkin emes — tek basqa mán alıwǵa boladı. `x = x + 1` ańlatpası jańa san jaratadı hám `x` jazıwı sonıń ústine kóshedi. `int`, `float`, `str`, `bool` hám `None` túrleri — **ózgermeytuǵın** túrler. Sonıń sebebinen bir mánge qarap turǵan eki ózgeriwshi bir-birin «buzıp» jibere almaydı.\n\n## Shınjırlı hám kóp mán beriw\n\n```python\na = b = c = 0       # úsh at bir 0 mánine\nx, y = 3, 4         # x = 3, y = 4 bir qatarda\n```\n\nShep hám oń jaqta elementler sanı birdey bolıwı kerek, bolmasa `ValueError` boladı: `a, b = 1, 2, 3`.\n\n## Mánlerdi almastırıw\n\n```python\na, b = b, a\n```\n\nAldın oń bólek (`b, a` jubı) **tolıq** esaplanadı, usıdan keyin ǵana mánler atlarǵa tarqatıladı. Sonlıqtan hesh nárse joǵalmaydı hám úshinshi ózgeriwshi kerek emes. Basqa tillerde almastırıw ushın ádette waqıtsha `tmp` ózgeriwshisi jaratıladı.\n\n## Quramalı mán beriw\n\n`x += 3` jazıwı `x = x + 3` tiń qısqartıwı. Sol sıyaqlı `-=`, `*=`, `/=`, `//=`, `%=`, `**=` isleydi.\n\n```python\nscore = 100\nscore += 25      # 125\nscore *= 2       # 250\n```\n\n## Turaqlılar\n\nPython da haqıyqıy turaqlılar joq. Kelisim boyınsha úlken háriplerden turatuǵın at, mısalı `MAX_USERS = 100`, «bul mándi ózgertpeń» degendi bildiredi.\n\n## Attı óshiriw\n\n`del x` `x` jazıwın alıp taslaydı. Keyin `x` ke shaqırıw `NameError` beredi. Mánniń ózi bolsa oǵan birde-bir jazıw qalmaǵanda ǵana óshiriledi.\n\n## Salıstırıw: `==` hám `is`\n\nMánlerdi salıstırıw ushın `==` qollanıladı. `is` operatorı eki attıń **bir obyektke** qarap turǵanın tekseredi; ol tiykarınan `None` ushın qollanıladı: `x is None`.",
+    "code_example_ru": "a = 5\nb = a              # вторая наклейка на то же значение\na = 10             # наклейка \"a\" переехала на 10, \"b\" осталась на 5\nprint(a, b)        # 10 5\n\nx, y = 3, 4        # два имени сразу\nx, y = y, x        # обмен без временной переменной\nprint(x, y)        # 4 3\n\nscore = 100\nscore += 25        # то же, что score = score + 25\nMAX_LIVES = 3      # ЗАГЛАВНЫЕ буквы значат «не изменять»",
+    "code_example_qq": "a = 5\nb = a              # sol mánge ekinshi jazıw\na = 10             # \"a\" jazıwı 10 ǵa kóshti, \"b\" 5 te qaldı\nprint(a, b)        # 10 5\n\nx, y = 3, 4        # birden eki at\nx, y = y, x        # waqıtsha ózgeriwshisiz almastırıw\nprint(x, y)        # 4 3\n\nscore = 100\nscore += 25        # score = score + 25 penen birdey\nMAX_LIVES = 3      # ÚLKEN háripler «ózgertpeń» degendi bildiredi",
+    "code_walkthrough_ru": "1. `a = 5` — создаём значение 5 и клеим на него имя `a`.\n2. `b = a` — клеим вторую наклейку `b` на то же значение. Копии не создаётся.\n3. `a = 10` — наклейка `a` переезжает на новое значение 10. Наклейка `b` остаётся на 5.\n4. `print(a, b)` — выводит `10 5`: переменные теперь указывают на разные значения.\n5. `x, y = 3, 4` — множественное присваивание: `x` получает 3, `y` получает 4.\n6. `x, y = y, x` — правая часть `(y, x)` вычисляется целиком: `(4, 3)`, затем значения раздаются. Получилось `x = 4`, `y = 3`.\n7. `print(x, y)` — выводит `4 3`.\n8. `score = 100` и `score += 25` — составное присваивание, эквивалент `score = score + 25`. Теперь `score` равен 125.\n9. `MAX_LIVES = 3` — имя из заглавных букв по договорённости означает константу.",
+    "code_walkthrough_qq": "1. `a = 5` — 5 mánin jaratıp, oǵan `a` atın jabıstıramız.\n2. `b = a` — sol mánge ekinshi `b` jazıwın jabıstıramız. Nusqa jaratılmaydı.\n3. `a = 10` — `a` jazıwı jańa 10 mánine kóshedi. `b` jazıwı 5 te qaladı.\n4. `print(a, b)` — `10 5` shıǵaradı: ózgeriwshiler endi túrli mánlerge siltep turadı.\n5. `x, y = 3, 4` — kóp mán beriw: `x` ke 3, `y` ke 4 beriledi.\n6. `x, y = y, x` — oń bólek `(y, x)` tolıq esaplanadı: `(4, 3)`, keyin mánler tarqatıladı. Nátiyjede `x = 4`, `y = 3`.\n7. `print(x, y)` — `4 3` shıǵaradı.\n8. `score = 100` hám `score += 25` — quramalı mán beriw, `score = score + 25` ke teń. Endi `score` 125 ke teń.\n9. `MAX_LIVES = 3` — úlken háriplerden turatuǵın at kelisim boyınsha turaqlını bildiredi.",
+    "common_mistakes_ru": "1. **Думают, что `b` «следует» за `a`:** после `b = a` и `a = 10` значение `b` остаётся прежним. Присваивание не создаёт связи между именами.\n2. **Не совпадает количество значений:** `a, b = 1, 2, 3` → `ValueError`.\n3. **Обмен «в лоб»:** `a = b` и затем `b = a` — оба имени получат одно значение, старое значение `a` потеряно. Используйте `a, b = b, a`.\n4. **`x =+ 1` вместо `x += 1`:** первая запись просто присваивает `+1`, а не увеличивает `x`.\n5. **Составное присваивание до создания переменной:** `total += 5`, если `total` ещё не существует → `NameError`.\n6. **Меняют «константу»:** Python не запретит `MAX_USERS = 5`, но это нарушает договорённость и сбивает с толку коллег.\n7. **`is` вместо `==`:** для чисел и строк сравнивайте значения через `==`; `is` проверяет тождество объектов, а не равенство.\n8. **Используют имя после `del`:** после `del x` имени `x` больше нет → `NameError`.",
+    "common_mistakes_qq": "1. **`b` `a` nı «izley beredi» dep oylaydı:** `b = a` hám `a = 10` den keyin `b` nıń máni burınǵıday qaladı. Mán beriw atlar arasında baylanıs jaratpaydı.\n2. **Mánler sanı sáykes kelmeydi:** `a, b = 1, 2, 3` → `ValueError`.\n3. **Almastırıwdı «tikkeley» isleydi:** `a = b` hám keyin `b = a` — eki at ta bir mán aladı, `a` nıń eski máni joǵaladı. `a, b = b, a` qollanıń.\n4. **`x += 1` ornına `x =+ 1`:** birinshi jazıw tek `+1` di tapsıradı, `x` ti arttırmaydı.\n5. **Ózgeriwshi jaratılmastan aldın quramalı mán beriw:** `total` ele joq bolsa, `total += 5` → `NameError`.\n6. **«Turaqlını» ózgertedi:** Python `MAX_USERS = 5` jazıwǵa tosqınlıq qılmaydı, biraq bul kelisimdi buzadı hám qánigelerdi shatastıradı.\n7. **`==` ornına `is`:** sanlar hám tekstler ushın mánlerdi `==` penen salıstırıń; `is` obyektlerdiń birdeyligin tekseredi, tegisligin emes.\n8. **`del` den keyin attı qollanadı:** `del x` den keyin `x` degen at joq → `NameError`."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Одной строкой присвойте всем трём переменным `a`, `b` и `c` значение `0` (цепочка присваиваний).",
+      "statement_qq": "Bir qatarda `a`, `b` hám `c` úsh ózgeriwshisine de `0` mánin beriń (mán beriw shınjırı).",
+      "hint_ru": "Пишите имена через `=`: `a = b = c = 0`. Значение стоит в самом конце.",
+      "hint_qq": "Atlardı `=` arqalı jazıń: `a = b = c = 0`. Mán eń aqırında turadı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert a == 0 and b == 0 and c == 0",
+      "solution_code": "a = b = c = 0\n",
+      "solution_explanation_ru": "Цепочка присваивает одно значение всем именам справа налево: сначала `c = 0`, затем `b = c`, затем `a = b`. Все три имени смотрят на одно значение `0`.",
+      "solution_explanation_qq": "Shınjır bir mándi ońnan shepke qaray barlıq atlarǵa beredi: aldın `c = 0`, keyin `b = c`, keyin `a = b`. Úsh at ta bir `0` mánine qaraydı."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Одной строкой присвойте `width = 8` и `height = 5` (множественное присваивание через запятую).",
+      "statement_qq": "Bir qatarda `width = 8` hám `height = 5` mánlerin beriń (útir arqalı kóp mán beriw).",
+      "hint_ru": "Слева имена через запятую, справа значения через запятую в том же порядке: `a, b = 1, 2`.",
+      "hint_qq": "Shep jaqta atlar útir menen, oń jaqta mánler sol tártipte útir menen: `a, b = 1, 2`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert width == 8 and height == 5",
+      "solution_code": "width, height = 8, 5\n",
+      "solution_explanation_ru": "Python сопоставляет значения именам по порядку: первое значение — первому имени, второе — второму. Количество имён и значений должно совпадать.",
+      "solution_explanation_qq": "Python mánlerdi atlarǵa tártip boyınsha sáykeslestiredi: birinshi mán — birinshi atqa, ekinshisi — ekinshi atqa. Atlar hám mánler sanı birdey bolıwı kerek."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Даны `a = 1` и `b = 2`. Поменяйте значения местами так, чтобы стало `a = 2`, `b = 1`. Сделайте это одной строкой без третьей переменной.",
+      "statement_qq": "`a = 1` hám `b = 2` berilgen. Mánlerdi bir-birine almastırıń, nátiyjede `a = 2`, `b = 1` bolsın. Bunı úshinshi ózgeriwshisiz bir qatarda orınlań.",
+      "hint_ru": "Правая часть вычисляется целиком до присваивания: `a, b = b, a`.",
+      "hint_qq": "Oń bólek mán beriwden aldın tolıq esaplanadı: `a, b = b, a`.",
+      "starter_code": "a = 1\nb = 2\n# write your code below\n",
+      "test_code": "assert a == 2 and b == 1",
+      "solution_code": "a = 1\nb = 2\na, b = b, a\n",
+      "solution_explanation_ru": "Сначала Python строит пару `(b, a)` = `(2, 1)`, и только затем раздаёт её значения именам `a` и `b`. Старые значения не успевают потеряться.",
+      "solution_explanation_qq": "Aldın Python `(b, a)` = `(2, 1)` jubın quradı, tek keyin onıń mánlerin `a` hám `b` atlarına tarqatadı. Eski mánler joǵalıp úlgermeydi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Баланс `balance = 100`. Примените три операции с помощью составного присваивания: прибавьте `50`, вычтите `30`, затем умножьте на `2`. Результат должен остаться в `balance`.",
+      "statement_qq": "`balance = 100` balansı berilgen. Quramalı mán beriw járdeminde úsh ámeldi orınlań: `50` qosıń, `30` alıń, keyin `2` ge kóbeytiń. Nátiyje `balance` ta qalıwı kerek.",
+      "hint_ru": "Используйте `+=`, `-=` и `*=`, по одной строке на операцию.",
+      "hint_qq": "`+=`, `-=` hám `*=` qollanıń, hár ámelge bir qatardan.",
+      "starter_code": "balance = 100\n# write your code below\n",
+      "test_code": "assert balance == 240",
+      "solution_code": "balance = 100\nbalance += 50\nbalance -= 30\nbalance *= 2\n",
+      "solution_explanation_ru": "Шаги: 100 → 150 → 120 → 240. Каждое `op=` читает текущее значение `balance`, вычисляет результат и приклеивает имя к новому значению.",
+      "solution_explanation_qq": "Basqıshlar: 100 → 150 → 120 → 240. Hár `op=` `balance` tıń házirgi mánin oqıydı, nátiyjeni esaplaydı hám attı jańa mánge jabıstıradı."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Не меняя три строки в начале, **предскажите** значения и запишите их: `a_after` — что лежит в `a`, `b_after` — что лежит в `b` после этих строк. Сначала подумайте, потом проверьте через `print`.",
+      "statement_qq": "Basındaǵı úsh qatardı ózgertpesten, mánlerdi **boljań** hám jazıń: `a_after` — usı qatarlardan keyin `a` da ne bar, `b_after` — `b` de ne bar. Aldın oylanıń, keyin `print` arqalı tekserip kóriń.",
+      "hint_ru": "Вспомните картинку с наклейками: `b = a` клеит вторую наклейку на 5, а `a = a + 1` создаёт новое значение и переносит только `a`.",
+      "hint_qq": "Jazıwlar súwretin esińizge túsiriń: `b = a` 5 ke ekinshi jazıwdı jabıstıradı, al `a = a + 1` jańa mán jaratıp, tek `a` nı kóshiredi.",
+      "starter_code": "a = 5\nb = a\na = a + 1\n# write your code below\n",
+      "test_code": "assert a_after == 6 and b_after == 5",
+      "solution_code": "a = 5\nb = a\na = a + 1\na_after = 6\nb_after = 5\n",
+      "solution_explanation_ru": "`b = a` связывает `b` со значением 5, но не с именем `a`. Потом `a + 1` даёт новое число 6, и наклейка `a` переезжает на него. Значит `a` равно 6, а `b` по-прежнему 5.",
+      "solution_explanation_qq": "`b = a` `b` nı 5 mánine baylanıstıradı, biraq `a` atı menen emes. Keyin `a + 1` jańa 6 sanın beredi hám `a` jazıwı sonıń ústine kóshedi. Demek, `a` 6 ǵa teń, al `b` burınǵıday 5."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Игровой счёт.** Даны `score = 0` и `lives = 3`. Игрок получил два бонуса по `10` очков (`score +=`), потерял одну жизнь (`lives -=`), затем сработал множитель `x2` (`score *=`). Сохраните рекорд `high_score` (текущий счёт) и обнулите `score`.",
+      "statement_qq": "**Oyın esabı.** `score = 0` hám `lives = 3` berilgen. Oyınshı `10` upaydan eki bonus aldı (`score +=`), bir ómirin joǵaltı (`lives -=`), keyin `x2` kóbeytkishi islep ketti (`score *=`). `high_score` rekordın (házirgi esap) saqlań hám `score` ti nollep qoyıń.",
+      "hint_ru": "Порядок важен: сначала все изменения счёта, потом `high_score = score`, и только после этого `score = 0`. Обнуление не затронет `high_score`.",
+      "hint_qq": "Tártip áhmiyetli: aldın esaptıń barlıq ózgerisleri, keyin `high_score = score`, tek usıdan keyin `score = 0`. Nollew `high_score` qa tiymeydi.",
+      "starter_code": "score = 0\nlives = 3\n# write your code below\n",
+      "test_code": "assert score == 0 and lives == 2 and high_score == 40",
+      "solution_code": "score = 0\nlives = 3\nscore += 10\nscore += 10\nlives -= 1\nscore *= 2\nhigh_score = score\nscore = 0\n",
+      "solution_explanation_ru": "Счёт: 0 → 10 → 20 → 40. Жизни: 3 → 2. После `high_score = score` обе переменные смотрят на 40. Когда `score = 0` переносит наклейку `score` на ноль, `high_score` остаётся на 40, потому что числа неизменяемы.",
+      "solution_explanation_qq": "Esap: 0 → 10 → 20 → 40. Ómirler: 3 → 2. `high_score = score` den keyin eki ózgeriwshi de 40 qa qaraydı. `score = 0` `score` jazıwın nolge kóshirgende, `high_score` 40 ta qaladı, sebebi sanlar ózgermeydi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Тарифы.** Заданы константа `MAX_USERS = 100`, цена `PRICE = 25.5` и `used_slots = 37`. Вычислите `free_slots` (свободные места) и `income` (доход: занятые места × цена).",
+      "statement_qq": "**Tariflar.** `MAX_USERS = 100` turaqlısı, `PRICE = 25.5` bahası hám `used_slots = 37` berilgen. `free_slots` (bos orınlar) hám `income` (dáramat: iyelengen orınlar × baha) ti esaplań.",
+      "hint_ru": "Свободные места: `MAX_USERS - used_slots`. Доход: `used_slots * PRICE`. Константы только читаем, не меняем.",
+      "hint_qq": "Bos orınlar: `MAX_USERS - used_slots`. Dáramat: `used_slots * PRICE`. Turaqlılardı tek oqıymız, ózgertpeymiz.",
+      "starter_code": "MAX_USERS = 100\nPRICE = 25.5\nused_slots = 37\n# write your code below\n",
+      "test_code": "assert free_slots == 63\nassert income == 943.5\nassert MAX_USERS == 100 and PRICE == 25.5",
+      "solution_code": "MAX_USERS = 100\nPRICE = 25.5\nused_slots = 37\nfree_slots = MAX_USERS - used_slots\nincome = used_slots * PRICE\n",
+      "solution_explanation_ru": "Имена из заглавных букв читаем как обычные значения. Свободных мест `100 - 37 = 63`, доход `37 * 25.5 = 943.5`. Так константы убирают «магические числа» из формул: при смене тарифа правится одна строка.",
+      "solution_explanation_qq": "Úlken háriplerden turatuǵın atlardı ádettegi mánler sıyaqlı oqıymız. Bos orınlar `100 - 37 = 63`, dáramat `37 * 25.5 = 943.5`. Usılay turaqlılar formulalardaǵı «sırlı sanlardı» joq etedi: tarif ózgergende bir qatar túzetiledi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Лестница.** Начальные значения `a, b = 0, 1`. Примените правило `a, b = b, a + b` ровно **пять раз** подряд (пять строк). Какие значения получатся в `a` и `b`?",
+      "statement_qq": "**Basqısh.** Baslanǵısh mánler `a, b = 0, 1`. `a, b = b, a + b` qaǵıydasın dál **bes ret** izbe-iz qollanıń (bes qatar). `a` hám `b` de qanday mánler shıǵadı?",
+      "hint_ru": "Правая часть `(b, a + b)` вычисляется целиком из старых значений. Выпишите шаги на бумаге: (0,1) → (1,1) → (1,2) → …",
+      "hint_qq": "Oń bólek `(b, a + b)` tolıq eski mánlerden esaplanadı. Basqıshlardı qaǵazǵa jazıń: (0,1) → (1,1) → (1,2) → …",
+      "starter_code": "a, b = 0, 1\n# apply the rule five times below\n",
+      "test_code": "assert a == 5 and b == 8",
+      "solution_code": "a, b = 0, 1\na, b = b, a + b\na, b = b, a + b\na, b = b, a + b\na, b = b, a + b\na, b = b, a + b\n",
+      "solution_explanation_ru": "Шаги: (0,1) → (1,1) → (1,2) → (2,3) → (3,5) → (5,8). Это числа Фибоначчи. Правило работает без временной переменной именно потому, что правая часть полностью вычисляется до присваивания.",
+      "solution_explanation_qq": "Basqıshlar: (0,1) → (1,1) → (1,2) → (2,3) → (3,5) → (5,8). Bul Fibonachchi sanları. Qaǵıyda waqıtsha ózgeriwshisiz dál sonıń ushın isleydi: oń bólek mán beriwden aldın tolıq esaplanadı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет код?\n```python\na = 5\nb = a\na = 10\nprint(b)\n```",
+      "text_qq": "Kod ne shıǵaradı?\n```python\na = 5\nb = a\na = 10\nprint(b)\n```",
+      "options_ru": [
+        "`10`",
+        "`5`",
+        "`15`",
+        "Ошибку `NameError`"
+      ],
+      "options_qq": [
+        "`10`",
+        "`5`",
+        "`15`",
+        "`NameError` qátesin"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`b = a` клеит вторую наклейку на значение 5. Затем `a = 10` переносит только наклейку `a`. Наклейка `b` остаётся на 5, поэтому выводится `5`.",
+      "explanation_qq": "`b = a` 5 mánine ekinshi jazıwdı jabıstıradı. Keyin `a = 10` tek `a` jazıwın kóshiredi. `b` jazıwı 5 te qaladı, sonlıqtan `5` shıǵadı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет код?\n```python\na, b = 1, 2\na, b = b, a\nprint(a, b)\n```",
+      "text_qq": "Kod ne shıǵaradı?\n```python\na, b = 1, 2\na, b = b, a\nprint(a, b)\n```",
+      "options_ru": [
+        "`2 1`",
+        "`1 2`",
+        "`2 2`",
+        "`1 1`"
+      ],
+      "options_qq": [
+        "`2 1`",
+        "`1 2`",
+        "`2 2`",
+        "`1 1`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Правая часть `(b, a)` = `(2, 1)` вычисляется целиком до присваивания, поэтому значения просто меняются местами: `a = 2`, `b = 1`.",
+      "explanation_qq": "Oń bólek `(b, a)` = `(2, 1)` mán beriwden aldın tolıq esaplanadı, sonlıqtan mánler tek orın almasadı: `a = 2`, `b = 1`."
+    },
+    {
+      "number": 3,
+      "text_ru": "Чему равно `x` после выполнения?\n```python\nx = 4\nx += 3\nx *= 2\n```",
+      "text_qq": "Orınlanǵannan keyin `x` nege teń?\n```python\nx = 4\nx += 3\nx *= 2\n```",
+      "options_ru": [
+        "`11`",
+        "`10`",
+        "`14`",
+        "`24`"
+      ],
+      "options_qq": [
+        "`11`",
+        "`10`",
+        "`14`",
+        "`24`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`x += 3` даёт 7, затем `x *= 2` даёт 14. Операции выполняются по порядку строк, а не по приоритету между строками.",
+      "explanation_qq": "`x += 3` 7 ni, keyin `x *= 2` 14 ti beredi. Ámeller qatarlar tártibi boyınsha orınlanadı, qatarlar arasındaǵı ústinlik boyınsha emes."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что означает запись `x = y = 7`?",
+      "text_qq": "`x = y = 7` jazıwı ne ańlatadı?",
+      "options_ru": [
+        "Ошибку: нельзя использовать два `=` в одной строке",
+        "Сравнение: `x` равно `y`, и оба равны 7",
+        "Оба имени, `x` и `y`, указывают на значение 7",
+        "Только `y` получает 7, а `x` остаётся пустым"
+      ],
+      "options_qq": [
+        "Qátelik: bir qatarda eki `=` qollanıwǵa bolmaydı",
+        "Salıstırıw: `x` `y` ke teń hám ekewi de 7 ge teń",
+        "`x` hám `y` atları ekewi de 7 mánine siltep turadı",
+        "Tek `y` 7 aladı, `x` bos qaladı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Это цепочка присваиваний: значение 7 получают сразу оба имени. Сравнение записывается через `==`, а ошибки здесь нет.",
+      "explanation_qq": "Bul mán beriw shınjırı: 7 mánin eki at ta birden aladı. Salıstırıw `==` arqalı jazıladı, al bul jerde qátelik joq."
+    },
+    {
+      "number": 5,
+      "text_ru": "Какое имя по общепринятой договорённости обозначает константу?",
+      "text_qq": "Ulıwma qabıl etilgen kelisim boyınsha qaysı at turaqlını bildiredi?",
+      "options_ru": [
+        "`maxSize`",
+        "`max_size`",
+        "`MaxSize`",
+        "`MAX_SIZE`"
+      ],
+      "options_qq": [
+        "`maxSize`",
+        "`max_size`",
+        "`MaxSize`",
+        "`MAX_SIZE`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Константы принято писать заглавными буквами с подчёркиванием. `max_size` — обычная переменная в стиле snake_case, `MaxSize` — стиль для классов, `maxSize` — стиль других языков.",
+      "explanation_qq": "Turaqlılardı úlken háripler menen tómengi sızıq qosıp jazıw qabıl etilgen. `max_size` — snake_case stilindegi ádettegi ózgeriwshi, `MaxSize` — klasslar stili, `maxSize` — basqa tillerdiń stili."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что делает `del x`?",
+      "text_qq": "`del x` ne isleydi?",
+      "options_ru": [
+        "Присваивает `x` значение `None`",
+        "Обнуляет `x`, делая его равным 0",
+        "Удаляет имя `x`; обращение к нему вызовет `NameError`",
+        "Удаляет только значение, имя остаётся"
+      ],
+      "options_qq": [
+        "`x` ke `None` mánin beredi",
+        "`x` ti nollep, 0 ge teńlestiredi",
+        "`x` atın óshiredi; oǵan shaqırıw `NameError` beredi",
+        "Tek mándi óshiredi, at qaladı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`del x` убирает именно имя (наклейку). После этого `x` не существует, и любое обращение к нему приводит к `NameError`. Ни `None`, ни `0` не появляются.",
+      "explanation_qq": "`del x` dál attı (jazıwdı) alıp taslaydı. Usıdan keyin `x` joq, oǵan hár qanday shaqırıw `NameError` ke alıp keledi. `None` de, `0` de payda bolmaydı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Почему тип `int` называют неизменяемым?",
+      "text_qq": "`int` túrin nege ózgermeytuǵın dep ataydı?",
+      "options_ru": [
+        "Потому что переменные типа `int` нельзя переприсваивать",
+        "Операция над числом создаёт новое число, а само число не меняется",
+        "Потому что `int` нельзя использовать в вычислениях",
+        "Потому что числа хранятся только в константах"
+      ],
+      "options_qq": [
+        "Sebebi `int` túrindegi ózgeriwshilerge qaytadan mán beriwge bolmaydı",
+        "San ústindegi ámel jańa san jaratadı, al sanníń ózi ózgermeydi",
+        "Sebebi `int` di esaplawlarda qollanıwǵa bolmaydı",
+        "Sebebi sanlar tek turaqlılarda saqlanadı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Значение `5` не может стать `6`: выражение `5 + 1` создаёт новое число 6. Имя можно переприсвоить сколько угодно, но неизменяемость относится к самим значениям.",
+      "explanation_qq": "`5` mánı `6` bola almaydı: `5 + 1` ańlatpası jańa 6 sanın jaratadı. Atqa qálegenshe qaytadan mán beriwge boladı, al ózgermeytuǵınlıq mánlerdiń ózine tiyisli."
+    },
+    {
+      "number": 8,
+      "text_ru": "Чему равно `x` после выполнения?\n```python\nx = 5\nx = x * 2 + 1\n```",
+      "text_qq": "Orınlanǵannan keyin `x` nege teń?\n```python\nx = 5\nx = x * 2 + 1\n```",
+      "options_ru": [
+        "`10`",
+        "`16`",
+        "`6`",
+        "`11`"
+      ],
+      "options_qq": [
+        "`10`",
+        "`16`",
+        "`6`",
+        "`11`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Сначала вычисляется правая часть: `5 * 2 + 1 = 11` (умножение выполняется раньше сложения). Затем имя `x` приклеивается к 11.",
+      "explanation_qq": "Aldın oń bólek esaplanadı: `5 * 2 + 1 = 11` (kóbeytiw qosıwdan aldın orınlanadı). Keyin `x` atı 11 ge jabıstırıladı."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что произойдёт при выполнении `a, b, c = 1, 2`?",
+      "text_qq": "`a, b, c = 1, 2` orınlanǵanda ne boladı?",
+      "options_ru": [
+        "Переменная `c` получит `None`",
+        "`c` получит 0",
+        "Ошибка `ValueError`: значений меньше, чем имён",
+        "Выведется `1 2`"
+      ],
+      "options_qq": [
+        "`c` ózgeriwshisi `None` aladı",
+        "`c` 0 aladı",
+        "`ValueError` qátesi: mánler atlardan az",
+        "`1 2` shıǵadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Слева три имени, справа два значения. Python не угадывает недостающее, а сообщает `ValueError: not enough values to unpack`.",
+      "explanation_qq": "Shep jaqta úsh at, oń jaqta eki mán. Python jetispegen mándi boljamaydı, al `ValueError: not enough values to unpack` dep xabarlaydı."
+    },
+    {
+      "number": 10,
+      "text_ru": "Какой записи равносильно `x -= 1`?",
+      "text_qq": "`x -= 1` qaysı jazıwǵa teń?",
+      "options_ru": [
+        "`x = x - 1`",
+        "`x = 1 - x`",
+        "`x == x - 1`",
+        "`x = -1`"
+      ],
+      "options_qq": [
+        "`x = x - 1`",
+        "`x = 1 - x`",
+        "`x == x - 1`",
+        "`x = -1`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`x -= 1` — сокращение для `x = x - 1`: берём текущее значение, вычитаем 1 и кладём результат под то же имя. `==` — это сравнение, а не присваивание.",
+      "explanation_qq": "`x -= 1` — `x = x - 1` diń qısqartıwı: házirgi mándi alamız, 1 di alıp, nátiyjeni sol atqa beremiz. `==` — salıstırıw, mán beriw emes."
+    }
+  ]
+}

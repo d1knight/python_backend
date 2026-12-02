@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l14",
+    "order": 14,
+    "title_ru": "Отладка: traceback, print-отладка и pdb",
+    "title_qq": "Debug: traceback, print arqalı debug hám pdb",
+    "analogy_ru": "Отладка — это работа **детектива**. Программа сделала что-то не так, и нужно найти виновника.\n\n- **Traceback** — это протокол с места происшествия: что случилось (`ZeroDivisionError`), где (файл, строка) и при каком действии.\n- **`print`-отладка** — камеры наблюдения: вы расставляете их в подозрительных местах и смотрите, какие значения были у переменных в каждый момент.\n- **Отладчик `pdb`** — допрос свидетеля: вы останавливаете время и проходите программу шаг за шагом, задавая вопросы «а чему сейчас равно `x`?».\n\nХороший детектив не меняет код наугад. Он собирает улики, выдвигает гипотезу, проверяет её — и только потом исправляет.",
+    "analogy_qq": "Debug (qátelerdi tabıw) — bul **tergewshiniń** jumısı. Baǵdarlama bir nárseni nadurıs isledi hám ayıplını tabıw kerek.\n\n- **Traceback** — waqıya bolǵan jerdiń protokolı: ne boldı (`ZeroDivisionError`), qay jerde (fayl, qatar) hám qanday háreket waqtında.\n- **`print` arqalı debug** — baqlaw kameraları: siz olardı gúmanlı orınlarǵa qoyasız hám hár waqıtta ózgeriwshilerdiń qanday mánleri bolǵanın kóresiz.\n- **`pdb` debuggeri** — gúwadan soraw alıw: siz waqıttı toqtatasız hám «házir `x` nege teń?» dep sorap, baǵdarlamanı qádem-qádem menen ótesiz.\n\nJaqsı tergewshi kodtı tosınnan ózgertpeydi. Ol dálillerdi jıynaydı, boljaw usınadı, onı tekseredi — hám tek sonnan keyin dúzetedi.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"how to read a traceback\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Как читать traceback: снизу вверх</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Traceback ti qalay oqıw kerek: tómennen joqarıǵa</text><rect x=\"20\" y=\"42\" width=\"380\" height=\"160\" rx=\"12\" class=\"dg-term\"/><text x=\"34\" y=\"70\" text-anchor=\"start\" class=\"dg-mono-s dg-termtext\" xml:space=\"preserve\" style=\"white-space:pre\">Traceback (most recent call last):</text><text x=\"34\" y=\"100\" text-anchor=\"start\" class=\"dg-mono-s dg-termtext\" xml:space=\"preserve\" style=\"white-space:pre\">  File \"main.py\", line 3, in &lt;module&gt;</text><text x=\"34\" y=\"128\" text-anchor=\"start\" class=\"dg-mono-s dg-termtext\" xml:space=\"preserve\" style=\"white-space:pre\">    print(total / count)</text><text x=\"34\" y=\"152\" text-anchor=\"start\" class=\"dg-mono-s dg-termgreen\" xml:space=\"preserve\" style=\"white-space:pre\">          ~~~~~~^~~~~~~</text><text x=\"34\" y=\"184\" text-anchor=\"start\" class=\"dg-mono-s dg-termgreen\" font-weight=\"700\" xml:space=\"preserve\" style=\"white-space:pre\">ZeroDivisionError: division by zero</text><line x1=\"404\" y1=\"95\" x2=\"434\" y2=\"95\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"442\" y=\"100\" text-anchor=\"start\" class=\"dg-cap2\">① где: файл и номер строки</text><text data-l=\"qq\" x=\"442\" y=\"100\" text-anchor=\"start\" class=\"dg-cap2\">① qay jerde: fayl hám qatar nomeri</text><line x1=\"404\" y1=\"123\" x2=\"434\" y2=\"123\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"442\" y=\"128\" text-anchor=\"start\" class=\"dg-cap2\">② какая строка выполнялась</text><text data-l=\"qq\" x=\"442\" y=\"128\" text-anchor=\"start\" class=\"dg-cap2\">② qaysı qatar orınlanıp atır edi</text><line x1=\"404\" y1=\"147\" x2=\"434\" y2=\"147\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"442\" y=\"152\" text-anchor=\"start\" class=\"dg-cap2\">③ какая именно операция</text><text data-l=\"qq\" x=\"442\" y=\"152\" text-anchor=\"start\" class=\"dg-cap2\">③ dál qaysı ámel</text><line x1=\"404\" y1=\"179\" x2=\"434\" y2=\"179\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"442\" y=\"184\" text-anchor=\"start\" class=\"dg-cap2\">④ ЧТО случилось — читать первым</text><text data-l=\"qq\" x=\"442\" y=\"184\" text-anchor=\"start\" class=\"dg-cap2\">④ NE boldı — birinshi oqıń</text><rect x=\"20\" y=\"222\" width=\"226\" height=\"70\" rx=\"12\" class=\"dg-box dg-str\"/><text data-l=\"ru\" x=\"133\" y=\"250\" text-anchor=\"middle\" class=\"dg-title\">Синтаксическая</text><text data-l=\"qq\" x=\"133\" y=\"250\" text-anchor=\"middle\" class=\"dg-title\">Sintaksislik</text><text data-l=\"ru\" x=\"133\" y=\"276\" text-anchor=\"middle\" class=\"dg-cap2\">до запуска: SyntaxError</text><text data-l=\"qq\" x=\"133\" y=\"276\" text-anchor=\"middle\" class=\"dg-cap2\">iske túsiriwden aldın: SyntaxError</text><rect x=\"267\" y=\"222\" width=\"226\" height=\"70\" rx=\"12\" class=\"dg-box dg-float\"/><text data-l=\"ru\" x=\"380\" y=\"250\" text-anchor=\"middle\" class=\"dg-title\">Ошибка выполнения</text><text data-l=\"qq\" x=\"380\" y=\"250\" text-anchor=\"middle\" class=\"dg-title\">Orınlaw qátesi</text><text data-l=\"ru\" x=\"380\" y=\"276\" text-anchor=\"middle\" class=\"dg-cap2\">программа падает: traceback</text><text data-l=\"qq\" x=\"380\" y=\"276\" text-anchor=\"middle\" class=\"dg-cap2\">baǵdarlama toqtaydı: traceback</text><rect x=\"514\" y=\"222\" width=\"226\" height=\"70\" rx=\"12\" class=\"dg-box dg-bool\"/><text data-l=\"ru\" x=\"627\" y=\"250\" text-anchor=\"middle\" class=\"dg-title\">Логическая</text><text data-l=\"qq\" x=\"627\" y=\"250\" text-anchor=\"middle\" class=\"dg-title\">Logikalıq</text><text data-l=\"ru\" x=\"627\" y=\"276\" text-anchor=\"middle\" class=\"dg-cap2\">нет ошибки, но ответ неверный</text><text data-l=\"qq\" x=\"627\" y=\"276\" text-anchor=\"middle\" class=\"dg-cap2\">qátelik joq, biraq juwap nadurıs</text><text data-l=\"ru\" x=\"380\" y=\"322\" text-anchor=\"middle\" class=\"dg-cap\">Логические ошибки — самые коварные: их ищут через print, трассировку и отладчик</text><text data-l=\"qq\" x=\"380\" y=\"322\" text-anchor=\"middle\" class=\"dg-cap\">Logikalıq qátelikler eń qáwipli: olardı print, izge túsiriw hám debugger arqalı izleydi</text></svg>",
+    "theory_ru": "## Три вида ошибок\n\n| Вид | Когда проявляется | Пример |\n|---|---|---|\n| **Синтаксическая** | ещё до запуска: Python не может прочитать код | забыли `:` после `if` → `SyntaxError` |\n| **Ошибка выполнения** | программа запустилась и упала на какой-то строке | деление на ноль → `ZeroDivisionError` |\n| **Логическая** | ошибки нет, но результат неверный | `range(1, n)` вместо `range(1, n + 1)` |\n\nПервые две Python показывает сам. Логическую он заметить не может — её находите вы, сравнивая результат с ожидаемым.\n\n## Как читать traceback\n\n```\nTraceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(total / count)\n          ~~~~~~^~~~~~~\nZeroDivisionError: division by zero\n```\n\nЧитайте **снизу вверх**:\n\n1. **Последняя строка** — главное: тип ошибки (`ZeroDivisionError`) и сообщение (`division by zero` — «деление на ноль»).\n2. `File \"main.py\", line 3` — в каком файле и на какой строке это произошло.\n3. `print(total / count)` — сам текст этой строки.\n4. `~~~~~~^~~~~~~` — Python подчёркивает конкретную операцию, которая не удалась.\n\nВажно: traceback показывает, где ошибка **проявилась**, а не где она **появилась**. Если `count = 0` было записано на строке 2, причина там, хотя упала строка 3.\n\n## Справочник частых ошибок\n\n| Ошибка | Что значит | Частая причина |\n|---|---|---|\n| `SyntaxError` | код не по правилам языка | нет `:`, лишняя или забытая скобка, `=` вместо `==` |\n| `IndentationError` | неправильные отступы | блок без отступа, смешаны Tab и пробелы |\n| `NameError` | имя не найдено | опечатка (`nmae`), переменная ещё не создана |\n| `TypeError` | операция не подходит к типу | `\"17\" + 1`, `range(\"5\")` |\n| `ValueError` | тип подходит, значение — нет | `int(\"12a\")` |\n| `ZeroDivisionError` | деление на ноль | делитель оказался `0` |\n| `IndexError` | индекс за пределами строки | `s[10]` у строки из 5 символов |\n| `EOFError` | `input()` нечего читать | программа читает больше строк, чем подано |\n\n## Алгоритм отладки\n\n1. **Воспроизведите** ошибку: найдите ввод, на котором программа ломается.\n2. **Локализуйте**: на какой строке значения впервые становятся неправильными?\n3. **Поймите причину** — сформулируйте одной фразой: «сумма обнуляется на каждой итерации».\n4. **Исправьте** одно место.\n5. **Проверьте** снова — на том же вводе и на граничных случаях (`0`, `1`, отрицательные числа).\n\nНе меняйте код наугад в нескольких местах сразу: так легко починить одно и сломать другое.\n\n## `print`-отладка\n\nСамый простой и очень эффективный способ — вывести промежуточные значения:\n\n```python\nn = 5\ntotal = 0\nfor i in range(1, n):\n    total += i\n    print(f\"DEBUG {i=} {total=}\")\nprint(total)\n```\n\n```\nDEBUG i=1 total=1\nDEBUG i=2 total=3\nDEBUG i=3 total=6\nDEBUG i=4 total=10\n10\n```\n\nВидно, что `i` не доходит до 5 — ошибка в `range`. Запись `f\"{i=}\"` печатает и имя, и значение: `i=1`. Метка `DEBUG` помогает отличить отладочный вывод от обычного.\n\n**После исправления удалите отладочные `print`**: на платформе лишний вывод не пройдёт проверку.\n\n## Трассировка на бумаге\n\nДля небольших программ работает таблица из урока 11: столбцы — переменные, строки — шаги. Заполните её **сами**, не запуская код, а потом сравните с реальностью. Место, где таблица и программа разошлись, и есть ошибка.\n\nЕщё один приём — **«резиновая уточка»**: объясните код построчно вслух (хоть игрушке на столе). Проговаривая «здесь мы обнуляем сумму…», вы часто сами слышите ошибку.\n\n## Отладчик `pdb`\n\nОтладчик позволяет **остановить** программу и выполнять её по одной строке. Вставьте в нужное место `breakpoint()`:\n\n```python\ntotal = 0\nfor i in range(1, 4):\n    breakpoint()\n    total += i\n```\n\nПрограмма остановится, и появится приглашение `(Pdb)`. Основные команды:\n\n| Команда | Действие |\n|---|---|\n| `p total` | показать значение переменной |\n| `n` | выполнить следующую строку (next) |\n| `s` | зайти внутрь вызываемой функции (step) |\n| `c` | продолжить до следующей остановки (continue) |\n| `l` | показать код вокруг текущей строки (list) |\n| `q` | выйти из отладчика (quit) |\n\nВ VS Code то же самое делается мышью: клик слева от номера строки ставит **точку останова** (breakpoint), а F5 запускает отладку.\n\n> На платформе код проверяется автоматически, поэтому `breakpoint()` используйте только у себя на компьютере и удаляйте перед отправкой.\n\n## `assert` — проверка своих ожиданий\n\n```python\ntotal = 15\nassert total == 15, \"сумма неверна\"\n```\n\nЕсли условие истинно, `assert` молчит. Если ложно — программа падает с `AssertionError` и вашим сообщением. Именно так устроены тесты задач на этой платформе: `assert output == ...`.",
+    "theory_qq": "## Qáteliklerdiń úsh túri\n\n| Túri | Qashan kórinedi | Mısal |\n|---|---|---|\n| **Sintaksislik** | iske túsiriwden aldın: Python kodtı oqıy almaydı | `if` ten keyin `:` umıtılǵan → `SyntaxError` |\n| **Orınlaw qátesi** | baǵdarlama iske túsip, bir qatarda toqtaydı | nolge bóliw → `ZeroDivisionError` |\n| **Logikalıq** | qátelik joq, biraq nátiyje nadurıs | `range(1, n + 1)` diń ornına `range(1, n)` |\n\nBirinshi ekewin Python ózi kórsetedi. Logikalıqtı ol baqlay almaydı — onı nátiyjeni kútilgen menen salıstırıp, siz tabasız.\n\n## Traceback ti qalay oqıw kerek\n\n```\nTraceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(total / count)\n          ~~~~~~^~~~~~~\nZeroDivisionError: division by zero\n```\n\n**Tómennen joqarıǵa** oqıń:\n\n1. **Sońǵı qatar** — eń bastısı: qátelik túri (`ZeroDivisionError`) hám xabar (`division by zero` — «nolge bóliw»).\n2. `File \"main.py\", line 3` — qaysı faylda hám qaysı qatarda bul boldı.\n3. `print(total / count)` — usı qatardıń teksti.\n4. `~~~~~~^~~~~~~` — Python orınlanbaǵan anıq ámeldiń astın sızadı.\n\nÁhmiyetli: traceback qátelik qay jerde **payda bolǵanın** emes, qay jerde **kóringenin** kórsetedi. Eger `count = 0` 2-qatarda jazılǵan bolsa, 3-qatar toqtasa da, sebep sol jerde.\n\n## Kóp ushırasatuǵın qátelikler anıqlamalıǵı\n\n| Qátelik | Mánisi | Kóp ushırasatuǵın sebebi |\n|---|---|---|\n| `SyntaxError` | kod til qaǵıydalarına say emes | `:` joq, artıq yamasa umıtılǵan qawsırma, `==` ornına `=` |\n| `IndentationError` | sheginisler nadurıs | sheginissiz blok, Tab hám probeller aralasqan |\n| `NameError` | at tabılmadı | qáte jazıw (`nmae`), ózgeriwshi ele jaratılmaǵan |\n| `TypeError` | ámel túrge sáykes emes | `\"17\" + 1`, `range(\"5\")` |\n| `ValueError` | túri sáykes, mánisi — joq | `int(\"12a\")` |\n| `ZeroDivisionError` | nolge bóliw | bóliwshi `0` bolıp shıqtı |\n| `IndexError` | indeks qatar shegarasınan tısqarı | 5 belgili qatarda `s[10]` |\n| `EOFError` | `input()` ke oqıytuǵın nárse joq | baǵdarlama berilgennen kóp qatar oqıydı |\n\n## Debug algoritmi\n\n1. Qátelikti **qaytalań**: baǵdarlama buzılatuǵın kirgiziwdi tabıń.\n2. **Ornın anıqlań**: qaysı qatarda mánler birinshi ret nadurıs boladı?\n3. **Sebebin túsiniń** — onı bir gáp penen aytıń: «qosındı hár iteraciyada nolge túsedi».\n4. Bir orındı **dúzetiń**.\n5. Qaytadan **tekseriń** — sol kirgiziwde hám shegaralıq jaǵdaylarda (`0`, `1`, teris sanlar).\n\nKodtı birden birneshe orında tosınnan ózgertpeń: solay bir nárseni dúzetip, ekinshisin buzıw ańsat.\n\n## `print` arqalı debug\n\nEń ápiwayı hám júdá nátiyjeli usıl — aralıq mánlerdi shıǵarıw:\n\n```python\nn = 5\ntotal = 0\nfor i in range(1, n):\n    total += i\n    print(f\"DEBUG {i=} {total=}\")\nprint(total)\n```\n\n```\nDEBUG i=1 total=1\nDEBUG i=2 total=3\nDEBUG i=3 total=6\nDEBUG i=4 total=10\n10\n```\n\n`i` diń 5 ke jetpeytuǵını kórinip tur — qátelik `range` te. `f\"{i=}\"` jazıwı attı da, mándi de basadı: `i=1`. `DEBUG` belgisi debug shıǵarıwın ádettegiden ajıratıwǵa járdem beredi.\n\n**Dúzetkennen keyin debug `print` lerin óshiriń**: platformada artıq shıǵarıw tekseriwden ótpeydi.\n\n## Qaǵazda izge túsiriw\n\nKishi baǵdarlamalar ushın 11-sabaqtaǵı keste isleydi: baǵanalar — ózgeriwshiler, qatarlar — qádemler. Onı kodtı iske túsirmey **ózińiz** toltırıń, keyin haqıyqat penen salıstırıń. Keste menen baǵdarlama ayırılǵan orın — sol qátelik.\n\nJáne bir usıl — **«rezeńke úyrek»**: kodtı qatar-qatar menen dawıslap túsindiriń (stoldaǵı oyınshıqqa bolsa da). «Bul jerde qosındını nolge túsiremiz…» dep aytıp atırǵanda, kóbinese qátelikti ózińiz esitesiz.\n\n## `pdb` debuggeri\n\nDebugger baǵdarlamanı **toqtatıp**, onı qatarma-qatar orınlawǵa múmkinshilik beredi. Kerekli orınǵa `breakpoint()` qoyıń:\n\n```python\ntotal = 0\nfor i in range(1, 4):\n    breakpoint()\n    total += i\n```\n\nBaǵdarlama toqtaydı hám `(Pdb)` shaqırıwı payda boladı. Tiykarǵı buyrıqlar:\n\n| Buyrıq | Háreket |\n|---|---|\n| `p total` | ózgeriwshiniń mánin kórsetiw |\n| `n` | keyingi qatardı orınlaw (next) |\n| `s` | shaqırılatuǵın funkciyanıń ishine kiriw (step) |\n| `c` | keyingi toqtawǵa shekem dawam etiw (continue) |\n| `l` | házirgi qatar átirapındaǵı kodtı kórsetiw (list) |\n| `q` | debuggerden shıǵıw (quit) |\n\nVS Code ta bul tıshqan menen orınlanadı: qatar nomeriniń shep tárepine basıw **toqtaw noqatın** (breakpoint) qoyadı, al F5 debugti baslaydı.\n\n> Platformada kod avtomat tekseriledi, sonlıqtan `breakpoint()` ti tek óz kompyuterińizde qollanıń hám jiberiwden aldın óshiriń.\n\n## `assert` — óz kútiwlerińizdi tekseriw\n\n```python\ntotal = 15\nassert total == 15, \"qosındı nadurıs\"\n```\n\nShárt haqıyqat bolsa, `assert` úndemeydi. Jalǵan bolsa — baǵdarlama `AssertionError` hám siziń xabarıńız benen toqtaydı. Usı platformadaǵı tapsırmalardıń testleri dál usılay dúzilgen: `assert output == ...`.",
+    "code_example_ru": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\n    print(f\"DEBUG {i=} {total=}\")\n\nexpected = n * (n + 1) // 2\nassert total == expected, f\"получено {total}, ожидалось {expected}\"\nprint(\"Сумма:\", total)",
+    "code_example_qq": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\n    print(f\"DEBUG {i=} {total=}\")\n\nexpected = n * (n + 1) // 2\nassert total == expected, f\"alındı {total}, kútilgen {expected}\"\nprint(\"Qosındı:\", total)",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3`.\n\n1. `n = int(input())` — `n = 3`. Если ввести `abc`, здесь будет `ValueError`, и traceback укажет на эту строку.\n2. `total = 0` — накопитель создаётся до цикла.\n3. `for i in range(1, n + 1):` — `i` = 1, 2, 3.\n4. `total += i` — после итераций `total` равен 1, 3, 6.\n5. `print(f\"DEBUG {i=} {total=}\")` — отладочная строка. Она выводит `DEBUG i=1 total=1`, `DEBUG i=2 total=3`, `DEBUG i=3 total=6`: видно состояние программы на каждом шаге.\n6. `expected = n * (n + 1) // 2` — независимый способ получить тот же ответ (формула суммы `1 + 2 + … + n`), чтобы было с чем сравнить.\n7. `assert total == expected, …` — самопроверка. Сейчас `6 == 6`, поэтому `assert` молчит. Если бы в `range` была ошибка, программа упала бы с `AssertionError: получено 3, ожидалось 6`.\n8. `print(\"Сумма:\", total)` — выводит `Сумма: 6`.\n\nКогда ошибка найдена и исправлена, строку с `DEBUG` удаляют, а `assert` можно оставить как защиту.",
+    "code_walkthrough_qq": "Paydalanıwshı `3` kirgizdi dep esaplayıq.\n\n1. `n = int(input())` — `n = 3`. Eger `abc` kirgizilse, bul jerde `ValueError` boladı hám traceback usı qatardı kórsetedi.\n2. `total = 0` — jıynaǵısh cikldan aldın jaratıladı.\n3. `for i in range(1, n + 1):` — `i` = 1, 2, 3.\n4. `total += i` — iteraciyalardan keyin `total` 1, 3, 6 ǵa teń.\n5. `print(f\"DEBUG {i=} {total=}\")` — debug qatarı. Ol `DEBUG i=1 total=1`, `DEBUG i=2 total=3`, `DEBUG i=3 total=6` shıǵaradı: hár qádemde baǵdarlamanıń jaǵdayı kórinedi.\n6. `expected = n * (n + 1) // 2` — salıstırıw ushın sol juwaptı alıwdıń ǵárezsiz usılı (`1 + 2 + … + n` qosındısınıń formulası).\n7. `assert total == expected, …` — ózin-ózi tekseriw. Házir `6 == 6`, sonlıqtan `assert` úndemeydi. Eger `range` te qátelik bolǵanda, baǵdarlama `AssertionError: alındı 3, kútilgen 6` penen toqtar edi.\n8. `print(\"Qosındı:\", total)` — `Qosındı: 6` shıǵaradı.\n\nQátelik tabılıp, dúzetilgende, `DEBUG` qatarı óshiriledi, al `assert` ti qorǵaw retinde qaldırıwǵa boladı.",
+    "common_mistakes_ru": "1. **Читают traceback сверху:** главное — последняя строка с типом ошибки. Начинайте с неё.\n2. **Ищут причину только в указанной строке:** traceback показывает, где ошибка проявилась; неправильное значение могло появиться раньше.\n3. **Меняют код наугад:** несколько случайных правок сразу запутывают ещё сильнее. Сначала гипотеза, потом одна правка, потом проверка.\n4. **Не проверяют граничные случаи:** программа работает для `5`, но падает на `0` или на отрицательных числах.\n5. **Забывают удалить отладочные `print`:** лишний вывод ломает проверку на платформе.\n6. **Оставляют `breakpoint()` в коде:** программа зависает в ожидании команд отладчика.\n7. **Игнорируют сообщение ошибки:** `can only concatenate str (not \"int\") to str` прямо говорит, что строку складывают с числом.\n8. **Путают «нет traceback» с «нет ошибки»:** логическая ошибка ничего не сообщает. Всегда сверяйте результат с ожидаемым.\n9. **Исправляют симптом, а не причину:** например, ставят `if count != 0` перед делением, хотя на самом деле `count` просто забыли увеличивать в цикле.",
+    "common_mistakes_qq": "1. **Traceback ti joqarıdan oqıw:** eń bastısı — qátelik túri jazılǵan sońǵı qatar. Onnan baslań.\n2. **Sebepti tek kórsetilgen qatardan izlew:** traceback qátelik qay jerde kóringenin kórsetedi; nadurıs mán aldınıraq payda bolıwı múmkin.\n3. **Kodtı tosınnan ózgertiw:** birden birneshe tosınnan dúzetiw jáne de shatastıradı. Aldın boljaw, keyin bir dúzetiw, keyin tekseriw.\n4. **Shegaralıq jaǵdaylardı tekserbew:** baǵdarlama `5` ushın isleydi, biraq `0` de yamasa teris sanlarda toqtaydı.\n5. **Debug `print` lerin óshiriwdi umıtıw:** artıq shıǵarıw platformadaǵı tekseriwdi buzadı.\n6. **Kodta `breakpoint()` ti qaldırıw:** baǵdarlama debugger buyrıqların kútip qatıp qaladı.\n7. **Qátelik xabarın itibarsız qaldırıw:** `can only concatenate str (not \"int\") to str` qatardıń san menen qosılıp atırǵanın tuwrıdan-tuwrı aytadı.\n8. **«Traceback joq» tı «qátelik joq» dep oylaw:** logikalıq qátelik hesh nárse xabarlamaydı. Nátiyjeni hár dayım kútilgen menen salıstırıń.\n9. **Sebepti emes, belgini dúzetiw:** mısalı, bóliwden aldın `if count != 0` qoyadı, al haqıyqatında `count` tı cikl ishinde arttırıwdı umıtqan."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Программа должна читать имя и выводить `Hello, <имя>!`. Для `Neslixan` — `Hello, Neslixan!`.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Baǵdarlama attı oqıp, `Hello, <at>!` shıǵarıwı kerek. `Neslixan` ushın — `Hello, Neslixan!`.",
+      "hint_ru": "Запустите код и прочитайте **последнюю** строку traceback: `NameError: name 'nmae' is not defined`. Сравните это имя с тем, что создано в первой строке.",
+      "hint_qq": "Kodtı iske túsirip, traceback tiń **sońǵı** qatarın oqıń: `NameError: name 'nmae' is not defined`. Bul attı birinshi qatarda jaratılǵan at penen salıstırıń.",
+      "starter_code": "name = input()\nprint(\"Hello, \" + nmae + \"!\")\n",
+      "test_code": "# stdin: Neslixan\nassert output == 'Hello, Neslixan!\\n'\n#---\n# stdin: Ruslan\nassert output == 'Hello, Ruslan!\\n'\n",
+      "solution_code": "name = input()\nprint(\"Hello, \" + name + \"!\")\n",
+      "solution_explanation_ru": "`NameError` почти всегда означает опечатку или переменную, которая ещё не создана. Здесь буквы переставлены: `nmae` вместо `name`. Сообщение ошибки прямо называет неизвестное имя — его остаётся найти в коде.",
+      "solution_explanation_qq": "`NameError` derlik hár dayım qáte jazıwdı yamasa ele jaratılmaǵan ózgeriwshini bildiredi. Bul jerde háripler orın almasqan: `name` diń ornına `nmae`. Qátelik xabarı belgisiz attı tuwrıdan-tuwrı ataydı — onı kodtan tabıw qaladı."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Программа читает возраст и выводит `Next year you will be <возраст + 1>`. Для `17` — `Next year you will be 18`.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Baǵdarlama jastı oqıp, `Next year you will be <jas + 1>` shıǵaradı. `17` ushın — `Next year you will be 18`.",
+      "hint_ru": "Сообщение `can only concatenate str (not \"int\") to str` говорит: слева от `+` строка, справа число. Откуда в `age` строка? Вспомните, что возвращает `input()`.",
+      "hint_qq": "`can only concatenate str (not \"int\") to str` xabarı: `+` tıń shep tárepinde qatar, oń tárepinde san ekenin aytadı. `age` ke qatar qaydan keldi? `input()` neni qaytaratuǵının esińizge túsiriń.",
+      "starter_code": "age = input()\nprint(\"Next year you will be\", age + 1)\n",
+      "test_code": "# stdin: 17\nassert output == 'Next year you will be 18\\n'\n#---\n# stdin: 0\nassert output == 'Next year you will be 1\\n'\n#---\n# stdin: 99\nassert output == 'Next year you will be 100\\n'\n",
+      "solution_code": "age = int(input())\nprint(\"Next year you will be\", age + 1)\n",
+      "solution_explanation_ru": "Traceback указывает на строку с `print`, но причина — на строке выше: `input()` вернул строку, и её не превратили в число. Это пример того, что место падения и место ошибки могут различаться.",
+      "solution_explanation_qq": "Traceback `print` qatarın kórsetedi, biraq sebebi bir qatar joqarıda: `input()` qatar qaytardı hám ol sanǵa aylandırılmadı. Bul toqtaw ornı menen qátelik ornınıń ártúrli bolıwı múmkin ekeniniń mısalı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Программа должна выводить сумму `1 + 2 + … + n`. Для `5` ожидается `15`, а код выводит `10`. Traceback нет — это логическая ошибка.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Baǵdarlama `1 + 2 + … + n` qosındısın shıǵarıwı kerek. `5` ushın `15` kútiledi, al kod `10` shıǵaradı. Traceback joq — bul logikalıq qátelik.",
+      "hint_ru": "Добавьте в цикл `print(f\"{i=} {total=}\")` и посмотрите, до какого числа доходит `i`. Вспомните, входит ли `stop` в `range`. Не забудьте удалить отладочный `print`.",
+      "hint_qq": "Cikl ishine `print(f\"{i=} {total=}\")` qosıp, `i` qaysı sanǵa shekem jetetuǵının qarań. `stop` `range` ke kire me, esińizge túsiriń. Debug `print` ti óshiriwdi umıtpań.",
+      "starter_code": "n = int(input())\ntotal = 0\nfor i in range(1, n):\n    total += i\nprint(total)\n",
+      "test_code": "# stdin: 5\nassert output == '15\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 10\nassert output == '55\\n'\n",
+      "solution_code": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n",
+      "solution_explanation_ru": "Отладочный вывод показывает `i=1 … i=4`: пятёрка в сумму не попадает, потому что `stop` не входит в `range`. Классическая «ошибка на единицу». Тест `1` особенно показателен: с ошибкой `range(1, 1)` пуст, и ответ `0` вместо `1`.",
+      "solution_explanation_qq": "Debug shıǵarıwı `i=1 … i=4` ti kórsetedi: bes qosındıǵa túspeydi, sebebi `stop` `range` ke kirmeydi. Klassikalıq «bir birlikke qátelik». `1` testi ásirese kórgizbeli: qátelik penen `range(1, 1)` bos hám juwap `1` emes, `0`."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Сначала вводится количество чисел `n`, затем `n` целых чисел, каждое на своей строке. Программа должна вывести их среднее с двумя знаками. Для `3`, `10`, `20`, `30` — `20.00`, а код выводит `10.00`.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Aldın sanlar sanı `n`, keyin hár biri óz qatarında `n` pútin san kirgiziledi. Baǵdarlama olardıń ortashasın eki xana menen shıǵarıwı kerek. `3`, `10`, `20`, `30` ushın — `20.00`, al kod `10.00` shıǵaradı.",
+      "hint_ru": "Выведите `total` на каждой итерации. Если он не растёт, а каждый раз равен последнему числу, значит, где-то его обнуляют. Проверьте, где стоит `total = 0`.",
+      "hint_qq": "Hár iteraciyada `total` tı shıǵarıń. Eger ol óspey, hár ret sońǵı sanǵa teń bolsa, demek onı bir jerde nolge túsirip atır. `total = 0` qay jerde turǵanın tekseriń.",
+      "starter_code": "n = int(input())\nfor _ in range(n):\n    total = 0\n    total += int(input())\nprint(f\"{total / n:.2f}\")\n",
+      "test_code": "# stdin: 3\n# stdin: 10\n# stdin: 20\n# stdin: 30\nassert output == '20.00\\n'\n#---\n# stdin: 2\n# stdin: 5\n# stdin: 6\nassert output == '5.50\\n'\n#---\n# stdin: 4\n# stdin: 1\n# stdin: 2\n# stdin: 3\n# stdin: 4\nassert output == '2.50\\n'\n",
+      "solution_code": "n = int(input())\ntotal = 0\nfor _ in range(n):\n    total += int(input())\nprint(f\"{total / n:.2f}\")\n",
+      "solution_explanation_ru": "Накопитель создавался **внутри** цикла и обнулялся на каждой итерации, поэтому в конце в нём было только последнее число (`30 / 3 = 10.00`). Строку `total = 0` нужно перенести **до** цикла. Ошибка коварна: Python ничего не сообщает, ведь код синтаксически правильный.",
+      "solution_explanation_qq": "Jıynaǵısh cikl **ishinde** jaratılıp, hár iteraciyada nolge túsken, sonlıqtan aqırında onda tek sońǵı san bolǵan (`30 / 3 = 10.00`). `total = 0` qatarın cikldan **aldınǵa** kóshiriw kerek. Qátelik qáwipli: Python hesh nárse xabarlamaydı, sebebi kod sintaksis jaǵınan durıs."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Сначала вводится `n` (не меньше 1), затем `n` целых чисел. Программа должна вывести наибольшее. Для `4`, `9`, `1` код работает, но для чисел `-5`, `-2`, `-9` выводит `0`, хотя `0` даже не вводили.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Aldın `n` (1 den kem emes), keyin `n` pútin san kirgiziledi. Baǵdarlama eń úlkenin shıǵarıwı kerek. `4`, `9`, `1` ushın kod isleydi, biraq `-5`, `-2`, `-9` sanları ushın `0` shıǵaradı, al `0` kirgizilmegen de.",
+      "hint_ru": "Откуда в ответе взялся `0`? Посмотрите на начальное значение `biggest`. Надёжный приём: взять **первое введённое** число как стартовый максимум, а в цикле прочитать оставшиеся `n - 1`.",
+      "hint_qq": "Juwapta `0` qaydan payda boldı? `biggest` tiń baslanǵısh mánisine qarań. Isenimli usıl: **birinshi kirgizilgen** sandı baslanǵısh eń úlken mán retinde alıp, ciklda qalǵan `n - 1` sandı oqıw.",
+      "starter_code": "n = int(input())\nbiggest = 0\nfor _ in range(n):\n    x = int(input())\n    if x > biggest:\n        biggest = x\nprint(biggest)\n",
+      "test_code": "# stdin: 3\n# stdin: -5\n# stdin: -2\n# stdin: -9\nassert output == '-2\\n'\n#---\n# stdin: 3\n# stdin: 4\n# stdin: 9\n# stdin: 1\nassert output == '9\\n'\n#---\n# stdin: 1\n# stdin: -7\nassert output == '-7\\n'\n#---\n# stdin: 2\n# stdin: 0\n# stdin: -1\nassert output == '0\\n'\n",
+      "solution_code": "n = int(input())\nbiggest = int(input())\nfor _ in range(n - 1):\n    x = int(input())\n    if x > biggest:\n        biggest = x\nprint(biggest)\n",
+      "solution_explanation_ru": "Стартовое `biggest = 0` «выигрывает» у всех отрицательных чисел. Ошибка проявляется только на части данных — поэтому важно тестировать граничные случаи. Начальное значение из самих данных работает для любых чисел.",
+      "solution_explanation_qq": "Baslanǵısh `biggest = 0` barlıq teris sanlardan «utadı». Qátelik tek maǵlıwmattıń bir bóliminde kórinedi — sonlıqtan shegaralıq jaǵdaylardı testlew áhmiyetli. Maǵlıwmattıń ózinen alınǵan baslanǵısh mán qálegen sanlar ushın isleydi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Интернет-магазин даёт скидку по сумме заказа: от 1000000 — 15%, от 500000 — 10%, от 100000 — 5%, иначе 0%. Программа выводит процент и сумму к оплате. Для `600000` ожидается:\n\n```\nDiscount: 10%\nTo pay: 540000\n```\n\nа код выдаёт скидку 5%.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Internet-dúkan buyırtpa summası boyınsha arzanlatıw beredi: 1000000 nan — 15%, 500000 nan — 10%, 100000 nan — 5%, bolmasa 0%. Baǵdarlama procentti hám tólenetuǵın summanı shıǵaradı. `600000` ushın kútiledi:\n\n```\nDiscount: 10%\nTo pay: 540000\n```\n\nal kod 5% arzanlatıw beredi.",
+      "hint_ru": "Пройдите цепочку `if / elif` вручную для `600000`: какое условие окажется истинным **первым**? Вспомните правило из урока 10 о порядке условий.",
+      "hint_qq": "`600000` ushın `if / elif` dizbegin qolda ótiń: qaysı shárt **birinshi** haqıyqat bolıp shıǵadı? 10-sabaqtaǵı shártler tártibi haqqındaǵı qaǵıydanı esińizge túsiriń.",
+      "starter_code": "total = int(input())\nif total >= 100000:\n    discount = 5\nelif total >= 500000:\n    discount = 10\nelif total >= 1000000:\n    discount = 15\nelse:\n    discount = 0\nprint(f\"Discount: {discount}%\")\nprint(f\"To pay: {total * (100 - discount) // 100}\")\n",
+      "test_code": "# stdin: 50000\nassert output == 'Discount: 0%\\nTo pay: 50000\\n'\n#---\n# stdin: 100000\nassert output == 'Discount: 5%\\nTo pay: 95000\\n'\n#---\n# stdin: 600000\nassert output == 'Discount: 10%\\nTo pay: 540000\\n'\n#---\n# stdin: 1000000\nassert output == 'Discount: 15%\\nTo pay: 850000\\n'\n",
+      "solution_code": "total = int(input())\nif total >= 1000000:\n    discount = 15\nelif total >= 500000:\n    discount = 10\nelif total >= 100000:\n    discount = 5\nelse:\n    discount = 0\nprint(f\"Discount: {discount}%\")\nprint(f\"To pay: {total * (100 - discount) // 100}\")\n",
+      "solution_explanation_ru": "Условие `total >= 100000` истинно и для 600000, и для миллиона, поэтому до остальных веток дело не доходит. Исправление — расположить пороги от большего к меньшему. Такие ошибки в реальном магазине стоят денег, поэтому тесты на каждую границу обязательны.",
+      "solution_explanation_qq": "`total >= 100000` shárti 600000 ushın da, million ushın da haqıyqat, sonlıqtan qalǵan tarmaqlarǵa jetpeydi. Dúzetiw — shegaralardı úlkeninen kishisine qaray jaylastırıw. Haqıyqıy dúkanda bunday qátelikler aqshaǵa túsedi, sonlıqtan hár shegaraǵa test mindetli."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Программа должна посчитать гласные `a, e, i, o, u` в строке **без учёта регистра**. Для `banana` — `3`, для `HELLO World` — `3`. Сейчас код всегда выводит `0`. В нём две ошибки.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Baǵdarlama qatardaǵı `a, e, i, o, u` dawıslıların **registrge qaramastan** sanawı kerek. `banana` ushın — `3`, `HELLO World` ushın — `3`. Házir kod hár dayım `0` shıǵaradı. Onda eki qátelik bar.",
+      "hint_ru": "Выведите `print(repr(ch), ch == \"aeiou\")` внутри цикла: может ли один символ быть равен строке из пяти? Для проверки «входит ли символ в набор» нужен оператор `in`. А заглавные буквы приведите к строчным через `.lower()`.",
+      "hint_qq": "Cikl ishinde `print(repr(ch), ch == \"aeiou\")` shıǵarıń: bir belgi bes belgili qatarǵa teń bola ala ma? «Belgi toplamǵa kire me» tekseriwi ushın `in` operatorı kerek. Al bas háriplerdi `.lower()` arqalı kishi háripke aylandırıń.",
+      "starter_code": "text = input()\ncount = 0\nfor ch in text:\n    if ch == \"aeiou\":\n        count += 1\nprint(count)\n",
+      "test_code": "# stdin: banana\nassert output == '3\\n'\n#---\n# stdin: HELLO World\nassert output == '3\\n'\n#---\n# stdin: Neslixan\nassert output == '3\\n'\n#---\n# stdin: xyz\nassert output == '0\\n'\n",
+      "solution_code": "text = input()\ncount = 0\nfor ch in text:\n    if ch.lower() in \"aeiou\":\n        count += 1\nprint(count)\n",
+      "solution_explanation_ru": "Первая ошибка: `ch == \"aeiou\"` сравнивает один символ со всей строкой и всегда даёт `False`; нужно `in`. Вторая: без `.lower()` заглавные `E`, `O`, `A` не находятся в `\"aeiou\"`. После исправления первой ошибки `banana` уже проходит, а `HELLO World` — нет: так тесты помогают найти вторую ошибку.",
+      "solution_explanation_qq": "Birinshi qátelik: `ch == \"aeiou\"` bir belgini pútkil qatar menen salıstıradı hám hár dayım `False` beredi; `in` kerek. Ekinshisi: `.lower()` siz bas `E`, `O`, `A` háripleri `\"aeiou\"` ishinde tabılmaydı. Birinshi qátelik dúzetilgennen keyin `banana` ótedi, al `HELLO World` — joq: testler ekinshi qátelikti tabıwǵa usılay járdem beredi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "В стартовом коде есть ошибка. Запустите его, найдите причину и исправьте. Программа должна выводить сумму цифр неотрицательного целого числа. Для `1234` — `10`, для `1000` — `1`. Сейчас код выводит странные дробные числа. В нём **две** ошибки — найдите обе с помощью `print`-отладки.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. Onı iske túsirip, sebebin tabıń hám dúzetiń. Baǵdarlama teris emes pútin sannıń cifrları qosındısın shıǵarıwı kerek. `1234` ushın — `10`, `1000` ushın — `1`. Házir kod qızıq bólshek sanlardı shıǵaradı. Onda **eki** qátelik bar — ekewin de `print` arqalı debug penen tabıń.",
+      "hint_ru": "Добавьте в цикл `print(f\"{n=} {total=}\")` и запустите для `1234`. Посмотрите: становится ли `n` дробным? Накапливается ли `total` или перезаписывается? Сравните `/` и `//`, `=` и `+=`.",
+      "hint_qq": "Cikl ishine `print(f\"{n=} {total=}\")` qosıp, `1234` ushın iske túsiriń. Qarań: `n` bólshek bola ma? `total` jıynala ma yamasa qayta jazıla ma? `/` hám `//`, `=` hám `+=` lerdi salıstırıń.",
+      "starter_code": "n = int(input())\ntotal = 0\nwhile n > 0:\n    total = n % 10\n    n = n / 10\nprint(total)\n",
+      "test_code": "# stdin: 1234\nassert output == '10\\n'\n#---\n# stdin: 7\nassert output == '7\\n'\n#---\n# stdin: 0\nassert output == '0\\n'\n#---\n# stdin: 1000\nassert output == '1\\n'\n#---\n# stdin: 99\nassert output == '18\\n'\n",
+      "solution_code": "n = int(input())\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n = n // 10\nprint(total)\n",
+      "solution_explanation_ru": "Отладочный вывод сразу показывает `n=123.4`: обычное деление `/` делает число дробным, и цикл крутится сотни раз, пока `n` не станет крошечным. Нужно `//`. Вторая ошибка: `total = …` перезаписывает накопитель — нужно `+=`. Если исправить только одну из двух, тесты всё ещё не пройдут: так выглядит реальная отладка, где ошибок бывает несколько.",
+      "solution_explanation_qq": "Debug shıǵarıwı birden `n=123.4` ti kórsetedi: ádettegi `/` bóliw sandı bólshek etedi hám `n` júdá kishkene bolǵansha cikl júzlegen ret aylanadı. `//` kerek. Ekinshi qátelik: `total = …` jıynaǵıshtı qayta jazadı — `+=` kerek. Eger ekewiniń tek birin dúzetseńiz, testler báribir ótpeydi: birneshe qátelik bolatuǵın haqıyqıy debug usılay kórinedi."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "С какой строки traceback лучше начинать чтение?",
+      "text_qq": "Traceback ti qaysı qatardan oqıwdı baslaǵan jaqsı?",
+      "options_ru": [
+        "С первой: `Traceback (most recent call last):`",
+        "С последней: там тип ошибки и сообщение",
+        "Со строки с номером файла",
+        "Порядок не важен"
+      ],
+      "options_qq": [
+        "Birinshisinen: `Traceback (most recent call last):`",
+        "Sońǵısınan: onda qátelik túri hám xabar",
+        "Fayl nomeri bar qatardan",
+        "Tártip áhmiyetli emes"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Последняя строка отвечает на главный вопрос — **что** случилось (`ZeroDivisionError: division by zero`). Строки выше уточняют **где**. Первая строка — просто заголовок.",
+      "explanation_qq": "Sońǵı qatar bas sorawǵa juwap beredi — **ne** boldı (`ZeroDivisionError: division by zero`). Joqarıdaǵı qatarlar **qay jerde** ekenin anıqlaydı. Birinshi qatar — tek atama."
+    },
+    {
+      "number": 2,
+      "text_ru": "Программа упала с `NameError: name 'pirnt' is not defined`. Какова наиболее вероятная причина?",
+      "text_qq": "Baǵdarlama `NameError: name 'pirnt' is not defined` penen toqtadı. Eń itimal sebebi qanday?",
+      "options_ru": [
+        "Не установлен Python",
+        "Неправильный отступ",
+        "Опечатка в слове `print`",
+        "Деление на ноль"
+      ],
+      "options_qq": [
+        "Python ornatılmaǵan",
+        "Sheginis nadurıs",
+        "`print` sózinde qáte jazıw",
+        "Nolge bóliw"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`NameError` значит, что Python не знает такого имени. `pirnt` — переставленные буквы в `print`. Ошибки отступов дают `IndentationError`, деление на ноль — `ZeroDivisionError`.",
+      "explanation_qq": "`NameError` Python bunday attı bilmeytuǵının bildiredi. `pirnt` — `print` tegi orın almasqan háripler. Sheginis qátelikleri `IndentationError`, nolge bóliw — `ZeroDivisionError` beredi."
+    },
+    {
+      "number": 3,
+      "text_ru": "Какая ошибка возникнет при `int(\"12a\")`?",
+      "text_qq": "`int(\"12a\")` de qanday qátelik payda boladı?",
+      "options_ru": [
+        "`TypeError`",
+        "`NameError`",
+        "`SyntaxError`",
+        "`ValueError`"
+      ],
+      "options_qq": [
+        "`TypeError`",
+        "`NameError`",
+        "`SyntaxError`",
+        "`ValueError`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Тип аргумента правильный — `int()` умеет работать со строками. Но **значение** `\"12a\"` нельзя превратить в число, поэтому `ValueError: invalid literal for int()`.",
+      "explanation_qq": "Argument túri durıs — `int()` qatarlar menen isley aladı. Biraq `\"12a\"` **mánisin** sanǵa aylandırıwǵa bolmaydı, sonlıqtan `ValueError: invalid literal for int()`."
+    },
+    {
+      "number": 4,
+      "text_ru": "Какая ошибка возникнет при `\"5\" + 3`?",
+      "text_qq": "`\"5\" + 3` te qanday qátelik payda boladı?",
+      "options_ru": [
+        "`TypeError`",
+        "`ValueError`",
+        "`ZeroDivisionError`",
+        "Ошибки не будет, получится `8`"
+      ],
+      "options_qq": [
+        "`TypeError`",
+        "`ValueError`",
+        "`ZeroDivisionError`",
+        "Qátelik bolmaydı, `8` shıǵadı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Операция `+` не умеет складывать строку с числом — это несовпадение **типов**, поэтому `TypeError`. Python не превращает типы сам: нужно явно написать `int(\"5\") + 3` или `\"5\" + str(3)`.",
+      "explanation_qq": "`+` ámeli qatardı san menen qosa almaydı — bul **túrlerdiń** sáykes kelmewi, sonlıqtan `TypeError`. Python túrlerdi ózi aylandırmaydı: `int(\"5\") + 3` yamasa `\"5\" + str(3)` dep anıq jazıw kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что такое логическая ошибка?",
+      "text_qq": "Logikalıq qátelik degen ne?",
+      "options_ru": [
+        "Ошибка, из-за которой программа не запускается",
+        "Ошибка в имени переменной",
+        "Программа работает без traceback, но выдаёт неверный результат",
+        "Ошибка, которую Python исправляет сам"
+      ],
+      "options_qq": [
+        "Baǵdarlamanıń iske túspewine sebep bolatuǵın qátelik",
+        "Ózgeriwshi atındaǵı qátelik",
+        "Baǵdarlama traceback siz isleydi, biraq nadurıs nátiyje beredi",
+        "Python ózi dúzetetuǵın qátelik"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Логическая ошибка не нарушает правил языка, поэтому Python о ней молчит. Найти её можно только сравнив результат с ожидаемым — тестами, `print`-отладкой или трассировкой.",
+      "explanation_qq": "Logikalıq qátelik til qaǵıydaların buzbaydı, sonlıqtan Python ol haqqında úndemeydi. Onı tek nátiyjeni kútilgen menen salıstırıp tabıwǵa boladı — testler, `print` arqalı debug yamasa izge túsiriw menen."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет `print(f\"{x=}\")`, если `x = 5`?",
+      "text_qq": "`x = 5` bolsa, `print(f\"{x=}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`5`",
+        "`x=5`",
+        "`{x=}`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`5`",
+        "`x=5`",
+        "`{x=}`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Знак `=` в конце выражения внутри f-строки печатает и само выражение, и его значение. Это удобно для отладки: сразу видно, какая переменная выводится.",
+      "explanation_qq": "f-qatar ishindegi ańlatpanıń aqırındaǵı `=` belgisi ańlatpanıń ózin de, onıń mánin de basadı. Bul debug ushın qolaylı: qaysı ózgeriwshi shıǵıp atırǵanı birden kórinedi."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что делает вызов `breakpoint()`?",
+      "text_qq": "`breakpoint()` shaqırıwı ne isleydi?",
+      "options_ru": [
+        "Завершает программу с ошибкой",
+        "Пропускает следующую строку",
+        "Печатает все переменные",
+        "Останавливает программу и открывает отладчик `pdb`"
+      ],
+      "options_qq": [
+        "Baǵdarlamanı qátelik penen tawsadı",
+        "Keyingi qatardı ótkizip jiberedi",
+        "Barlıq ózgeriwshilerdi basadı",
+        "Baǵdarlamanı toqtatıp, `pdb` debuggerin ashadı"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`breakpoint()` ставит точку останова: выполнение замирает, и вы можете смотреть переменные (`p x`) и идти по строкам (`n`). Перед отправкой на проверку его нужно удалить.",
+      "explanation_qq": "`breakpoint()` toqtaw noqatın qoyadı: orınlaw toqtaydı hám siz ózgeriwshilerge qarap (`p x`), qatarlar boyınsha júre alasız (`n`). Tekseriwge jiberiwden aldın onı óshiriw kerek."
+    },
+    {
+      "number": 8,
+      "text_ru": "Какая команда `pdb` выполняет следующую строку?",
+      "text_qq": "Qaysı `pdb` buyrıǵı keyingi qatardı orınlaydı?",
+      "options_ru": [
+        "`n`",
+        "`c`",
+        "`q`",
+        "`p`"
+      ],
+      "options_qq": [
+        "`n`",
+        "`c`",
+        "`q`",
+        "`p`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`n` (next) — выполнить одну строку. `c` (continue) — бежать до следующей остановки, `q` (quit) — выйти, `p` (print) — показать значение переменной.",
+      "explanation_qq": "`n` (next) — bir qatardı orınlaw. `c` (continue) — keyingi toqtawǵa shekem júriw, `q` (quit) — shıǵıw, `p` (print) — ózgeriwshiniń mánin kórsetiw."
+    },
+    {
+      "number": 9,
+      "text_ru": "Traceback указывает на строку 5: `print(total / count)` с `ZeroDivisionError`. Где искать причину?",
+      "text_qq": "Traceback 5-qatardı kórsetedi: `ZeroDivisionError` penen `print(total / count)`. Sebepti qay jerden izlew kerek?",
+      "options_ru": [
+        "Только в строке 5 — там и ошибка",
+        "Там, где `count` получает значение: возможно, его не увеличивают в цикле",
+        "В строке 1 программы",
+        "Нигде: это ошибка Python"
+      ],
+      "options_qq": [
+        "Tek 5-qatarda — qátelik sol jerde",
+        "`count` mán alatuǵın jerde: múmkin, ol cikl ishinde arttırılmaydı",
+        "Baǵdarlamanıń 1-qatarında",
+        "Hesh jerde: bul Python qátesi"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Строка 5 — место, где ошибка **проявилась**. Но `count` стал нулём раньше. Ищите, где он создаётся и меняется. Простое `if count != 0` скроет симптом, а не исправит причину.",
+      "explanation_qq": "5-qatar — qátelik **kóringen** orın. Biraq `count` aldınıraq nolge aylanǵan. Onıń qay jerde jaratılıp, ózgeretuǵının izleń. Ápiwayı `if count != 0` belgini jasıradı, sebepti dúzetpeydi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что произойдёт при выполнении `assert x > 0, \"x must be positive\"`, если `x = -1`?",
+      "text_qq": "`x = -1` bolsa, `assert x > 0, \"x must be positive\"` orınlanǵanda ne boladı?",
+      "options_ru": [
+        "Ничего: `assert` только для тестов",
+        "Выведется `False`",
+        "`AssertionError: x must be positive`",
+        "`x` станет равным 0"
+      ],
+      "options_qq": [
+        "Hesh nárse: `assert` tek testler ushın",
+        "`False` shıǵadı",
+        "`AssertionError: x must be positive`",
+        "`x` 0 ge teń boladı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Если условие ложно, `assert` останавливает программу с `AssertionError` и вашим сообщением. Если истинно — ничего не происходит. Значения переменных `assert` не меняет.",
+      "explanation_qq": "Eger shárt jalǵan bolsa, `assert` baǵdarlamanı `AssertionError` hám siziń xabarıńız benen toqtatadı. Haqıyqat bolsa — hesh nárse bolmaydı. `assert` ózgeriwshilerdiń mánlerin ózgertpeydi."
+    }
+  ]
+}

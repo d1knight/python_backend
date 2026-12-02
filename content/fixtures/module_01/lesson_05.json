@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l05",
+    "order": 5,
+    "title_ru": "Арифметика и операторы: деление нацело, остаток, степень",
+    "title_qq": "Arifmetika hám operatorlar: pútin bóliw, qaldıq, dáreje",
+    "analogy_ru": "Представьте, что вы раздаёте **17 конфет пятерым детям** поровну. Каждый получит по 3 конфеты, и 2 конфеты останутся лишними. В Python эти две части — разные операции: **`17 // 5`** даёт `3` (сколько получит каждый), а **`17 % 5`** даёт `2` (сколько осталось).\n\nОстаток — очень практичная вещь: по нему узнают, чётное ли число (остаток от деления на 2), какая у числа последняя цифра (остаток от деления на 10) и сколько будет времени через 50 часов на 24-часовых часах. А ещё на конфетах легко проверить, что ничего не потерялось: `5 * 3 + 2 = 17`.",
+    "analogy_qq": "**17 konfetti bes balaǵa** teń bólip beriwdi kóz aldıńızǵa keltiriń. Hár birine 3 konfetten tiyedi, 2 konfet artıq qaladı. Python da bul eki bólek ámel: **`17 // 5`** `3` ti beredi (hár biri qansha aladı), al **`17 % 5`** `2` ni beredi (qansha qaldı).\n\nQaldıq — júdá paydalı nárse: onıń járdeminde sannıń jup yamasa taq ekenin (2 ge bóliwdiń qaldıǵı), sonıń sońǵı cifrın (10 ǵa bóliwdiń qaldıǵı) hám 24 saatlıq saatta 50 saattan keyin saat neshe bolatuǵının biledi. Konfetlerde hesh nárse joǵalmaǵanın tekseriw de ańsat: `5 * 3 + 2 = 17`.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"17 // 5 and 17 % 5\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">17 конфет делим между 5 детьми</text><text data-l=\"qq\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">17 konfetti 5 balaǵa bólemiz</text><rect x=\"20\" y=\"56\" width=\"100\" height=\"130\" rx=\"14\" class=\"dg-card\"/><text x=\"70\" y=\"80\" text-anchor=\"middle\" class=\"dg-name\">1</text><circle cx=\"52\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"88\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"70\" cy=\"146\" r=\"13\" class=\"dg-candy\"/><rect x=\"138\" y=\"56\" width=\"100\" height=\"130\" rx=\"14\" class=\"dg-card\"/><text x=\"188\" y=\"80\" text-anchor=\"middle\" class=\"dg-name\">2</text><circle cx=\"170\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"206\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"188\" cy=\"146\" r=\"13\" class=\"dg-candy\"/><rect x=\"256\" y=\"56\" width=\"100\" height=\"130\" rx=\"14\" class=\"dg-card\"/><text x=\"306\" y=\"80\" text-anchor=\"middle\" class=\"dg-name\">3</text><circle cx=\"288\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"324\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"306\" cy=\"146\" r=\"13\" class=\"dg-candy\"/><rect x=\"374\" y=\"56\" width=\"100\" height=\"130\" rx=\"14\" class=\"dg-card\"/><text x=\"424\" y=\"80\" text-anchor=\"middle\" class=\"dg-name\">4</text><circle cx=\"406\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"442\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"424\" cy=\"146\" r=\"13\" class=\"dg-candy\"/><rect x=\"492\" y=\"56\" width=\"100\" height=\"130\" rx=\"14\" class=\"dg-card\"/><text x=\"542\" y=\"80\" text-anchor=\"middle\" class=\"dg-name\">5</text><circle cx=\"524\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"560\" cy=\"114\" r=\"13\" class=\"dg-candy\"/><circle cx=\"542\" cy=\"146\" r=\"13\" class=\"dg-candy\"/><rect x=\"640\" y=\"56\" width=\"100\" height=\"130\" rx=\"14\" class=\"dg-card\" style=\"stroke-dasharray:7 6\"/><text data-l=\"ru\" x=\"690\" y=\"80\" text-anchor=\"middle\" class=\"dg-cap2\">остаток</text><text data-l=\"qq\" x=\"690\" y=\"80\" text-anchor=\"middle\" class=\"dg-cap2\">qaldıq</text><circle cx=\"672\" cy=\"128\" r=\"13\" class=\"dg-candy\"/><circle cx=\"708\" cy=\"128\" r=\"13\" class=\"dg-candy\"/><path d=\"M20 200 q0 10 10 10 H582 q10 0 10 -10\" class=\"dg-brace\"/><path d=\"M640 200 q0 10 10 10 H730 q10 0 10 -10\" class=\"dg-brace\"/><text x=\"306\" y=\"240\" text-anchor=\"middle\" class=\"dg-code\">17 // 5 = 3</text><text x=\"690\" y=\"240\" text-anchor=\"middle\" class=\"dg-code\">17 % 5 = 2</text><text data-l=\"ru\" x=\"306\" y=\"266\" text-anchor=\"middle\" class=\"dg-cap2\">каждому по 3 (деление нацело)</text><text data-l=\"qq\" x=\"306\" y=\"266\" text-anchor=\"middle\" class=\"dg-cap2\">hár birine 3 ten (pútin bóliw)</text><text data-l=\"ru\" x=\"690\" y=\"266\" text-anchor=\"middle\" class=\"dg-cap2\">осталось 2</text><text data-l=\"qq\" x=\"690\" y=\"266\" text-anchor=\"middle\" class=\"dg-cap2\">2 qaldı</text><line x1=\"40\" y1=\"288\" x2=\"720\" y2=\"288\" class=\"dg-line\"/><text data-l=\"ru\" x=\"380\" y=\"316\" text-anchor=\"middle\" class=\"dg-cap\">Проверка: 5 * 3 + 2 = 17. Всегда верно: делимое = делитель * частное + остаток.</text><text data-l=\"qq\" x=\"380\" y=\"316\" text-anchor=\"middle\" class=\"dg-cap\">Tekseriw: 5 * 3 + 2 = 17. Hár dayım durıs: bólinetuǵın = bóliwshi * bólindi + qaldıq.</text></svg>",
+    "theory_ru": "## Семь арифметических операций\n\n| Операция | Название | Пример | Результат |\n|---|---|---|---|\n| `+` | сложение | `7 + 2` | `9` |\n| `-` | вычитание | `7 - 2` | `5` |\n| `*` | умножение | `7 * 2` | `14` |\n| `/` | деление | `7 / 2` | `3.5` (всегда `float`) |\n| `//` | деление нацело | `7 // 2` | `3` |\n| `%` | остаток от деления | `7 % 2` | `1` |\n| `**` | возведение в степень | `2 ** 10` | `1024` |\n\nЕсли оба числа `int`, то результат тоже `int` (кроме обычного деления `/`). Если хоть одно число `float`, результат — `float`: `7.0 // 2` равно `3.0`.\n\n## Деление нацело и остаток\n\nЭти две операции всегда работают в паре: для любых целых `a` и `b` верно `a == (a // b) * b + a % b`.\n\n```python\nprint(17 // 5)     # 3\nprint(17 % 5)      # 2\nprint(divmod(17, 5))   # (3, 2) — обе величины сразу\n```\n\nОбратите внимание на отрицательные числа: `//` округляет **вниз** (к меньшему числу), поэтому `-7 // 2` равно `-4`, а не `-3`. А `-7 % 3` равно `2`: остаток в Python всегда неотрицателен при положительном делителе.\n\n## Типичные применения остатка\n\n- **Чётность:** `n % 2 == 0` — число чётное, `n % 2 == 1` — нечётное.\n- **Последняя цифра:** `1847 % 10` → `7`; число без последней цифры: `1847 // 10` → `184`.\n- **Кратность:** `n % 3 == 0` — `n` делится на 3 без остатка.\n- **Время:** `275 // 60` — часы, `275 % 60` — минуты.\n\n## Степень и корень\n\n`2 ** 10` равно `1024`. Дробная степень даёт корень: `49 ** 0.5` — это `7.0`. Отрицательная степень даёт дробь: `2 ** -1` — это `0.5`.\n\n## Приоритет операций\n\nПорядок такой же, как в школьной математике:\n\n1. скобки `( )`;\n2. возведение в степень `**`;\n3. умножение и деления `*`, `/`, `//`, `%` (слева направо);\n4. сложение и вычитание `+`, `-` (слева направо).\n\n```python\nprint(2 + 3 * 4)       # 14\nprint((2 + 3) * 4)     # 20\nprint(2 + 3 * 4 ** 2)  # 50\n```\n\nЕсли сомневаетесь в порядке, поставьте скобки: они делают код понятнее.\n\n## Полезные функции\n\n- `abs(-5)` → `5` (модуль числа);\n- `round(2.567, 1)` → `2.6`;\n- `divmod(17, 5)` → `(3, 2)`;\n- `pow(2, 10)` — то же, что `2 ** 10`.\n\n## Деление на ноль\n\n`5 / 0`, `5 // 0` и `5 % 0` вызывают ошибку `ZeroDivisionError`: математически такого результата не существует.",
+    "theory_qq": "## Jeti arifmetikalıq ámel\n\n| Ámel | Atı | Mısal | Nátiyje |\n|---|---|---|---|\n| `+` | qosıw | `7 + 2` | `9` |\n| `-` | alıw | `7 - 2` | `5` |\n| `*` | kóbeytiw | `7 * 2` | `14` |\n| `/` | bóliw | `7 / 2` | `3.5` (hár dayım `float`) |\n| `//` | pútin bóliw | `7 // 2` | `3` |\n| `%` | bóliwdiń qaldıǵı | `7 % 2` | `1` |\n| `**` | dárejege kóteriw | `2 ** 10` | `1024` |\n\nEki san da `int` bolsa, nátiyje de `int` boladı (ádettegi `/` bóliwden tısqarı). Hesh bolmaǵanda bir san `float` bolsa, nátiyje `float`: `7.0 // 2` `3.0` ge teń.\n\n## Pútin bóliw hám qaldıq\n\nBul eki ámel hár dayım jup bolıp isleydi: qálegen pútin `a` hám `b` ushın `a == (a // b) * b + a % b` durıs.\n\n```python\nprint(17 // 5)     # 3\nprint(17 % 5)      # 2\nprint(divmod(17, 5))   # (3, 2) — eki shama birden\n```\n\nTeris sanlarǵa itibar beriń: `//` **tómenge** (kishi sanǵa) jaqınlastıradı, sonlıqtan `-7 // 2` `-3` emes, `-4` ke teń. `-7 % 3` bolsa `2` ge teń: bóliwshi oń bolǵanda Python da qaldıq hár dayım teris emes.\n\n## Qaldıqtıń tipik qollanılıwı\n\n- **Jup-taqlıq:** `n % 2 == 0` — san jup, `n % 2 == 1` — taq.\n- **Sońǵı cifr:** `1847 % 10` → `7`; sońǵı cifrsiz san: `1847 // 10` → `184`.\n- **Bólinetuǵınlıq:** `n % 3 == 0` — `n` 3 ke qaldıqsız bólinedi.\n- **Waqıt:** `275 // 60` — saat, `275 % 60` — minut.\n\n## Dáreje hám túbir\n\n`2 ** 10` `1024` ke teń. Bólshek dáreje túbir beredi: `49 ** 0.5` — bul `7.0`. Teris dáreje bólshek beredi: `2 ** -1` — bul `0.5`.\n\n## Ámellerdiń ústinligi\n\nTártip mektep matematikasındaǵıday:\n\n1. qawsırmalar `( )`;\n2. dárejege kóteriw `**`;\n3. kóbeytiw hám bóliwler `*`, `/`, `//`, `%` (shepten ońǵa);\n4. qosıw hám alıw `+`, `-` (shepten ońǵa).\n\n```python\nprint(2 + 3 * 4)       # 14\nprint((2 + 3) * 4)     # 20\nprint(2 + 3 * 4 ** 2)  # 50\n```\n\nTártipke gúmanlansańız, qawsırma qoyıń: ol kodtı túsinikli etedi.\n\n## Paydalı funkciyalar\n\n- `abs(-5)` → `5` (sannıń moduli);\n- `round(2.567, 1)` → `2.6`;\n- `divmod(17, 5)` → `(3, 2)`;\n- `pow(2, 10)` — `2 ** 10` penen birdey.\n\n## Nolge bóliw\n\n`5 / 0`, `5 // 0` hám `5 % 0` `ZeroDivisionError` qátesin beredi: matematikalıq jaqtan bunday nátiyje joq.",
+    "code_example_ru": "candies, kids = 17, 5\neach = candies // kids          # 3\nleft = candies % kids           # 2\nprint(each, left)               # 3 2\n\nprint(2 ** 10)                  # 1024\nprint(49 ** 0.5)                # 7.0\nprint(2 + 3 * 4)                # 14: умножение выполняется первым\nprint((2 + 3) * 4)              # 20: скобки меняют порядок\n\nn = 1847\nprint(n % 10)                   # 7: последняя цифра\nprint(n // 10)                  # 184: число без последней цифры\nprint(n % 2 == 0)               # False: число нечётное",
+    "code_example_qq": "candies, kids = 17, 5\neach = candies // kids          # 3\nleft = candies % kids           # 2\nprint(each, left)               # 3 2\n\nprint(2 ** 10)                  # 1024\nprint(49 ** 0.5)                # 7.0\nprint(2 + 3 * 4)                # 14: kóbeytiw birinshi orınlanadı\nprint((2 + 3) * 4)              # 20: qawsırmalar tártipti ózgertedi\n\nn = 1847\nprint(n % 10)                   # 7: sońǵı cifr\nprint(n // 10)                  # 184: sońǵı cifrsız san\nprint(n % 2 == 0)               # False: san taq",
+    "code_walkthrough_ru": "1. `candies, kids = 17, 5` — две переменные одной строкой (из урока про присваивание).\n2. `each = candies // kids` — деление нацело: `17 // 5 = 3`, каждому по 3 конфеты.\n3. `left = candies % kids` — остаток: `17 % 5 = 2`, две конфеты лишние.\n4. `print(each, left)` — выводит `3 2`.\n5. `print(2 ** 10)` — степень: двойка, умноженная сама на себя 10 раз, даёт `1024`.\n6. `print(49 ** 0.5)` — степень `0.5` — это квадратный корень: `7.0` (результат `float`).\n7. `print(2 + 3 * 4)` — умножение выполняется раньше сложения: `2 + 12 = 14`.\n8. `print((2 + 3) * 4)` — скобки меняют порядок: `5 * 4 = 20`.\n9. `n % 10` и `n // 10` — последняя цифра `7` и число без неё `184`.\n10. `n % 2 == 0` — сравнение остатка с нулём; для нечётного 1847 получаем `False`.",
+    "code_walkthrough_qq": "1. `candies, kids = 17, 5` — eki ózgeriwshi bir qatarda (mán beriw haqqındaǵı sabaqtan).\n2. `each = candies // kids` — pútin bóliw: `17 // 5 = 3`, hár birine 3 konfetten.\n3. `left = candies % kids` — qaldıq: `17 % 5 = 2`, eki konfet artıq.\n4. `print(each, left)` — `3 2` shıǵaradı.\n5. `print(2 ** 10)` — dáreje: eki óz-ózine 10 ret kóbeytilse, `1024` boladı.\n6. `print(49 ** 0.5)` — `0.5` dárejesi — kvadrat túbir: `7.0` (nátiyje `float`).\n7. `print(2 + 3 * 4)` — kóbeytiw qosıwdan aldın orınlanadı: `2 + 12 = 14`.\n8. `print((2 + 3) * 4)` — qawsırma tártipti ózgertedi: `5 * 4 = 20`.\n9. `n % 10` hám `n // 10` — sońǵı cifr `7` hám onsız san `184`.\n10. `n % 2 == 0` — qaldıqtı nol menen salıstırıw; taq 1847 ushın `False` alamız.",
+    "common_mistakes_ru": "1. **Путают `/` и `//`:** `7 / 2` даёт `3.5`, а `7 // 2` даёт `3`. Обычное деление всегда возвращает `float`.\n2. **Ожидают округление к нулю:** `-7 // 2` равно `-4`, а не `-3`: деление нацело округляет вниз.\n3. **Забывают про приоритет:** `2 + 3 * 4` — это `14`, а не `20`. Нужны скобки: `(2 + 3) * 4`.\n4. **`^` вместо `**`:** в Python `^` — это побитовое «исключающее или», а не степень. Степень — `**`.\n5. **Делят на ноль:** `x / 0` → `ZeroDivisionError`; проверяйте делитель до деления.\n6. **Путают остаток и частное:** `17 % 5` — это `2` (остаток), а не `3`.\n7. **Сравнивают чётность неправильно:** пишут `n / 2 == 0` вместо `n % 2 == 0`.\n8. **Ждут `int` от `/`:** `10 / 5` равно `2.0`. Если нужно целое, используйте `//`.\n9. **Пропускают знак умножения:** `2x` или `(2)(3)` — в Python это ошибка, нужно `2 * x`.",
+    "common_mistakes_qq": "1. **`/` hám `//` ti aralastıradı:** `7 / 2` `3.5` ti, al `7 // 2` `3` ti beredi. Ádettegi bóliw hár dayım `float` qaytaradı.\n2. **Nolge qaray jaqınlastırıwdı kútedi:** `-7 // 2` `-3` emes, `-4` ke teń: pútin bóliw tómenge jaqınlastıradı.\n3. **Ústinlikti umıtadı:** `2 + 3 * 4` — bul `20` emes, `14`. Qawsırma kerek: `(2 + 3) * 4`.\n4. **`**` ornına `^`:** Python da `^` — bitlik «ayırıwshı yamasa», dáreje emes. Dáreje — `**`.\n5. **Nolge bóledi:** `x / 0` → `ZeroDivisionError`; bóliwden aldın bóliwshini tekseriń.\n6. **Qaldıq penen bólindini aralastıradı:** `17 % 5` — bul `2` (qaldıq), `3` emes.\n7. **Jup-taqlıqtı qáte tekseredi:** `n % 2 == 0` ornına `n / 2 == 0` dep jazadı.\n8. **`/` nan `int` kútedi:** `10 / 5` `2.0` ge teń. Pútin san kerek bolsa, `//` qollanıń.\n9. **Kóbeytiw belgisin ótkizip jiberedi:** `2x` yamasa `(2)(3)` — Python da qátelik, `2 * x` dep jazıw kerek."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Запишите в `quotient` результат деления нацело `17` на `5`, а в `remainder` — остаток от этого деления.",
+      "statement_qq": "`quotient` ke `17` di `5` ke pútin bóliw nátiyjesin, al `remainder` ge usı bóliwdiń qaldıǵın jazıń.",
+      "hint_ru": "Деление нацело — `//`, остаток — `%`.",
+      "hint_qq": "Pútin bóliw — `//`, qaldıq — `%`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert quotient == 3 and remainder == 2\nassert type(quotient) is int",
+      "solution_code": "quotient = 17 // 5\nremainder = 17 % 5\n",
+      "solution_explanation_ru": "`17 // 5` отвечает на вопрос «сколько раз 5 помещается в 17» — трижды. `17 % 5` — это то, что осталось: `17 - 3 * 5 = 2`.",
+      "solution_explanation_qq": "`17 // 5` «17 ge 5 neshe ret sıyadı» degen sorawǵa juwap beredi — úsh ret. `17 % 5` — qalǵanı: `17 - 3 * 5 = 2`."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Запишите в `power` значение `2` в степени `10`, а в `root` — квадратный корень из `49` с помощью дробной степени.",
+      "statement_qq": "`power` qa `2` niń `10` dárejesin, al `root` qa `49` dıń kvadrat túbirin bólshek dáreje járdeminde jazıń.",
+      "hint_ru": "Степень — `**`. Квадратный корень — это степень `0.5`.",
+      "hint_qq": "Dáreje — `**`. Kvadrat túbir — `0.5` dárejesi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert power == 1024\nassert root == 7.0",
+      "solution_code": "power = 2 ** 10\nroot = 49 ** 0.5\n",
+      "solution_explanation_ru": "`2 ** 10 = 1024`. Квадратный корень — то же самое, что степень `1/2`, поэтому `49 ** 0.5 = 7.0`. Результат — `float`, потому что степень дробная.",
+      "solution_explanation_qq": "`2 ** 10 = 1024`. Kvadrat túbir `1/2` dárejesi menen birdey, sonlıqtan `49 ** 0.5 = 7.0`. Dáreje bólshek bolǵanı ushın nátiyje `float`."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Запишите в `a` значение выражения `2 + 3 * 4 ** 2` (без скобок), а в `b` — значение `(2 + 3) * 4 ** 2`. Сначала предскажите ответы.",
+      "statement_qq": "`a` ǵa `2 + 3 * 4 ** 2` ańlatpasınıń mánin (qawsırmasız), al `b` ǵa `(2 + 3) * 4 ** 2` mánin jazıń. Aldın juwaplardı boljań.",
+      "hint_ru": "Порядок: скобки, затем `**`, затем `*`, затем `+`. Сначала `4 ** 2 = 16`.",
+      "hint_qq": "Tártip: qawsırma, keyin `**`, keyin `*`, keyin `+`. Aldın `4 ** 2 = 16`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert a == 50 and b == 80",
+      "solution_code": "a = 2 + 3 * 4 ** 2\nb = (2 + 3) * 4 ** 2\n",
+      "solution_explanation_ru": "В `a`: `4 ** 2 = 16`, затем `3 * 16 = 48`, затем `2 + 48 = 50`. В `b` скобки заставляют сложить `2 + 3 = 5` раньше, поэтому `5 * 16 = 80`.",
+      "solution_explanation_qq": "`a` da: `4 ** 2 = 16`, keyin `3 * 16 = 48`, keyin `2 + 48 = 50`. `b` de qawsırma `2 + 3 = 5` ti aldın qosıwǵa májbúrleydi, sonlıqtan `5 * 16 = 80`."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Прошло `total_minutes = 275` минут. Запишите в `hours` целые часы, в `minutes` оставшиеся минуты, а в `clock` строку вида `4:35` (f-строка).",
+      "statement_qq": "`total_minutes = 275` minut ótti. `hours` qa pútin saatlardı, `minutes` ke qalǵan minutlardı, al `clock` qa `4:35` kóriniste qatardı (f-qatar) jazıń.",
+      "hint_ru": "Часы — `total_minutes // 60`, минуты — `total_minutes % 60`. Строка: `f\"{hours}:{minutes}\"`.",
+      "hint_qq": "Saatlar — `total_minutes // 60`, minutlar — `total_minutes % 60`. Qatar: `f\"{hours}:{minutes}\"`.",
+      "starter_code": "total_minutes = 275\n# write your code below\n",
+      "test_code": "assert hours == 4 and minutes == 35\nassert clock == \"4:35\"",
+      "solution_code": "total_minutes = 275\nhours = total_minutes // 60\nminutes = total_minutes % 60\nclock = f\"{hours}:{minutes}\"\n",
+      "solution_explanation_ru": "`275 // 60 = 4` полных часа, а `275 % 60 = 35` минут осталось. Пара «`//` и `%`» — стандартный способ разбить величину на крупную и мелкую единицы.",
+      "solution_explanation_qq": "`275 // 60 = 4` tolıq saat, al `275 % 60 = 35` minut qaldı. «`//` hám `%`» jubı — shamanı iri hám mayda birliklerge bóliwdiń standart usılı."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Дано `n = 1847`. Запишите в `last_digit` последнюю цифру, в `without_last` число без последней цифры, в `tens_digit` цифру десятков, а в `is_even` — `True`, если число чётное.",
+      "statement_qq": "`n = 1847` berilgen. `last_digit` qa sońǵı cifrdi, `without_last` qa sońǵı cifrsiz sandı, `tens_digit` ke onlıqlar cifrin, al `is_even` ge san jup bolsa `True` jazıń.",
+      "hint_ru": "Последняя цифра — `n % 10`, без неё — `n // 10`. Цифра десятков — последняя цифра числа `n // 10`. Чётность — `n % 2 == 0`.",
+      "hint_qq": "Sońǵı cifr — `n % 10`, onsız — `n // 10`. Onlıqlar cifri — `n // 10` sanınıń sońǵı cifri. Jup-taqlıq — `n % 2 == 0`.",
+      "starter_code": "n = 1847\n# write your code below\n",
+      "test_code": "assert last_digit == 7 and without_last == 184\nassert tens_digit == 4\nassert is_even is False",
+      "solution_code": "n = 1847\nlast_digit = n % 10\nwithout_last = n // 10\ntens_digit = without_last % 10\nis_even = n % 2 == 0\n",
+      "solution_explanation_ru": "`1847 % 10 = 7`, `1847 // 10 = 184`. Чтобы получить цифру десятков, берём последнюю цифру числа 184: `184 % 10 = 4`. Число 1847 нечётное: `1847 % 2 = 1`, поэтому `is_even` равно `False`.",
+      "solution_explanation_qq": "`1847 % 10 = 7`, `1847 // 10 = 184`. Onlıqlar cifrin alıw ushın 184 sanınıń sońǵı cifrin alamız: `184 % 10 = 4`. 1847 taq: `1847 % 2 = 1`, sonlıqtan `is_even` `False` ǵa teń."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Банкомат.** Нужно выдать `amount = 87650` сум купюрами `50000`, `10000` и `1000`. Запишите в `n50k`, `n10k`, `n1k` число купюр каждого номинала (сначала крупные), а в `change_left` — остаток, который выдать нельзя.",
+      "statement_qq": "**Bankomat.** `amount = 87650` swmdı `50000`, `10000` hám `1000` kupyuralar menen beriw kerek. `n50k`, `n10k`, `n1k` ke hár nominaldaǵı kupyuralar sanın (aldın iri kupyuralar), al `change_left` ke berip bolmaytuǵın qaldıqtı jazıń.",
+      "hint_ru": "Берите максимум крупных купюр: `amount // 50000`. Остаток после них — `amount % 50000`; с ним повторите для `10000`, затем для `1000`.",
+      "hint_qq": "Iri kupyuralardı eń kóp alıń: `amount // 50000`. Olardan keyingi qaldıq — `amount % 50000`; sonıń menen `10000` ushın, keyin `1000` ushın qaytalań.",
+      "starter_code": "amount = 87650\n# write your code below\n",
+      "test_code": "assert n50k == 1 and n10k == 3 and n1k == 7\nassert change_left == 650",
+      "solution_code": "amount = 87650\nn50k = amount // 50000\nrest = amount % 50000\nn10k = rest // 10000\nrest = rest % 10000\nn1k = rest // 1000\nchange_left = rest % 1000\n",
+      "solution_explanation_ru": "87650: одна купюра 50000 (остаток 37650), три по 10000 (остаток 7650), семь по 1000 (остаток 650). Остаток 650 меньше самой мелкой купюры, поэтому выдать его нельзя. Это жадный алгоритм: берём самое крупное, пока можно.",
+      "solution_explanation_qq": "87650: bir 50000 kupyura (qaldıq 37650), úsh 10000 (qaldıq 7650), jeti 1000 (qaldıq 650). 650 qaldıǵı eń mayda kupyuradan kishi, sonlıqtan onı beriw múmkin emes. Bul «ashkóz» alǵoritm: múmkin bolǵansha eń irisin alamız."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Такси.** Посадка стоит `5000`, каждый километр — `1800`. Дано `km = 7.5` и скидка `discount_percent = 10`. Запишите в `fare` стоимость поездки без скидки, а в `total` — стоимость со скидкой (результат умножьте на `(100 - discount_percent) / 100`).",
+      "statement_qq": "**Taksi.** Otırıw `5000` turadı, hár kilometr — `1800`. `km = 7.5` hám `discount_percent = 10` jeńillik berilgen. `fare` ke jeńilliksiz sapar bahasın, al `total` ǵa jeńillik penen bahanı (nátiyjeni `(100 - discount_percent) / 100` ge kóbeytiń) jazıń.",
+      "hint_ru": "Без скидки: `5000 + 1800 * km`. Со скидкой: `fare * (100 - discount_percent) / 100`.",
+      "hint_qq": "Jeńilliksiz: `5000 + 1800 * km`. Jeńillik penen: `fare * (100 - discount_percent) / 100`.",
+      "starter_code": "km = 7.5\ndiscount_percent = 10\n# write your code below\n",
+      "test_code": "assert abs(fare - 18500) < 1e-9\nassert abs(total - 16650) < 1e-9",
+      "solution_code": "km = 7.5\ndiscount_percent = 10\nfare = 5000 + 1800 * km\ntotal = fare * (100 - discount_percent) / 100\n",
+      "solution_explanation_ru": "`1800 * 7.5 = 13500`, вместе с посадкой `18500`. Скидка 10% означает, что платим 90%: `18500 * 90 / 100 = 16650`. Приоритет операций сам расставляет порядок: сначала `*`, затем `+`.",
+      "solution_explanation_qq": "`1800 * 7.5 = 13500`, otırıw menen birge `18500`. 10% jeńillik 90% tóleymiz degendi bildiredi: `18500 * 90 / 100 = 16650`. Ámellerdiń ústinligi tártipti ózi qoyadı: aldın `*`, keyin `+`."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Зеркальное число.** Дано трёхзначное `n = 482`. Используя только `//` и `%`, получите `reversed_n` — число с цифрами в обратном порядке (`284`). Подсказка: разберите число на три цифры `a`, `b`, `c`.",
+      "statement_qq": "**Aynadaǵı san.** Úsh xanalı `n = 482` berilgen. Tek `//` hám `%` qollanıp, cifrları keri tártipte bolǵan `reversed_n` di (`284`) alıń. Kórsetpe: sandı úsh cifrǵa `a`, `b`, `c` ǵa bóliń.",
+      "hint_ru": "Сотни: `n // 100`. Десятки: `n // 10 % 10`. Единицы: `n % 10`. Соберите обратно: `c * 100 + b * 10 + a`.",
+      "hint_qq": "Júzlikler: `n // 100`. Onlıqlar: `n // 10 % 10`. Birlikler: `n % 10`. Keri jıyıń: `c * 100 + b * 10 + a`.",
+      "starter_code": "n = 482\n# write your code below\n",
+      "test_code": "assert reversed_n == 284",
+      "solution_code": "n = 482\na = n // 100\nb = n // 10 % 10\nc = n % 10\nreversed_n = c * 100 + b * 10 + a\n",
+      "solution_explanation_ru": "`a = 4` (сотни), `b = 8` (десятки), `c = 2` (единицы). Цифра умножается на «вес» разряда: `2 * 100 + 8 * 10 + 4 = 284`. В выражении `n // 10 % 10` операторы одинакового приоритета выполняются слева направо: сначала `482 // 10 = 48`, затем `48 % 10 = 8`.",
+      "solution_explanation_qq": "`a = 4` (júzlikler), `b = 8` (onlıqlar), `c = 2` (birlikler). Cifr razryadtıń «salmaǵına» kóbeytiledi: `2 * 100 + 8 * 10 + 4 = 284`. `n // 10 % 10` ańlatpasında ústinligi birdey operatorlar shepten ońǵa orınlanadı: aldın `482 // 10 = 48`, keyin `48 % 10 = 8`."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Чему равно `17 // 5`?",
+      "text_qq": "`17 // 5` nege teń?",
+      "options_ru": [
+        "`3.4`",
+        "`3`",
+        "`2`",
+        "`4`"
+      ],
+      "options_qq": [
+        "`3.4`",
+        "`3`",
+        "`2`",
+        "`4`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Деление нацело отбрасывает дробную часть частного: `17 / 5 = 3.4`, поэтому `17 // 5 = 3`. Число `2` — это остаток `17 % 5`.",
+      "explanation_qq": "Pútin bóliw bólindiniń bólshek bólegin taslaydı: `17 / 5 = 3.4`, sonlıqtan `17 // 5 = 3`. `2` sanı — `17 % 5` qaldıǵı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Чему равно `17 % 5`?",
+      "text_qq": "`17 % 5` nege teń?",
+      "options_ru": [
+        "`2`",
+        "`3`",
+        "`3.4`",
+        "`85`"
+      ],
+      "options_qq": [
+        "`2`",
+        "`3`",
+        "`3.4`",
+        "`85`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`%` возвращает остаток: `17 = 3 * 5 + 2`, значит остаток `2`. Частное `3` даёт операция `//`.",
+      "explanation_qq": "`%` qaldıqtı qaytaradı: `17 = 3 * 5 + 2`, demek qaldıq `2`. `3` bólindisin `//` ámeli beredi."
+    },
+    {
+      "number": 3,
+      "text_ru": "Чему равно `2 ** 3`?",
+      "text_qq": "`2 ** 3` nege teń?",
+      "options_ru": [
+        "`6`",
+        "`9`",
+        "`8`",
+        "`5`"
+      ],
+      "options_qq": [
+        "`6`",
+        "`9`",
+        "`8`",
+        "`5`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`**` — возведение в степень: `2 ** 3 = 2 * 2 * 2 = 8`. Значение `6` получилось бы при `2 * 3`, а `5` — при `2 + 3`.",
+      "explanation_qq": "`**` — dárejege kóteriw: `2 ** 3 = 2 * 2 * 2 = 8`. `6` mánı `2 * 3` te, al `5` — `2 + 3` te shıǵar edi."
+    },
+    {
+      "number": 4,
+      "text_ru": "Какой результат у `7 / 2`?",
+      "text_qq": "`7 / 2` nátiyjesi qanday?",
+      "options_ru": [
+        "`3`",
+        "`4`",
+        "`3.0`",
+        "`3.5`"
+      ],
+      "options_qq": [
+        "`3`",
+        "`4`",
+        "`3.0`",
+        "`3.5`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Обычное деление `/` всегда возвращает дробное число `float`: `7 / 2 = 3.5`. Для целого результата нужна операция `//`.",
+      "explanation_qq": "Ádettegi bóliw `/` hár dayım bólshek `float` qaytaradı: `7 / 2 = 3.5`. Pútin nátiyje ushın `//` ámeli kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Чему равно `-7 // 2`?",
+      "text_qq": "`-7 // 2` nege teń?",
+      "options_ru": [
+        "`-3`",
+        "`-4`",
+        "`-3.5`",
+        "`3`"
+      ],
+      "options_qq": [
+        "`-3`",
+        "`-4`",
+        "`-3.5`",
+        "`3`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Деление нацело округляет вниз, то есть к меньшему числу: `-3.5` округляется до `-4`. Многие ожидают `-3`, но в Python именно `-4`.",
+      "explanation_qq": "Pútin bóliw tómenge, yaǵnıy kishi sanǵa jaqınlastıradı: `-3.5` `-4` ke jaqınlastırıladı. Kóp adam `-3` dep oylaydı, biraq Python da dál `-4`."
+    },
+    {
+      "number": 6,
+      "text_ru": "Чему равно `2 + 3 * 4`?",
+      "text_qq": "`2 + 3 * 4` nege teń?",
+      "options_ru": [
+        "`20`",
+        "`24`",
+        "`14`",
+        "`9`"
+      ],
+      "options_qq": [
+        "`20`",
+        "`24`",
+        "`14`",
+        "`9`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Умножение имеет больший приоритет, чем сложение: сначала `3 * 4 = 12`, затем `2 + 12 = 14`. Чтобы получить `20`, нужны скобки: `(2 + 3) * 4`.",
+      "explanation_qq": "Kóbeytiwdiń ústinligi qosıwdan joqarı: aldın `3 * 4 = 12`, keyin `2 + 12 = 14`. `20` alıw ushın qawsırma kerek: `(2 + 3) * 4`."
+    },
+    {
+      "number": 7,
+      "text_ru": "Чему равно `(2 + 3) * 4`?",
+      "text_qq": "`(2 + 3) * 4` nege teń?",
+      "options_ru": [
+        "`14`",
+        "`20`",
+        "`24`",
+        "`11`"
+      ],
+      "options_qq": [
+        "`14`",
+        "`20`",
+        "`24`",
+        "`11`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Скобки выполняются первыми: `2 + 3 = 5`, затем `5 * 4 = 20`. Без скобок получилось бы `14`.",
+      "explanation_qq": "Qawsırmalar birinshi orınlanadı: `2 + 3 = 5`, keyin `5 * 4 = 20`. Qawsırmasız `14` shıǵar edi."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что проверяет выражение `n % 2 == 0`?",
+      "text_qq": "`n % 2 == 0` ańlatpası neni tekseredi?",
+      "options_ru": [
+        "Что `n` равно нулю",
+        "Что `n` нечётное",
+        "Что `n` отрицательное",
+        "Что `n` чётное"
+      ],
+      "options_qq": [
+        "`n` nolge teń ekenin",
+        "`n` taq ekenin",
+        "`n` teris ekenin",
+        "`n` jup ekenin"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Если остаток от деления на 2 равен нулю, число делится на 2 без остатка, то есть чётное. Для нечётных остаток равен 1.",
+      "explanation_qq": "2 ge bóliwdiń qaldıǵı nolge teń bolsa, san 2 ge qaldıqsız bólinedi, yaǵnıy jup. Taq sanlarda qaldıq 1 ge teń."
+    },
+    {
+      "number": 9,
+      "text_ru": "Чему равно `7.0 // 2`?",
+      "text_qq": "`7.0 // 2` nege teń?",
+      "options_ru": [
+        "`3`",
+        "`3.0`",
+        "`3.5`",
+        "`4.0`"
+      ],
+      "options_qq": [
+        "`3`",
+        "`3.0`",
+        "`3.5`",
+        "`4.0`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Деление нацело отбрасывает дробную часть, но если один из операндов `float`, то и результат `float`: получается `3.0`, а не `3`.",
+      "explanation_qq": "Pútin bóliw bólshek bólegin taslaydı, biraq operandlardıń biri `float` bolsa, nátiyje de `float`: `3` emes, `3.0` shıǵadı."
+    },
+    {
+      "number": 10,
+      "text_ru": "Чему равно `10 % 3 * 2`?",
+      "text_qq": "`10 % 3 * 2` nege teń?",
+      "options_ru": [
+        "`2`",
+        "`6`",
+        "`0`",
+        "`20`"
+      ],
+      "options_qq": [
+        "`2`",
+        "`6`",
+        "`0`",
+        "`20`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`%` и `*` имеют одинаковый приоритет и выполняются слева направо: сначала `10 % 3 = 1`, затем `1 * 2 = 2`.",
+      "explanation_qq": "`%` hám `*` ústinligi birdey hám shepten ońǵa orınlanadı: aldın `10 % 3 = 1`, keyin `1 * 2 = 2`."
+    }
+  ]
+}

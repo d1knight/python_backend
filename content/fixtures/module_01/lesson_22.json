@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l22",
+    "order": 22,
+    "title_ru": "*args, **kwargs, значения по умолчанию и ловушка изменяемых аргументов",
+    "title_qq": "*args, **kwargs, ádettegi mánler hám ózgeriwshi argumentler qaqpanı",
+    "analogy_ru": "Вы заказываете **пиццу по телефону**.\n\n- «Одну пиццу» — этого достаточно: размер **по умолчанию** средний, тесто тонкое. Хотите иначе — скажите явно: «большую». Это **значения по умолчанию**.\n- «Добавьте сыр, оливки, грибы…» — топпингов может быть сколько угодно. Оператор просто записывает их списком. Это `*args`.\n- «Соус — острый, доставка — к шести» — особые пожелания в виде «что = как». Оператор записывает их парами. Это `**kwargs`.\n\nИ одна ловушка. Представьте, что оператор записывает заказы в **один и тот же блокнот** и никогда не открывает чистую страницу: каждый новый клиент получает не только свои топпинги, но и все предыдущие. Именно так ведёт себя список, указанный значением по умолчанию: он создаётся один раз и общий для всех вызовов.",
+    "analogy_qq": "Siz **telefon arqalı pitstsa** buyırtpa beresiz.\n\n- «Bir pitstsa» — bul jetkilikli: ólshemi **ádette** orta, xamırı juqa. Basqasha qáleseńiz — anıq aytıń: «úlkenin». Bul **ádettegi mánler**.\n- «Sır, zaytun, sańırawqulaq qosıń…» — toppingler qansha bolsa da bolıwı múmkin. Operator olardı dizim etip jazadı. Bul `*args`.\n- «Sous — ashshı, jetkeriw — saat altıǵa» — «ne = qalay» túrindegi ayrıqsha tilekler. Operator olardı jup-juptan jazadı. Bul `**kwargs`.\n\nHám bir qaqpan. Operator buyırtpalardı **bir dápterge** jazıp, hesh qashan taza bet ashpaydı dep kóz aldıńızǵa keltiriń: hár jańa klient óz toppingleri menen birge aldıńǵılardıń bárin de aladı. Ádettegi mán retinde kórsetilgen dizim dál usılay isleydi: ol bir ret jaratıladı hám barlıq shaqırıwlar ushın ulıwma boladı.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 356\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"how arguments fill parameters: defaults, args, kwargs; mutable default trap\"><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Как аргументы раскладываются по параметрам</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Argumentler parametrlerge qalay tarqatıladı</text><text x=\"20\" y=\"50\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">def order(size, crust=\"thin\", *toppings, **extras):</text><text x=\"20\" y=\"74\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">order(\"big\", \"thick\", \"ham\", \"olive\", sauce=\"hot\")</text><rect x=\"20\" y=\"92\" width=\"165\" height=\"70\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"102\" y=\"116\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">size</text><text x=\"102\" y=\"146\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">\"big\"</text><text data-l=\"ru\" x=\"102\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">обязательный</text><text data-l=\"qq\" x=\"102\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">mindetli</text><rect x=\"205\" y=\"92\" width=\"165\" height=\"70\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"287\" y=\"116\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">crust</text><text x=\"287\" y=\"146\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">\"thick\"</text><text data-l=\"ru\" x=\"287\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">по умолчанию \"thin\"</text><text data-l=\"qq\" x=\"287\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">ádette \"thin\"</text><rect x=\"390\" y=\"92\" width=\"165\" height=\"70\" rx=\"12\" class=\"dg-box dg-float\"/><text x=\"472\" y=\"116\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">*toppings</text><text x=\"472\" y=\"146\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">(\"ham\", \"olive\")</text><text data-l=\"ru\" x=\"472\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">*args → кортеж</text><text data-l=\"qq\" x=\"472\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">*args → kortej</text><rect x=\"575\" y=\"92\" width=\"165\" height=\"70\" rx=\"12\" class=\"dg-box dg-bool\"/><text x=\"657\" y=\"116\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">**extras</text><text x=\"657\" y=\"146\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">{\"sauce\": \"hot\"}</text><text data-l=\"ru\" x=\"657\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">**kwargs → словарь</text><text data-l=\"qq\" x=\"657\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">**kwargs → sózlik</text><line x1=\"20\" y1=\"200\" x2=\"740\" y2=\"200\" class=\"dg-line\"/><rect x=\"20\" y=\"212\" width=\"355\" height=\"104\" rx=\"12\" class=\"dg-box dg-none\"/><text data-l=\"ru\" x=\"36\" y=\"234\" text-anchor=\"start\" class=\"dg-cap2\">Ловушка: список создаётся ОДИН раз</text><text data-l=\"qq\" x=\"36\" y=\"234\" text-anchor=\"start\" class=\"dg-cap2\">Qaqpan: dizim BIR ret jaratıladı</text><text x=\"36\" y=\"258\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">def add(item, cart=[]):</text><text x=\"36\" y=\"280\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">add(\"tea\")   → ['tea']</text><text x=\"36\" y=\"302\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">add(\"milk\")  → ['tea', 'milk'] ✗</text><rect x=\"385\" y=\"212\" width=\"355\" height=\"104\" rx=\"12\" class=\"dg-box dg-int\"/><text data-l=\"ru\" x=\"401\" y=\"234\" text-anchor=\"start\" class=\"dg-cap2\">Правильно: None и новый список</text><text data-l=\"qq\" x=\"401\" y=\"234\" text-anchor=\"start\" class=\"dg-cap2\">Durısı: None hám jańa dizim</text><text x=\"401\" y=\"258\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">def add(item, cart=None):</text><text x=\"401\" y=\"280\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    if cart is None: cart = []</text><text x=\"401\" y=\"302\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">add(\"milk\")  → ['milk'] ✓</text><text data-l=\"ru\" x=\"380\" y=\"340\" text-anchor=\"middle\" class=\"dg-cap\">Порядок параметров: обычные → со значением по умолчанию → *args → **kwargs</text><text data-l=\"qq\" x=\"380\" y=\"340\" text-anchor=\"middle\" class=\"dg-cap\">Parametrler tártibi: ádettegi → ádettegi mánli → *args → **kwargs</text></svg>",
+    "theory_ru": "## Значения по умолчанию\n\n```python\ndef greet(name, greeting=\"Привет\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Maman\"))              # Привет, Maman! — greeting по умолчанию\nprint(greet(\"Gulnara\", \"Здравствуйте\"))   # Здравствуйте, Gulnara! — значение передано явно\nprint(greet(\"Ruslan\", greeting=\"Добрый день\"))   # Добрый день, Ruslan!\n```\n\nПараметр со значением по умолчанию можно не передавать. Правило: **сначала обязательные параметры, потом со значениями по умолчанию**. `def f(a=1, b):` → `SyntaxError`.\n\nВы уже пользовались этим: у `print` есть параметры `sep=\" \"` и `end=\"\\n\"`, у `sorted` — `reverse=False`.\n\n## Именованные аргументы делают вызов понятным\n\n```python\nmake_order(\"большая\", True, False)                         # что значат True и False?\nmake_order(\"большая\", spicy=True, delivery=False)          # сразу ясно\n```\n\nПравило вызова: **сначала позиционные аргументы, потом именованные**. `f(a=1, 2)` → `SyntaxError`.\n\n## `*args` — сколько угодно позиционных аргументов\n\n```python\ndef total(*prices):\n    return sum(prices)\n\nprint(total(1000, 2000, 3000))   # 6000\nprint(total())                   # 0\n```\n\nЗвёздочка собирает все «лишние» позиционные аргументы в **кортеж** (вспомните `first, *rest` из урока 16). Имя `args` — просто договорённость, важна звёздочка.\n\nОбратная операция — **распаковка при вызове** (как `print(*nums)` в уроке 15):\n\n```python\nprices = [500, 1500]\nprint(total(*prices))            # то же, что total(500, 1500) → 2000\n```\n\n## `**kwargs` — сколько угодно именованных аргументов\n\n```python\ndef profile(name, **info):\n    parts = [name]\n    for key, value in info.items():\n        parts.append(f\"{key}={value}\")\n    return \", \".join(parts)\n\nprint(profile(\"Neslixan\", age=17, city=\"Nukus\"))   # Neslixan, age=17, city=Nukus\n```\n\nДве звёздочки собирают именованные аргументы в **словарь** в порядке передачи. При вызове `**` распаковывает словарь: `profile(\"Neslixan\", **{\"age\": 17})`.\n\n## Параметры только по имени\n\nПараметр, записанный **после** `*args` (или после одиночной `*`), можно передать только по имени:\n\n```python\ndef total(*prices, discount=0):\n    s = sum(prices)\n    return s - s * discount // 100\n\nprint(total(1000, 2000, discount=10))   # 2700\n```\n\nИначе `discount` «утонул» бы среди цен. Так устроен и `print(*objects, sep=\" \", end=\"\\n\")`.\n\n## Полный порядок параметров\n\n```python\ndef f(a, b=2, *args, c=3, **kwargs):\n    ...\n```\n\nобязательные → со значениями по умолчанию → `*args` → только-именованные → `**kwargs`.\n\n## Ловушка: изменяемое значение по умолчанию\n\n```python\ndef add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n\nprint(add_item(\"чай\"))     # ['чай']\nprint(add_item(\"молоко\"))  # ['чай', 'молоко']  ← откуда тут чай?!\n```\n\nЗначение по умолчанию вычисляется **один раз** — когда Python выполняет `def`, а не при каждом вызове. Все вызовы без `cart` получают **один и тот же** список и дописывают в него.\n\nПравильный шаблон — `None` и новый список внутри:\n\n```python\ndef add_item(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n\nprint(add_item(\"чай\"))     # ['чай']\nprint(add_item(\"молоко\"))  # ['молоко']\n```\n\n`is None` — проверка «это именно `None`». Для `None` принято писать `is`, а не `==`.\n\nПравило: **значением по умолчанию может быть только неизменяемое** — число, строка, `None`, кортеж. Список, словарь и множество — никогда.\n\n## Не меняйте аргументы без спроса\n\nФункция получает **тот же** список, что и вызывающий (урок 15). Если она его меняет, это сюрприз для того, кто её вызвал:\n\n```python\ndef with_bonus(scores):\n    return [s + 5 for s in scores]   # хорошо: новый список, исходный не тронут\n```",
+    "theory_qq": "## Ádettegi mánler\n\n```python\ndef greet(name, greeting=\"Sálem\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Maman\"))              # Sálem, Maman! — greeting ádettegi mán\nprint(greet(\"Gulnara\", \"Assalawma áleykum\"))   # Assalawma áleykum, Gulnara! — mán anıq berildi\nprint(greet(\"Ruslan\", greeting=\"Qayırlı kún\"))   # Qayırlı kún, Ruslan!\n```\n\nÁdettegi mánli parametrdi bermewge boladı. Qaǵıyda: **aldın mindetli parametrler, keyin ádettegi mánliler**. `def f(a=1, b):` → `SyntaxError`.\n\nSiz bunı áldeqashan qollanǵansız: `print` te `sep=\" \"` hám `end=\"\\n\"` parametrleri, `sorted` te — `reverse=False` bar.\n\n## Atlı argumentler shaqırıwdı túsinikli etedi\n\n```python\nmake_order(\"úlken\", True, False)                         # True hám False neni bildiredi?\nmake_order(\"úlken\", spicy=True, delivery=False)          # birden túsinikli\n```\n\nShaqırıw qaǵıydası: **aldın pozicionlıq argumentler, keyin atlıları**. `f(a=1, 2)` → `SyntaxError`.\n\n## `*args` — qansha bolsa da pozicionlıq argument\n\n```python\ndef total(*prices):\n    return sum(prices)\n\nprint(total(1000, 2000, 3000))   # 6000\nprint(total())                   # 0\n```\n\nJuldızsha barlıq «artıq» pozicionlıq argumentlerdi **kortejge** jıynaydı (16-sabaqtaǵı `first, *rest` ti esleń). `args` atı — tek kelisim, juldızsha áhmiyetli.\n\nKeri ámel — **shaqırǵanda tarqatıw** (15-sabaqtaǵı `print(*nums)` sıyaqlı):\n\n```python\nprices = [500, 1500]\nprint(total(*prices))            # total(500, 1500) penen birdey → 2000\n```\n\n## `**kwargs` — qansha bolsa da atlı argument\n\n```python\ndef profile(name, **info):\n    parts = [name]\n    for key, value in info.items():\n        parts.append(f\"{key}={value}\")\n    return \", \".join(parts)\n\nprint(profile(\"Neslixan\", age=17, city=\"Nukus\"))   # Neslixan, age=17, city=Nukus\n```\n\nEki juldızsha atlı argumentlerdi berilgen tártipte **sózlikke** jıynaydı. Shaqırǵanda `**` sózlikti tarqatadı: `profile(\"Neslixan\", **{\"age\": 17})`.\n\n## Tek atı boyınsha beriletuǵın parametrler\n\n`*args` tan (yamasa jalǵız `*` tan) **keyin** jazılǵan parametrdi tek atı boyınsha beriwge boladı:\n\n```python\ndef total(*prices, discount=0):\n    s = sum(prices)\n    return s - s * discount // 100\n\nprint(total(1000, 2000, discount=10))   # 2700\n```\n\nBolmasa `discount` bahalar arasında «batıp» keter edi. `print(*objects, sep=\" \", end=\"\\n\")` te usılay dúzilgen.\n\n## Parametrlerdiń tolıq tártibi\n\n```python\ndef f(a, b=2, *args, c=3, **kwargs):\n    ...\n```\n\nmindetliler → ádettegi mánliler → `*args` → tek atlılar → `**kwargs`.\n\n## Qaqpan: ózgeriwshi ádettegi mán\n\n```python\ndef add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n\nprint(add_item(\"shay\"))    # ['shay']\nprint(add_item(\"sút\"))     # ['shay', 'sút']  ← shay bul jerde qaydan?!\n```\n\nÁdettegi mán **bir ret** esaplanadı — hár shaqırıwda emes, Python `def` ti orınlaǵanda. `cart` siz barlıq shaqırıwlar **sol bir** dizimdi aladı hám oǵan jazadı.\n\nDurıs úlgi — `None` hám ishinde jańa dizim:\n\n```python\ndef add_item(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n\nprint(add_item(\"shay\"))    # ['shay']\nprint(add_item(\"sút\"))     # ['sút']\n```\n\n`is None` — «bul dál `None`» tekseriwi. `None` ushın `==` emes, `is` jazıw qabıl etilgen.\n\nQaǵıyda: **ádettegi mán tek ózgermeytuǵın bolıwı múmkin** — san, qatar, `None`, kortej. Dizim, sózlik hám toplam — hesh qashan.\n\n## Argumentlerdi soramay ózgertpeń\n\nFunkciya shaqırıwshıdaǵı **sol** dizimdi aladı (15-sabaq). Eger ol onı ózgertse, bul shaqırǵan adam ushın kútilmegen jaǵday:\n\n```python\ndef with_bonus(scores):\n    return [s + 5 for s in scores]   # jaqsı: jańa dizim, dáslepkisine tiyilmedi\n```",
+    "code_example_ru": "def greet(name, greeting=\"Привет\", punct=\"!\"):\n    return f\"{greeting}, {name}{punct}\"\n\ndef total(*prices, discount=0):\n    s = sum(prices)\n    return s - s * discount // 100\n\ndef profile(name, **info):\n    parts = [name]\n    for key, value in info.items():\n        parts.append(f\"{key}={value}\")\n    return \", \".join(parts)\n\ndef add_item(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n\nprint(greet(\"Maman\"))\nprint(greet(\"Gulnara\", \"Здравствуйте\"))\nprint(greet(\"Ruslan\", punct=\"?\"))\n\nprint(total(1000, 2000, 3000))\nprint(total(1000, 2000, 3000, discount=10))\nprices = [int(p) for p in input().split()]\nprint(total(*prices))\n\nprint(profile(\"Neslixan\", age=17, city=\"Nukus\"))\nprint(add_item(\"чай\"), add_item(\"молоко\"))",
+    "code_example_qq": "def greet(name, greeting=\"Sálem\", punct=\"!\"):\n    return f\"{greeting}, {name}{punct}\"\n\ndef total(*prices, discount=0):\n    s = sum(prices)\n    return s - s * discount // 100\n\ndef profile(name, **info):\n    parts = [name]\n    for key, value in info.items():\n        parts.append(f\"{key}={value}\")\n    return \", \".join(parts)\n\ndef add_item(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n\nprint(greet(\"Maman\"))\nprint(greet(\"Gulnara\", \"Assalawma áleykum\"))\nprint(greet(\"Ruslan\", punct=\"?\"))\n\nprint(total(1000, 2000, 3000))\nprint(total(1000, 2000, 3000, discount=10))\nprices = [int(p) for p in input().split()]\nprint(total(*prices))\n\nprint(profile(\"Neslixan\", age=17, city=\"Nukus\"))\nprint(add_item(\"shay\"), add_item(\"sút\"))",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `500 1500`.\n\n1. `def greet(name, greeting=\"Привет\", punct=\"!\")` — один обязательный параметр и два со значениями по умолчанию.\n2. `print(greet(\"Maman\"))` — используются оба значения по умолчанию: `Привет, Maman!`.\n3. `print(greet(\"Gulnara\", \"Здравствуйте\"))` — второй аргумент позиционно заменил `greeting`: `Здравствуйте, Gulnara!`.\n4. `print(greet(\"Ruslan\", punct=\"?\"))` — по имени меняем только третий параметр, `greeting` остаётся `Привет`: `Привет, Ruslan?`.\n5. `def total(*prices, discount=0)` — все позиционные аргументы попадают в кортеж `prices`; `discount` можно передать только по имени.\n6. `total(1000, 2000, 3000)` — `6000`; с `discount=10` — `6000 - 600 = 5400`.\n7. `total(*prices)` — список `[500, 1500]` распаковывается в отдельные аргументы: `2000`.\n8. `profile(\"Neslixan\", age=17, city=\"Nukus\")` — `info = {'age': 17, 'city': 'Nukus'}`, функция склеивает пары: `Neslixan, age=17, city=Nukus`.\n9. `add_item(\"чай\"), add_item(\"молоко\")` — благодаря `None` каждый вызов создаёт свой список: `['чай'] ['молоко']`. С `cart=[]` здесь было бы `['чай', 'молоко'] ['чай', 'молоко']` — оба вызова вернули бы один и тот же список.",
+    "code_walkthrough_qq": "Paydalanıwshı `500 1500` kirgizdi dep esaplayıq.\n\n1. `def greet(name, greeting=\"Sálem\", punct=\"!\")` — bir mindetli parametr hám ádettegi mánli eki parametr.\n2. `print(greet(\"Maman\"))` — eki ádettegi mán de qollanıladı: `Sálem, Maman!`.\n3. `print(greet(\"Gulnara\", \"Assalawma áleykum\"))` — ekinshi argument pozicionlıq túrde `greeting` ti almastırdı: `Assalawma áleykum, Gulnara!`.\n4. `print(greet(\"Ruslan\", punct=\"?\"))` — atı boyınsha tek úshinshi parametrdi ózgertemiz, `greeting` `Sálem` bolıp qaladı: `Sálem, Ruslan?`.\n5. `def total(*prices, discount=0)` — barlıq pozicionlıq argumentler `prices` kortejine túsedi; `discount` tı tek atı boyınsha beriwge boladı.\n6. `total(1000, 2000, 3000)` — `6000`; `discount=10` penen — `6000 - 600 = 5400`.\n7. `total(*prices)` — `[500, 1500]` dizimi bólek argumentlerge tarqatıladı: `2000`.\n8. `profile(\"Neslixan\", age=17, city=\"Nukus\")` — `info = {'age': 17, 'city': 'Nukus'}`, funkciya juplardı biriktiredi: `Neslixan, age=17, city=Nukus`.\n9. `add_item(\"shay\"), add_item(\"sút\")` — `None` arqasında hár shaqırıw óz dizimin jaratadı: `['shay'] ['sút']`. `cart=[]` penen bul jerde `['shay', 'sút'] ['shay', 'sút']` bolar edi — eki shaqırıw da bir dizimdi qaytarar edi.",
+    "common_mistakes_ru": "1. **Параметр по умолчанию перед обязательным:** `def f(a=1, b):` → `SyntaxError`. Сначала обязательные.\n2. **Именованный аргумент перед позиционным при вызове:** `f(a=1, 2)` → `SyntaxError`.\n3. **Список или словарь как значение по умолчанию:** `def f(x, items=[])` — данные копятся между вызовами. Используйте `None`.\n4. **`if cart == None` или `if not cart`:** `not cart` сработает и для переданного **пустого** списка, заменив его новым. Пишите `if cart is None`.\n5. **Ожидают, что `*args` — список:** это кортеж, у него нет `append`.\n6. **Передают список вместо распаковки:** `total([1, 2])` передаёт **один** аргумент-список, и `sum` получит `([1, 2],)`. Нужно `total(*[1, 2])`.\n7. **Позиционно передают параметр после `*args`:** в `total(1000, 2000, 10)` число `10` станет ценой, а не скидкой. Такие параметры — только по имени.\n8. **Дублирование аргумента:** `greet(\"Maman\", name=\"Ruslan\")` → `TypeError: got multiple values for argument 'name'`.\n9. **Опечатка в имени аргумента:** `greet(\"Maman\", greting=\"Hi\")` → `TypeError: unexpected keyword argument` (если в функции нет `**kwargs`).",
+    "common_mistakes_qq": "1. **Ádettegi mánli parametr mindetliden aldın:** `def f(a=1, b):` → `SyntaxError`. Aldın mindetliler.\n2. **Shaqırǵanda atlı argument pozicionlıqtan aldın:** `f(a=1, 2)` → `SyntaxError`.\n3. **Ádettegi mán retinde dizim yamasa sózlik:** `def f(x, items=[])` — maǵlıwmatlar shaqırıwlar arasında jıynaladı. `None` qollanıń.\n4. **`if cart == None` yamasa `if not cart`:** `not cart` berilgen **bos** dizim ushın da islep, onı jańası menen almastıradı. `if cart is None` dep jazıń.\n5. **`*args` dizim dep kútiw:** bul kortej, onda `append` joq.\n6. **Tarqatıwdıń ornına dizimdi beriw:** `total([1, 2])` **bir** argument-dizim beredi hám `sum` `([1, 2],)` aladı. `total(*[1, 2])` kerek.\n7. **`*args` tan keyingi parametrdi pozicionlıq beriw:** `total(1000, 2000, 10)` da `10` sanı arzanlatıw emes, baha boladı. Bunday parametrler — tek atı boyınsha.\n8. **Argumentti qaytalaw:** `greet(\"Maman\", name=\"Ruslan\")` → `TypeError: got multiple values for argument 'name'`.\n9. **Argument atında qáte jazıw:** `greet(\"Maman\", greting=\"Hi\")` → `TypeError: unexpected keyword argument` (funkciyada `**kwargs` bolmasa)."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Напишите функцию `power(base, exp=2)`, которая возвращает `base` в степени `exp`. Если `exp` не передан, число возводится в квадрат.",
+      "statement_qq": "`power(base, exp=2)` funkciyasın jazıń, ol `base` ti `exp` dárejesine kóterip qaytarsın. Eger `exp` berilmese, san kvadratqa kóteriledi.",
+      "hint_ru": "Значение по умолчанию пишется прямо в заголовке: `def power(base, exp=2):`, внутри — `return base ** exp`.",
+      "hint_qq": "Ádettegi mán tuwrıdan-tuwrı atamada jazıladı: `def power(base, exp=2):`, ishinde — `return base ** exp`.",
+      "starter_code": "def power(base, exp=2):\n    # return base to the power exp\n    pass\n",
+      "test_code": "assert power(5) == 25\nassert power(2, 10) == 1024\nassert power(3, exp=3) == 27\nassert power(7, 0) == 1\n",
+      "solution_code": "def power(base, exp=2):\n    return base ** exp\n",
+      "solution_explanation_ru": "Один и тот же код работает и для «квадрата по умолчанию», и для любой степени. Тест `power(3, exp=3)` проверяет вызов с именованным аргументом.",
+      "solution_explanation_qq": "Bir kod «ádettegi kvadrat» ushın da, qálegen dáreje ushın da isleydi. `power(3, exp=3)` testi atlı argument penen shaqırıwdı tekseredi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Напишите функцию `format_price(amount, currency=\"UZS\")`, которая возвращает цену с разделителем тысяч и валютой: `format_price(1250000)` → `\"1,250,000 UZS\"`, `format_price(15, \"USD\")` → `\"15 USD\"`.",
+      "statement_qq": "`format_price(amount, currency=\"UZS\")` funkciyasın jazıń, ol bahanı mıńlar ayırǵıshı hám valyuta menen qaytarsın: `format_price(1250000)` → `\"1,250,000 UZS\"`, `format_price(15, \"USD\")` → `\"15 USD\"`.",
+      "hint_ru": "Разделитель тысяч — спецификация `,` из урока 7: `f\"{amount:,} {currency}\"`.",
+      "hint_qq": "Mıńlar ayırǵıshı — 7-sabaqtaǵı `,` spetsifikaciyası: `f\"{amount:,} {currency}\"`.",
+      "starter_code": "def format_price(amount, currency=\"UZS\"):\n    # return the formatted price\n    pass\n",
+      "test_code": "assert format_price(1250000) == \"1,250,000 UZS\"\nassert format_price(15, \"USD\") == \"15 USD\"\nassert format_price(999, currency=\"RUB\") == \"999 RUB\"\nassert format_price(0) == \"0 UZS\"\n",
+      "solution_code": "def format_price(amount, currency=\"UZS\"):\n    return f\"{amount:,} {currency}\"\n",
+      "solution_explanation_ru": "Строковое значение по умолчанию — безопасно: строки неизменяемые. Для магазина в Узбекистане валюта почти всегда `UZS`, поэтому её удобно не писать при каждом вызове.",
+      "solution_explanation_qq": "Qatar túrindegi ádettegi mán — qáwipsiz: qatarlar ózgermeytuǵın. Ózbekstandaǵı dúkan ushın valyuta derlik hár dayım `UZS`, sonlıqtan onı hár shaqırıwda jazbaw qolaylı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Напишите функцию `average(*nums)`, которая принимает **любое количество** чисел и возвращает их среднее, округлённое до 2 знаков. Если чисел нет — верните `0`.",
+      "statement_qq": "`average(*nums)` funkciyasın jazıń, ol **qálegen sandaǵı** sanlardı qabıl etip, olardıń 2 xanaǵa shekem dóńgelekletilgen ortashasın qaytarsın. Sanlar joq bolsa — `0` qaytarıń.",
+      "hint_ru": "`nums` внутри функции — кортеж. Пустой кортеж ложен: `if not nums: return 0`. Затем `round(sum(nums) / len(nums), 2)`.",
+      "hint_qq": "Funkciya ishinde `nums` — kortej. Bos kortej jalǵan: `if not nums: return 0`. Keyin `round(sum(nums) / len(nums), 2)`.",
+      "starter_code": "def average(*nums):\n    # return the average or 0\n    pass\n",
+      "test_code": "assert average(1, 2, 3, 4) == 2.5\nassert average(10) == 10\nassert average() == 0\nassert average(1, 2) == 1.5\nassert average(*[90, 80, 75]) == 81.67\n",
+      "solution_code": "def average(*nums):\n    if not nums:\n        return 0\n    return round(sum(nums) / len(nums), 2)\n",
+      "solution_explanation_ru": "Без проверки пустого случая `average()` упала бы с `ZeroDivisionError`. Последний тест вызывает функцию с распаковкой списка `*[90, 80, 75]` — так передают уже готовую коллекцию.",
+      "solution_explanation_qq": "Bos jaǵdaydı tekserbesek, `average()` `ZeroDivisionError` penen toqtar edi. Sońǵı test funkciyanı `*[90, 80, 75]` dizimin tarqatıw menen shaqıradı — tayın kollekciya usılay beriledi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Напишите функцию `make_tag(tag, text, **attrs)`, которая собирает HTML-тег. Атрибуты идут в порядке передачи: `make_tag(\"a\", \"Home\", href=\"/\", id=\"main\")` → `'<a href=\"/\" id=\"main\">Home</a>'`. Без атрибутов: `make_tag(\"b\", \"Hi\")` → `'<b>Hi</b>'`.",
+      "statement_qq": "`make_tag(tag, text, **attrs)` funkciyasın jazıń, ol HTML-teg jıynasın. Atributlar berilgen tártipte keledi: `make_tag(\"a\", \"Home\", href=\"/\", id=\"main\")` → `'<a href=\"/\" id=\"main\">Home</a>'`. Atributsız: `make_tag(\"b\", \"Hi\")` → `'<b>Hi</b>'`.",
+      "hint_ru": "Соберите строку атрибутов: для каждой пары из `attrs.items()` — `f' {key}=\"{value}\"'` (с пробелом в начале). Затем `f\"<{tag}{attr_text}>{text}</{tag}>\"`.",
+      "hint_qq": "Atributlar qatarın jıynań: `attrs.items()` taǵı hár jup ushın — `f' {key}=\"{value}\"'` (basında probel menen). Keyin `f\"<{tag}{attr_text}>{text}</{tag}>\"`.",
+      "starter_code": "def make_tag(tag, text, **attrs):\n    # return the HTML string\n    pass\n",
+      "test_code": "assert make_tag(\"a\", \"Home\", href=\"/\", id=\"main\") == '<a href=\"/\" id=\"main\">Home</a>'\nassert make_tag(\"b\", \"Hi\") == '<b>Hi</b>'\nassert make_tag(\"img\", \"\", src=\"cat.png\") == '<img src=\"cat.png\"></img>'\n",
+      "solution_code": "def make_tag(tag, text, **attrs):\n    attr_text = \"\"\n    for key, value in attrs.items():\n        attr_text += f' {key}=\"{value}\"'\n    return f\"<{tag}{attr_text}>{text}</{tag}>\"\n",
+      "solution_explanation_ru": "`**attrs` позволяет передавать любые атрибуты, не перечисляя их заранее. Так устроены HTML-генераторы в веб-фреймворках, которые вы встретите в модуле 4. Пробел ставим **перед** каждым атрибутом — тогда без атрибутов лишних пробелов не будет.",
+      "solution_explanation_qq": "`**attrs` qálegen atributlardı aldınnan dizimge almay beriwge múmkinshilik beredi. Siz 4-modulde ushırasatuǵın veb-freymvorklerdegi HTML-generatorlar usılay dúzilgen. Probeldi hár atributtıń **aldına** qoyamız — sonda atributsız artıq probeller bolmaydı."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "В стартовом коде есть ошибка. Функция `add_score(score, scores=[])` должна добавить балл в список и вернуть его. Но два независимых вызова `add_score(5)` и `add_score(7)` возвращают `[5]` и `[5, 7]` вместо `[5]` и `[7]`. Исправьте функцию, не меняя её поведения при явно переданном списке.",
+      "statement_qq": "Baslanǵısh kodta qátelik bar. `add_score(score, scores=[])` funkciyası ballı dizimge qosıp, onı qaytarıwı kerek. Biraq `add_score(5)` hám `add_score(7)` eki ǵárezsiz shaqırıwı `[5]` hám `[7]` diń ornına `[5]` hám `[5, 7]` qaytaradı. Anıq berilgen dizim menen minez-qulqın ózgertpey, funkciyanı dúzetiń.",
+      "hint_ru": "Список по умолчанию создаётся один раз при `def`. Замените его на `None` и создавайте новый список внутри: `if scores is None: scores = []`.",
+      "hint_qq": "Ádettegi dizim `def` waqtında bir ret jaratıladı. Onı `None` ge almastırıp, ishinde jańa dizim jaratıń: `if scores is None: scores = []`.",
+      "starter_code": "def add_score(score, scores=[]):\n    scores.append(score)\n    return scores\n",
+      "test_code": "assert add_score(5) == [5]\nassert add_score(7) == [7]\nmine = [1, 2]\nassert add_score(3, mine) == [1, 2, 3]\nassert mine == [1, 2, 3]\nempty = []\nassert add_score(9, empty) is empty\n",
+      "solution_code": "def add_score(score, scores=None):\n    if scores is None:\n        scores = []\n    scores.append(score)\n    return scores\n",
+      "solution_explanation_ru": "Это та самая ловушка изменяемого значения по умолчанию. Последний тест показывает, почему нужен именно `is None`, а не `if not scores`: переданный **пустой** список должен использоваться, а не заменяться новым.",
+      "solution_explanation_qq": "Bul — ózgeriwshi ádettegi mánniń dál sol qaqpanı. Sońǵı test ne ushın `if not scores` emes, dál `is None` kerekligin kórsetedi: berilgen **bos** dizim jańası menen almastırılmay, qollanılıwı kerek."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Сборка ссылки.** Напишите функцию `build_url(base, path, **params)`, которая возвращает адрес вида `base/path?k1=v1&k2=v2`. Параметры идут в порядке передачи; если их нет, знак `?` не ставится.\n\n`build_url(\"https://shop.uz\", \"search\", q=\"tea\", page=2)` → `\"https://shop.uz/search?q=tea&page=2\"`",
+      "statement_qq": "**Siltemeni jıynaw.** `build_url(base, path, **params)` funkciyasın jazıń, ol `base/path?k1=v1&k2=v2` túrindegi mánzildi qaytarsın. Parametrler berilgen tártipte keledi; olar joq bolsa, `?` belgisi qoyılmaydı.\n\n`build_url(\"https://shop.uz\", \"search\", q=\"tea\", page=2)` → `\"https://shop.uz/search?q=tea&page=2\"`",
+      "hint_ru": "Пары соберите генератором: `[f\"{k}={v}\" for k, v in params.items()]`, склейте через `\"&\".join(...)`. Пустой словарь `params` ложен — по нему и решайте, нужен ли `?`.",
+      "hint_qq": "Juplardı generator menen jıynań: `[f\"{k}={v}\" for k, v in params.items()]`, `\"&\".join(...)` arqalı biriktiriń. Bos `params` sózligi jalǵan — `?` kerek-kerek emesligin sol boyınsha sheshiń.",
+      "starter_code": "def build_url(base, path, **params):\n    # return the full URL\n    pass\n",
+      "test_code": "assert build_url(\"https://shop.uz\", \"search\", q=\"tea\", page=2) == \"https://shop.uz/search?q=tea&page=2\"\nassert build_url(\"https://shop.uz\", \"cart\") == \"https://shop.uz/cart\"\nassert build_url(\"http://x.uz\", \"p\", a=1) == \"http://x.uz/p?a=1\"\n",
+      "solution_code": "def build_url(base, path, **params):\n    url = f\"{base}/{path}\"\n    if params:\n        query = \"&\".join(f\"{k}={v}\" for k, v in params.items())\n        url += \"?\" + query\n    return url\n",
+      "solution_explanation_ru": "Именно так выглядят адреса с параметрами поиска, фильтров и страниц — в модулях 4–5 вы будете разбирать их на сервере. `**params` превращает вызов в читаемый список «параметр = значение».",
+      "solution_explanation_qq": "Izlew, súzgi hám bet parametrleri bar mánziller dál usınday kórinedi — 4–5-modullerde olardı serverde talqılaysız. `**params` shaqırıwdı oqılatuǵın «parametr = mán» dizimine aylandıradı."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Уведомления.** Напишите функцию `notify(user, *channels, urgent=False)`, которая возвращает **список строк** вида `\"<канал>: <user>\"` для каждого канала по порядку. Если каналы не переданы, используйте `email`. Если `urgent=True`, к каждой строке спереди добавляется `URGENT `.\n\n`notify(\"Maman\", \"sms\", \"telegram\")` → `[\"sms: Maman\", \"telegram: Maman\"]`",
+      "statement_qq": "**Xabarlamalar.** `notify(user, *channels, urgent=False)` funkciyasın jazıń, ol hár kanal ushın tártip penen `\"<kanal>: <user>\"` túrindegi **qatarlar dizimin** qaytarsın. Kanallar berilmese, `email` qollanıń. Eger `urgent=True` bolsa, hár qatardıń aldına `URGENT ` qosıladı.\n\n`notify(\"Maman\", \"sms\", \"telegram\")` → `[\"sms: Maman\", \"telegram: Maman\"]`",
+      "hint_ru": "`channels` — кортеж; если он пуст, замените его на `(\"email\",)`. `urgent` стоит после `*channels`, поэтому передаётся только по имени. Префикс удобно вычислить один раз: `prefix = \"URGENT \" if urgent else \"\"`.",
+      "hint_qq": "`channels` — kortej; ol bos bolsa, onı `(\"email\",)` penen almastırıń. `urgent` `*channels` tan keyin turadı, sonlıqtan tek atı boyınsha beriledi. Prefiksti bir ret esaplaǵan qolaylı: `prefix = \"URGENT \" if urgent else \"\"`.",
+      "starter_code": "def notify(user, *channels, urgent=False):\n    # return a list of notification strings\n    pass\n",
+      "test_code": "assert notify(\"Maman\", \"sms\", \"telegram\") == [\"sms: Maman\", \"telegram: Maman\"]\nassert notify(\"Gulzira\") == [\"email: Gulzira\"]\nassert notify(\"Ernazar\", \"sms\", urgent=True) == [\"URGENT sms: Ernazar\"]\nassert notify(\"Suliwxan\", urgent=True) == [\"URGENT email: Suliwxan\"]\n",
+      "solution_code": "def notify(user, *channels, urgent=False):\n    if not channels:\n        channels = (\"email\",)\n    prefix = \"URGENT \" if urgent else \"\"\n    return [f\"{prefix}{ch}: {user}\" for ch in channels]\n",
+      "solution_explanation_ru": "Здесь сошлись три идеи урока: `*channels` собирает любое число каналов, «по умолчанию» реализовано через проверку пустого кортежа (без изменяемого значения в заголовке), а `urgent` после звёздочки нельзя случайно передать позиционно — `notify(\"Maman\", \"sms\", True)` сделал бы `True` каналом.",
+      "solution_explanation_qq": "Bul jerde sabaqtıń úsh ideyası ushırastı: `*channels` qálegen sandaǵı kanallardı jıynaydı, «ádette» bos kortejdi tekseriw arqalı ámelge asırılǵan (atamada ózgeriwshi mán joq), al juldızshadan keyingi `urgent` ti tosınnan pozicionlıq beriwge bolmaydı — `notify(\"Maman\", \"sms\", True)` `True` dı kanal etken bolar edi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Слияние счётчиков.** Напишите функцию `merge_counts(*dicts)`, которая принимает **любое количество** словарей «слово → количество» и возвращает новый словарь с суммами. Ключи — в порядке первого появления. Исходные словари менять нельзя.\n\n`merge_counts({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 1})` → `{\"a\": 1, \"b\": 5, \"c\": 1}`",
+      "statement_qq": "**Sanawıshlardı biriktiriw.** `merge_counts(*dicts)` funkciyasın jazıń, ol «sóz → sanı» túrindegi **qálegen sandaǵı** sózliklerdi qabıl etip, qosındılar menen jańa sózlik qaytarsın. Giltler — birinshi ret payda bolıw tártibinde. Dáslepki sózliklerdi ózgertiwge bolmaydı.\n\n`merge_counts({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 1})` → `{\"a\": 1, \"b\": 5, \"c\": 1}`",
+      "hint_ru": "Создайте **новый** пустой словарь `result` внутри функции. Два вложенных цикла: по словарям из `dicts` и по парам `d.items()`. Шаблон подсчёта из урока 17: `result[k] = result.get(k, 0) + v`.",
+      "hint_qq": "Funkciya ishinde **jańa** bos `result` sózligin jaratıń. Eki ishki cikl: `dicts` taǵı sózlikler hám `d.items()` jupları boyınsha. 17-sabaqtaǵı sanaw úlgisi: `result[k] = result.get(k, 0) + v`.",
+      "starter_code": "def merge_counts(*dicts):\n    # return a new dict with summed counts\n    pass\n",
+      "test_code": "a = {\"a\": 1, \"b\": 2}\nb = {\"b\": 3, \"c\": 1}\nassert merge_counts(a, b) == {\"a\": 1, \"b\": 5, \"c\": 1}\nassert list(merge_counts(a, b)) == [\"a\", \"b\", \"c\"]\nassert a == {\"a\": 1, \"b\": 2} and b == {\"b\": 3, \"c\": 1}\nassert merge_counts() == {}\nassert merge_counts({\"x\": 2}, {\"x\": 2}, {\"x\": 2}) == {\"x\": 6}\nassert merge_counts(a) is not a\n",
+      "solution_code": "def merge_counts(*dicts):\n    result = {}\n    for d in dicts:\n        for key, value in d.items():\n            result[key] = result.get(key, 0) + value\n    return result\n",
+      "solution_explanation_ru": "Ловушка задачи — соблазн взять первый словарь и дописывать в него: тогда изменятся данные вызывающего. Тесты проверяют, что исходные словари остались прежними и что даже для одного словаря возвращается **новый** объект (`is not a`). Без аргументов результат — пустой словарь.",
+      "solution_explanation_qq": "Tapsırmanıń qaqpanı — birinshi sózlikti alıp, oǵan jazıwǵa qızıǵıw: sonda shaqırıwshınıń maǵlıwmatları ózgeredi. Testler dáslepki sózliklerdiń ózgermey qalǵanın hám hátte bir sózlik ushın da **jańa** obyekt qaytarılatuǵının (`is not a`) tekseredi. Argumentsiz nátiyje — bos sózlik."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что вернёт `f(5)`?\n\ndef f(a, b=2):\n    return a + b",
+      "text_qq": "`f(5)` neni qaytaradı?\n\ndef f(a, b=2):\n    return a + b",
+      "options_ru": [
+        "`5`",
+        "`7`",
+        "`TypeError`",
+        "`52`"
+      ],
+      "options_qq": [
+        "`5`",
+        "`7`",
+        "`TypeError`",
+        "`52`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`b` не передан, поэтому берётся значение по умолчанию `2`: `5 + 2 = 7`.",
+      "explanation_qq": "`b` berilmegen, sonlıqtan ádettegi mán `2` alınadı: `5 + 2 = 7`."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что произойдёт при объявлении `def f(a=1, b):`?",
+      "text_qq": "`def f(a=1, b):` járiyalanǵanda ne boladı?",
+      "options_ru": [
+        "Всё в порядке",
+        "`b` получит значение 1",
+        "`TypeError` при вызове",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "Hámmesi durıs",
+        "`b` 1 mánin aladı",
+        "Shaqırǵanda `TypeError`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Параметры со значениями по умолчанию должны идти **после** обязательных. Иначе Python не сможет понять, какому параметру достаётся первый позиционный аргумент.",
+      "explanation_qq": "Ádettegi mánli parametrler mindetlilerden **keyin** keliwi kerek. Bolmasa Python birinshi pozicionlıq argument qaysı parametrge tiyisli ekenin túsine almaydı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт `f(1, 2)`?\n\ndef f(*args):\n    return args",
+      "text_qq": "`f(1, 2)` neni qaytaradı?\n\ndef f(*args):\n    return args",
+      "options_ru": [
+        "`[1, 2]`",
+        "`(1, 2)`",
+        "`1`",
+        "`3`"
+      ],
+      "options_qq": [
+        "`[1, 2]`",
+        "`(1, 2)`",
+        "`1`",
+        "`3`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`*args` собирает позиционные аргументы в **кортеж**, а не в список.",
+      "explanation_qq": "`*args` pozicionlıq argumentlerdi dizimge emes, **kortejge** jıynaydı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что вернёт `f(x=1, y=2)`?\n\ndef f(**kw):\n    return kw",
+      "text_qq": "`f(x=1, y=2)` neni qaytaradı?\n\ndef f(**kw):\n    return kw",
+      "options_ru": [
+        "`{'x': 1, 'y': 2}`",
+        "`(1, 2)`",
+        "`['x', 'y']`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`{'x': 1, 'y': 2}`",
+        "`(1, 2)`",
+        "`['x', 'y']`",
+        "`TypeError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`**kw` собирает именованные аргументы в словарь «имя → значение» в порядке передачи.",
+      "explanation_qq": "`**kw` atlı argumentlerdi berilgen tártipte «at → mán» sózligine jıynaydı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет код?\n\ndef f(x, lst=[]):\n    lst.append(x)\n    return lst\n\nf(1)\nprint(f(2))",
+      "text_qq": "Kod ne shıǵaradı?\n\ndef f(x, lst=[]):\n    lst.append(x)\n    return lst\n\nf(1)\nprint(f(2))",
+      "options_ru": [
+        "`[2]`",
+        "`[1]`",
+        "`[1, 2]`",
+        "`[]`"
+      ],
+      "options_qq": [
+        "`[2]`",
+        "`[1]`",
+        "`[1, 2]`",
+        "`[]`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Список по умолчанию создаётся один раз при `def` и общий для всех вызовов. Первый вызов добавил `1`, второй — `2` в тот же список.",
+      "explanation_qq": "Ádettegi dizim `def` waqtında bir ret jaratıladı hám barlıq shaqırıwlar ushın ulıwma. Birinshi shaqırıw `1` di, ekinshisi — `2` ni sol dizimge qostı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Как правильно задать «пустой список по умолчанию»?",
+      "text_qq": "«Ádettegi bos dizimdi» qalay durıs beriw kerek?",
+      "options_ru": [
+        "`def f(lst=[]):`",
+        "`def f(lst=list):`",
+        "`def f(lst=None):` и внутри `if lst is None: lst = []`",
+        "`def f(lst=()):` и потом `lst.append(...)`"
+      ],
+      "options_qq": [
+        "`def f(lst=[]):`",
+        "`def f(lst=list):`",
+        "`def f(lst=None):` hám ishinde `if lst is None: lst = []`",
+        "`def f(lst=()):` hám keyin `lst.append(...)`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`None` неизменяемый и безопасен как значение по умолчанию. Новый список создаётся при **каждом** вызове внутри функции. У кортежа `()` нет `append`.",
+      "explanation_qq": "`None` ózgermeytuǵın hám ádettegi mán retinde qáwipsiz. Jańa dizim funkciya ishinde **hár** shaqırıwda jaratıladı. `()` kortejinde `append` joq."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что выведет `print(*[1, 2, 3], sep=\"-\")`?",
+      "text_qq": "`print(*[1, 2, 3], sep=\"-\")` ne shıǵaradı?",
+      "options_ru": [
+        "`[1, 2, 3]`",
+        "`1 2 3`",
+        "`-1-2-3-`",
+        "`1-2-3`"
+      ],
+      "options_qq": [
+        "`[1, 2, 3]`",
+        "`1 2 3`",
+        "`-1-2-3-`",
+        "`1-2-3`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`*` раскладывает список в три аргумента, а именованный `sep` задаёт разделитель **между** ними. `print` сам устроен как `print(*objects, sep=\" \", end=\"\\n\")`.",
+      "explanation_qq": "`*` dizimdi úsh argumentke jayadı, al atlı `sep` olardıń **arasındaǵı** ayırǵıshtı beredi. `print` tiń ózi `print(*objects, sep=\" \", end=\"\\n\")` túrinde dúzilgen."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что произойдёт при вызове `f(1, 2)`?\n\ndef f(a, *, b=0):\n    return a + b",
+      "text_qq": "`f(1, 2)` shaqırılǵanda ne boladı?\n\ndef f(a, *, b=0):\n    return a + b",
+      "options_ru": [
+        "`TypeError`",
+        "Вернётся `3`",
+        "Вернётся `1`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`TypeError`",
+        "`3` qaytadı",
+        "`1` qaytadı",
+        "`SyntaxError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Одиночная `*` означает: всё, что после неё, передаётся **только по имени**. Второй позиционный аргумент принять некуда — `TypeError`. Правильно: `f(1, b=2)`.",
+      "explanation_qq": "Jalǵız `*` onnan keyingi hámme nárse **tek atı boyınsha** beriletuǵının bildiredi. Ekinshi pozicionlıq argumentti qabıl etetuǵın orın joq — `TypeError`. Durısı: `f(1, b=2)`."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что вернёт `f(*pair)`, если `pair = (3, 4)`?\n\ndef f(a, b):\n    return a * b",
+      "text_qq": "`pair = (3, 4)` bolsa, `f(*pair)` neni qaytaradı?\n\ndef f(a, b):\n    return a * b",
+      "options_ru": [
+        "`TypeError`: передан один аргумент",
+        "`(3, 4)`",
+        "`12`",
+        "`7`"
+      ],
+      "options_qq": [
+        "`TypeError`: bir argument berildi",
+        "`(3, 4)`",
+        "`12`",
+        "`7`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`*pair` при вызове распаковывает кортеж в два отдельных аргумента: `f(3, 4)` → `12`.",
+      "explanation_qq": "Shaqırǵanda `*pair` kortejdi eki bólek argumentke tarqatadı: `f(3, 4)` → `12`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что окажется в `args` и `kwargs` при вызове `f(1, 2, x=3)`?\n\ndef f(*args, **kwargs):\n    ...",
+      "text_qq": "`f(1, 2, x=3)` shaqırılǵanda `args` hám `kwargs` ta ne boladı?\n\ndef f(*args, **kwargs):\n    ...",
+      "options_ru": [
+        "`args = (1, 2)`, `kwargs = {'x': 3}`",
+        "`args = (1, 2, 3)`, `kwargs = {}`",
+        "`args = [1, 2]`, `kwargs = ['x']`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`args = (1, 2)`, `kwargs = {'x': 3}`",
+        "`args = (1, 2, 3)`, `kwargs = {}`",
+        "`args = [1, 2]`, `kwargs = ['x']`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Позиционные аргументы уходят в кортеж `args`, именованные — в словарь `kwargs`. Такая функция принимает вообще любые аргументы.",
+      "explanation_qq": "Pozicionlıq argumentler `args` kortejine, atlıları — `kwargs` sózligine túsedi. Bunday funkciya ulıwma qálegen argumentlerdi qabıl etedi."
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l09",
+    "order": 9,
+    "title_ru": "Сравнения и логические операторы",
+    "title_qq": "Salıstırıw hám logikalıq operatorlar",
+    "analogy_ru": "Представьте **охранника у входа в клуб**. У него есть правило: «Пускаю, если возраст не меньше 18 **И** есть билет». Он задаёт простые вопросы, и на каждый ответ только «да» или «нет». Это и есть **сравнения**: «возраст ≥ 18?» — да; «имя = Neslixan?» — нет.\n\nПотом охранник соединяет ответы: **И** — нужны оба «да»; **ИЛИ** — достаточно одного «да» (например, «ты сотрудник **или** у тебя приглашение»); **НЕ** — переворачивает ответ («не в списке нарушителей»). В Python это `and`, `or` и `not`, а ответы «да/нет» — значения `True` и `False` типа `bool`.",
+    "analogy_qq": "**Klub kirisindegi qorǵawshını** kóz aldıńızǵa keltiriń. Onıń qaǵıydası bar: «Jası 18 den kem bolmasa **hám** bileti bolsa, kirgizemen». Ol ápiwayı sorawlar beredi, hár birine tek «awa» yamasa «yaq» dep juwap beriledi. Bul — **salıstırıwlar**: «jası 18 den kem emes pe?» — awa; «atı Neslixan ma?» — yaq.\n\nKeyin qorǵawshı juwaplardı birlestiredi: **hám** — ekewi de «awa» bolıwı kerek; **yamasa** — keminde bir «awa» jetkilikli (mısalı, «sen xızmetker **yamasa** shaqırıw qaǵazıń bar»); **emes** — juwaptı kerisinshe etedi («qadaǵan dizimde joq»). Python da bul `and`, `or` hám `not`, al «awa/yaq» juwapları — `bool` túrindegi `True` hám `False` mánleri.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"comparison -> bool -> and/or/not\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Сравнение даёт bool, а and / or / not их соединяют</text><text data-l=\"qq\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Salıstırıw bool beredi, al and / or / not olardı biriktiredi</text><text data-l=\"ru\" x=\"105\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">значение</text><text data-l=\"qq\" x=\"105\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">mán</text><text data-l=\"ru\" x=\"335\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">сравниваем</text><text data-l=\"qq\" x=\"335\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">salıstıramız</text><text data-l=\"ru\" x=\"555\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">ответ</text><text data-l=\"qq\" x=\"555\" y=\"56\" text-anchor=\"middle\" class=\"dg-cap2\">juwap</text><rect x=\"30\" y=\"66\" width=\"150\" height=\"58\" rx=\"14\" class=\"dg-card\"/><text x=\"105\" y=\"102\" text-anchor=\"middle\" class=\"dg-code\">age = 20</text><rect x=\"250\" y=\"66\" width=\"170\" height=\"58\" rx=\"14\" class=\"dg-box dg-none\"/><text x=\"335\" y=\"102\" text-anchor=\"middle\" class=\"dg-code\">age &gt;= 18</text><rect x=\"490\" y=\"66\" width=\"130\" height=\"58\" rx=\"14\" class=\"dg-box dg-bool\"/><text x=\"555\" y=\"104\" text-anchor=\"middle\" class=\"dg-val\">True</text><line x1=\"182\" y1=\"95\" x2=\"248\" y2=\"95\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"422\" y1=\"95\" x2=\"488\" y2=\"95\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"690\" y=\"90\" text-anchor=\"middle\" class=\"dg-cap2\">только</text><text data-l=\"qq\" x=\"690\" y=\"90\" text-anchor=\"middle\" class=\"dg-cap2\">tek</text><text data-l=\"ru\" x=\"690\" y=\"110\" text-anchor=\"middle\" class=\"dg-cap2\">True / False</text><text data-l=\"qq\" x=\"690\" y=\"110\" text-anchor=\"middle\" class=\"dg-cap2\">True / False</text><line x1=\"30\" y1=\"144\" x2=\"730\" y2=\"144\" class=\"dg-line\"/><text x=\"70\" y=\"172\" text-anchor=\"middle\" class=\"dg-name\">A</text><text x=\"160\" y=\"172\" text-anchor=\"middle\" class=\"dg-name\">B</text><text x=\"260\" y=\"172\" text-anchor=\"middle\" class=\"dg-name\">A and B</text><text x=\"370\" y=\"172\" text-anchor=\"middle\" class=\"dg-name\">A or B</text><text x=\"470\" y=\"172\" text-anchor=\"middle\" class=\"dg-name\">not A</text><line x1=\"25\" y1=\"182\" x2=\"515\" y2=\"182\" class=\"dg-line2\"/><text x=\"70\" y=\"206\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"160\" y=\"206\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"260\" y=\"206\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"370\" y=\"206\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"470\" y=\"206\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"70\" y=\"232\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"160\" y=\"232\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"260\" y=\"232\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"370\" y=\"232\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"470\" y=\"232\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"70\" y=\"258\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"160\" y=\"258\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"260\" y=\"258\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"370\" y=\"258\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"470\" y=\"258\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><text x=\"70\" y=\"284\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"160\" y=\"284\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"260\" y=\"284\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"370\" y=\"284\" text-anchor=\"middle\" class=\"dg-mono-s\">False</text><text x=\"470\" y=\"284\" text-anchor=\"middle\" class=\"dg-mono-s\">True</text><rect x=\"545\" y=\"156\" width=\"195\" height=\"128\" rx=\"12\" class=\"dg-card\"/><text data-l=\"ru\" x=\"560\" y=\"182\" text-anchor=\"start\" class=\"dg-cap2\">and — оба верны</text><text data-l=\"qq\" x=\"560\" y=\"182\" text-anchor=\"start\" class=\"dg-cap2\">and — ekewi de durıs</text><text data-l=\"ru\" x=\"560\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">or — хотя бы один</text><text data-l=\"qq\" x=\"560\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">or — keminde biri</text><text data-l=\"ru\" x=\"560\" y=\"234\" text-anchor=\"start\" class=\"dg-cap2\">not — наоборот</text><text data-l=\"qq\" x=\"560\" y=\"234\" text-anchor=\"start\" class=\"dg-cap2\">not — kerisinshe</text><text data-l=\"ru\" x=\"560\" y=\"266\" text-anchor=\"start\" class=\"dg-cap2\">порядок: not → and → or</text><text data-l=\"qq\" x=\"560\" y=\"266\" text-anchor=\"start\" class=\"dg-cap2\">tártip: not → and → or</text><text data-l=\"ru\" x=\"380\" y=\"314\" text-anchor=\"middle\" class=\"dg-cap\">Условие клуба: age >= 18 and has_ticket</text><text data-l=\"qq\" x=\"380\" y=\"314\" text-anchor=\"middle\" class=\"dg-cap\">Klub shárti: age >= 18 and has_ticket</text></svg>",
+    "theory_ru": "## Сравнения возвращают `bool`\n\nРезультат любого сравнения — не число и не текст, а одно из двух значений типа `bool`: `True` (истина) или `False` (ложь).\n\n| Оператор | Смысл | Пример | Результат |\n|---|---|---|---|\n| `==` | равно | `5 == 5` | `True` |\n| `!=` | не равно | `5 != 3` | `True` |\n| `<` | меньше | `3 < 2` | `False` |\n| `>` | больше | `3 > 2` | `True` |\n| `<=` | меньше или равно | `3 <= 3` | `True` |\n| `>=` | больше или равно | `2 >= 3` | `False` |\n\n```python\nage = 20\nprint(age >= 18)    # True\nprint(type(age >= 18))   # <class 'bool'>\n```\n\n## `=` и `==` — это разные вещи\n\n`=` **записывает** значение в переменную, `==` **спрашивает**, равны ли значения:\n\n```python\nx = 5        # положили 5 в x\nprint(x == 5)   # True — спросили «x равно 5?»\n```\n\nЭто самая частая ошибка новичков.\n\n## Цепочки сравнений\n\nВ Python можно писать как в математике: `10 < x < 20` означает «x больше 10 **и** меньше 20».\n\n```python\nx = 15\nprint(10 < x < 20)   # True\n```\n\n## Сравнение строк и разных типов\n\nУ каждого символа в компьютере есть свой **номер (код)**. Строки сравниваются посимвольно, слева направо, по этим номерам — как слова в словаре. Все заглавные латинские буквы идут раньше строчных, поэтому сравнение **учитывает регистр**: заглавные «меньше» строчных.\n\n```python\nprint(\"абрикос\" < \"банан\")   # True: 'а' раньше 'б'\nprint(\"Z\" < \"a\")             # True: у 'Z' номер меньше, чем у 'a'\nprint(\"abc\" == \"ABC\")        # False: регистр разный\nprint(ord(\"Z\"), ord(\"a\"))    # 90 97 — те самые номера\n```\n\n**Ловушка:** цифры в строке сравниваются тоже как символы, а не как числа. В `\"10\" < \"9\"` сравниваются первые символы `'1'` и `'9'`, и ответ — `True`. Поэтому числа, прочитанные через `input()`, сначала превращайте в `int`: `int(\"10\") < int(\"9\")` → `False`.\n\nЧисла разных видов сравниваются по значению: `5 == 5.0` — `True`. А вот число и строка **не равны**: `5 == \"5\"` — `False`, а `5 < \"5\"` вызовет `TypeError`. Помните: `input()` возвращает строку, поэтому сначала превращайте её в число.\n\nДроби сравнивайте осторожно: `0.1 + 0.2 == 0.3` — `False` из-за неточности `float` (вспомните урок о типах данных).\n\n## Логические операторы `and`, `or`, `not`\n\n- `A and B` — истинно, только если **оба** верны;\n- `A or B` — истинно, если верно **хотя бы одно**;\n- `not A` — меняет значение на противоположное.\n\n```python\nage = 20\nhas_ticket = True\nprint(age >= 18 and has_ticket)   # True\nprint(age < 18 or has_ticket)     # True\nprint(not has_ticket)             # False\n```\n\n## Приоритет операторов\n\nСначала выполняются арифметика и сравнения, затем `not`, потом `and`, потом `or`. Поэтому `True or False and False` — это `True or (False and False)` → `True`. Если сомневаетесь, ставьте скобки: они делают код понятнее.\n\n## Ленивое вычисление (short-circuit)\n\nPython вычисляет слева направо и останавливается, как только ответ ясен:\n\n- `False and ...` — уже точно `False`, правую часть можно не смотреть;\n- `True or ...` — уже точно `True`, правую часть тоже не смотрят.\n\nПоэтому в `False and (1 / 0)` деление **не выполняется**, и ошибки нет. Это полезно: сначала ставьте «защитную» проверку, потом опасную — `b != 0 and a / b > 2` никогда не поделит на ноль.\n\n## Истинность значений: truthy и falsy\n\nКогда Python нужен ответ «да/нет» (в `and`, `or`, `not`, а на следующем уроке — в `if`), любое значение превращается в `bool`. Ложными (**falsy**) считаются: `0`, `0.0`, `\"\"` (пустая строка), `None` и `False`. Всё остальное — истинно (**truthy**), даже строки `\"0\"`, `\" \"` и `\"False\"`.\n\n```python\nprint(bool(\"\"))     # False\nprint(bool(\"0\"))    # True — строка не пустая\nprint(not \"\")       # True\nprint(not 5)        # False\n```\n\n## `and` и `or` возвращают значения, а не только `True`/`False`\n\n`or` возвращает первое «истинное» значение, `and` — первое «ложное» (или последнее, если все истинны):\n\n```python\nprint(0 or \"пусто\")    # пусто\nprint(\"a\" and \"b\")     # b\n```\n\nЭтим приёмом пользуются для значений по умолчанию: `name = input() or \"гость\"` — если пользователь ничего не ввёл (пустая строка), будет `\"гость\"`.\n\n## Как вывести текст вместо `True`/`False`\n\nЧасто нужно показать не `True`, а понятное слово. Для выбора из **двух** значений есть короткая запись — условное выражение:\n\n```python\nage = 20\nprint(\"Взрослый\" if age >= 18 else \"Ребёнок\")   # Взрослый\n```\n\nЧитается как обычная фраза: «`\"Взрослый\"`, **если** `age >= 18`, **иначе** `\"Ребёнок\"`». Python проверяет условие посередине: если оно истинно — берёт левое значение, если ложно — правое. Удобно сначала сохранить условие в переменную:\n\n```python\nok = age >= 18 and has_ticket\nprint(\"Входите\" if ok else \"Стоп\")\n```\n\n> Полноценные ветвления `if / elif / else` с несколькими действиями — тема следующего урока. Сегодня главное — научиться строить сами логические выражения.",
+    "theory_qq": "## Salıstırıwlar `bool` qaytaradı\n\nQálegen salıstırıwdıń nátiyjesi san da, tekst te emes, al `bool` túrindegi eki mánniń biri: `True` (haqıyqat) yamasa `False` (jalǵan).\n\n| Operator | Mánisi | Mısal | Nátiyje |\n|---|---|---|---|\n| `==` | teń | `5 == 5` | `True` |\n| `!=` | teń emes | `5 != 3` | `True` |\n| `<` | kishi | `3 < 2` | `False` |\n| `>` | úlken | `3 > 2` | `True` |\n| `<=` | kishi yamasa teń | `3 <= 3` | `True` |\n| `>=` | úlken yamasa teń | `2 >= 3` | `False` |\n\n```python\nage = 20\nprint(age >= 18)    # True\nprint(type(age >= 18))   # <class 'bool'>\n```\n\n## `=` hám `==` — ártúrli nárseler\n\n`=` ózgeriwshige mándi **jazadı**, al `==` mánlerdiń teń yamasa teń emesligin **soraydı**:\n\n```python\nx = 5        # x ke 5 qoyıldı\nprint(x == 5)   # True — «x 5 ke teń be?» dep soradıq\n```\n\nBul — baslawshılardıń eń kóp ushırasatuǵın qátesi.\n\n## Salıstırıw dizbegi\n\nPython da matematikadaǵıday jazıwǵa boladı: `10 < x < 20` — «x 10 nan úlken **hám** 20 den kishi» degen mánis.\n\n```python\nx = 15\nprint(10 < x < 20)   # True\n```\n\n## Qatarlardı hám ártúrli túrlerdi salıstırıw\n\nKompyuterde hár bir belginiń óz **nomeri (kod)** bar. Qatarlar belgi-belgi menen, shepten ońǵa qaray, usı nomerler boyınsha salıstırıladı — sózliktegi sózler sıyaqlı. Barlıq bas latın háripleri kishi háriplerden aldın keledi, sonlıqtan salıstırıw **registrdi esapqa aladı**: bas háripler kishi háriplerden «kishi».\n\n```python\nprint(\"alma\" < \"banan\")   # True: 'a' 'b' dan aldın\nprint(\"Z\" < \"a\")             # True: 'Z' tiń nomeri 'a' dan kishi\nprint(\"abc\" == \"ABC\")        # False: registr ártúrli\nprint(ord(\"Z\"), ord(\"a\"))    # 90 97 — sol nomerler\n```\n\n**Qaqpan:** qatardaǵı cifrlar da san sıyaqlı emes, belgi sıyaqlı salıstırıladı. `\"10\" < \"9\"` de birinshi belgiler `'1'` hám `'9'` salıstırıladı, juwap — `True`. Sonlıqtan `input()` arqalı oqılǵan sanlardı aldın `int` ke aylandırıń: `int(\"10\") < int(\"9\")` → `False`.\n\nÁrtúrli san túrleri mánisi boyınsha salıstırıladı: `5 == 5.0` — `True`. Biraq san menen qatar **teń emes**: `5 == \"5\"` — `False`, al `5 < \"5\"` `TypeError` beredi. Esińizde bolsın: `input()` qatar qaytaradı, sonlıqtan aldın onı sanǵa aylandırıń.\n\nBólshek sanlardı abaylap salıstırıń: `float` dıń dálsizligi sebepli `0.1 + 0.2 == 0.3` — `False` (maǵlıwmat túrleri sabaǵın esińizge túsiriń).\n\n## Logikalıq operatorlar `and`, `or`, `not`\n\n- `A and B` — tek **ekewi de** durıs bolsa haqıyqat;\n- `A or B` — **keminde biri** durıs bolsa haqıyqat;\n- `not A` — mánin kerisine ózgertedi.\n\n```python\nage = 20\nhas_ticket = True\nprint(age >= 18 and has_ticket)   # True\nprint(age < 18 or has_ticket)     # True\nprint(not has_ticket)             # False\n```\n\n## Operatorlardıń ústinlik tártibi\n\nAldın arifmetika hám salıstırıwlar, keyin `not`, keyin `and`, keyin `or` orınlanadı. Sonlıqtan `True or False and False` — bul `True or (False and False)` → `True`. Gúmán bolsa, qawsırma qoyıń: ol kodtı túsinikli etedi.\n\n## Qısqa jol menen esaplaw (short-circuit)\n\nPython shepten ońǵa qaray esaplaydı hám juwap belgili bolıwı menen toqtaydı:\n\n- `False and ...` — anıq `False`, oń bólimge qarawdıń keregi joq;\n- `True or ...` — anıq `True`, oń bólimge de qaralmaydı.\n\nSonlıqtan `False and (1 / 0)` de bóliw **orınlanbaydı**, qátelik bolmaydı. Bul paydalı: aldın «qorǵawshı» tekseriwdi, keyin qáwipli ámeldi qoyıń — `b != 0 and a / b > 2` hesh qashan nolge bólmeydi.\n\n## Mánlerdiń haqıyqatlıǵı: truthy hám falsy\n\nPython ǵa «awa/yaq» juwabı kerek bolǵanda (`and`, `or`, `not` ta, al keyingi sabaqta — `if` te), qálegen mán `bool` ǵa aylanadı. Jalǵan (**falsy**) dep esaplanatuǵınları: `0`, `0.0`, `\"\"` (bos qatar), `None` hám `False`. Qalǵanlarınıń bári haqıyqat (**truthy**), `\"0\"`, `\" \"` hám `\"False\"` qatarları da.\n\n```python\nprint(bool(\"\"))     # False\nprint(bool(\"0\"))    # True — qatar bos emes\nprint(not \"\")       # True\nprint(not 5)        # False\n```\n\n## `and` hám `or` tek `True`/`False` emes, mánlerdi qaytaradı\n\n`or` birinshi «haqıyqat» mándi, `and` birinshi «jalǵan» mándi (barlıǵı haqıyqat bolsa, aqırǵısın) qaytaradı:\n\n```python\nprint(0 or \"bos\")    # bos\nprint(\"a\" and \"b\")     # b\n```\n\nBul usıl ádettegi mánler (default) ushın qollanıladı: `name = input() or \"qonaq\"` — paydalanıwshı hesh nárse kirgizbese (bos qatar), `\"qonaq\"` boladı.\n\n## `True`/`False` ornına tekstti qalay shıǵarıw kerek\n\nKóbinese `True` emes, túsinikli sózdi kórsetiw kerek boladı. **Eki** mánnen birin tańlaw ushın qısqa jazıw bar — shártli ańlatpa:\n\n```python\nage = 20\nprint(\"Úlken\" if age >= 18 else \"Bala\")   # Úlken\n```\n\nÁpiwayı gáp sıyaqlı oqıladı: «eger `age >= 18` bolsa — `\"Úlken\"`, **bolmasa** — `\"Bala\"`». Python ortadaǵı shártti tekseredi: haqıyqat bolsa — shep mándi, jalǵan bolsa — oń mándi aladı. Shártti aldın ózgeriwshige saqlaw qolaylı:\n\n```python\nok = age >= 18 and has_ticket\nprint(\"Kiriń\" if ok else \"Toqtań\")\n```\n\n> Birneshe háreketli tolıq `if / elif / else` tarmaqlanıwları — keyingi sabaqtıń teması. Búgin eń bastısı — logikalıq ańlatpalardıń ózin dúziwdi úyreniw.",
+    "code_example_ru": "age = 20\nhas_ticket = True\n\nprint(age >= 18)             # True\nprint(age == 18)             # False\nprint(age != 18)             # True\nprint(10 < age < 30)         # True\nprint(\"абрикос\" < \"банан\")    # True\nprint(5 == 5.0)              # True\n\ncan_enter = age >= 18 and has_ticket\nprint(can_enter)             # True\nprint(not has_ticket)        # False\nprint(age < 18 or has_ticket)    # True\n\nprint(0 or \"пусто\")          # пусто\nprint(bool(\"\"))              # False\nprint(\"Входите\" if can_enter else \"Стоп\")    # Входите",
+    "code_example_qq": "age = 20\nhas_ticket = True\n\nprint(age >= 18)             # True\nprint(age == 18)             # False\nprint(age != 18)             # True\nprint(10 < age < 30)         # True\nprint(\"alma\" < \"banan\")    # True\nprint(5 == 5.0)              # True\n\ncan_enter = age >= 18 and has_ticket\nprint(can_enter)             # True\nprint(not has_ticket)        # False\nprint(age < 18 or has_ticket)    # True\n\nprint(0 or \"bos\")          # bos\nprint(bool(\"\"))              # False\nprint(\"Kiriń\" if can_enter else \"Toqtań\")    # Kiriń",
+    "code_walkthrough_ru": "1. `age = 20` и `has_ticket = True` — две переменные: число и значение типа `bool`.\n2. `print(age >= 18)` — сравнение `20 >= 18` даёт `True`.\n3. `print(age == 18)` — вопрос «равно ли 20 восемнадцати?» → `False`.\n4. `print(age != 18)` — «не равно?» → `True`.\n5. `print(10 < age < 30)` — цепочка: `10 < 20` и `20 < 30` обе верны → `True`.\n6. `print(\"абрикос\" < \"банан\")` — строки сравниваются по буквам: `а` идёт раньше `б` → `True`.\n7. `print(5 == 5.0)` — числа равны по значению, хотя типы разные → `True`.\n8. `can_enter = age >= 18 and has_ticket` — сначала считается сравнение (`True`), затем `and`: `True and True` → `True`.\n9. `print(not has_ticket)` — `not` переворачивает `True` в `False`.\n10. `print(age < 18 or has_ticket)` — `20 < 18` ложно, но `has_ticket` истинно, поэтому `or` даёт `True`.\n11. `print(0 or \"пусто\")` — `0` ложно, `or` берёт второе значение: `пусто`.\n12. `print(bool(\"\"))` — пустая строка ложна → `False`.\n13. `print(\"Входите\" if can_enter else \"Стоп\")` — условное выражение: `can_enter` равно `True`, поэтому берётся левое значение `Входите`.",
+    "code_walkthrough_qq": "1. `age = 20` hám `has_ticket = True` — eki ózgeriwshi: san hám `bool` túrindegi mán.\n2. `print(age >= 18)` — `20 >= 18` salıstırıwı `True` beredi.\n3. `print(age == 18)` — «20 on segizge teń be?» degen soraw → `False`.\n4. `print(age != 18)` — «teń emes pe?» → `True`.\n5. `print(10 < age < 30)` — dizbek: `10 < 20` hám `20 < 30` ekewi de durıs → `True`.\n6. `print(\"alma\" < \"banan\")` — qatarlar háripler boyınsha salıstırıladı: `a` `b` dan aldın keledi → `True`.\n7. `print(5 == 5.0)` — túrleri ártúrli bolsa da, sanlar mánisi boyınsha teń → `True`.\n8. `can_enter = age >= 18 and has_ticket` — aldın salıstırıw esaplanadı (`True`), keyin `and`: `True and True` → `True`.\n9. `print(not has_ticket)` — `not` `True` dı `False` qa aylandıradı.\n10. `print(age < 18 or has_ticket)` — `20 < 18` jalǵan, biraq `has_ticket` haqıyqat, sonlıqtan `or` `True` beredi.\n11. `print(0 or \"bos\")` — `0` jalǵan, `or` ekinshi mándi aladı: `bos`.\n12. `print(bool(\"\"))` — bos qatar jalǵan → `False`.\n13. `print(\"Kiriń\" if can_enter else \"Toqtań\")` — shártli ańlatpa: `can_enter` `True` ǵa teń, sonlıqtan shep mán `Kiriń` alınadı.",
+    "common_mistakes_ru": "1. **`=` вместо `==`:** `x = 5` записывает значение, а `x == 5` сравнивает. Для сравнения нужны два знака равенства.\n2. **Сравнение строки с числом:** `input() == 18` всегда `False`, потому что `\"18\"` и `18` — разные типы. Пишите `int(input()) == 18`.\n3. **`5 < \"5\"` вызывает `TypeError`:** числа и строки нельзя сравнивать по порядку.\n4. **Забыли про регистр:** `\"Yes\" == \"yes\"` — `False`. Приведите текст к одному виду, например через `.lower()`.\n5. **Сравнение дробей на равенство:** `0.1 + 0.2 == 0.3` — `False` из-за неточности `float`.\n6. **Путаница с приоритетом:** `a or b and c` — это `a or (b and c)`. Ставьте скобки.\n7. **Неверное сокращение:** `x == 1 or 2` — не «x равен 1 или 2». Python читает это как `(x == 1) or 2`: если `x` не равен 1, `or` возвращает `2`, а `2` истинно — условие срабатывает **всегда**. Правильно: `x == 1 or x == 2`.\n8. **Лишнее сравнение с `True`:** `flag == True` избыточно, достаточно `flag`.\n9. **Считают `\"0\"` и `\" \"` ложными:** непустая строка всегда истинна; ложна только пустая `\"\"`.\n10. **Сравнивают числа-строки:** `\"10\" < \"9\"` — `True`, потому что сравниваются символы `'1'` и `'9'`. Сначала превращайте в `int`.\n11. **`true` и `false` с маленькой буквы:** в Python это `True` и `False`; `true` вызовет `NameError`.",
+    "common_mistakes_qq": "1. **`==` dıń ornına `=`:** `x = 5` mándi jazadı, al `x == 5` salıstıradı. Salıstırıw ushın eki teńlik belgisi kerek.\n2. **Qatardı san menen salıstırıw:** `input() == 18` hár dayım `False`, sebebi `\"18\"` hám `18` — ártúrli túrler. `int(input()) == 18` dep jazıń.\n3. **`5 < \"5\"` `TypeError` beredi:** sanlardı qatarlar menen tártip boyınsha salıstırıwǵa bolmaydı.\n4. **Registrdi umıtıw:** `\"Yes\" == \"yes\"` — `False`. Tekstti bir kóriniske keltiriń, mısalı `.lower()` arqalı.\n5. **Bólshek sanlardı teńlikke salıstırıw:** `float` dıń dálsizligi sebepli `0.1 + 0.2 == 0.3` — `False`.\n6. **Ústinlik tártibin shatastırıw:** `a or b and c` — bul `a or (b and c)`. Qawsırma qoyıń.\n7. **Qáte qısqartıw:** `x == 1 or 2` — «x 1 ge yamasa 2 ge teń» degen mánis emes. Python onı `(x == 1) or 2` dep oqıydı: `x` 1 ge teń bolmasa, `or` `2` di qaytaradı, al `2` haqıyqat — shárt **hár dayım** orınlanadı. Durısı: `x == 1 or x == 2`.\n8. **Artıq `True` penen salıstırıw:** `flag == True` artıqsha, `flag` jetkilikli.\n9. **`\"0\"` hám `\" \"` di jalǵan dep esaplaw:** bos emes qatar hár dayım haqıyqat; tek bos `\"\"` jalǵan.\n10. **San-qatarlardı salıstırıw:** `\"10\" < \"9\"` — `True`, sebebi `'1'` hám `'9'` belgileri salıstırıladı. Aldın `int` ke aylandırıń.\n11. **Kishi háripli `true` hám `false`:** Python da bul `True` hám `False`; `true` `NameError` beredi."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте целое число и выведите результат сравнения «число больше 10» — `True` или `False`. Для `15` — `True`, для `10` — `False`.",
+      "statement_qq": "Pútin sandı oqıń hám «san 10 nan úlken» salıstırıwınıń nátiyjesin — `True` yamasa `False` shıǵarıń. `15` ushın — `True`, `10` ushın — `False`.",
+      "hint_ru": "Превратите ввод в число: `x = int(input())`. Затем `print(x > 10)` — `print` сам выведет `True` или `False`.",
+      "hint_qq": "Kirgiziwdi sanǵa aylandırıń: `x = int(input())`. Keyin `print(x > 10)` — `print` ózi `True` yamasa `False` shıǵaradı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 15\nassert output == 'True\\n'\n#---\n# stdin: 10\nassert output == 'False\\n'\n#---\n# stdin: 3\nassert output == 'False\\n'\n",
+      "solution_code": "x = int(input())\nprint(x > 10)\n",
+      "solution_explanation_ru": "Сравнение `x > 10` само является значением типа `bool`, его не нужно оборачивать в `if`. Граничный случай `10` даёт `False`, потому что «больше» строгое.",
+      "solution_explanation_qq": "`x > 10` salıstırıwınıń ózi `bool` túrindegi mán, onı `if` ke orawdıń keregi joq. `10` shegaralıq jaǵdayı `False` beredi, sebebi «úlken» qatań salıstırıw."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте два целых числа (каждое на своей строке) и выведите, равны ли они: `True` или `False`.",
+      "statement_qq": "Eki pútin sandı oqıń (hár biri óz qatarında) hám olardıń teń yamasa teń emesligin: `True` yamasa `False` shıǵarıń.",
+      "hint_ru": "Прочитайте `a` и `b` через `int(input())`. Для проверки равенства нужны **два** знака: `a == b`.",
+      "hint_qq": "`a` hám `b` dı `int(input())` arqalı oqıń. Teńlikti tekseriw ushın **eki** belgi kerek: `a == b`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\n# stdin: 5\nassert output == 'True\\n'\n#---\n# stdin: 5\n# stdin: 6\nassert output == 'False\\n'\n#---\n# stdin: -1\n# stdin: -1\nassert output == 'True\\n'\n",
+      "solution_code": "a = int(input())\nb = int(input())\nprint(a == b)\n",
+      "solution_explanation_ru": "`==` спрашивает «равны ли?», а `=` только записывает значение. Если не превратить ввод в числа, строки `\"5\"` и `\"5\"` тоже были бы равны, но задача требует именно числового сравнения.",
+      "solution_explanation_qq": "`==` «teń be?» dep soraydı, al `=` tek mándi jazadı. Kirgiziwdi sanǵa aylandırmasańız da `\"5\"` hám `\"5\"` teń bolar edi, biraq tapsırma sanlıq salıstırıwdı talap etedi."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Считайте возраст и выведите `True`, если он от 18 до 65 **включительно**, иначе `False`. Используйте цепочку сравнений. Для `18` и `65` — `True`, для `17` и `66` — `False`.",
+      "statement_qq": "Jastı oqıń hám ol 18 den 65 ke shekem **kirgen halda** bolsa `True`, bolmasa `False` shıǵarıń. Salıstırıw dizbeginen paydalanıń. `18` hám `65` ushın — `True`, `17` hám `66` ushın — `False`.",
+      "hint_ru": "Цепочка пишется как в математике: `18 <= age <= 65`. Знак `<=` включает границу.",
+      "hint_qq": "Dizbek matematikadaǵıday jazıladı: `18 <= age <= 65`. `<=` belgisi shegaranı óz ishine aladı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 18\nassert output == 'True\\n'\n#---\n# stdin: 65\nassert output == 'True\\n'\n#---\n# stdin: 17\nassert output == 'False\\n'\n#---\n# stdin: 66\nassert output == 'False\\n'\n#---\n# stdin: 40\nassert output == 'True\\n'\n",
+      "solution_code": "age = int(input())\nprint(18 <= age <= 65)\n",
+      "solution_explanation_ru": "Цепочка `18 <= age <= 65` равна `18 <= age and age <= 65`. Тесты проверяют обе границы: если написать `<` вместо `<=`, значения `18` и `65` дадут неверный ответ.",
+      "solution_explanation_qq": "`18 <= age <= 65` dizbegi `18 <= age and age <= 65` ke teń. Testler eki shegaranı da tekseredi: `<=` ornına `<` jazsańız, `18` hám `65` mánleri qáte juwap beredi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте целое число и выведите `True`, если оно чётное **или** делится на 5, иначе `False`. Для `10`, `15`, `4` — `True`, для `7` и `9` — `False`.",
+      "statement_qq": "Pútin sandı oqıń hám ol jup **yamasa** 5 ke bólinse `True`, bolmasa `False` shıǵarıń. `10`, `15`, `4` ushın — `True`, `7` hám `9` ushın — `False`.",
+      "hint_ru": "Остаток от деления даёт оператор `%`: чётное — `n % 2 == 0`, кратное пяти — `n % 5 == 0`. Соедините условия через `or`.",
+      "hint_qq": "Bóliwden qaldıqtı `%` operatorı beredi: jup — `n % 2 == 0`, bestiń eselisi — `n % 5 == 0`. Shártlerdi `or` penen biriktiriń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 10\nassert output == 'True\\n'\n#---\n# stdin: 15\nassert output == 'True\\n'\n#---\n# stdin: 4\nassert output == 'True\\n'\n#---\n# stdin: 7\nassert output == 'False\\n'\n#---\n# stdin: 9\nassert output == 'False\\n'\n",
+      "solution_code": "n = int(input())\nprint(n % 2 == 0 or n % 5 == 0)\n",
+      "solution_explanation_ru": "Число `15` нечётное, но делится на 5, поэтому `or` даёт `True`. Для `7` обе части ложны, поэтому результат `False`. Каждая часть выражения — отдельное сравнение, а `or` объединяет их.",
+      "solution_explanation_qq": "`15` sanı taq, biraq 5 ke bólinedi, sonlıqtan `or` `True` beredi. `7` ushın eki bólim de jalǵan, sonlıqtan nátiyje `False`. Ańlatpanıń hár bólimi bólek salıstırıw, al `or` olardı birlestiredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "**Проверка входа.** Считайте логин и пароль (каждое на своей строке). Выведите `True`, только если логин равен `admin` **и** пароль равен `1234`, иначе `False`.",
+      "statement_qq": "**Kiriwdi tekseriw.** Login hám paroldi oqıń (hár biri óz qatarında). Login `admin` ge **hám** parol `1234` ke teń bolǵanda ǵana `True`, bolmasa `False` shıǵarıń.",
+      "hint_ru": "Читайте строки через `input()` без `int()`: пароль здесь — текст. Условие: `login == \"admin\" and password == \"1234\"`.",
+      "hint_qq": "Qatarlardı `int()` siz oqıń: bul jerde parol — tekst. Shárt: `login == \"admin\" and password == \"1234\"`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: admin\n# stdin: 1234\nassert output == 'True\\n'\n#---\n# stdin: admin\n# stdin: 0000\nassert output == 'False\\n'\n#---\n# stdin: user\n# stdin: 1234\nassert output == 'False\\n'\n#---\n# stdin: Admin\n# stdin: 1234\nassert output == 'False\\n'\n",
+      "solution_code": "login = input()\npassword = input()\nprint(login == \"admin\" and password == \"1234\")\n",
+      "solution_explanation_ru": "`and` требует, чтобы верны были оба сравнения. `Admin` с заглавной буквы не равен `admin`, потому что строки сравниваются с учётом регистра — это проверяет последний тест.",
+      "solution_explanation_qq": "`and` ekewi de salıstırıwdıń durıs bolıwın talap etedi. Bas háripli `Admin` `admin` ge teń emes, sebebi qatarlar registrdi esapqa alıp salıstırıladı — bul jaǵdaydı sońǵı test tekseredi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Скидка в кинотеатре.** Считайте возраст (целое) и день недели (строка: `mon`, `tue` и т. д.), каждое на своей строке. Скидка полагается, если возраст меньше 12, **или** возраст 65 и больше, **или** день — `tue`. Выведите `Discount` или `Full price`. Для `10`, `mon` — `Discount`; для `30`, `mon` — `Full price`.",
+      "statement_qq": "**Kinoteatrdaǵı arzanlatıw.** Jastı (pútin) hám hápte kúnin (qatar: `mon`, `tue` h. t. b.) oqıń, hár biri óz qatarında. Jası 12 den kem bolsa, **yamasa** jası 65 ke teń hám onnan úlken bolsa, **yamasa** kún `tue` bolsa arzanlatıw beriledi. `Discount` yamasa `Full price` shıǵarıń. `10`, `mon` ushın — `Discount`; `30`, `mon` ushın — `Full price`.",
+      "hint_ru": "Запишите условие в переменную: `ok = age < 12 or age >= 65 or day == \"tue\"`. Для вывода используйте условное выражение из теории (раздел «Как вывести текст вместо True/False»): `print(\"Discount\" if ok else \"Full price\")`.",
+      "hint_qq": "Shártti ózgeriwshige jazıń: `ok = age < 12 or age >= 65 or day == \"tue\"`. Shıǵarıw ushın teoriyadaǵı shártli ańlatpanı qollanıń («`True`/`False` ornına tekstti qalay shıǵarıw kerek» bólimi): `print(\"Discount\" if ok else \"Full price\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 10\n# stdin: mon\nassert output == 'Discount\\n'\n#---\n# stdin: 30\n# stdin: tue\nassert output == 'Discount\\n'\n#---\n# stdin: 70\n# stdin: fri\nassert output == 'Discount\\n'\n#---\n# stdin: 30\n# stdin: mon\nassert output == 'Full price\\n'\n#---\n# stdin: 12\n# stdin: sun\nassert output == 'Full price\\n'\n#---\n# stdin: 65\n# stdin: mon\nassert output == 'Discount\\n'\n",
+      "solution_code": "age = int(input())\nday = input()\nok = age < 12 or age >= 65 or day == \"tue\"\nprint(\"Discount\" if ok else \"Full price\")\n",
+      "solution_explanation_ru": "Три условия объединены через `or`: достаточно одного. Граничные случаи важны: `12` — уже не ребёнок (`< 12` ложно), а `65` уже попадает в `>= 65`. Условное выражение `A if условие else B` здесь только выбирает, какой из двух текстов напечатать; вся логика — в переменной `ok`.",
+      "solution_explanation_qq": "Úsh shárt `or` penen birlestirilgen: birewi jetkilikli. Shegaralıq jaǵdaylar áhmiyetli: `12` endi bala emes (`< 12` jalǵan), al `65` endi `>= 65` shártine kiredi. `A if shárt else B` shártli ańlatpası bul jerde eki tekstten qaysısın shıǵarıwdı ǵana tańlaydı; barlıq logika `ok` ózgeriwshisinde."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Одобрение кредита.** Считайте возраст (целое), доход (целое) и наличие долгов (`yes` или `no`), каждое на своей строке. Кредит одобряется, если возраст от 21 до 60 включительно, доход не меньше 3000000 **и** долгов нет. Выведите `Approved` или `Denied`. Для `30`, `5000000`, `no` — `Approved`.",
+      "statement_qq": "**Kreditti maqullaw.** Jastı (pútin), dáramattı (pútin) hám qarızdıń bar-joǵın (`yes` yamasa `no`) oqıń, hár biri óz qatarında. Jası 21 den 60 qa shekem (kirgen halda), dáramatı 3000000 nan kem emes **hám** qarızı joq bolsa, kredit maqullanadı. `Approved` yamasa `Denied` shıǵarıń. `30`, `5000000`, `no` ushın — `Approved`.",
+      "hint_ru": "Три условия через `and`: `21 <= age <= 60`, `income >= 3000000` и `debt != \"yes\"` (или `not debt == \"yes\"`). Порядок ввода: возраст, доход, долги.",
+      "hint_qq": "`and` penen úsh shárt: `21 <= age <= 60`, `income >= 3000000` hám `debt != \"yes\"` (yamasa `not debt == \"yes\"`). Kirgiziw tártibi: jas, dáramat, qarız.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 30\n# stdin: 5000000\n# stdin: no\nassert output == 'Approved\\n'\n#---\n# stdin: 30\n# stdin: 5000000\n# stdin: yes\nassert output == 'Denied\\n'\n#---\n# stdin: 20\n# stdin: 5000000\n# stdin: no\nassert output == 'Denied\\n'\n#---\n# stdin: 61\n# stdin: 5000000\n# stdin: no\nassert output == 'Denied\\n'\n#---\n# stdin: 40\n# stdin: 2999999\n# stdin: no\nassert output == 'Denied\\n'\n#---\n# stdin: 21\n# stdin: 3000000\n# stdin: no\nassert output == 'Approved\\n'\n#---\n# stdin: 60\n# stdin: 3000000\n# stdin: no\nassert output == 'Approved\\n'\n",
+      "solution_code": "age = int(input())\nincome = int(input())\ndebt = input()\nok = 21 <= age <= 60 and income >= 3000000 and debt != \"yes\"\nprint(\"Approved\" if ok else \"Denied\")\n",
+      "solution_explanation_ru": "Здесь `and` связывает три независимых условия: нарушение любого даёт `Denied`. Тесты проверяют все границы: `20` и `61` по возрасту, `2999999` и `3000000` по доходу — ровно на краю и на единицу за краем.",
+      "solution_explanation_qq": "Bul jerde `and` úsh óz ara baylanıssız shártti baylanıstıradı: qálegenin buzıw `Denied` beredi. Testler barlıq shegaralardı tekseredi: jas boyınsha `20` hám `61`, dáramat boyınsha `2999999` hám `3000000` — shegaranıń dál ózinde hám onnan bir birlik arǵı jaǵında."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Високосный год.** Считайте год (целое) и выведите `True`, если он високосный, иначе `False`. Год високосный, если он делится на 4 и не делится на 100, **или** делится на 400. Для `2024` и `2000` — `True`, для `1900` и `2023` — `False`.",
+      "statement_qq": "**Kebise jılı.** Jıldı (pútin) oqıń hám ol kebise jılı bolsa `True`, bolmasa `False` shıǵarıń. Jıl 4 ke bólinip, 100 ge bólinbese, **yamasa** 400 ge bólinse, kebise jılı boladı. `2024` hám `2000` ushın — `True`, `1900` hám `2023` ushın — `False`.",
+      "hint_ru": "Разбейте правило на части: `(y % 4 == 0 and y % 100 != 0)` — первое условие, `y % 400 == 0` — второе. Соедините их через `or` и поставьте скобки вокруг `and`-части.",
+      "hint_qq": "Qaǵıydanı bólimlerge bóliń: `(y % 4 == 0 and y % 100 != 0)` — birinshi shárt, `y % 400 == 0` — ekinshi shárt. Olardı `or` penen biriktiriń hám `and` bólimin qawsırmaǵa alıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 2024\nassert output == 'True\\n'\n#---\n# stdin: 2000\nassert output == 'True\\n'\n#---\n# stdin: 1900\nassert output == 'False\\n'\n#---\n# stdin: 2023\nassert output == 'False\\n'\n#---\n# stdin: 2100\nassert output == 'False\\n'\n#---\n# stdin: 1996\nassert output == 'True\\n'\n",
+      "solution_code": "y = int(input())\nprint((y % 4 == 0 and y % 100 != 0) or y % 400 == 0)\n",
+      "solution_explanation_ru": "`1900` делится на 4 и на 100, поэтому первая часть ложна, а на 400 не делится — итог `False`. `2000` делится на 400, и вторая часть спасает ответ. Скобки вокруг `and` не обязательны (у `and` приоритет выше), но они показывают замысел.",
+      "solution_explanation_qq": "`1900` 4 ke de, 100 ge de bólinedi, sonlıqtan birinshi bólim jalǵan, al 400 ge bólinbeydi — nátiyje `False`. `2000` 400 ge bólinedi, ekinshi bólim juwaptı qutqaradı. `and` átirapındaǵı qawsırma májbúriy emes (`and` tiń ústinligi joqarı), biraq ol oydı kórsetedi."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Какого типа результат выражения `5 > 3`?",
+      "text_qq": "`5 > 3` ańlatpasınıń nátiyjesi qanday túrde?",
+      "options_ru": [
+        "`int`",
+        "`str`",
+        "`bool`",
+        "`None`"
+      ],
+      "options_qq": [
+        "`int`",
+        "`str`",
+        "`bool`",
+        "`None`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Любое сравнение возвращает значение типа `bool`: `True` или `False`. Здесь `5 > 3` — `True`.",
+      "explanation_qq": "Qálegen salıstırıw `bool` túrindegi mándi qaytaradı: `True` yamasa `False`. Bul jerde `5 > 3` — `True`."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет `print(5 == \"5\")`?",
+      "text_qq": "`print(5 == \"5\")` ne shıǵaradı?",
+      "options_ru": [
+        "`False`",
+        "`True`",
+        "`TypeError`",
+        "`5`"
+      ],
+      "options_qq": [
+        "`False`",
+        "`True`",
+        "`TypeError`",
+        "`5`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Число `5` и строка `\"5\"` — значения разных типов, поэтому они не равны. Оператор `==` при этом ошибку не вызывает, просто возвращает `False`.",
+      "explanation_qq": "`5` sanı hám `\"5\"` qatarı — ártúrli túrdegi mánler, sonlıqtan teń emes. `==` operatorı bunda qátelik bermeydi, tek `False` qaytaradı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Какое выражение **сравнивает** `x` с числом 5?",
+      "text_qq": "Qaysı ańlatpa `x` ti 5 sanı menen **salıstıradı**?",
+      "options_ru": [
+        "`x = 5`",
+        "`x == 5`",
+        "`x => 5`",
+        "`x === 5`"
+      ],
+      "options_qq": [
+        "`x = 5`",
+        "`x == 5`",
+        "`x => 5`",
+        "`x === 5`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`x == 5` — сравнение на равенство. `x = 5` записывает значение в переменную, а `=>` и `===` в Python не существуют (для «больше или равно» пишется `>=`).",
+      "explanation_qq": "`x == 5` — teńlikke salıstırıw. `x = 5` mándi ózgeriwshige jazadı, al `=>` hám `===` Python da joq («úlken yamasa teń» ushın `>=` jazıladı)."
+    },
+    {
+      "number": 4,
+      "text_ru": "Чему равно `10 < x < 20`, если `x = 25`?",
+      "text_qq": "`x = 25` bolsa, `10 < x < 20` nege teń?",
+      "options_ru": [
+        "`True`",
+        "`25`",
+        "`SyntaxError`",
+        "`False`"
+      ],
+      "options_qq": [
+        "`True`",
+        "`25`",
+        "`SyntaxError`",
+        "`False`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Цепочка означает `10 < x and x < 20`. Первая часть верна, вторая (`25 < 20`) ложна, значит итог — `False`.",
+      "explanation_qq": "Dizbek `10 < x and x < 20` degen mánisti bildiredi. Birinshi bólim durıs, ekinshisi (`25 < 20`) jalǵan, demek nátiyje — `False`."
+    },
+    {
+      "number": 5,
+      "text_ru": "Чему равно выражение `True or False and False`?",
+      "text_qq": "`True or False and False` ańlatpası nege teń?",
+      "options_ru": [
+        "`False`",
+        "`None`",
+        "`SyntaxError`",
+        "`True`"
+      ],
+      "options_qq": [
+        "`False`",
+        "`None`",
+        "`SyntaxError`",
+        "`True`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`and` имеет более высокий приоритет, чем `or`. Сначала `False and False` → `False`, затем `True or False` → `True`. Если бы `or` шёл первым, получилось бы `False`.",
+      "explanation_qq": "`and` tiń ústinligi `or` dan joqarı. Aldın `False and False` → `False`, keyin `True or False` → `True`. `or` birinshi orınlansa, nátiyje `False` bolar edi."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет `print(0 or \"empty\")`?",
+      "text_qq": "`print(0 or \"empty\")` ne shıǵaradı?",
+      "options_ru": [
+        "`empty`",
+        "`0`",
+        "`True`",
+        "`False`"
+      ],
+      "options_qq": [
+        "`empty`",
+        "`0`",
+        "`True`",
+        "`False`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`0` считается ложным, а `or` возвращает первое истинное значение — строку `\"empty\"`. `print` выводит её без кавычек.",
+      "explanation_qq": "`0` jalǵan dep esaplanadı, al `or` birinshi haqıyqat mándi — `\"empty\"` qatarın qaytaradı. `print` onı tırnaqsha siz shıǵaradı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Какое из этих значений в Python считается **ложным**?",
+      "text_qq": "Python da usı mánlerdiń qaysısı **jalǵan** dep esaplanadı?",
+      "options_ru": [
+        "`\"0\"`",
+        "`\" \"` (пробел)",
+        "`\"\"` (пустая строка)",
+        "`\"False\"`"
+      ],
+      "options_qq": [
+        "`\"0\"`",
+        "`\" \"` (probel)",
+        "`\"\"` (bos qatar)",
+        "`\"False\"`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Ложна только пустая строка `\"\"`. Любая непустая строка истинна — даже `\"0\"`, `\" \"` и `\"False\"`, ведь внутри них есть символы.",
+      "explanation_qq": "Tek bos `\"\"` qatarı jalǵan. Qálegen bos emes qatar haqıyqat — `\"0\"`, `\" \"` hám `\"False\"` da, sebebi olardıń ishinde belgiler bar."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что выведет `print(False and (1 / 0))`?",
+      "text_qq": "`print(False and (1 / 0))` ne shıǵaradı?",
+      "options_ru": [
+        "`ZeroDivisionError`",
+        "`0`",
+        "`None`",
+        "`False`"
+      ],
+      "options_qq": [
+        "`ZeroDivisionError`",
+        "`0`",
+        "`None`",
+        "`False`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Из-за ленивого вычисления Python видит, что левая часть ложна, и сразу возвращает `False`, не вычисляя `1 / 0`. Поэтому ошибки нет.",
+      "explanation_qq": "Erinshek esaplaw sebepli Python shep bólimniń jalǵan ekenin kórip, `1 / 0` di esaplamay-aq `False` qaytaradı. Sonlıqtan qátelik joq."
+    },
+    {
+      "number": 9,
+      "text_ru": "Чему равно выражение `not 1 == 2`?",
+      "text_qq": "`not 1 == 2` ańlatpası nege teń?",
+      "options_ru": [
+        "`TypeError`",
+        "`False`",
+        "`True`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`TypeError`",
+        "`False`",
+        "`True`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Сравнение выполняется раньше `not`: `1 == 2` → `False`, затем `not False` → `True`.",
+      "explanation_qq": "Salıstırıw `not` tan aldın orınlanadı: `1 == 2` → `False`, keyin `not False` → `True`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет `print(0.1 + 0.2 == 0.3)`?",
+      "text_qq": "`print(0.1 + 0.2 == 0.3)` ne shıǵaradı?",
+      "options_ru": [
+        "`0.3`",
+        "`False`",
+        "`True`",
+        "`ValueError`"
+      ],
+      "options_qq": [
+        "`0.3`",
+        "`False`",
+        "`True`",
+        "`ValueError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Из-за неточного хранения дробей `0.1 + 0.2` равно `0.30000000000000004`, а не `0.3`, поэтому сравнение даёт `False`. Дроби на равенство лучше не сравнивать напрямую.",
+      "explanation_qq": "Bólshek sanlar dálsiz saqlanǵanlıqtan `0.1 + 0.2` `0.3` emes, `0.30000000000000004` ke teń, sonlıqtan salıstırıw `False` beredi. Bólshek sanlardı teńlikke tuwrıdan-tuwrı salıstırmaǵan jaqsı."
+    }
+  ]
+}

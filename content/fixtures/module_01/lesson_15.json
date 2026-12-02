@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l15",
+    "order": 15,
+    "title_ru": "Списки (list) и их методы",
+    "title_qq": "Dizimler (list) hám olardıń metodları",
+    "analogy_ru": "Представьте **поезд**. Вагоны стоят друг за другом и пронумерованы — как и строки, с **нуля**: нулевой вагон, первый, второй… В каждом вагоне лежит груз — какое-то значение.\n\nС поездом можно делать то, чего нельзя сделать с напечатанной табличкой-строкой:\n- **прицепить** вагон в конец (`append`) или **вставить** в середину (`insert`);\n- **отцепить** последний вагон и забрать груз (`pop`);\n- **поменять** груз в вагоне номер 2 (`a[2] = ...`);\n- **переставить** вагоны по порядку (`sort`).\n\nСписок — это такой поезд из значений: упорядоченный, пронумерованный и **изменяемый**. Это самая используемая коллекция в Python: список учеников, цен, сообщений, задач.",
+    "analogy_qq": "**Poezdtı** kóz aldıńızǵa keltiriń. Vagonlar bir-biriniń izinen turadı hám nomerlengen — qatarlar sıyaqlı, **nolden**: nolinshi vagon, birinshi, ekinshi… Hár vagonda júk bar — qanday da bir mán.\n\nPoezd penen basılǵan qatar-taxtasha menen islewge bolmaytuǵın nárselerdi islewge boladı:\n- vagondı aqırına **tirkew** (`append`) yamasa ortasına **qosıw** (`insert`);\n- sońǵı vagondı **ajıratıp**, júkti alıw (`pop`);\n- 2-nomerli vagondaǵı júkti **almastırıw** (`a[2] = ...`);\n- vagonlardı tártip penen **qayta qoyıw** (`sort`).\n\nDizim — mánlerden turatuǵın usınday poezd: tártiplengen, nomerlengen hám **ózgeriwshi**. Bul Python daǵı eń kóp qollanılatuǵın kollekciya: oqıwshılar, bahalar, xabarlar, tapsırmalar dizimi.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"list indices, slice and append\"><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Список: вагоны с номерами, которые можно менять</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Dizim: ózgertiwge bolatuǵın nomerli vagonlar</text><text x=\"20\" y=\"106\" text-anchor=\"start\" class=\"dg-code\">a =</text><text data-l=\"ru\" x=\"20\" y=\"66\" text-anchor=\"start\" class=\"dg-cap2\">индекс</text><text data-l=\"qq\" x=\"20\" y=\"66\" text-anchor=\"start\" class=\"dg-cap2\">indeks</text><text data-l=\"ru\" x=\"20\" y=\"150\" text-anchor=\"start\" class=\"dg-cap2\">с конца</text><text data-l=\"qq\" x=\"20\" y=\"150\" text-anchor=\"start\" class=\"dg-cap2\">aqırınan</text><text x=\"130\" y=\"66\" text-anchor=\"middle\" class=\"dg-name\">0</text><rect x=\"90\" y=\"76\" width=\"80\" height=\"46\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"130\" y=\"107\" text-anchor=\"middle\" class=\"dg-val\">10</text><text x=\"130\" y=\"150\" text-anchor=\"middle\" class=\"dg-num\">-5</text><text x=\"225\" y=\"66\" text-anchor=\"middle\" class=\"dg-name\">1</text><rect x=\"185\" y=\"76\" width=\"80\" height=\"46\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"225\" y=\"107\" text-anchor=\"middle\" class=\"dg-val\">20</text><text x=\"225\" y=\"150\" text-anchor=\"middle\" class=\"dg-num\">-4</text><text x=\"320\" y=\"66\" text-anchor=\"middle\" class=\"dg-name\">2</text><rect x=\"280\" y=\"76\" width=\"80\" height=\"46\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"320\" y=\"107\" text-anchor=\"middle\" class=\"dg-val\">30</text><text x=\"320\" y=\"150\" text-anchor=\"middle\" class=\"dg-num\">-3</text><text x=\"415\" y=\"66\" text-anchor=\"middle\" class=\"dg-name\">3</text><rect x=\"375\" y=\"76\" width=\"80\" height=\"46\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"415\" y=\"107\" text-anchor=\"middle\" class=\"dg-val\">40</text><text x=\"415\" y=\"150\" text-anchor=\"middle\" class=\"dg-num\">-2</text><text x=\"510\" y=\"66\" text-anchor=\"middle\" class=\"dg-name\">4</text><rect x=\"470\" y=\"76\" width=\"80\" height=\"46\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"510\" y=\"107\" text-anchor=\"middle\" class=\"dg-val\">50</text><text x=\"510\" y=\"150\" text-anchor=\"middle\" class=\"dg-num\">-1</text><rect x=\"580\" y=\"76\" width=\"80\" height=\"46\" rx=\"10\" class=\"dg-box dg-none\" stroke-dasharray=\"6 4\"/><text x=\"620\" y=\"107\" text-anchor=\"middle\" class=\"dg-val\">60</text><text x=\"620\" y=\"66\" text-anchor=\"middle\" class=\"dg-mono-s\">.append(60)</text><path d=\"M185,160 V172 H455 V160\" fill=\"none\" class=\"dg-brace\"/><text x=\"320\" y=\"196\" text-anchor=\"middle\" class=\"dg-mono-s\">a[1:4] → [20, 30, 40]</text><line x1=\"20\" y1=\"214\" x2=\"740\" y2=\"214\" class=\"dg-line\"/><rect x=\"20\" y=\"228\" width=\"350\" height=\"62\" rx=\"12\" class=\"dg-box dg-int\"/><text x=\"195\" y=\"255\" text-anchor=\"middle\" class=\"dg-mono-s\">a[0] = 99</text><text data-l=\"ru\" x=\"195\" y=\"278\" text-anchor=\"middle\" class=\"dg-cap2\">список можно менять ✓</text><text data-l=\"qq\" x=\"195\" y=\"278\" text-anchor=\"middle\" class=\"dg-cap2\">dizimdi ózgertiwge boladı ✓</text><rect x=\"390\" y=\"228\" width=\"350\" height=\"62\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"565\" y=\"255\" text-anchor=\"middle\" class=\"dg-mono-s\">s[0] = \"X\"</text><text data-l=\"ru\" x=\"565\" y=\"278\" text-anchor=\"middle\" class=\"dg-cap2\">строку нельзя → TypeError</text><text data-l=\"qq\" x=\"565\" y=\"278\" text-anchor=\"middle\" class=\"dg-cap2\">qatardı ózgertiwge bolmaydı → TypeError</text><text data-l=\"ru\" x=\"380\" y=\"320\" text-anchor=\"middle\" class=\"dg-cap\">Индексы и срезы — как у строк; отличие: список изменяемый</text><text data-l=\"qq\" x=\"380\" y=\"320\" text-anchor=\"middle\" class=\"dg-cap\">Indeksler hám kesindiler — qatarlardaǵıday; ayırmashılıǵı: dizim ózgeriwshi</text></svg>",
+    "theory_ru": "## Создание списка\n\n```python\nnums = [10, 20, 30]\nnames = [\"Neslixan\", \"Ruslan\", \"Gulzira\"]\nmixed = [1, \"два\", 3.0, True]    # можно смешивать типы\nempty = []                       # пустой список\nprint(len(nums))                 # 3\n```\n\nСписок записывается в **квадратных скобках**, элементы — через запятую. `len()` возвращает количество элементов.\n\n## Индексы и срезы — как у строк\n\nВсё из урока 6 работает и здесь:\n\n```python\na = [10, 20, 30, 40, 50]\nprint(a[0])      # 10 — первый\nprint(a[-1])     # 50 — последний\nprint(a[1:4])    # [20, 30, 40] — срез тоже список\nprint(a[::-1])   # [50, 40, 30, 20, 10] — в обратном порядке\n```\n\nОбращение к несуществующему индексу (`a[10]`) вызывает `IndexError`.\n\n## Главное отличие: список можно менять\n\n```python\na = [10, 20, 30]\na[0] = 99\nprint(a)         # [99, 20, 30]\n\ns = \"кот\"\ns[0] = \"б\"       # TypeError: строку изменить нельзя\n```\n\nСтрока **неизменяемая** (immutable): её методы возвращают новую строку. Список **изменяемый** (mutable): большинство его методов меняют сам список.\n\n## Добавление элементов\n\n| Метод | Что делает | Пример: `a = [1, 2]` |\n|---|---|---|\n| `a.append(x)` | добавить в конец | `a.append(3)` → `[1, 2, 3]` |\n| `a.insert(i, x)` | вставить на позицию `i` | `a.insert(0, 0)` → `[0, 1, 2]` |\n| `a.extend(b)` | добавить все элементы `b` | `a.extend([3, 4])` → `[1, 2, 3, 4]` |\n| `a + b` | **новый** список-склейка | `a + [3]` → `[1, 2, 3]`, `a` не меняется |\n\nЧастый шаблон — собирать список в цикле, начиная с пустого:\n\n```python\nsquares = []\nfor i in range(1, 6):\n    squares.append(i * i)\nprint(squares)   # [1, 4, 9, 16, 25]\n```\n\n## Удаление элементов\n\n| Метод | Что делает |\n|---|---|\n| `a.pop()` | удаляет **последний** элемент и возвращает его |\n| `a.pop(i)` | удаляет элемент с индексом `i` и возвращает его |\n| `a.remove(x)` | удаляет **первое** вхождение значения `x`; если его нет — `ValueError` |\n| `del a[i]` | удаляет элемент по индексу |\n| `a.clear()` | очищает список |\n\n```python\na = [5, 7, 5, 9]\nlast = a.pop()      # last = 9, a = [5, 7, 5]\na.remove(5)         # a = [7, 5] — удалена только первая пятёрка\n```\n\n## Поиск и подсчёт\n\n```python\na = [3, 1, 4, 1, 5]\nprint(4 in a)        # True\nprint(a.index(4))    # 2 — индекс первого вхождения\nprint(a.count(1))    # 2\nprint(sum(a), min(a), max(a))   # 14 1 5\n```\n\n`sum`, `min`, `max` работают со списками чисел. `a.index(x)` вызывает `ValueError`, если `x` нет, поэтому сначала проверяйте `x in a`.\n\n## Сортировка и разворот\n\n```python\na = [3, 1, 2]\na.sort()                 # a = [1, 2, 3]\na.sort(reverse=True)     # a = [3, 2, 1]\na.reverse()              # a = [1, 2, 3] — просто разворот\n```\n\n**Внимание:** `sort()` и `reverse()` меняют список и возвращают `None`. Запись `a = a.sort()` превратит `a` в `None`.\n\n## Список из ввода\n\n`split()` (урок 8) уже возвращает **список строк**:\n\n```python\nparts = input().split()     # \"3 1 4\" → [\"3\", \"1\", \"4\"]\nnums = []\nfor p in parts:\n    nums.append(int(p))     # [3, 1, 4] — уже числа\n```\n\n## Вывод списка\n\n```python\nnums = [3, 1, 4]\nprint(nums)                  # [3, 1, 4] — со скобками\nprint(*nums)                 # 3 1 4 — звёздочка «раскладывает» элементы\nwords = [\"a\", \"b\", \"c\"]\nprint(\", \".join(words))      # a, b, c — склеить строки через разделитель\n```\n\n`\"разделитель\".join(список)` работает только со списком **строк**.\n\n## Перебор\n\n```python\nfor x in nums:               # когда нужны только значения\n    print(x)\n\nfor i in range(len(nums)):   # когда нужно менять элементы по индексу\n    nums[i] *= 2\n```\n\nПрисваивание переменной цикла (`x = x * 2`) список **не меняет** — для изменения нужен индекс.\n\n## Ссылки и копии\n\nИз урока 3: переменная — это **имя**, привязанное к объекту. Поэтому:\n\n```python\na = [1, 2, 3]\nb = a            # b — второе имя того же списка\nb.append(4)\nprint(a)         # [1, 2, 3, 4] — изменился и a!\n\nc = a.copy()     # или a[:] — настоящая копия\nc.append(5)\nprint(a)         # [1, 2, 3, 4] — a не тронут\n```\n\nНе удаляйте элементы из списка, по которому идёт цикл `for`: индексы «съезжают», и часть элементов пропускается. Вместо этого соберите **новый** список из нужных элементов.",
+    "theory_qq": "## Dizim jaratıw\n\n```python\nnums = [10, 20, 30]\nnames = [\"Neslixan\", \"Ruslan\", \"Gulzira\"]\nmixed = [1, \"eki\", 3.0, True]    # túrlerdi aralastırıwǵa boladı\nempty = []                       # bos dizim\nprint(len(nums))                 # 3\n```\n\nDizim **kvadrat qawsırmalarda** jazıladı, elementler — útir arqalı. `len()` elementler sanın qaytaradı.\n\n## Indeksler hám kesindiler — qatarlardaǵıday\n\n6-sabaqtaǵınıń bári bul jerde de isleydi:\n\n```python\na = [10, 20, 30, 40, 50]\nprint(a[0])      # 10 — birinshisi\nprint(a[-1])     # 50 — sońǵısı\nprint(a[1:4])    # [20, 30, 40] — kesindi de dizim\nprint(a[::-1])   # [50, 40, 30, 20, 10] — keri tártipte\n```\n\nJoq indeksti alıw (`a[10]`) `IndexError` beredi.\n\n## Bas ayırmashılıq: dizimdi ózgertiwge boladı\n\n```python\na = [10, 20, 30]\na[0] = 99\nprint(a)         # [99, 20, 30]\n\ns = \"qus\"\ns[0] = \"b\"       # TypeError: qatardı ózgertiwge bolmaydı\n```\n\nQatar **ózgermeytuǵın** (immutable): onıń metodları jańa qatar qaytaradı. Dizim **ózgeriwshi** (mutable): onıń kóp metodları dizimniń ózin ózgertedi.\n\n## Element qosıw\n\n| Metod | Ne isleydi | Mısal: `a = [1, 2]` |\n|---|---|---|\n| `a.append(x)` | aqırına qosıw | `a.append(3)` → `[1, 2, 3]` |\n| `a.insert(i, x)` | `i` ornına qoyıw | `a.insert(0, 0)` → `[0, 1, 2]` |\n| `a.extend(b)` | `b` nıń barlıq elementlerin qosıw | `a.extend([3, 4])` → `[1, 2, 3, 4]` |\n| `a + b` | **jańa** biriktirilgen dizim | `a + [3]` → `[1, 2, 3]`, `a` ózgermeydi |\n\nKóp ushırasatuǵın úlgi — bos dizimnen baslap, cikl ishinde dizim jıynaw:\n\n```python\nsquares = []\nfor i in range(1, 6):\n    squares.append(i * i)\nprint(squares)   # [1, 4, 9, 16, 25]\n```\n\n## Elementlerdi óshiriw\n\n| Metod | Ne isleydi |\n|---|---|\n| `a.pop()` | **sońǵı** elementti óshirip, onı qaytaradı |\n| `a.pop(i)` | `i` indeksli elementti óshirip, onı qaytaradı |\n| `a.remove(x)` | `x` mánisiniń **birinshi** ushırasıwın óshiredi; ol joq bolsa — `ValueError` |\n| `del a[i]` | elementti indeks boyınsha óshiredi |\n| `a.clear()` | dizimdi tazalaydı |\n\n```python\na = [5, 7, 5, 9]\nlast = a.pop()      # last = 9, a = [5, 7, 5]\na.remove(5)         # a = [7, 5] — tek birinshi bes óshirildi\n```\n\n## Izlew hám sanaw\n\n```python\na = [3, 1, 4, 1, 5]\nprint(4 in a)        # True\nprint(a.index(4))    # 2 — birinshi ushırasıwdıń indeksi\nprint(a.count(1))    # 2\nprint(sum(a), min(a), max(a))   # 14 1 5\n```\n\n`sum`, `min`, `max` sanlar dizimleri menen isleydi. `x` joq bolsa, `a.index(x)` `ValueError` beredi, sonlıqtan aldın `x in a` dı tekseriń.\n\n## Tártiplew hám keri burıw\n\n```python\na = [3, 1, 2]\na.sort()                 # a = [1, 2, 3]\na.sort(reverse=True)     # a = [3, 2, 1]\na.reverse()              # a = [1, 2, 3] — tek keri burıw\n```\n\n**Itibar beriń:** `sort()` hám `reverse()` dizimdi ózgertedi hám `None` qaytaradı. `a = a.sort()` jazıwı `a` nı `None` ǵa aylandıradı.\n\n## Kirgiziwden dizim\n\n`split()` (8-sabaq) áldeqashan **qatarlar dizimin** qaytaradı:\n\n```python\nparts = input().split()     # \"3 1 4\" → [\"3\", \"1\", \"4\"]\nnums = []\nfor p in parts:\n    nums.append(int(p))     # [3, 1, 4] — endi sanlar\n```\n\n## Dizimdi shıǵarıw\n\n```python\nnums = [3, 1, 4]\nprint(nums)                  # [3, 1, 4] — qawsırmalar menen\nprint(*nums)                 # 3 1 4 — juldızsha elementlerdi «jayıp» beredi\nwords = [\"a\", \"b\", \"c\"]\nprint(\", \".join(words))      # a, b, c — qatarlardı ayırǵısh arqalı biriktiriw\n```\n\n`\"ayırǵısh\".join(dizim)` tek **qatarlar** dizimi menen isleydi.\n\n## Aylanıp shıǵıw\n\n```python\nfor x in nums:               # tek mánler kerek bolǵanda\n    print(x)\n\nfor i in range(len(nums)):   # elementlerdi indeks boyınsha ózgertiw kerek bolǵanda\n    nums[i] *= 2\n```\n\nCikl ózgeriwshisine mán beriw (`x = x * 2`) dizimdi **ózgertpeydi** — ózgertiw ushın indeks kerek.\n\n## Siltemeler hám kóshirmeler\n\n3-sabaqtan: ózgeriwshi — obyektke baylanǵan **at**. Sonlıqtan:\n\n```python\na = [1, 2, 3]\nb = a            # b — sol dizimniń ekinshi atı\nb.append(4)\nprint(a)         # [1, 2, 3, 4] — a da ózgerdi!\n\nc = a.copy()     # yamasa a[:] — haqıyqıy kóshirme\nc.append(5)\nprint(a)         # [1, 2, 3, 4] — a ǵa tiyilmedi\n```\n\n`for` cikli júrip atırǵan dizimnen elementlerdi óshirmeń: indeksler «jılısıp», elementlerdiń bir bólimi ótkizilip ketedi. Onıń ornına kerekli elementlerden **jańa** dizim jıynań.",
+    "code_example_ru": "words = input().split()\nnums = []\nfor w in words:\n    nums.append(int(w))\nprint(nums)\nprint(len(nums), sum(nums), min(nums), max(nums))\n\nnums.append(9)\nnums.insert(0, 2)\nprint(nums)\n\nlast = nums.pop()\nprint(last, nums)\n\nnums.remove(1)\nprint(nums)\n\nnums.sort()\nprint(*nums)\nprint(nums[0], nums[-1], nums[1:3])",
+    "code_example_qq": "words = input().split()\nnums = []\nfor w in words:\n    nums.append(int(w))\nprint(nums)\nprint(len(nums), sum(nums), min(nums), max(nums))\n\nnums.append(9)\nnums.insert(0, 2)\nprint(nums)\n\nlast = nums.pop()\nprint(last, nums)\n\nnums.remove(1)\nprint(nums)\n\nnums.sort()\nprint(*nums)\nprint(nums[0], nums[-1], nums[1:3])",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3 1 4 1 5`.\n\n1. `words = input().split()` — `[\"3\", \"1\", \"4\", \"1\", \"5\"]`: список **строк**.\n2. `nums = []` и цикл с `nums.append(int(w))` — собираем список чисел `[3, 1, 4, 1, 5]`.\n3. `print(nums)` — выводит список со скобками: `[3, 1, 4, 1, 5]`.\n4. `print(len(nums), sum(nums), min(nums), max(nums))` — `5 14 1 5`.\n5. `nums.append(9)` — `9` прицепляется в конец.\n6. `nums.insert(0, 2)` — `2` встаёт на позицию 0, остальные сдвигаются вправо: `[2, 3, 1, 4, 1, 5, 9]`.\n7. `last = nums.pop()` — последний элемент `9` удаляется и сохраняется в `last`. Вывод: `9 [2, 3, 1, 4, 1, 5]`.\n8. `nums.remove(1)` — удаляется **первая** единица (индекс 2), вторая остаётся: `[2, 3, 4, 1, 5]`.\n9. `nums.sort()` — список упорядочивается **на месте**: `[1, 2, 3, 4, 5]`. Результат `sort()` никуда не присваиваем.\n10. `print(*nums)` — элементы через пробел, без скобок: `1 2 3 4 5`.\n11. `print(nums[0], nums[-1], nums[1:3])` — первый, последний и срез: `1 5 [2, 3]`.",
+    "code_walkthrough_qq": "Paydalanıwshı `3 1 4 1 5` kirgizdi dep esaplayıq.\n\n1. `words = input().split()` — `[\"3\", \"1\", \"4\", \"1\", \"5\"]`: **qatarlar** dizimi.\n2. `nums = []` hám `nums.append(int(w))` penen cikl — `[3, 1, 4, 1, 5]` sanlar dizimin jıynaymız.\n3. `print(nums)` — dizimdi qawsırmalar menen shıǵaradı: `[3, 1, 4, 1, 5]`.\n4. `print(len(nums), sum(nums), min(nums), max(nums))` — `5 14 1 5`.\n5. `nums.append(9)` — `9` aqırına tirkeledi.\n6. `nums.insert(0, 2)` — `2` 0-orınǵa turadı, qalǵanları ońǵa jılısadı: `[2, 3, 1, 4, 1, 5, 9]`.\n7. `last = nums.pop()` — sońǵı `9` elementi óshirilip, `last` qa saqlanadı. Shıǵarıw: `9 [2, 3, 1, 4, 1, 5]`.\n8. `nums.remove(1)` — **birinshi** bir (indeks 2) óshiriledi, ekinshisi qaladı: `[2, 3, 4, 1, 5]`.\n9. `nums.sort()` — dizim **óz ornında** tártiplenedi: `[1, 2, 3, 4, 5]`. `sort()` nátiyjesin hesh nársege bermeymiz.\n10. `print(*nums)` — elementler probel arqalı, qawsırmasız: `1 2 3 4 5`.\n11. `print(nums[0], nums[-1], nums[1:3])` — birinshisi, sońǵısı hám kesindi: `1 5 [2, 3]`.",
+    "common_mistakes_ru": "1. **`a = a.sort()`:** `sort()` возвращает `None`, и список «пропадает». Пишите просто `a.sort()`.\n2. **`IndexError`:** у списка из 5 элементов последний индекс `4`, а не `5`. Для последнего элемента удобно `a[-1]`.\n3. **Числа из `split()` остаются строками:** `[\"3\", \"10\"]` сортируется как текст (`\"10\" < \"3\"`), а `sum` вызовет `TypeError`. Сначала превращайте в `int`.\n4. **`append` вместо `extend`:** `a.append([3, 4])` добавляет **один** элемент-список; чтобы добавить элементы по одному, нужен `extend`.\n5. **`remove` несуществующего значения:** `ValueError`. Проверьте `if x in a:` перед удалением.\n6. **Ожидают, что `remove` удалит все вхождения:** он удаляет только первое.\n7. **`b = a` вместо копии:** изменения через `b` видны и в `a`. Для копии — `a.copy()` или `a[:]`.\n8. **Удаление элементов во время `for` по тому же списку:** элементы пропускаются. Собирайте новый список.\n9. **Изменение через переменную цикла:** `for x in a: x *= 2` список не меняет. Нужен индекс: `a[i] *= 2`.\n10. **`join` со списком чисел:** `\" \".join([1, 2])` → `TypeError`. Для чисел используйте `print(*a)`.",
+    "common_mistakes_qq": "1. **`a = a.sort()`:** `sort()` `None` qaytaradı hám dizim «joǵaladı». Ápiwayı `a.sort()` dep jazıń.\n2. **`IndexError`:** 5 elementli dizimde sońǵı indeks `5` emes, `4`. Sońǵı element ushın `a[-1]` qolaylı.\n3. **`split()` ten alınǵan sanlar qatar bolıp qaladı:** `[\"3\", \"10\"]` tekst sıyaqlı tártiplenedi (`\"10\" < \"3\"`), al `sum` `TypeError` beredi. Aldın `int` ke aylandırıń.\n4. **`extend` tiń ornına `append`:** `a.append([3, 4])` **bir** element-dizim qosadı; elementlerdi birim-birim qosıw ushın `extend` kerek.\n5. **Joq mándi `remove` etiw:** `ValueError`. Óshiriwden aldın `if x in a:` tekseriń.\n6. **`remove` barlıq ushırasıwlardı óshiredi dep kútiw:** ol tek birinshisin óshiredi.\n7. **Kóshirmeniń ornına `b = a`:** `b` arqalı ózgerisler `a` da da kórinedi. Kóshirme ushın — `a.copy()` yamasa `a[:]`.\n8. **Sol dizim boyınsha `for` waqtında elementlerdi óshiriw:** elementler ótkizilip ketedi. Jańa dizim jıynań.\n9. **Cikl ózgeriwshisi arqalı ózgertiw:** `for x in a: x *= 2` dizimdi ózgertpeydi. Indeks kerek: `a[i] *= 2`.\n10. **Sanlar dizimi menen `join`:** `\" \".join([1, 2])` → `TypeError`. Sanlar ushın `print(*a)` qollanıń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте строку слов, разделённых пробелами. Выведите на трёх строках: количество слов, первое слово и последнее слово.",
+      "statement_qq": "Probeller menen ajıratılǵan sózler qatarın oqıń. Úsh qatarda shıǵarıń: sózler sanı, birinshi sóz hám sońǵı sóz.",
+      "hint_ru": "`words = input().split()` даёт список. Дальше — `len(words)`, `words[0]` и `words[-1]`.",
+      "hint_qq": "`words = input().split()` dizim beredi. Keyin — `len(words)`, `words[0]` hám `words[-1]`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: red green blue\nassert output == '3\\nred\\nblue\\n'\n#---\n# stdin: one\nassert output == '1\\none\\none\\n'\n#---\n# stdin: a b c d e f\nassert output == '6\\na\\nf\\n'\n",
+      "solution_code": "words = input().split()\nprint(len(words))\nprint(words[0])\nprint(words[-1])\n",
+      "solution_explanation_ru": "`split()` — самый частый способ получить список из ввода. Индекс `-1` всегда указывает на последний элемент, какой бы длины ни был список; для списка из одного слова первое и последнее совпадают.",
+      "solution_explanation_qq": "`split()` — kirgiziwden dizim alıwdıń eń kóp ushırasatuǵın usılı. `-1` indeksi dizimniń uzınlıǵı qanday bolsa da, hár dayım sońǵı elementti kórsetedi; bir sózli dizimde birinshisi menen sońǵısı birdey."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте целые числа в одной строке через пробел. Выведите три строки: `Sum: <сумма>`, `Min: <минимум>`, `Max: <максимум>`.",
+      "statement_qq": "Bir qatarda probel arqalı pútin sanlardı oqıń. Úsh qatar shıǵarıń: `Sum: <qosındı>`, `Min: <eń kishisi>`, `Max: <eń úlkeni>`.",
+      "hint_ru": "Сначала превратите строки в числа: пустой список и `append(int(p))` в цикле по `input().split()`. Затем `sum()`, `min()`, `max()`.",
+      "hint_qq": "Aldın qatarlardı sanlarǵa aylandırıń: bos dizim hám `input().split()` boyınsha cikl ishinde `append(int(p))`. Keyin `sum()`, `min()`, `max()`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3 1 4 1 5\nassert output == 'Sum: 14\\nMin: 1\\nMax: 5\\n'\n#---\n# stdin: -5 -2 -9\nassert output == 'Sum: -16\\nMin: -9\\nMax: -2\\n'\n#---\n# stdin: 42\nassert output == 'Sum: 42\\nMin: 42\\nMax: 42\\n'\n#---\n# stdin: 10 9 100\nassert output == 'Sum: 119\\nMin: 9\\nMax: 100\\n'\n",
+      "solution_code": "nums = []\nfor p in input().split():\n    nums.append(int(p))\nprint(f\"Sum: {sum(nums)}\")\nprint(f\"Min: {min(nums)}\")\nprint(f\"Max: {max(nums)}\")\n",
+      "solution_explanation_ru": "Без превращения в `int` `sum` упал бы с `TypeError`, а `max([\"10\", \"9\", \"100\"])` вернул бы `\"9\"` — строки сравниваются посимвольно. Последний тест ловит именно эту ошибку.",
+      "solution_explanation_qq": "`int` ke aylandırmasa, `sum` `TypeError` penen toqtar edi, al `max([\"10\", \"9\", \"100\"])` `\"9\"` dı qaytarar edi — qatarlar belgi-belgi menen salıstırıladı. Sońǵı test dál usı qátelikti tutadı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "**Список покупок.** Сначала вводится число `n`, затем `n` товаров, каждый на своей строке. Сохраните их в список и выведите пронумерованный список: `1. <товар>`, `2. <товар>` и так далее.",
+      "statement_qq": "**Satıp alıwlar dizimi.** Aldın `n` sanı, keyin hár biri óz qatarında `n` tovar kirgiziledi. Olardı dizimge saqlań hám nomerlengen dizimdi shıǵarıń: `1. <tovar>`, `2. <tovar>` hám taǵı basqa.",
+      "hint_ru": "Соберите список: `items = []` и `items.append(input())` в цикле `for _ in range(n)`. Для вывода — `for i in range(len(items)):` и `print(f\"{i + 1}. {items[i]}\")`.",
+      "hint_qq": "Dizimdi jıynań: `items = []` hám `for _ in range(n)` cikli ishinde `items.append(input())`. Shıǵarıw ushın — `for i in range(len(items)):` hám `print(f\"{i + 1}. {items[i]}\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: bread\n# stdin: milk\n# stdin: eggs\nassert output == '1. bread\\n2. milk\\n3. eggs\\n'\n#---\n# stdin: 1\n# stdin: tea\nassert output == '1. tea\\n'\n#---\n# stdin: 2\n# stdin: green apples\n# stdin: rice\nassert output == '1. green apples\\n2. rice\\n'\n",
+      "solution_code": "n = int(input())\nitems = []\nfor _ in range(n):\n    items.append(input())\nfor i in range(len(items)):\n    print(f\"{i + 1}. {items[i]}\")\n",
+      "solution_explanation_ru": "Индексы списка начинаются с 0, а людям привычна нумерация с 1, поэтому печатаем `i + 1`. Товар может состоять из нескольких слов (`green apples`) — мы читаем всю строку целиком, без `split()`.",
+      "solution_explanation_qq": "Dizim indeksleri 0 den baslanadı, al adamlarǵa 1 den nomerlew ádet bolǵan, sonlıqtan `i + 1` basamız. Tovar birneshe sózden turıwı múmkin (`green apples`) — biz pútkil qatardı `split()` siz oqıymız."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте строку слов через пробел и выведите слова **без повторов**, сохранив порядок первого появления. Слова выведите через пробел. Для `a b a c b` — `a b c`.",
+      "statement_qq": "Probel arqalı sózler qatarın oqıń hám sózlerdi birinshi ret payda bolıw tártibin saqlap, **qaytalawsız** shıǵarıń. Sózlerdi probel arqalı shıǵarıń. `a b a c b` ushın — `a b c`.",
+      "hint_ru": "Новый пустой список `unique`. Для каждого слова: `if w not in unique: unique.append(w)`. Вывод: `print(\" \".join(unique))`.",
+      "hint_qq": "Jańa bos `unique` dizimi. Hár sóz ushın: `if w not in unique: unique.append(w)`. Shıǵarıw: `print(\" \".join(unique))`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: a b a c b\nassert output == 'a b c\\n'\n#---\n# stdin: one two three\nassert output == 'one two three\\n'\n#---\n# stdin: x x x\nassert output == 'x\\n'\n#---\n# stdin: Cat cat CAT cat\nassert output == 'Cat cat CAT\\n'\n",
+      "solution_code": "unique = []\nfor w in input().split():\n    if w not in unique:\n        unique.append(w)\nprint(\" \".join(unique))\n",
+      "solution_explanation_ru": "Оператор `in` проверяет, было ли слово раньше. Мы не удаляем повторы из исходного списка, а строим **новый** — это надёжнее. `join` подходит, потому что элементы — строки. Регистр учитывается: `Cat` и `cat` — разные слова.",
+      "solution_explanation_qq": "`in` operatorı sóz aldın bolǵan-bolmaǵanın tekseredi. Biz qaytalawlardı dáslepki dizimnen óshirmeymiz, **jańa** dizim dúzemiz — bul isenimlirek. Elementler qatar bolǵanı ushın `join` sáykes keledi. Registr esapqa alınadı: `Cat` hám `cat` — ártúrli sózler."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Считайте целые числа в одной строке. Выведите две строки: числа по возрастанию и числа по убыванию, через пробел.",
+      "statement_qq": "Bir qatardaǵı pútin sanlardı oqıń. Eki qatar shıǵarıń: ósiw tártibindegi sanlar hám kemeyiw tártibindegi sanlar, probel arqalı.",
+      "hint_ru": "После превращения в числа: `nums.sort()` и `print(*nums)`, затем `nums.sort(reverse=True)` (или `nums.reverse()`) и снова `print(*nums)`.",
+      "hint_qq": "Sanlarǵa aylandırǵannan keyin: `nums.sort()` hám `print(*nums)`, keyin `nums.sort(reverse=True)` (yamasa `nums.reverse()`) hám qaytadan `print(*nums)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3 1 2\nassert output == '1 2 3\\n3 2 1\\n'\n#---\n# stdin: 10 9 100 -1\nassert output == '-1 9 10 100\\n100 10 9 -1\\n'\n#---\n# stdin: 5\nassert output == '5\\n5\\n'\n#---\n# stdin: 2 2 1\nassert output == '1 2 2\\n2 2 1\\n'\n",
+      "solution_code": "nums = []\nfor p in input().split():\n    nums.append(int(p))\nnums.sort()\nprint(*nums)\nnums.sort(reverse=True)\nprint(*nums)\n",
+      "solution_explanation_ru": "`sort()` меняет сам список и ничего не возвращает, поэтому результат не присваиваем. `print(*nums)` выводит элементы через пробел без скобок. Тест `10 9 100 -1` проверяет, что сортируются числа, а не строки.",
+      "solution_explanation_qq": "`sort()` dizimniń ózin ózgertedi hám hesh nárse qaytarmaydı, sonlıqtan nátiyjeni bermeymiz. `print(*nums)` elementlerdi qawsırmasız, probel arqalı shıǵaradı. `10 9 100 -1` testi qatarlardıń emes, sanlardıń tártiplenetuǵının tekseredi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Список дел.** Программа читает команды, каждую на своей строке, до команды `end`:\n\n- `add <задача>` — добавить задачу в конец;\n- `remove <задача>` — удалить задачу; если её нет, сразу вывести `Not found: <задача>`.\n\nПосле `end` выведите `Tasks:` и задачи в виде `- <задача>`, каждую на своей строке, или `No tasks`, если список пуст.",
+      "statement_qq": "**Isler dizimi.** Baǵdarlama `end` buyrıǵına shekem hár biri óz qatarındaǵı buyrıqlardı oqıydı:\n\n- `add <tapsırma>` — tapsırmanı aqırına qosıw;\n- `remove <tapsırma>` — tapsırmanı óshiriw; eger ol joq bolsa, birden `Not found: <tapsırma>` shıǵarıw.\n\n`end` ten keyin `Tasks:` hám tapsırmalardı `- <tapsırma>` túrinde, hár birin óz qatarında shıǵarıń, yamasa dizim bos bolsa `No tasks` shıǵarıń.",
+      "hint_ru": "Цикл `while True` с `break` по `end`. Текст задачи — срез строки: `line[4:]` после `add `, `line[7:]` после `remove `. Проверить начало строки можно методом `line.startswith(\"add \")` (пара к `endswith` из урока 6).",
+      "hint_qq": "`end` boyınsha `break` penen `while True` cikli. Tapsırma teksti — qatar kesindisi: `add ` ten keyin `line[4:]`, `remove ` dan keyin `line[7:]`. Qatardıń basın `line.startswith(\"add \")` metodı menen tekseriwge boladı (6-sabaqtaǵı `endswith` tiń jubı).",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: add buy milk\n# stdin: add call mom\n# stdin: remove buy milk\n# stdin: end\nassert output == 'Tasks:\\n- call mom\\n'\n#---\n# stdin: add read book\n# stdin: remove sleep\n# stdin: end\nassert output == 'Not found: sleep\\nTasks:\\n- read book\\n'\n#---\n# stdin: end\nassert output == 'No tasks\\n'\n#---\n# stdin: add a\n# stdin: add b\n# stdin: add a\n# stdin: remove a\n# stdin: end\nassert output == 'Tasks:\\n- b\\n- a\\n'\n",
+      "solution_code": "tasks = []\nwhile True:\n    line = input()\n    if line == \"end\":\n        break\n    if line.startswith(\"add \"):\n        tasks.append(line[4:])\n    elif line.startswith(\"remove \"):\n        task = line[7:]\n        if task in tasks:\n            tasks.remove(task)\n        else:\n            print(f\"Not found: {task}\")\nif tasks:\n    print(\"Tasks:\")\n    for t in tasks:\n        print(f\"- {t}\")\nelse:\n    print(\"No tasks\")\n",
+      "solution_explanation_ru": "Это ядро любого менеджера задач: список как хранилище, `append` и `remove` как операции. Проверка `in` перед `remove` защищает от `ValueError`. Пустой список ложен, поэтому `if tasks:` читается как «если есть задачи». Последний тест показывает, что `remove` удаляет только **первую** из одинаковых задач.",
+      "solution_explanation_qq": "Bul qálegen tapsırmalar menedjeriniń ózegi: saqlaw orını retinde dizim, ámeller retinde `append` hám `remove`. `remove` tan aldın `in` tekseriwi `ValueError` dan qorǵaydı. Bos dizim jalǵan, sonlıqtan `if tasks:` «tapsırmalar bar bolsa» dep oqıladı. Sońǵı test `remove` birdey tapsırmalardıń tek **birinshisin** óshiretuǵının kórsetedi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Статистика оценок.** Считайте баллы (целые числа в одной строке). Выведите три строки:\n\n```\nAverage: <среднее с 1 знаком>\nAbove average: <сколько баллов строго выше среднего>\nTop: <баллы от 90 и выше через пробел, в исходном порядке>\n```\n\nЕсли баллов от 90 нет, выведите `Top: none`.",
+      "statement_qq": "**Bahalar statistikası.** Ballardı oqıń (bir qatardaǵı pútin sanlar). Úsh qatar shıǵarıń:\n\n```\nAverage: <1 xanalı ortasha>\nAbove average: <ortashadan qatań joqarı neshe ball>\nTop: <90 hám onnan joqarı ballar probel arqalı, dáslepki tártipte>\n```\n\nEger 90 nan ball joq bolsa, `Top: none` shıǵarıń.",
+      "hint_ru": "Среднее — `sum(nums) / len(nums)`. Затем второй проход по списку: счётчик для `x > avg` и новый список `top` для `x >= 90`. Для вывода `top` превратите числа в строки или используйте `print(\"Top:\", *top)`.",
+      "hint_qq": "Ortasha — `sum(nums) / len(nums)`. Keyin dizim boyınsha ekinshi ótiw: `x > avg` ushın sanawısh hám `x >= 90` ushın jańa `top` dizimi. `top` tı shıǵarıw ushın sanlardı qatarlarǵa aylandırıń yamasa `print(\"Top:\", *top)` qollanıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 95 80 70 92\nassert output == 'Average: 84.2\\nAbove average: 2\\nTop: 95 92\\n'\n#---\n# stdin: 50 60 70\nassert output == 'Average: 60.0\\nAbove average: 1\\nTop: none\\n'\n#---\n# stdin: 90\nassert output == 'Average: 90.0\\nAbove average: 0\\nTop: 90\\n'\n#---\n# stdin: 100 100 40\nassert output == 'Average: 80.0\\nAbove average: 2\\nTop: 100 100\\n'\n",
+      "solution_code": "nums = []\nfor p in input().split():\n    nums.append(int(p))\navg = sum(nums) / len(nums)\nabove = 0\ntop = []\nfor x in nums:\n    if x > avg:\n        above += 1\n    if x >= 90:\n        top.append(x)\nprint(f\"Average: {avg:.1f}\")\nprint(f\"Above average: {above}\")\nif top:\n    print(\"Top:\", *top)\nelse:\n    print(\"Top: none\")\n",
+      "solution_explanation_ru": "Главное преимущество списка — данные можно **пройти несколько раз**. Без списка нельзя было бы посчитать «выше среднего»: среднее известно только после чтения всех чисел. `print(\"Top:\", *top)` печатает подпись и элементы через пробел. Для `90` ни один балл не выше среднего — среднее и есть `90.0`.",
+      "solution_explanation_qq": "Dizimniń bas artıqmashılıǵı — maǵlıwmattı **birneshe ret aylanıp shıǵıwǵa** boladı. Dizimsiz «ortashadan joqarı» nı esaplaw múmkin bolmas edi: ortasha tek barlıq sanlar oqılǵannan keyin belgili. `print(\"Top:\", *top)` jazıwdı hám elementlerdi probel arqalı basadı. `90` ushın hesh bir ball ortashadan joqarı emes — ortashanıń ózi `90.0`."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Циклический сдвиг.** Считайте целые числа в одной строке, а на следующей строке — целое `k` (не меньше 0). Сдвиньте список **вправо** на `k` позиций: последние элементы переходят в начало. Выведите результат через пробел. Для `1 2 3 4 5` и `2` — `4 5 1 2 3`. `k` может быть больше длины списка.",
+      "statement_qq": "**Cikllı jıljıtıw.** Bir qatardaǵı pútin sanlardı, al keyingi qatarda `k` pútin sanın (0 den kem emes) oqıń. Dizimdi `k` orınǵa **ońǵa** jıljıtıń: sońǵı elementler basqa ótedi. Nátiyjeni probel arqalı shıǵarıń. `1 2 3 4 5` hám `2` ushın — `4 5 1 2 3`. `k` dizim uzınlıǵınan úlken bolıwı múmkin.",
+      "hint_ru": "Сдвиг на длину списка возвращает его в исходное состояние, поэтому сначала `k = k % len(nums)`. Затем склейте два среза: последние `k` элементов `nums[len(nums) - k:]` и остальные `nums[:len(nums) - k]`.",
+      "hint_qq": "Dizim uzınlıǵına jıljıtıw onı dáslepki jaǵdayına qaytaradı, sonlıqtan aldın `k = k % len(nums)`. Keyin eki kesindini biriktiriń: sońǵı `k` element `nums[len(nums) - k:]` hám qalǵanları `nums[:len(nums) - k]`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 1 2 3 4 5\n# stdin: 2\nassert output == '4 5 1 2 3\\n'\n#---\n# stdin: 1 2 3\n# stdin: 0\nassert output == '1 2 3\\n'\n#---\n# stdin: 1 2 3\n# stdin: 3\nassert output == '1 2 3\\n'\n#---\n# stdin: 1 2 3 4\n# stdin: 6\nassert output == '3 4 1 2\\n'\n#---\n# stdin: 7\n# stdin: 100\nassert output == '7\\n'\n",
+      "solution_code": "nums = []\nfor p in input().split():\n    nums.append(int(p))\nk = int(input())\nk = k % len(nums)\ncut = len(nums) - k\nresult = nums[cut:] + nums[:cut]\nprint(*result)\n",
+      "solution_explanation_ru": "Ключевые идеи: `k % len` убирает лишние полные обороты (сдвиг на 6 для 4 элементов равен сдвигу на 2), а `+` склеивает два среза в новый список. Через `cut = len - k` решение корректно и при `k = 0`: `nums[len:]` пуст, `nums[:len]` — весь список.",
+      "solution_explanation_qq": "Tiykarǵı ideyalar: `k % len` artıq tolıq aylanıwlardı alıp taslaydı (4 element ushın 6 ǵa jıljıtıw 2 ge jıljıtıwǵa teń), al `+` eki kesindini jańa dizimge biriktiredi. `cut = len - k` arqalı sheshim `k = 0` de de durıs: `nums[len:]` bos, `nums[:len]` — pútkil dizim."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет код?\n\na = [10, 20, 30]\nprint(a[-1])",
+      "text_qq": "Kod ne shıǵaradı?\n\na = [10, 20, 30]\nprint(a[-1])",
+      "options_ru": [
+        "`10`",
+        "`20`",
+        "`30`",
+        "`IndexError`"
+      ],
+      "options_qq": [
+        "`10`",
+        "`20`",
+        "`30`",
+        "`IndexError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Отрицательный индекс считает с конца: `-1` — последний элемент. Ошибки нет, пока индекс не выходит за `-len(a)`.",
+      "explanation_qq": "Teris indeks aqırınan sanaydı: `-1` — sońǵı element. Indeks `-len(a)` dan shıqpaǵansha qátelik joq."
+    },
+    {
+      "number": 2,
+      "text_ru": "Чему будет равно `len(a)`?\n\na = [1, 2, 3]\na.append([4, 5])",
+      "text_qq": "`len(a)` nege teń boladı?\n\na = [1, 2, 3]\na.append([4, 5])",
+      "options_ru": [
+        "`4`",
+        "`5`",
+        "`3`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`4`",
+        "`5`",
+        "`3`",
+        "`TypeError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`append` добавляет **один** элемент — здесь это список `[4, 5]` целиком: `[1, 2, 3, [4, 5]]`. Длина 4. Чтобы добавить 4 и 5 по отдельности, нужен `extend`.",
+      "explanation_qq": "`append` **bir** element qosadı — bul jerde ol pútkil `[4, 5]` dizimi: `[1, 2, 3, [4, 5]]`. Uzınlıǵı 4. 4 hám 5 ti bólek qosıw ushın `extend` kerek."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет код?\n\na = [3, 1, 2]\nb = a.sort()\nprint(b)",
+      "text_qq": "Kod ne shıǵaradı?\n\na = [3, 1, 2]\nb = a.sort()\nprint(b)",
+      "options_ru": [
+        "`[1, 2, 3]`",
+        "`[3, 1, 2]`",
+        "`None`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`[1, 2, 3]`",
+        "`[3, 1, 2]`",
+        "`None`",
+        "`TypeError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`sort()` сортирует список **на месте** и возвращает `None`. Сам `a` стал `[1, 2, 3]`, но в `b` записан `None`.",
+      "explanation_qq": "`sort()` dizimdi **óz ornında** tártipleydi hám `None` qaytaradı. `a` nıń ózi `[1, 2, 3]` boldı, biraq `b` ǵa `None` jazıldı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет код?\n\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "text_qq": "Kod ne shıǵaradı?\n\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "options_ru": [
+        "`[1, 2, 3]`",
+        "`[4]`",
+        "`TypeError`",
+        "`[1, 2, 3, 4]`"
+      ],
+      "options_qq": [
+        "`[1, 2, 3]`",
+        "`[4]`",
+        "`TypeError`",
+        "`[1, 2, 3, 4]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`b = a` не копирует список: оба имени указывают на один объект. Изменение через `b` видно и через `a`. Для независимой копии нужен `a.copy()` или `a[:]`.",
+      "explanation_qq": "`b = a` dizimdi kóshirmeydi: eki at ta bir obyektti kórsetedi. `b` arqalı ózgeris `a` arqalı da kórinedi. Ǵárezsiz kóshirme ushın `a.copy()` yamasa `a[:]` kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что даёт срез `[0, 1, 2, 3, 4][1:3]`?",
+      "text_qq": "`[0, 1, 2, 3, 4][1:3]` kesindisi neni beredi?",
+      "options_ru": [
+        "`[1, 2]`",
+        "`[1, 2, 3]`",
+        "`[0, 1, 2]`",
+        "`[2, 3]`"
+      ],
+      "options_qq": [
+        "`[1, 2]`",
+        "`[1, 2, 3]`",
+        "`[0, 1, 2]`",
+        "`[2, 3]`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Срез берёт элементы с индекса 1 до индекса 3, **не включая** 3 — как у строк и `range`. Результат — новый список `[1, 2]`.",
+      "explanation_qq": "Kesindi 1 indeksten 3 indekske shekemgi elementlerdi aladı, 3 ti **qospay** — qatarlar hám `range` taǵıday. Nátiyje — jańa `[1, 2]` dizimi."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что делает `a.pop()` без аргумента?",
+      "text_qq": "Argumentsiz `a.pop()` ne isleydi?",
+      "options_ru": [
+        "Удаляет первый элемент",
+        "Удаляет последний элемент и возвращает его",
+        "Очищает весь список",
+        "Возвращает последний элемент, не удаляя его"
+      ],
+      "options_qq": [
+        "Birinshi elementti óshiredi",
+        "Sońǵı elementti óshirip, onı qaytaradı",
+        "Pútkil dizimdi tazalaydı",
+        "Sońǵı elementti óshirmey qaytaradı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`pop()` одновременно удаляет последний элемент и возвращает его, поэтому можно написать `last = a.pop()`. Чтобы только посмотреть на последний элемент, используют `a[-1]`.",
+      "explanation_qq": "`pop()` sońǵı elementti bir waqıtta óshiredi hám qaytaradı, sonlıqtan `last = a.pop()` dep jazıwǵa boladı. Sońǵı elementke tek qaraw ushın `a[-1]` qollanıladı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Каким станет список?\n\na = [1, 2, 1, 3]\na.remove(1)",
+      "text_qq": "Dizim qanday boladı?\n\na = [1, 2, 1, 3]\na.remove(1)",
+      "options_ru": [
+        "`[2, 3]`",
+        "`[1, 1, 3]`",
+        "`[1, 2, 3]`",
+        "`[2, 1, 3]`"
+      ],
+      "options_qq": [
+        "`[2, 3]`",
+        "`[1, 1, 3]`",
+        "`[1, 2, 3]`",
+        "`[2, 1, 3]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`remove(x)` удаляет **первое** вхождение значения `x`, а не элемент с индексом `x` и не все вхождения. Удалена первая единица, вторая осталась.",
+      "explanation_qq": "`remove(x)` `x` mánisiniń **birinshi** ushırasıwın óshiredi, `x` indeksli elementti emes hám barlıq ushırasıwlardı emes. Birinshi bir óshirildi, ekinshisi qaldı."
+    },
+    {
+      "number": 8,
+      "text_ru": "Какое утверждение верно?",
+      "text_qq": "Qaysı tastıyıq durıs?",
+      "options_ru": [
+        "Строки и списки можно менять по индексу",
+        "Списки можно менять по индексу, строки — нельзя",
+        "Строки можно менять по индексу, списки — нельзя",
+        "Ни строки, ни списки менять нельзя"
+      ],
+      "options_qq": [
+        "Qatarlardı da, dizimlerdi de indeks boyınsha ózgertiwge boladı",
+        "Dizimlerdi indeks boyınsha ózgertiwge boladı, qatarlardı — joq",
+        "Qatarlardı indeks boyınsha ózgertiwge boladı, dizimlerdi — joq",
+        "Qatarlardı da, dizimlerdi de ózgertiwge bolmaydı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Список изменяемый: `a[0] = 99` работает. Строка неизменяемая: `s[0] = \"X\"` вызывает `TypeError`, и вместо изменения создают новую строку.",
+      "explanation_qq": "Dizim ózgeriwshi: `a[0] = 99` isleydi. Qatar ózgermeytuǵın: `s[0] = \"X\"` `TypeError` beredi hám ózgertiwdiń ornına jańa qatar jaratıladı."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что произойдёт?\n\na = [1, 2, 3]\nprint(a[3])",
+      "text_qq": "Ne boladı?\n\na = [1, 2, 3]\nprint(a[3])",
+      "options_ru": [
+        "Выведется `3`",
+        "Выведется `None`",
+        "`IndexError`",
+        "Выведется `[]`"
+      ],
+      "options_qq": [
+        "`3` shıǵadı",
+        "`None` shıǵadı",
+        "`IndexError`",
+        "`[]` shıǵadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "В списке из трёх элементов индексы `0`, `1`, `2`. Индекса `3` нет — `IndexError: list index out of range`. Последний элемент — `a[2]` или `a[-1]`.",
+      "explanation_qq": "Úsh elementli dizimde indeksler `0`, `1`, `2`. `3` indeksi joq — `IndexError: list index out of range`. Sońǵı element — `a[2]` yamasa `a[-1]`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет `print(*[3, 1, 4])`?",
+      "text_qq": "`print(*[3, 1, 4])` ne shıǵaradı?",
+      "options_ru": [
+        "`[3, 1, 4]`",
+        "`3, 1, 4`",
+        "`314`",
+        "`3 1 4`"
+      ],
+      "options_qq": [
+        "`[3, 1, 4]`",
+        "`3, 1, 4`",
+        "`314`",
+        "`3 1 4`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Звёздочка «раскладывает» список на отдельные аргументы, будто написано `print(3, 1, 4)`. `print` разделяет аргументы пробелом.",
+      "explanation_qq": "Juldızsha dizimdi `print(3, 1, 4)` dep jazılǵanday, bólek argumentlerge «jayıp» beredi. `print` argumentlerdi probel menen ajıratadı."
+    }
+  ]
+}

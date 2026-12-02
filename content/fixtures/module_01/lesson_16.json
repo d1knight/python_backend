@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l16",
+    "order": 16,
+    "title_ru": "Кортежи (tuple) и распаковка",
+    "title_qq": "Kortejler (tuple) hám tarqatıw",
+    "analogy_ru": "Представьте **координаты на карте**: «широта 42.46, долгота 59.60». Это пара чисел, где **порядок решает всё**: поменяйте их местами — и попадёте в другую точку планеты. Менять одно число отдельно от другого бессмысленно: точка — это единое целое.\n\nКортеж — именно такая **запечатанная запись**: несколько значений, которые всегда идут вместе и в определённом порядке. Дата `(2026, 11, 12)`, цвет `(255, 128, 0)`, строка таблицы `(\"Neslixan\", 17, \"Nukus\")`.\n\nА **распаковка** — это когда вы вскрываете посылку и раскладываете вещи по своим полкам: `name, age, city = person` — первое значение на полку `name`, второе на `age`, третье на `city`.",
+    "analogy_qq": "**Kartadaǵı koordinatalardı** kóz aldıńızǵa keltiriń: «keńlik 42.46, uzınlıq 59.60». Bul eki san, bunda **tártip hámmesin sheshedi**: olardıń ornın almastırsańız — planetanıń basqa noqatına túsesiz. Bir sandı ekinshisinen bólek ózgertiwdiń mánisi joq: noqat — bir pútin nárse.\n\nKortej — dál usınday **móhirlengen jazba**: hár dayım birge hám belgili tártipte keletuǵın birneshe mán. Sáne `(2026, 11, 12)`, reń `(255, 128, 0)`, keste qatarı `(\"Neslixan\", 17, \"Nukus\")`.\n\nAl **tarqatıw** (unpacking) — bul posılkanı ashıp, zatlardı óz sórelerińizge jaylastırıw: `name, age, city = person` — birinshi mán `name` sóresine, ekinshisi `age` ke, úshinshisi `city` ge.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"tuple packing and unpacking\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Кортеж: упакованная запись, которую раскладывают по переменным</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Kortej: ózgeriwshilerge tarqatılatuǵın oralǵan jazba</text><text x=\"20\" y=\"56\" text-anchor=\"start\" class=\"dg-mono-s\">person = (\"Neslixan\", 17, \"Nukus\")</text><rect x=\"20\" y=\"68\" width=\"440\" height=\"62\" rx=\"14\" class=\"dg-card\"/><text x=\"40\" y=\"108\" text-anchor=\"middle\" class=\"dg-val\">(</text><text x=\"440\" y=\"108\" text-anchor=\"middle\" class=\"dg-val\">)</text><rect x=\"60\" y=\"78\" width=\"110\" height=\"42\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"115\" y=\"106\" text-anchor=\"middle\" class=\"dg-name\">\"Neslixan\"</text><line x1=\"115\" y1=\"132\" x2=\"115\" y2=\"164\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"70\" y=\"168\" width=\"90\" height=\"30\" rx=\"15\" class=\"dg-tag\"/><text x=\"115\" y=\"188\" text-anchor=\"middle\" class=\"dg-name\">name</text><rect x=\"190\" y=\"78\" width=\"110\" height=\"42\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"245\" y=\"106\" text-anchor=\"middle\" class=\"dg-name\">17</text><line x1=\"245\" y1=\"132\" x2=\"245\" y2=\"164\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"200\" y=\"168\" width=\"90\" height=\"30\" rx=\"15\" class=\"dg-tag\"/><text x=\"245\" y=\"188\" text-anchor=\"middle\" class=\"dg-name\">age</text><rect x=\"310\" y=\"78\" width=\"110\" height=\"42\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"365\" y=\"106\" text-anchor=\"middle\" class=\"dg-name\">\"Nukus\"</text><line x1=\"365\" y1=\"132\" x2=\"365\" y2=\"164\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"320\" y=\"168\" width=\"90\" height=\"30\" rx=\"15\" class=\"dg-tag\"/><text x=\"365\" y=\"188\" text-anchor=\"middle\" class=\"dg-name\">city</text><text x=\"20\" y=\"226\" text-anchor=\"start\" class=\"dg-mono-s\">name, age, city = person</text><text data-l=\"ru\" x=\"250\" y=\"226\" text-anchor=\"start\" class=\"dg-cap2\">← по одному значению в каждую переменную</text><text data-l=\"qq\" x=\"250\" y=\"226\" text-anchor=\"start\" class=\"dg-cap2\">← hár ózgeriwshige bir mánnen</text><rect x=\"490\" y=\"68\" width=\"250\" height=\"130\" rx=\"14\" class=\"dg-box dg-none\"/><text data-l=\"ru\" x=\"615\" y=\"96\" text-anchor=\"middle\" class=\"dg-title\">неизменяемый</text><text data-l=\"qq\" x=\"615\" y=\"96\" text-anchor=\"middle\" class=\"dg-title\">ózgermeytuǵın</text><text x=\"615\" y=\"130\" text-anchor=\"middle\" class=\"dg-mono-s\">person[1] = 18</text><text x=\"615\" y=\"156\" text-anchor=\"middle\" class=\"dg-mono-s\">→ TypeError</text><text data-l=\"ru\" x=\"615\" y=\"184\" text-anchor=\"middle\" class=\"dg-cap2\">нет append, remove, sort</text><text data-l=\"qq\" x=\"615\" y=\"184\" text-anchor=\"middle\" class=\"dg-cap2\">append, remove, sort joq</text><line x1=\"20\" y1=\"244\" x2=\"740\" y2=\"244\" class=\"dg-line\"/><text x=\"20\" y=\"274\" text-anchor=\"start\" class=\"dg-mono-s\">first, *rest = (1, 2, 3, 4)</text><text x=\"420\" y=\"274\" text-anchor=\"start\" class=\"dg-mono-s\">→ first = 1, rest = [2, 3, 4]</text><text x=\"20\" y=\"302\" text-anchor=\"start\" class=\"dg-mono-s\">q, r = divmod(17, 5)</text><text x=\"420\" y=\"302\" text-anchor=\"start\" class=\"dg-mono-s\">→ q = 3, r = 2</text><text data-l=\"ru\" x=\"380\" y=\"330\" text-anchor=\"middle\" class=\"dg-cap\">Число переменных должно совпадать с числом элементов (или используйте *)</text><text data-l=\"qq\" x=\"380\" y=\"330\" text-anchor=\"middle\" class=\"dg-cap\">Ózgeriwshiler sanı elementler sanına teń bolıwı kerek (yamasa * qollanıń)</text></svg>",
+    "theory_ru": "## Создание кортежа\n\n```python\npoint = (3, 4)\nperson = (\"Neslixan\", 17, \"Nukus\")\nrgb = 255, 128, 0          # скобки можно опустить — это тоже кортеж\nempty = ()\nsingle = (5,)              # кортеж из одного элемента — нужна запятая!\nnot_tuple = (5)            # это просто число 5 в скобках\nprint(type(single), type(not_tuple))   # <class 'tuple'> <class 'int'>\n```\n\nКортеж создаёт **запятая**, а не скобки. Скобки только группируют.\n\n## Всё «читающее» — как у списков\n\n```python\nt = (10, 20, 30, 20)\nprint(t[0], t[-1])     # 10 20\nprint(t[1:3])          # (20, 30) — срез кортежа тоже кортеж\nprint(len(t), 20 in t) # 4 True\nprint(t.count(20), t.index(30))   # 2 2\nfor x in t:\n    print(x)\n```\n\n## Главное: кортеж неизменяемый\n\n```python\nt = (10, 20, 30)\nt[0] = 99        # TypeError: 'tuple' object does not support item assignment\nt.append(40)     # AttributeError: у кортежа нет append\n```\n\nУ кортежа только два метода: `count` и `index`. Нужно «изменить» — создайте новый кортеж: `t = t + (40,)`, или превратите в список: `list(t)`, а обратно — `tuple(lst)`.\n\n**Зачем это нужно?**\n- **Защита:** данные, которые не должны меняться (координаты, дата рождения, настройки), никто случайно не испортит.\n- **Смысл:** кортеж говорит читателю кода «это одна запись из фиксированных полей», а список — «это набор однотипных элементов, который может расти».\n- **Ключи словарей** (урок 17) могут быть кортежами, но не списками.\n\n## Распаковка\n\n```python\npoint = (3, 4)\nx, y = point             # x = 3, y = 4\n\nname, age, city = (\"Neslixan\", 17, \"Nukus\")\n```\n\nКоличество переменных слева должно **совпадать** с количеством элементов:\n\n```python\na, b = (1, 2, 3)   # ValueError: too many values to unpack\na, b, c = (1, 2)   # ValueError: not enough values to unpack\n```\n\nРаспаковывать можно любую последовательность — список, строку, результат `split()`:\n\n```python\na, b = input().split()   # \"3 4\" → a = \"3\", b = \"4\" (это уже было в уроке 8!)\nfirst, second = \"да\"     # first = \"д\", second = \"а\"\n```\n\n## Обмен значений — это распаковка\n\n```python\na, b = 1, 2\na, b = b, a      # справа собирается кортеж (2, 1), слева он распаковывается\nprint(a, b)      # 2 1\n```\n\nТот самый приём из урока 3 работает именно благодаря кортежам.\n\n## Звёздочка: «остальное»\n\n```python\nfirst, *rest = [1, 2, 3, 4]       # first = 1, rest = [2, 3, 4]\n*body, last = [1, 2, 3, 4]        # body = [1, 2, 3], last = 4\nhead, *middle, tail = \"abcde\"     # head = \"a\", middle = [\"b\", \"c\", \"d\"], tail = \"e\"\n```\n\nПеременная со звёздочкой забирает **все лишние** элементы и всегда становится **списком** (даже пустым). Звёздочка может быть только одна.\n\nНенужные значения принято называть `_`: `_, y = point`.\n\n## Распаковка в цикле `for`\n\nСписок кортежей — частый способ хранить таблицу:\n\n```python\nstudents = [(\"Neslixan\", 92), (\"Ruslan\", 78), (\"Gulzira\", 85)]\nfor name, score in students:\n    print(f\"{name}: {score}\")\n```\n\nНа каждой итерации очередной кортеж сразу раскладывается по `name` и `score`.\n\n## Несколько значений из одной функции\n\nВстроенная `divmod(a, b)` возвращает кортеж `(a // b, a % b)`:\n\n```python\nhours, minutes = divmod(135, 60)   # 2, 15\n```\n\nКогда в уроке 21 вы начнёте писать свои функции, вы будете так же возвращать несколько значений через кортеж.\n\n## Сравнение и сортировка кортежей\n\nКортежи сравниваются **поэлементно слева направо**, как слова в словаре: сначала первые элементы, при равенстве — вторые.\n\n```python\nprint((1, 9) < (2, 0))     # True — решили первые элементы\nprint((2, 1) < (2, 5))     # True — первые равны, решили вторые\n\npairs = [(2, \"b\"), (1, \"z\"), (2, \"a\")]\npairs.sort()\nprint(pairs)               # [(1, 'z'), (2, 'a'), (2, 'b')]\n```\n\nЭтим удобно пользоваться для сортировки по нескольким признакам: например, `(-score, name)` сортирует по убыванию баллов, а при равенстве — по алфавиту.",
+    "theory_qq": "## Kortej jaratıw\n\n```python\npoint = (3, 4)\nperson = (\"Neslixan\", 17, \"Nukus\")\nrgb = 255, 128, 0          # qawsırmanı túsirip qaldırıwǵa boladı — bul da kortej\nempty = ()\nsingle = (5,)              # bir elementli kortej — útir kerek!\nnot_tuple = (5)            # bul tek qawsırmadaǵı 5 sanı\nprint(type(single), type(not_tuple))   # <class 'tuple'> <class 'int'>\n```\n\nKortejdi qawsırma emes, **útir** jaratadı. Qawsırmalar tek toparlaydı.\n\n## Barlıq «oqıytuǵın» ámeller — dizimlerdegidey\n\n```python\nt = (10, 20, 30, 20)\nprint(t[0], t[-1])     # 10 20\nprint(t[1:3])          # (20, 30) — kortej kesindisi de kortej\nprint(len(t), 20 in t) # 4 True\nprint(t.count(20), t.index(30))   # 2 2\nfor x in t:\n    print(x)\n```\n\n## Eń bastısı: kortej ózgermeytuǵın\n\n```python\nt = (10, 20, 30)\nt[0] = 99        # TypeError: 'tuple' object does not support item assignment\nt.append(40)     # AttributeError: kortejde append joq\n```\n\nKortejde tek eki metod bar: `count` hám `index`. «Ózgertiw» kerek bolsa — jańa kortej jaratıń: `t = t + (40,)`, yamasa dizimge aylandırıń: `list(t)`, al keri — `tuple(lst)`.\n\n**Bul ne ushın kerek?**\n- **Qorǵaw:** ózgermewi kerek maǵlıwmattı (koordinatalar, tuwılǵan sáne, sazlawlar) hesh kim tosınnan buzbaydı.\n- **Mánis:** kortej kod oqıwshısına «bul turaqlı maydanlardan turatuǵın bir jazba» dep aytadı, al dizim — «bul ósiwi múmkin bolǵan birdey túrdegi elementler toplamı».\n- **Sózlik giltleri** (17-sabaq) kortej bolıwı múmkin, biraq dizim bola almaydı.\n\n## Tarqatıw\n\n```python\npoint = (3, 4)\nx, y = point             # x = 3, y = 4\n\nname, age, city = (\"Neslixan\", 17, \"Nukus\")\n```\n\nShep táreptegi ózgeriwshiler sanı elementler sanına **teń** bolıwı kerek:\n\n```python\na, b = (1, 2, 3)   # ValueError: too many values to unpack\na, b, c = (1, 2)   # ValueError: not enough values to unpack\n```\n\nQálegen izbe-izlikti tarqatıwǵa boladı — dizimdi, qatardı, `split()` nátiyjesin:\n\n```python\na, b = input().split()   # \"3 4\" → a = \"3\", b = \"4\" (bul 8-sabaqta bolǵan edi!)\nfirst, second = \"al\"     # first = \"a\", second = \"l\"\n```\n\n## Mánlerdi almastırıw — bul tarqatıw\n\n```python\na, b = 1, 2\na, b = b, a      # oń tárepte (2, 1) korteji jıynaladı, shep tárepte ol tarqatıladı\nprint(a, b)      # 2 1\n```\n\n3-sabaqtaǵı sol usıl dál kortejler arqasında isleydi.\n\n## Juldızsha: «qalǵanı»\n\n```python\nfirst, *rest = [1, 2, 3, 4]       # first = 1, rest = [2, 3, 4]\n*body, last = [1, 2, 3, 4]        # body = [1, 2, 3], last = 4\nhead, *middle, tail = \"abcde\"     # head = \"a\", middle = [\"b\", \"c\", \"d\"], tail = \"e\"\n```\n\nJuldızshalı ózgeriwshi **barlıq artıq** elementlerdi aladı hám hár dayım **dizim** boladı (hátte bos). Juldızsha tek bir bolıwı múmkin.\n\nKerek emes mánlerdi `_` dep ataw qabıl etilgen: `_, y = point`.\n\n## `for` ciklinde tarqatıw\n\nKortejler dizimi — kesteni saqlawdıń kóp ushırasatuǵın usılı:\n\n```python\nstudents = [(\"Neslixan\", 92), (\"Ruslan\", 78), (\"Gulzira\", 85)]\nfor name, score in students:\n    print(f\"{name}: {score}\")\n```\n\nHár iteraciyada gezektegi kortej birden `name` hám `score` qa tarqatıladı.\n\n## Bir funkciyadan birneshe mán\n\nIshki `divmod(a, b)` funkciyası `(a // b, a % b)` kortejin qaytaradı:\n\n```python\nhours, minutes = divmod(135, 60)   # 2, 15\n```\n\n21-sabaqta óz funkciyalarıńızdı jaza baslaǵanda, birneshe mándi de kortej arqalı usılay qaytarasız.\n\n## Kortejlerdi salıstırıw hám tártiplew\n\nKortejler sózliktegi sózler sıyaqlı **shepten ońǵa qaray element-element menen** salıstırıladı: aldın birinshi elementler, teń bolsa — ekinshileri.\n\n```python\nprint((1, 9) < (2, 0))     # True — birinshi elementler sheshti\nprint((2, 1) < (2, 5))     # True — birinshileri teń, ekinshileri sheshti\n\npairs = [(2, \"b\"), (1, \"z\"), (2, \"a\")]\npairs.sort()\nprint(pairs)               # [(1, 'z'), (2, 'a'), (2, 'b')]\n```\n\nBunı birneshe belgi boyınsha tártiplew ushın qollanǵan qolaylı: mısalı, `(-score, name)` ballardıń kemeyiwi boyınsha, al teń bolǵanda — álipbe boyınsha tártipleydi.",
+    "code_example_ru": "point = (3, 4)\nx, y = point\nprint(x, y)\n\nstudents = [(\"Neslixan\", 92), (\"Ruslan\", 78), (\"Gulzira\", 92)]\nfor name, score in students:\n    print(f\"{name}: {score}\")\n\nfirst, *rest = [10, 20, 30, 40]\nprint(first, rest)\n\nhours, minutes = divmod(135, 60)\nprint(f\"{hours} ч {minutes} мин\")\n\nranking = []\nfor name, score in students:\n    ranking.append((-score, name))\nranking.sort()\nfor neg_score, name in ranking:\n    print(name, -neg_score)",
+    "code_example_qq": "point = (3, 4)\nx, y = point\nprint(x, y)\n\nstudents = [(\"Neslixan\", 92), (\"Ruslan\", 78), (\"Gulzira\", 92)]\nfor name, score in students:\n    print(f\"{name}: {score}\")\n\nfirst, *rest = [10, 20, 30, 40]\nprint(first, rest)\n\nhours, minutes = divmod(135, 60)\nprint(f\"{hours} saat {minutes} minut\")\n\nranking = []\nfor name, score in students:\n    ranking.append((-score, name))\nranking.sort()\nfor neg_score, name in ranking:\n    print(name, -neg_score)",
+    "code_walkthrough_ru": "1. `point = (3, 4)` — кортеж из двух чисел.\n2. `x, y = point` — распаковка: `x = 3`, `y = 4`. Вывод `3 4`.\n3. `students = [...]` — список кортежей: каждая запись — пара «имя, балл».\n4. `for name, score in students:` — каждый кортеж сразу раскладывается по двум переменным. Вывод: `Neslixan: 92`, `Ruslan: 78`, `Gulzira: 92`.\n5. `first, *rest = [10, 20, 30, 40]` — `first` получает первый элемент, `rest` — **список** остальных. Вывод: `10 [20, 30, 40]`.\n6. `hours, minutes = divmod(135, 60)` — `divmod` возвращает кортеж `(2, 15)`, который распаковывается. Вывод: `2 ч 15 мин`.\n7. `ranking.append((-score, name))` — строим новые кортежи: балл со знаком минус первым, имя вторым.\n8. `ranking.sort()` — кортежи сравниваются по первому элементу: `-92 < -78`, значит высокие баллы окажутся первыми. У Neslixan и Gulzira первые элементы равны (`-92`), и порядок решает имя: `\"Gulzira\" < \"Neslixan\"`.\n9. `for neg_score, name in ranking:` и `print(name, -neg_score)` — возвращаем знак обратно. Вывод: `Gulzira 92`, `Neslixan 92`, `Ruslan 78`.",
+    "code_walkthrough_qq": "1. `point = (3, 4)` — eki sannan turatuǵın kortej.\n2. `x, y = point` — tarqatıw: `x = 3`, `y = 4`. Shıǵarıw `3 4`.\n3. `students = [...]` — kortejler dizimi: hár jazba — «at, ball» jubı.\n4. `for name, score in students:` — hár kortej birden eki ózgeriwshige tarqatıladı. Shıǵarıw: `Neslixan: 92`, `Ruslan: 78`, `Gulzira: 92`.\n5. `first, *rest = [10, 20, 30, 40]` — `first` birinshi elementti, `rest` — qalǵanlarınıń **dizimin** aladı. Shıǵarıw: `10 [20, 30, 40]`.\n6. `hours, minutes = divmod(135, 60)` — `divmod` `(2, 15)` kortejin qaytaradı, ol tarqatıladı. Shıǵarıw: `2 saat 15 minut`.\n7. `ranking.append((-score, name))` — jańa kortejler dúzemiz: minus belgili ball birinshi, at ekinshi.\n8. `ranking.sort()` — kortejler birinshi elementi boyınsha salıstırıladı: `-92 < -78`, demek joqarı ballar birinshi boladı. Neslixan menen Gulzira nıń birinshi elementleri teń (`-92`), tártipti at sheshedi: `\"Gulzira\" < \"Neslixan\"`.\n9. `for neg_score, name in ranking:` hám `print(name, -neg_score)` — belgini keri qaytaramız. Shıǵarıw: `Gulzira 92`, `Neslixan 92`, `Ruslan 78`.",
+    "common_mistakes_ru": "1. **Кортеж из одного элемента без запятой:** `(5)` — это число. Нужно `(5,)` или `5,`.\n2. **Попытка изменить кортеж:** `t[0] = 1` → `TypeError`, `t.append(1)` → `AttributeError`. Создайте новый кортеж или используйте список.\n3. **Несовпадение количества при распаковке:** `a, b = (1, 2, 3)` → `ValueError: too many values to unpack`. Проверьте число элементов или используйте `*`.\n4. **Ожидают, что `*rest` будет кортежем:** переменная со звёздочкой всегда **список**.\n5. **Две звёздочки в одной распаковке:** `*a, *b = …` → `SyntaxError`.\n6. **Распаковка строки вместо списка слов:** `a, b = input()` для ввода `3 4` даст `ValueError` (в строке 3 символа). Нужно `input().split()`.\n7. **Забывают, что после `split()` значения — строки:** `a, b = input().split()` — `a + b` склеит текст. Превратите в `int`.\n8. **Путают порядок в кортеже:** `(score, name)` и `(name, score)` сортируются по-разному. Первым ставьте то, по чему сортируете.\n9. **Используют кортеж там, где данные растут:** для списка покупок, к которому добавляются товары, нужен список, а не кортеж.",
+    "common_mistakes_qq": "1. **Útirsiz bir elementli kortej:** `(5)` — bul san. `(5,)` yamasa `5,` kerek.\n2. **Kortejdi ózgertiwge urınıw:** `t[0] = 1` → `TypeError`, `t.append(1)` → `AttributeError`. Jańa kortej jaratıń yamasa dizim qollanıń.\n3. **Tarqatıwda sannıń sáykes kelmewi:** `a, b = (1, 2, 3)` → `ValueError: too many values to unpack`. Elementler sanın tekseriń yamasa `*` qollanıń.\n4. **`*rest` kortej boladı dep kútiw:** juldızshalı ózgeriwshi hár dayım **dizim**.\n5. **Bir tarqatıwda eki juldızsha:** `*a, *b = …` → `SyntaxError`.\n6. **Sózler diziminiń ornına qatardı tarqatıw:** `3 4` kirgiziw ushın `a, b = input()` `ValueError` beredi (qatarda 3 belgi). `input().split()` kerek.\n7. **`split()` ten keyin mánlerdiń qatar ekenin umıtıw:** `a, b = input().split()` — `a + b` tekstti jalǵaydı. `int` ke aylandırıń.\n8. **Kortejdegi tártipti shatastırıw:** `(score, name)` hám `(name, score)` ártúrli tártiplenedi. Neniń boyınsha tártiplesez, sonı birinshi qoyıń.\n9. **Maǵlıwmat ósetuǵın jerde kortej qollanıw:** tovarlar qosılatuǵın satıp alıwlar dizimi ushın kortej emes, dizim kerek."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте два целых числа **в одной строке** через пробел, поменяйте их местами одной строкой кода `a, b = b, a` и выведите через пробел. Для `3 7` — `7 3`.",
+      "statement_qq": "**Bir qatarda** probel arqalı eki pútin sandı oqıń, olardıń ornın `a, b = b, a` bir qatar kodı menen almastırıń hám probel arqalı shıǵarıń. `3 7` ushın — `7 3`.",
+      "hint_ru": "`a, b = input().split()` — распаковка результата `split()`. Затем `a, b = b, a` и `print(a, b)`.",
+      "hint_qq": "`a, b = input().split()` — `split()` nátiyjesin tarqatıw. Keyin `a, b = b, a` hám `print(a, b)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3 7\nassert output == '7 3\\n'\n#---\n# stdin: -1 5\nassert output == '5 -1\\n'\n#---\n# stdin: 0 0\nassert output == '0 0\\n'\n",
+      "solution_code": "a, b = input().split()\na, b = b, a\nprint(a, b)\n",
+      "solution_explanation_ru": "`split()` вернул список из двух строк, и он сразу распакован в `a` и `b`. Обмен `a, b = b, a` — это сборка кортежа `(b, a)` справа и его распаковка слева. Здесь числа не нужно превращать в `int`: мы их не складываем, а только переставляем.",
+      "solution_explanation_qq": "`split()` eki qatardan turatuǵın dizim qaytardı, ol birden `a` hám `b` ǵa tarqatıldı. `a, b = b, a` almastırıwı — oń tárepte `(b, a)` kortejin jıynaw hám onı shep tárepte tarqatıw. Bul jerde sanlardı `int` ke aylandırıw kerek emes: biz olardı qospaymız, tek ornın almastıramız."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте количество минут (целое) и выведите его в виде `<часы> h <минуты> min`. Используйте `divmod`. Для `135` — `2 h 15 min`.",
+      "statement_qq": "Minutlar sanın (pútin) oqıń hám onı `<saatlar> h <minutlar> min` túrinde shıǵarıń. `divmod` qollanıń. `135` ushın — `2 h 15 min`.",
+      "hint_ru": "`hours, minutes = divmod(total, 60)` — функция возвращает кортеж `(частное, остаток)`, который сразу распаковывается.",
+      "hint_qq": "`hours, minutes = divmod(total, 60)` — funkciya `(bólinbe, qaldıq)` kortejin qaytaradı, ol birden tarqatıladı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 135\nassert output == '2 h 15 min\\n'\n#---\n# stdin: 59\nassert output == '0 h 59 min\\n'\n#---\n# stdin: 60\nassert output == '1 h 0 min\\n'\n#---\n# stdin: 0\nassert output == '0 h 0 min\\n'\n",
+      "solution_code": "total = int(input())\nhours, minutes = divmod(total, 60)\nprint(f\"{hours} h {minutes} min\")\n",
+      "solution_explanation_ru": "`divmod(135, 60)` — то же, что `(135 // 60, 135 % 60)`, то есть `(2, 15)`, но за один вызов. Это пример функции, которая возвращает сразу два значения в виде кортежа.",
+      "solution_explanation_qq": "`divmod(135, 60)` — `(135 // 60, 135 % 60)` penen birdey, yaǵnıy `(2, 15)`, biraq bir shaqırıwda. Bul birden eki mándi kortej túrinde qaytaratuǵın funkciyanıń mısalı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "**Такси в городе-сетке.** На двух строках заданы две точки: `x y` (целые числа через пробел). Машина ездит только по горизонтали и вертикали. Выведите длину пути: `|x1 - x2| + |y1 - y2|`. Для `1 2` и `4 6` — `7`.",
+      "statement_qq": "**Tor-qaladaǵı taksi.** Eki qatarda eki noqat berilgen: `x y` (probel arqalı pútin sanlar). Mashina tek gorizontal hám vertikal boyınsha júredi. Jol uzınlıǵın shıǵarıń: `|x1 - x2| + |y1 - y2|`. `1 2` hám `4 6` ushın — `7`.",
+      "hint_ru": "Каждую строку распакуйте: `x1, y1 = input().split()` и превратите в `int`. Модуль (расстояние без знака) даёт встроенная функция `abs()`: `abs(-3) == 3`.",
+      "hint_qq": "Hár qatardı tarqatıń: `x1, y1 = input().split()` hám `int` ke aylandırıń. Modul (belgisiz aralıq) ishki `abs()` funkciyası arqalı alınadı: `abs(-3) == 3`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 1 2\n# stdin: 4 6\nassert output == '7\\n'\n#---\n# stdin: 0 0\n# stdin: 0 0\nassert output == '0\\n'\n#---\n# stdin: 5 -2\n# stdin: -1 3\nassert output == '11\\n'\n",
+      "solution_code": "x1, y1 = input().split()\nx2, y2 = input().split()\nx1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)\nprint(abs(x1 - x2) + abs(y1 - y2))\n",
+      "solution_explanation_ru": "Строка `x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)` — тоже распаковка: справа кортеж из четырёх чисел, слева четыре имени. `abs` нужен, потому что разность может быть отрицательной, а длина пути — нет.",
+      "solution_explanation_qq": "`x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)` qatarı da tarqatıw: oń tárepte tórt sannan turatuǵın kortej, shep tárepte tórt at. `abs` kerek, sebebi ayırma teris bolıwı múmkin, al jol uzınlıǵı — joq."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте строку из нескольких слов (не меньше двух). С помощью распаковки со звёздочкой выведите три строки: `First: <первое слово>`, `Last: <последнее слово>`, `Middle: <сколько слов между ними>`.",
+      "statement_qq": "Birneshe sózden (ekewden kem emes) turatuǵın qatardı oqıń. Juldızshalı tarqatıw járdeminde úsh qatar shıǵarıń: `First: <birinshi sóz>`, `Last: <sońǵı sóz>`, `Middle: <olardıń arasında neshe sóz>`.",
+      "hint_ru": "`first, *middle, last = input().split()` — `middle` получит список всех слов между первым и последним (может быть пустым).",
+      "hint_qq": "`first, *middle, last = input().split()` — `middle` birinshi menen sońǵısınıń arasındaǵı barlıq sózlerdiń dizimin aladı (bos bolıwı da múmkin).",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: one two three four\nassert output == 'First: one\\nLast: four\\nMiddle: 2\\n'\n#---\n# stdin: hello world\nassert output == 'First: hello\\nLast: world\\nMiddle: 0\\n'\n#---\n# stdin: a b c d e f g\nassert output == 'First: a\\nLast: g\\nMiddle: 5\\n'\n",
+      "solution_code": "first, *middle, last = input().split()\nprint(f\"First: {first}\")\nprint(f\"Last: {last}\")\nprint(f\"Middle: {len(middle)}\")\n",
+      "solution_explanation_ru": "Звёздочка забирает «всё остальное» в список. Для двух слов `middle` — пустой список `[]`, и `len` даёт `0`. Без звёздочки пришлось бы писать `words[0]`, `words[-1]` и `len(words) - 2`.",
+      "solution_explanation_qq": "Juldızsha «qalǵannıń bárin» dizimge aladı. Eki sóz ushın `middle` — bos `[]` dizimi hám `len` `0` beredi. Juldızshasız `words[0]`, `words[-1]` hám `len(words) - 2` dep jazıwǵa tuwra keler edi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Сначала вводится `n`, затем `n` строк вида `<имя> <балл>`. Выведите имя и балл лучшего ученика через пробел. Если лучших несколько, выведите того, кто встретился первым.",
+      "statement_qq": "Aldın `n`, keyin `<at> <ball>` túrindegi `n` qatar kirgiziledi. Eń jaqsı oqıwshınıń atın hám ballın probel arqalı shıǵarıń. Eger eń jaqsıları birneshe bolsa, birinshi ushıraǵanın shıǵarıń.",
+      "hint_ru": "Храните лучшего как кортеж `best = (name, score)`. Читайте строки через `name, score = input().split()`; если `int(score) > best[1]`, замените `best`. Стартовое значение — первая запись.",
+      "hint_qq": "Eń jaqsısın `best = (name, score)` korteji retinde saqlań. Qatarlardı `name, score = input().split()` arqalı oqıń; eger `int(score) > best[1]` bolsa, `best` tı almastırıń. Baslanǵısh mán — birinshi jazba.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: Neslixan 85\n# stdin: Ruslan 92\n# stdin: Gulzira 78\nassert output == 'Ruslan 92\\n'\n#---\n# stdin: 2\n# stdin: Ernazar 90\n# stdin: Maman 90\nassert output == 'Ernazar 90\\n'\n#---\n# stdin: 1\n# stdin: Gulnara 50\nassert output == 'Gulnara 50\\n'\n",
+      "solution_code": "n = int(input())\nname, score = input().split()\nbest = (name, int(score))\nfor _ in range(n - 1):\n    name, score = input().split()\n    score = int(score)\n    if score > best[1]:\n        best = (name, score)\nbest_name, best_score = best\nprint(best_name, best_score)\n",
+      "solution_explanation_ru": "Кортеж `best` хранит **связанную пару** — имя и балл всегда меняются вместе, их невозможно случайно «рассинхронизировать». Строгое `>` оставляет первого из равных. Первая запись читается отдельно — тот же приём, что в уроке 14 с максимумом.",
+      "solution_explanation_qq": "`best` korteji **baylanıslı jubın** saqlaydı — at hám ball hár dayım birge ózgeredi, olardı tosınnan «ajıratıp» jiberiw múmkin emes. Qatań `>` teńlerdiń birinshisin qaldıradı. Birinshi jazba bólek oqıladı — 14-sabaqtaǵı eń úlken mán menen birdey usıl."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Рейтинг.** Сначала вводится `n`, затем `n` строк `<имя> <балл>`. Выведите рейтинг: по убыванию балла, а при равных баллах — по алфавиту. Формат строки: `<место>. <имя> <балл>`.",
+      "statement_qq": "**Reyting.** Aldın `n`, keyin `<at> <ball>` túrindegi `n` qatar kirgiziledi. Reytingti shıǵarıń: ballardıń kemeyiwi boyınsha, al ballar teń bolǵanda — álipbe boyınsha. Qatar formatı: `<orın>. <at> <ball>`.",
+      "hint_ru": "Сохраняйте кортежи `(-score, name)`: минус перевернёт порядок баллов, а при равенстве сработает сравнение имён. Затем `records.sort()` и вывод с номером `i + 1`.",
+      "hint_qq": "`(-score, name)` kortejlerin saqlań: minus ballar tártibin keri buradı, al teń bolǵanda atlardı salıstırıw isleydi. Keyin `records.sort()` hám `i + 1` nomeri menen shıǵarıw.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 4\n# stdin: Neslixan 92\n# stdin: Ruslan 78\n# stdin: Gulzira 92\n# stdin: Ernazar 85\nassert output == '1. Gulzira 92\\n2. Neslixan 92\\n3. Ernazar 85\\n4. Ruslan 78\\n'\n#---\n# stdin: 3\n# stdin: Shaxsanem 70\n# stdin: Suliwxan 70\n# stdin: Iymanbay 70\nassert output == '1. Iymanbay 70\\n2. Shaxsanem 70\\n3. Suliwxan 70\\n'\n#---\n# stdin: 1\n# stdin: Ajiniyaz 1\nassert output == '1. Ajiniyaz 1\\n'\n",
+      "solution_code": "n = int(input())\nrecords = []\nfor _ in range(n):\n    name, score = input().split()\n    records.append((-int(score), name))\nrecords.sort()\nfor i in range(len(records)):\n    neg_score, name = records[i]\n    print(f\"{i + 1}. {name} {-neg_score}\")\n",
+      "solution_explanation_ru": "Приём `(-score, name)` — классика сортировки по нескольким признакам: кортежи сравниваются сначала по первому элементу, а при равенстве — по второму. Минус превращает «по убыванию» в «по возрастанию», и одной `sort()` хватает на оба правила.",
+      "solution_explanation_qq": "`(-score, name)` usılı — birneshe belgi boyınsha tártiplewdiń klassikası: kortejler aldın birinshi elementi, teń bolǵanda ekinshisi boyınsha salıstırıladı. Minus «kemeyiw boyınsha» nı «ósiw boyınsha» ǵa aylandıradı hám eki qaǵıyda ushın bir `sort()` jetkilikli."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Чек.** Сначала вводится `n`, затем `n` строк `<товар> <количество> <цена>` (товар — одно слово, числа целые). Выведите для каждого товара строку `<товар>: <кол-во> x <цена> = <сумма>`, а в конце — `Total: <итог>`.",
+      "statement_qq": "**Chek.** Aldın `n`, keyin `<tovar> <sanı> <bahası>` túrindegi `n` qatar kirgiziledi (tovar — bir sóz, sanlar pútin). Hár tovar ushın `<tovar>: <sanı> x <bahası> = <summa>` qatarın, al aqırında — `Total: <jámi>` shıǵarıń.",
+      "hint_ru": "Сначала соберите список кортежей `(item, qty, price)`, затем пройдите его циклом `for item, qty, price in order:` — распаковка сразу в три переменные.",
+      "hint_qq": "Aldın `(item, qty, price)` kortejleriniń dizimin jıynań, keyin onı `for item, qty, price in order:` cikli menen ótiń — birden úsh ózgeriwshige tarqatıw.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: bread 2 4000\n# stdin: milk 1 9000\n# stdin: eggs 10 1500\nassert output == 'bread: 2 x 4000 = 8000\\nmilk: 1 x 9000 = 9000\\neggs: 10 x 1500 = 15000\\nTotal: 32000\\n'\n#---\n# stdin: 1\n# stdin: tea 3 12000\nassert output == 'tea: 3 x 12000 = 36000\\nTotal: 36000\\n'\n",
+      "solution_code": "n = int(input())\norder = []\nfor _ in range(n):\n    item, qty, price = input().split()\n    order.append((item, int(qty), int(price)))\ntotal = 0\nfor item, qty, price in order:\n    cost = qty * price\n    total += cost\n    print(f\"{item}: {qty} x {price} = {cost}\")\nprint(f\"Total: {total}\")\n",
+      "solution_explanation_ru": "Ввод и обработка разделены: сначала данные сохранены как список записей-кортежей, потом обработаны. Распаковка в `for` делает код читаемым: `qty * price` понятнее, чем `rec[1] * rec[2]`.",
+      "solution_explanation_qq": "Kirgiziw hám islew ajıratılǵan: aldın maǵlıwmat kortej-jazbalar dizimi retinde saqlandı, keyin islendi. `for` taǵı tarqatıw kodtı túsinikli etedi: `qty * price` `rec[1] * rec[2]` den túsiniklirek."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Пересечение прямоугольников.** На двух строках заданы два прямоугольника со сторонами, параллельными осям: `x1 y1 x2 y2` — левый нижний и правый верхний углы. Выведите площадь их пересечения или `0`, если они не пересекаются (касание по стороне — тоже `0`). Для `0 0 4 3` и `2 1 6 5` — `4`.",
+      "statement_qq": "**Tuwrı múyeshliklerdiń kesilisiwi.** Eki qatarda tárepleri kósherlerge parallel eki tuwrı múyeshlik berilgen: `x1 y1 x2 y2` — shep tómengi hám oń joqarǵı múyeshleri. Olardıń kesilisiw maydanın, al kesilispese (tárep boyınsha tiyisiw de) `0` shıǵarıń. `0 0 4 3` hám `2 1 6 5` ushın — `4`.",
+      "hint_ru": "Распакуйте каждую строку в четыре числа. Ширина пересечения — `min(правых x) - max(левых x)`, высота — `min(верхних y) - max(нижних y)`. Если ширина или высота не больше нуля — пересечения нет.",
+      "hint_qq": "Hár qatardı tórt sanǵa tarqatıń. Kesilisiw keńligi — `min(oń x lar) - max(shep x lar)`, biyikligi — `min(joqarǵı y lar) - max(tómengi y lar)`. Keńlik yamasa biyiklik nolden úlken bolmasa — kesilisiw joq.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 0 0 4 3\n# stdin: 2 1 6 5\nassert output == '4\\n'\n#---\n# stdin: 0 0 2 2\n# stdin: 3 3 5 5\nassert output == '0\\n'\n#---\n# stdin: 0 0 2 2\n# stdin: 2 0 4 2\nassert output == '0\\n'\n#---\n# stdin: 0 0 10 10\n# stdin: 2 3 5 7\nassert output == '12\\n'\n#---\n# stdin: -3 -3 1 1\n# stdin: -1 -5 2 0\nassert output == '6\\n'\n",
+      "solution_code": "ax1, ay1, ax2, ay2 = input().split()\nbx1, by1, bx2, by2 = input().split()\nax1, ay1, ax2, ay2 = int(ax1), int(ay1), int(ax2), int(ay2)\nbx1, by1, bx2, by2 = int(bx1), int(by1), int(bx2), int(by2)\nwidth = min(ax2, bx2) - max(ax1, bx1)\nheight = min(ay2, by2) - max(ay1, by1)\nif width > 0 and height > 0:\n    print(width * height)\nelse:\n    print(0)\n",
+      "solution_explanation_ru": "Пересечение — тоже прямоугольник: его левая граница — правее из двух левых (`max`), правая — левее из двух правых (`min`). Если «левая» оказалась не левее «правой», ширина `<= 0`, и пересечения нет. Тест `0 0 2 2` и `2 0 4 2` — касание по стороне: ширина `0`, ответ `0`. Тест с прямоугольником внутри другого даёт площадь внутреннего: `3 × 4 = 12`.",
+      "solution_explanation_qq": "Kesilisiw de — tuwrı múyeshlik: onıń shep shegarası — eki shep shegaranıń ońıraǵı (`max`), oń shegarası — eki oń shegaranıń shepirek turǵanı (`min`). Eger «shep» shegara «oń» shegaradan shepte bolmasa, keńlik `<= 0` hám kesilisiw joq. `0 0 2 2` hám `2 0 4 2` testi — tárep boyınsha tiyisiw: keńlik `0`, juwap `0`. Biri ekinshisiniń ishindegi tuwrı múyeshlik testi ishkisiniń maydanın beredi: `3 × 4 = 12`."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Какая запись создаёт кортеж из одного элемента?",
+      "text_qq": "Qaysı jazıw bir elementli kortej jaratadı?",
+      "options_ru": [
+        "`(5)`",
+        "`[5]`",
+        "`(5,)`",
+        "`tuple 5`"
+      ],
+      "options_qq": [
+        "`(5)`",
+        "`[5]`",
+        "`(5,)`",
+        "`tuple 5`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Кортеж создаёт запятая. `(5)` — просто число в скобках, `[5]` — список. `(5,)` — кортеж из одного элемента.",
+      "explanation_qq": "Kortejdi útir jaratadı. `(5)` — qawsırmadaǵı ápiwayı san, `[5]` — dizim. `(5,)` — bir elementli kortej."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что произойдёт?\n\nt = (1, 2, 3)\nt[0] = 10",
+      "text_qq": "Ne boladı?\n\nt = (1, 2, 3)\nt[0] = 10",
+      "options_ru": [
+        "`TypeError`",
+        "`t` станет `(10, 2, 3)`",
+        "`IndexError`",
+        "`t` станет `[10, 2, 3]`"
+      ],
+      "options_qq": [
+        "`TypeError`",
+        "`t` `(10, 2, 3)` ke aylanadı",
+        "`IndexError`",
+        "`t` `[10, 2, 3]` ke aylanadı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Кортеж неизменяемый: присваивание по индексу запрещено — `TypeError: 'tuple' object does not support item assignment`. Нужен новый кортеж или список.",
+      "explanation_qq": "Kortej ózgermeytuǵın: indeks boyınsha mán beriw qadaǵan — `TypeError: 'tuple' object does not support item assignment`. Jańa kortej yamasa dizim kerek."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что произойдёт при `a, b = (1, 2, 3)`?",
+      "text_qq": "`a, b = (1, 2, 3)` te ne boladı?",
+      "options_ru": [
+        "`a = 1`, `b = 2`, тройка отбросится",
+        "`a = 1`, `b = (2, 3)`",
+        "`a = (1, 2)`, `b = 3`",
+        "`ValueError: too many values to unpack`"
+      ],
+      "options_qq": [
+        "`a = 1`, `b = 2`, úshlik taslanadı",
+        "`a = 1`, `b = (2, 3)`",
+        "`a = (1, 2)`, `b = 3`",
+        "`ValueError: too many values to unpack`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "При распаковке число переменных должно точно совпадать с числом элементов. Python ничего не отбрасывает молча. Чтобы забрать «лишнее», нужна звёздочка: `a, *b = (1, 2, 3)`.",
+      "explanation_qq": "Tarqatıwda ózgeriwshiler sanı elementler sanına dál teń bolıwı kerek. Python hesh nárseni únsiz taslamaydı. «Artıǵın» alıw ushın juldızsha kerek: `a, *b = (1, 2, 3)`."
+    },
+    {
+      "number": 4,
+      "text_ru": "Чему равно `rest`?\n\nfirst, *rest = (1, 2, 3, 4)",
+      "text_qq": "`rest` nege teń?\n\nfirst, *rest = (1, 2, 3, 4)",
+      "options_ru": [
+        "`(2, 3, 4)`",
+        "`[2, 3, 4]`",
+        "`4`",
+        "`[1, 2, 3, 4]`"
+      ],
+      "options_qq": [
+        "`(2, 3, 4)`",
+        "`[2, 3, 4]`",
+        "`4`",
+        "`[1, 2, 3, 4]`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Переменная со звёздочкой забирает все оставшиеся элементы и всегда становится **списком**, даже если распаковывался кортеж.",
+      "explanation_qq": "Juldızshalı ózgeriwshi qalǵan barlıq elementlerdi aladı hám hátte kortej tarqatılsa da, hár dayım **dizim** boladı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет код?\n\na, b = 1, 2\na, b = b, a\nprint(a, b)",
+      "text_qq": "Kod ne shıǵaradı?\n\na, b = 1, 2\na, b = b, a\nprint(a, b)",
+      "options_ru": [
+        "`1 2`",
+        "`2 2`",
+        "`1 1`",
+        "`2 1`"
+      ],
+      "options_qq": [
+        "`1 2`",
+        "`2 2`",
+        "`1 1`",
+        "`2 1`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Сначала вычисляется правая часть — кортеж `(2, 1)` из **старых** значений. Потом он распаковывается в `a` и `b`. Поэтому обмен происходит без временной переменной.",
+      "explanation_qq": "Aldın oń tárep — **eski** mánlerden `(2, 1)` korteji esaplanadı. Keyin ol `a` hám `b` ǵa tarqatıladı. Sonlıqtan almastırıw waqıtsha ózgeriwshisiz ámelge asadı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет `print((1, 9) < (2, 0))`?",
+      "text_qq": "`print((1, 9) < (2, 0))` ne shıǵaradı?",
+      "options_ru": [
+        "`True`",
+        "`False`",
+        "`TypeError`",
+        "`(1, 9)`"
+      ],
+      "options_qq": [
+        "`True`",
+        "`False`",
+        "`TypeError`",
+        "`(1, 9)`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Кортежи сравниваются поэлементно слева направо. Первые элементы разные: `1 < 2`, поэтому ответ `True`, вторые элементы уже не смотрят.",
+      "explanation_qq": "Kortejler shepten ońǵa element-element menen salıstırıladı. Birinshi elementler ártúrli: `1 < 2`, sonlıqtan juwap `True`, ekinshi elementlerge endi qaralmaydı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что вернёт `divmod(17, 5)`?",
+      "text_qq": "`divmod(17, 5)` neni qaytaradı?",
+      "options_ru": [
+        "`3.4`",
+        "`2`",
+        "`(3, 2)`",
+        "`[3, 2]`"
+      ],
+      "options_qq": [
+        "`3.4`",
+        "`2`",
+        "`(3, 2)`",
+        "`[3, 2]`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`divmod` возвращает **кортеж** из целой части и остатка: `(17 // 5, 17 % 5)` = `(3, 2)`. Его удобно сразу распаковать: `q, r = divmod(17, 5)`.",
+      "explanation_qq": "`divmod` pútin bólim hám qaldıqtan turatuǵın **kortej** qaytaradı: `(17 // 5, 17 % 5)` = `(3, 2)`. Onı birden tarqatqan qolaylı: `q, r = divmod(17, 5)`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что выведет код (каждое значение на своей строке)?\n\nfor name, score in [(\"A\", 5), (\"B\", 7)]:\n    print(name)",
+      "text_qq": "Kod ne shıǵaradı (hár mán óz qatarında)?\n\nfor name, score in [(\"A\", 5), (\"B\", 7)]:\n    print(name)",
+      "options_ru": [
+        "`5` и `7`",
+        "`A` и `B`",
+        "`(\"A\", 5)` и `(\"B\", 7)`",
+        "`ValueError`"
+      ],
+      "options_qq": [
+        "`5` hám `7`",
+        "`A` hám `B`",
+        "`(\"A\", 5)` hám `(\"B\", 7)`",
+        "`ValueError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "На каждой итерации кортеж раскладывается: `name` получает первый элемент, `score` — второй. Печатается только `name`.",
+      "explanation_qq": "Hár iteraciyada kortej tarqatıladı: `name` birinshi elementti, `score` — ekinshisin aladı. Tek `name` basıladı."
+    },
+    {
+      "number": 9,
+      "text_ru": "Какой метод есть у кортежа?",
+      "text_qq": "Kortejde qaysı metod bar?",
+      "options_ru": [
+        "`append`",
+        "`sort`",
+        "`count`",
+        "`remove`"
+      ],
+      "options_qq": [
+        "`append`",
+        "`sort`",
+        "`count`",
+        "`remove`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "У кортежа только «читающие» методы: `count` и `index`. Все методы, которые меняют коллекцию (`append`, `sort`, `remove`), есть только у списка.",
+      "explanation_qq": "Kortejde tek «oqıytuǵın» metodlar bar: `count` hám `index`. Kollekciyanı ózgertetuǵın barlıq metodlar (`append`, `sort`, `remove`) tek dizimde bar."
+    },
+    {
+      "number": 10,
+      "text_ru": "Какого типа будет `x` после `x = 1, 2, 3`?",
+      "text_qq": "`x = 1, 2, 3` ten keyin `x` qanday túrde boladı?",
+      "options_ru": [
+        "`tuple`",
+        "`list`",
+        "`int` — равно 1",
+        "Ошибка: нужны скобки"
+      ],
+      "options_qq": [
+        "`tuple`",
+        "`list`",
+        "`int` — 1 ge teń",
+        "Qátelik: qawsırma kerek"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Значения через запятую без скобок образуют кортеж `(1, 2, 3)`. Скобки нужны только для группировки и для пустого кортежа `()`.",
+      "explanation_qq": "Qawsırmasız útir arqalı jazılǵan mánler `(1, 2, 3)` kortejin payda etedi. Qawsırmalar tek toparlaw hám bos `()` korteji ushın kerek."
+    }
+  ]
+}

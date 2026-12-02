@@ -1,0 +1,129 @@
+{% extends "web/base.html" %}
+{% load web_extras %}
+{% block title %}Python Backend{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{% bi "Программа курса" "Kurs baǵdarlaması" %}</h1>
+    <p class="muted">{% bi "От нуля до Senior Backend — 8 модулей: Python, SQL, боты, Django, FastAPI, Redis, архитектура и деплой." "Nolden Senior Backendke shekem — 8 modul: Python, SQL, botlar, Django, FastAPI, Redis, arxitektura hám deploy." %}</p>
+  </div>
+  <div class="seg-tabs" role="group" aria-label="Module filter">
+    <button type="button" class="seg-tab is-active" data-filter-modules="all">{% bi "Все" "Barlıǵı" %}</button>
+    <button type="button" class="seg-tab" data-filter-modules="open">{% bi "Доступные" "Ashıq" %}</button>
+    <button type="button" class="seg-tab" data-filter-modules="soon">{% bi "Скоро" "Tez arada" %}</button>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-card__top">
+      <span class="stat-ico stat-ico--ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </span>
+      <span class="stat-card__label">{% bi "Модулей курса" "Kurs modulleri" %}</span>
+    </div>
+    <div class="stat-card__val">{{ modules|length }}</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card__top">
+      <span class="stat-ico stat-ico--warn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </span>
+      <span class="stat-card__label">{% bi "Открыто уроков" "Ashıq sabaqlar" %}</span>
+    </div>
+    <div class="stat-card__val">{{ total }}</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card__top">
+      <span class="stat-ico stat-ico--blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </span>
+      <span class="stat-card__label">{% bi "Пройдено уроков" "Ótilgen sabaqlar" %}</span>
+    </div>
+    <div class="stat-card__val">{{ done }}/{{ total }}</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card__top">
+      <span class="stat-ico stat-ico--ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </span>
+      <span class="stat-card__label">{% bi "Общий прогресс" "Ulıwma progress" %}</span>
+    </div>
+    <div class="stat-card__val">{{ percent }}%</div>
+  </div>
+</section>
+
+{% if not user.is_authenticated %}
+<section class="cta-banner">
+  <div class="cta-banner__text">
+    <strong>{% bi "Сохраняйте свой прогресс и проходите тесты" "Rawajlanıwıńızdı saqlań hám testlerdi tapsırıń" %}</strong>
+    <span class="muted small">{% bi "Регистрируйтесь бесплатно, решайте по 8 задач и сдавайте тесты на 8/10." "Biypul dizimnen ótiń, hár sabaqta 8 másele sheship 8/10 test tapsırıń." %}</span>
+  </div>
+  <a class="btn" href="{% url 'register' %}">{% bi "Начать бесплатно" "Biypul baslaw" %}</a>
+</section>
+{% endif %}
+
+<div class="section-row">
+  <h2 class="section-heading">{% bi "Модули курса" "Kurs modulleri" %}</h2>
+</div>
+
+<section class="grid" id="modules-grid">
+  {% for m in modules %}
+  {% if m.is_published or user.is_staff %}
+  <a class="card card--link" href="{% url 'module' m.slug %}" data-module-state="open">
+  {% else %}
+  <div class="card card--soon" data-module-state="soon">
+  {% endif %}
+    <div class="card__head">
+      <div>
+        <h3 class="card__title">{% tr m "title" %}</h3>
+        <div class="card__sub">{% bi "Модуль" "Modul" %} {{ m.order }}</div>
+      </div>
+      <span class="card__num">{{ m.order }}</span>
+    </div>
+
+    <div class="card__pills">
+      <span class="pill-tag">RU + QQ</span>
+      {% if m.is_published or user.is_staff %}
+        <span class="pill-tag">{{ m.total }} {% bi "уроков" "sabaq" %}</span>
+      {% else %}
+        <span class="pill-tag pill-tag--muted">{% bi "Скоро" "Tez arada" %}</span>
+      {% endif %}
+    </div>
+
+    <p class="card__text muted">{% tr m "description" %}</p>
+
+    <div class="card__foot">
+      {% if m.is_published or user.is_staff %}
+        <div class="bar bar--sm"><div class="bar__fill" style="width: {{ m.percent }}%"></div></div>
+        <div class="card__progress-meta">
+          <span class="muted small">{% bi "Прогресс" "Progress" %} · {{ m.done }}/{{ m.total }} {% bi "уроков" "sabaq" %}</span>
+          <span class="card__pct">{{ m.percent }}%</span>
+        </div>
+      {% else %}
+        <div class="card__progress-meta">
+          <span class="badge">{% bi "Скоро" "Tez arada" %}</span>
+          <span class="muted small">0%</span>
+        </div>
+      {% endif %}
+    </div>
+  {% if m.is_published or user.is_staff %}</a>{% else %}</div>{% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

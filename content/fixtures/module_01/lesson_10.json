@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l10",
+    "order": 10,
+    "title_ru": "Условия if / elif / else",
+    "title_qq": "if / elif / else shártleri",
+    "analogy_ru": "Представьте **водителя у светофора**. Он не думает обо всех сигналах сразу, а проверяет их по порядку:\n\n- **если** горит зелёный — едет;\n- **иначе, если** горит жёлтый — притормаживает;\n- **иначе** (остался только красный) — стоит.\n\nВодитель выбирает **одно** действие: увидев зелёный, он уже не проверяет жёлтый. Ровно так работает конструкция `if / elif / else`: Python идёт сверху вниз, находит **первое** истинное условие, выполняет его блок и пропускает всё остальное. Если ни одно условие не подошло, срабатывает `else` — «план на все остальные случаи».",
+    "analogy_qq": "**Svetofor aldındaǵı aydawshını** kóz aldıńızǵa keltiriń. Ol barlıq belgiler haqqında birden oylamaydı, olardı tártip penen tekseredi:\n\n- **eger** jasıl janıp tursa — júredi;\n- **bolmasa, eger** sarı janıp tursa — tezligin páseytedi;\n- **bolmasa** (tek qızıl qaldı) — toqtaydı.\n\nAydawshı **bir** háreketti tańlaydı: jasıldı kórgennen keyin ol sarını endi tekserbeydi. `if / elif / else` dúzilisi dál usılay isleydi: Python joqarıdan tómenge júredi, **birinshi** haqıyqat shártti tabadı, onıń blogın orınlaydı hám qalǵanınıń bárin ótkizip jiberedi. Hesh bir shárt tuwrı kelmese, `else` isleydi — «qalǵan barlıq jaǵdaylar ushın reje».",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"if / elif / else flow\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">if / elif / else: проверка сверху вниз до первого True</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">if / elif / else: birinshi True ǵa shekem joqarıdan tómenge</text><rect x=\"20\" y=\"40\" width=\"130\" height=\"30\" rx=\"8\" class=\"dg-card\"/><text x=\"85\" y=\"60\" text-anchor=\"middle\" class=\"dg-mono-s\">score = 75</text><text x=\"105\" y=\"98\" text-anchor=\"middle\" class=\"dg-name\">if</text><polygon points=\"17,145 105,106 193,145 105,184\" class=\"dg-box dg-bool\"/><text x=\"105\" y=\"150\" text-anchor=\"middle\" class=\"dg-mono-s\">score &gt;= 90</text><line x1=\"105\" y1=\"186\" x2=\"105\" y2=\"222\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"113\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">да</text><text data-l=\"qq\" x=\"113\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">awa</text><rect x=\"35\" y=\"226\" width=\"140\" height=\"44\" rx=\"12\" class=\"dg-box dg-none\"/><text x=\"105\" y=\"253\" text-anchor=\"middle\" class=\"dg-mono-s\">grade = \"A\"</text><text x=\"305\" y=\"98\" text-anchor=\"middle\" class=\"dg-name\">elif</text><polygon points=\"217,145 305,106 393,145 305,184\" class=\"dg-box dg-bool\"/><text x=\"305\" y=\"150\" text-anchor=\"middle\" class=\"dg-mono-s\">score &gt;= 75</text><line x1=\"305\" y1=\"186\" x2=\"305\" y2=\"222\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"313\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">да</text><text data-l=\"qq\" x=\"313\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">awa</text><rect x=\"235\" y=\"226\" width=\"140\" height=\"44\" rx=\"12\" class=\"dg-box dg-int\"/><text x=\"305\" y=\"253\" text-anchor=\"middle\" class=\"dg-mono-s\">grade = \"B\"</text><text x=\"505\" y=\"98\" text-anchor=\"middle\" class=\"dg-name\">elif</text><polygon points=\"417,145 505,106 593,145 505,184\" class=\"dg-box dg-none\"/><text x=\"505\" y=\"150\" text-anchor=\"middle\" class=\"dg-mono-s\">score &gt;= 60</text><line x1=\"505\" y1=\"186\" x2=\"505\" y2=\"222\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"513\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">да</text><text data-l=\"qq\" x=\"513\" y=\"208\" text-anchor=\"start\" class=\"dg-cap2\">awa</text><rect x=\"435\" y=\"226\" width=\"140\" height=\"44\" rx=\"12\" class=\"dg-box dg-none\"/><text x=\"505\" y=\"253\" text-anchor=\"middle\" class=\"dg-mono-s\">grade = \"C\"</text><line x1=\"195\" y1=\"145\" x2=\"215\" y2=\"145\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"205\" y=\"132\" text-anchor=\"middle\" class=\"dg-cap2\">нет</text><text data-l=\"qq\" x=\"205\" y=\"132\" text-anchor=\"middle\" class=\"dg-cap2\">yaq</text><line x1=\"395\" y1=\"145\" x2=\"415\" y2=\"145\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"405\" y=\"132\" text-anchor=\"middle\" class=\"dg-cap2\">нет</text><text data-l=\"qq\" x=\"405\" y=\"132\" text-anchor=\"middle\" class=\"dg-cap2\">yaq</text><line x1=\"595\" y1=\"145\" x2=\"623\" y2=\"145\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"609\" y=\"132\" text-anchor=\"middle\" class=\"dg-cap2\">нет</text><text data-l=\"qq\" x=\"609\" y=\"132\" text-anchor=\"middle\" class=\"dg-cap2\">yaq</text><text x=\"685\" y=\"98\" text-anchor=\"middle\" class=\"dg-name\">else</text><rect x=\"625\" y=\"123\" width=\"120\" height=\"44\" rx=\"12\" class=\"dg-box dg-none\"/><text x=\"685\" y=\"150\" text-anchor=\"middle\" class=\"dg-mono-s\">grade = \"F\"</text><text data-l=\"ru\" x=\"380\" y=\"298\" text-anchor=\"middle\" class=\"dg-cap2\">При score = 75: первое условие False, второе True → выполняется только ветка B</text><text data-l=\"qq\" x=\"380\" y=\"298\" text-anchor=\"middle\" class=\"dg-cap2\">score = 75 te: birinshi shárt False, ekinshisi True → tek B tarmaǵı orınlanadı</text><text data-l=\"ru\" x=\"380\" y=\"324\" text-anchor=\"middle\" class=\"dg-cap\">Остальные elif и else уже не проверяются</text><text data-l=\"qq\" x=\"380\" y=\"324\" text-anchor=\"middle\" class=\"dg-cap\">Qalǵan elif hám else endi tekserilmeydi</text></svg>",
+    "theory_ru": "## `if` — выполнить код только при условии\n\n```python\ntemperature = 35\nif temperature > 30:\n    print(\"Жарко\")\n    print(\"Пейте воду\")\nprint(\"Готово\")\n```\n\nРазберём форму записи:\n\n1. Слово `if`, затем **условие** — любое выражение из прошлого урока (`temperature > 30`).\n2. В конце строки — **двоеточие** `:`. Оно говорит: «дальше идёт блок».\n3. **Блок** — строки с отступом в **4 пробела**. Они выполняются, только если условие истинно.\n4. Первая строка **без** отступа (`print(\"Готово\")`) уже не входит в блок и выполняется всегда.\n\nПри `temperature = 35` программа выведет три строки, при `20` — только `Готово`.\n\n## Отступы — это часть синтаксиса\n\nВо многих языках блок выделяют фигурными скобками, а в Python — **отступами**. Все строки одного блока должны иметь **одинаковый** отступ. Принято использовать 4 пробела (редактор обычно ставит их по клавише Tab).\n\n```python\nif temperature > 30:\nprint(\"Жарко\")          # IndentationError: нет отступа\n```\n\nПустой блок тоже недопустим. Если блок пока не нужен, пишут `pass` — команду «ничего не делать»:\n\n```python\nif temperature > 30:\n    pass\n```\n\n## `else` — «во всех остальных случаях»\n\n```python\nn = 7\nif n % 2 == 0:\n    print(\"Чётное\")\nelse:\n    print(\"Нечётное\")\n```\n\nВыполнится **ровно одна** из двух веток. У `else` **нет условия**: он срабатывает, когда условие `if` ложно. `else` пишется на том же уровне отступа, что и `if`, и тоже заканчивается двоеточием.\n\n## `elif` — цепочка проверок\n\nКогда вариантов больше двух, используют `elif` (сокращение от *else if* — «иначе, если»):\n\n```python\nscore = 75\nif score >= 90:\n    grade = \"A\"\nelif score >= 75:\n    grade = \"B\"\nelif score >= 60:\n    grade = \"C\"\nelse:\n    grade = \"F\"\nprint(grade)    # B\n```\n\nПравила цепочки:\n\n- Python проверяет условия **сверху вниз**.\n- Выполняется блок **первого** истинного условия, все следующие `elif` и `else` пропускаются.\n- `elif` можно писать сколько угодно, `else` — не больше одного и только в конце. `else` можно не писать вовсе.\n\nБлагодаря порядку во втором условии не нужно писать `75 <= score < 90`: если мы дошли до него, значит, `score >= 90` уже оказалось ложным.\n\n## Порядок условий важен\n\n```python\nscore = 95\nif score >= 60:\n    grade = \"C\"\nelif score >= 90:\n    grade = \"A\"     # сюда не дойдём никогда!\n```\n\n`95 >= 60` — истина, поэтому сработает первая ветка, и отличник получит `C`. Правило: в цепочке `>=` ставьте сначала **самое строгое** условие (самый большой порог).\n\n## Несколько `if` против `if / elif`\n\n```python\nx = 10\nif x > 5:\n    print(\"большое\")\nif x > 8:\n    print(\"огромное\")\n```\n\nЗдесь два **независимых** `if`, и выведутся обе строки. В цепочке `if / elif` выполнилась бы только одна. Выбирайте `elif`, когда варианты **взаимоисключающие** (оценка, тариф, знак числа).\n\n## Вложенные условия\n\nВнутри блока можно написать ещё один `if` — отступ тогда удваивается:\n\n```python\nage = 20\nhas_ticket = False\nif age >= 18:\n    if has_ticket:\n        print(\"Входите\")\n    else:\n        print(\"Купите билет\")\nelse:\n    print(\"Вы ещё слишком молоды\")\n```\n\nКаждый `else` относится к тому `if`, с которым стоит **на одном уровне отступа**. Если вложенность нужна только для «И», проще соединить условия: `if age >= 18 and has_ticket:`.\n\n## Условие — любое значение\n\nКак вы знаете из прошлого урока, в условии работает истинность значений:\n\n```python\nname = input()\nif name:\n    print(\"Привет,\", name)\nelse:\n    print(\"Имя не введено\")\n```\n\n`if name:` означает «если строка не пустая».\n\n## Переменная должна существовать во всех ветках\n\n```python\nx = 3\nif x > 5:\n    message = \"большое\"\nprint(message)    # NameError: ветка не выполнилась, переменной нет\n```\n\nЕсли переменная создаётся внутри веток, позаботьтесь, чтобы она получала значение **в каждой** (например, через `else`).",
+    "theory_qq": "## `if` — kodtı tek shárt orınlanǵanda orınlaw\n\n```python\ntemperature = 35\nif temperature > 30:\n    print(\"Issı\")\n    print(\"Suw ishiń\")\nprint(\"Tayın\")\n```\n\nJazıw formasın talqılayıq:\n\n1. `if` sózi, keyin **shárt** — ótken sabaqtaǵı qálegen ańlatpa (`temperature > 30`).\n2. Qatardıń aqırında — **qos noqat** `:`. Ol «keyin blok keledi» degendi bildiredi.\n3. **Blok** — **4 probel** sheginisi (indentation) bar qatarlar. Olar tek shárt haqıyqat bolǵanda orınlanadı.\n4. Sheginissiz birinshi qatar (`print(\"Tayın\")`) endi blokqa kirmeydi hám hár dayım orınlanadı.\n\n`temperature = 35` bolǵanda baǵdarlama úsh qatar shıǵaradı, `20` bolǵanda — tek `Tayın`.\n\n## Sheginisler — sintaksistiń bir bólegi\n\nKóp tillerde blok figuralı qawsırmalar `{ }` menen ajıratıladı, al Python da — **sheginisler** menen. Bir bloktıń barlıq qatarlarında sheginis **birdey** bolıwı kerek. 4 probel qollanıw qabıl etilgen (redaktor ádette olardı Tab gilti menen qoyadı).\n\n```python\nif temperature > 30:\nprint(\"Issı\")          # IndentationError: sheginis joq\n```\n\nBos blokqa da ruqsat joq. Eger blok házirshe kerek bolmasa, `pass` — «hesh nárse isleme» buyrıǵın jazadı:\n\n```python\nif temperature > 30:\n    pass\n```\n\n## `else` — «qalǵan barlıq jaǵdaylarda»\n\n```python\nn = 7\nif n % 2 == 0:\n    print(\"Jup\")\nelse:\n    print(\"Taq\")\n```\n\nEki tarmaqtıń **dál birewi** orınlanadı. `else` tiń **shárti joq**: ol `if` shárti jalǵan bolǵanda isleydi. `else` `if` penen birdey sheginis dárejesinde jazıladı hám ol da qos noqat penen tawsıladı.\n\n## `elif` — tekseriwler dizbegi\n\nVariantlar ekewden kóp bolsa, `elif` qollanıladı (*else if* — «bolmasa, eger» sóziniń qısqarması):\n\n```python\nscore = 75\nif score >= 90:\n    grade = \"A\"\nelif score >= 75:\n    grade = \"B\"\nelif score >= 60:\n    grade = \"C\"\nelse:\n    grade = \"F\"\nprint(grade)    # B\n```\n\nDizbek qaǵıydaları:\n\n- Python shártlerdi **joqarıdan tómenge** tekseredi.\n- **Birinshi** haqıyqat shárttiń blogı orınlanadı, keyingi barlıq `elif` hám `else` ótkizip jiberiledi.\n- `elif` ti qansha bolsa da jazıwǵa boladı, `else` — birewden artıq emes hám tek aqırında. `else` ti pútkilley jazbawǵa da boladı.\n\nTártip sebepli ekinshi shártte `75 <= score < 90` dep jazıwdıń keregi joq: eger oǵan jetken bolsaq, demek `score >= 90` jalǵan bolıp shıqtı.\n\n## Shártlerdiń tártibi áhmiyetli\n\n```python\nscore = 95\nif score >= 60:\n    grade = \"C\"\nelif score >= 90:\n    grade = \"A\"     # bul jerge hesh qashan jetpeymiz!\n```\n\n`95 >= 60` — haqıyqat, sonlıqtan birinshi tarmaq isleydi hám joqarı ball alǵan oqıwshı `C` aladı. Qaǵıyda: `>=` dizbeginde aldın **eń qatań** shártti (eń úlken shegaranı) qoyıń.\n\n## Birneshe `if` hám `if / elif`\n\n```python\nx = 10\nif x > 5:\n    print(\"úlken\")\nif x > 8:\n    print(\"júdá úlken\")\n```\n\nBul jerde eki **óz aldına** `if` bar, eki qatar da shıǵadı. `if / elif` dizbeginde tek birewi orınlanar edi. Variantlar **bir-birin biykarlaytuǵın** bolsa (baha, tarif, sannıń belgisi), `elif` ti tańlań.\n\n## Ishki shártler\n\nBlok ishinde jáne bir `if` jazıwǵa boladı — sonda sheginis eki ese artadı:\n\n```python\nage = 20\nhas_ticket = False\nif age >= 18:\n    if has_ticket:\n        print(\"Kiriń\")\n    else:\n        print(\"Bilet satıp alıń\")\nelse:\n    print(\"Siz ele jassız\")\n```\n\nHár bir `else` ózi menen **bir sheginis dárejesinde** turǵan `if` ke tiyisli. Eger ishki shárt tek «hám» ushın kerek bolsa, shártlerdi biriktiriw ańsatıraq: `if age >= 18 and has_ticket:`.\n\n## Shárt — qálegen mán\n\nÓtken sabaqtan bilgenińizdey, shártte mánlerdiń haqıyqatlıǵı isleydi:\n\n```python\nname = input()\nif name:\n    print(\"Sálem,\", name)\nelse:\n    print(\"At kirgizilmedi\")\n```\n\n`if name:` — «eger qatar bos bolmasa» degen mánis.\n\n## Ózgeriwshi barlıq tarmaqlarda bolıwı kerek\n\n```python\nx = 3\nif x > 5:\n    message = \"úlken\"\nprint(message)    # NameError: tarmaq orınlanbadı, ózgeriwshi joq\n```\n\nEger ózgeriwshi tarmaqlar ishinde jaratılsa, ol **hár birinde** mán alıwın támiyinleń (mısalı, `else` arqalı).",
+    "code_example_ru": "score = int(input())\n\nif score < 0 or score > 100:\n    grade = \"Неверный балл\"\nelif score >= 90:\n    grade = \"A\"\nelif score >= 75:\n    grade = \"B\"\nelif score >= 60:\n    grade = \"C\"\nelse:\n    grade = \"F\"\n\nprint(\"Оценка:\", grade)\n\nif grade == \"Неверный балл\":\n    print(\"Проверьте ввод\")\nelif grade != \"F\":\n    print(\"Сдано\")\n    if score == 100:\n        print(\"Идеальный результат!\")\nelse:\n    print(\"Попробуйте ещё раз\")\nprint(\"Готово\")",
+    "code_example_qq": "score = int(input())\n\nif score < 0 or score > 100:\n    grade = \"Qáte ball\"\nelif score >= 90:\n    grade = \"A\"\nelif score >= 75:\n    grade = \"B\"\nelif score >= 60:\n    grade = \"C\"\nelse:\n    grade = \"F\"\n\nprint(\"Baha:\", grade)\n\nif grade == \"Qáte ball\":\n    print(\"Kirgiziwdi tekseriń\")\nelif grade != \"F\":\n    print(\"Tapsırıldı\")\n    if score == 100:\n        print(\"Eń joqarı nátiyje!\")\nelse:\n    print(\"Qaytadan urınıp kóriń\")\nprint(\"Tayın\")",
+    "code_walkthrough_ru": "1. `score = int(input())` — читаем балл и сразу превращаем в число.\n2. `if score < 0 or score > 100:` — первым делом отсекаем неверный ввод. Это «защитная» проверка, поэтому она стоит в начале цепочки.\n3. `grade = \"Неверный балл\"` — блок первой ветки (отступ 4 пробела).\n4. `elif score >= 90:` — сюда доходим, только если балл от 0 до 100. Порог 90 — самый строгий, поэтому он раньше остальных.\n5. `elif score >= 75:` — проверяется, только если балл меньше 90. Значит, эта ветка ловит диапазон 75–89.\n6. `elif score >= 60:` — по тому же принципу ловит 60–74.\n7. `else:` — всё, что осталось (0–59), получает `F`. У `else` нет условия.\n8. `print(\"Оценка:\", grade)` — строка без отступа: выполняется всегда, после любой ветки. Во всех ветках `grade` получает значение, поэтому `NameError` не будет.\n9. `if grade == \"Неверный балл\":` — вторая, независимая цепочка.\n10. `elif grade != \"F\":` — для любой положительной оценки печатаем `Сдано`.\n11. `if score == 100:` — **вложенное** условие внутри ветки `elif` (отступ 8 пробелов): поздравляем только за ровно 100.\n12. `else:` — стоит на уровне внешнего `if`, значит, относится к нему и срабатывает для `F`.\n13. `print(\"Готово\")` — выполняется в любом случае.\n\nДля ввода `100` программа выведет `Оценка: A`, `Сдано`, `Идеальный результат!`, `Готово`; для `40` — `Оценка: F`, `Попробуйте ещё раз`, `Готово`.",
+    "code_walkthrough_qq": "1. `score = int(input())` — balldı oqıp, birden sanǵa aylandıramız.\n2. `if score < 0 or score > 100:` — eń aldın qáte kirgiziwdi ajıratamız. Bul «qorǵawshı» tekseriw, sonlıqtan ol dizbektiń basında turadı.\n3. `grade = \"Qáte ball\"` — birinshi tarmaqtıń blogı (4 probel sheginis).\n4. `elif score >= 90:` — bul jerge ball 0 den 100 ge shekem bolǵanda ǵana jetemiz. 90 shegarası eń qatań, sonlıqtan ol qalǵanlarınan aldın.\n5. `elif score >= 75:` — tek ball 90 nan kishi bolǵanda tekseriledi. Demek, bul tarmaq 75–89 aralıǵın tutadı.\n6. `elif score >= 60:` — sol sıyaqlı 60–74 ti tutadı.\n7. `else:` — qalǵannıń bári (0–59) `F` aladı. `else` tiń shárti joq.\n8. `print(\"Baha:\", grade)` — sheginissiz qatar: qálegen tarmaqtan keyin hár dayım orınlanadı. Barlıq tarmaqlarda `grade` mán aladı, sonlıqtan `NameError` bolmaydı.\n9. `if grade == \"Qáte ball\":` — ekinshi, óz aldına dizbek.\n10. `elif grade != \"F\":` — qálegen unamlı baha ushın `Tapsırıldı` shıǵaramız.\n11. `if score == 100:` — `elif` tarmaǵınıń ishindegi **ishki** shárt (8 probel sheginis): tek dál 100 ushın qutlıqlaymız.\n12. `else:` — sırtqı `if` penen bir dárejede tur, demek soǵan tiyisli hám `F` ushın isleydi.\n13. `print(\"Tayın\")` — hár qanday jaǵdayda orınlanadı.\n\n`100` kirgizilse, baǵdarlama `Baha: A`, `Tapsırıldı`, `Eń joqarı nátiyje!`, `Tayın` shıǵaradı; `40` ushın — `Baha: F`, `Qaytadan urınıp kóriń`, `Tayın`.",
+    "common_mistakes_ru": "1. **Забыли двоеточие:** `if x > 5` без `:` → `SyntaxError`. Двоеточие нужно после `if`, `elif` и `else`.\n2. **Нет отступа или он разный:** строки блока без отступа или с разным числом пробелов → `IndentationError`. Не смешивайте Tab и пробелы.\n3. **`=` вместо `==` в условии:** `if x = 5:` → `SyntaxError`. Для сравнения нужно `==`.\n4. **Условие у `else`:** `else x < 0:` → `SyntaxError`. У `else` условия не бывает; нужно `elif x < 0:`.\n5. **`else if` вместо `elif`:** в Python пишется одно слово `elif`.\n6. **Неправильный порядок `elif`:** если первым стоит `score >= 60`, до `score >= 90` выполнение не дойдёт. Сначала самое строгое условие.\n7. **Несколько `if` вместо цепочки:** при независимых `if` могут сработать сразу несколько веток. Для взаимоисключающих вариантов используйте `elif`.\n8. **Переменная создана только в одной ветке:** если ветка не выполнилась, позже будет `NameError`. Давайте значение во всех ветках.\n9. **Пустой блок:** `if x > 0:` и сразу строка без отступа → `IndentationError`. Если делать нечего, пишите `pass`.\n10. **Код «случайно» внутри блока:** строка с лишним отступом попадает в блок и выполняется только при условии. Проверяйте, на каком уровне стоит каждая строка.\n11. **Ловушка `x == 1 or 2`:** условие всегда истинно, потому что `2` — truthy. Пишите `x == 1 or x == 2`.",
+    "common_mistakes_qq": "1. **Qos noqattı umıtıw:** `:` siz `if x > 5` → `SyntaxError`. Qos noqat `if`, `elif` hám `else` ten keyin kerek.\n2. **Sheginis joq yamasa ártúrli:** sheginissiz yamasa probelleri ártúrli sanlı blok qatarları → `IndentationError`. Tab penen probellerdi aralastırmań.\n3. **Shártte `==` dıń ornına `=`:** `if x = 5:` → `SyntaxError`. Salıstırıw ushın `==` kerek.\n4. **`else` ke shárt jazıw:** `else x < 0:` → `SyntaxError`. `else` te shárt bolmaydı; `elif x < 0:` kerek.\n5. **`elif` tiń ornına `else if`:** Python da bir sóz `elif` jazıladı.\n6. **`elif` tiń qáte tártibi:** eger birinshi `score >= 60` tursa, orınlaw `score >= 90` ǵa jetpeydi. Aldın eń qatań shárt.\n7. **Dizbektiń ornına birneshe `if`:** óz aldına `if` lerde birden birneshe tarmaq islewi múmkin. Bir-birin biykarlaytuǵın variantlar ushın `elif` qollanıń.\n8. **Ózgeriwshi tek bir tarmaqta jaratılǵan:** tarmaq orınlanbasa, keyin `NameError` boladı. Barlıq tarmaqlarda mán beriń.\n9. **Bos blok:** `if x > 0:` hám birden sheginissiz qatar → `IndentationError`. Isleytuǵın nárse bolmasa, `pass` jazıń.\n10. **Kod «tosınnan» blok ishinde:** artıq sheginisli qatar blokqa túsedi hám tek shárt orınlanǵanda isleydi. Hár qatardıń qaysı dárejede turǵanın tekseriń.\n11. **`x == 1 or 2` qaqpanı:** shárt hár dayım haqıyqat, sebebi `2` — truthy. `x == 1 or x == 2` dep jazıń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте температуру (целое число). Если она **больше** 30, выведите `Hot`. После этого в любом случае выведите `Done`. Для `35` — две строки `Hot` и `Done`, для `20` — только `Done`.",
+      "statement_qq": "Temperaturanı (pútin san) oqıń. Eger ol 30 dan **úlken** bolsa, `Hot` shıǵarıń. Usınnan keyin hár qanday jaǵdayda `Done` shıǵarıń. `35` ushın — `Hot` hám `Done` eki qatarı, `20` ushın — tek `Done`.",
+      "hint_ru": "`print(\"Hot\")` пишется внутри блока `if` (с отступом 4 пробела), а `print(\"Done\")` — без отступа, после блока.",
+      "hint_qq": "`print(\"Hot\")` `if` blogınıń ishinde (4 probel sheginis penen), al `print(\"Done\")` — sheginissiz, bloktan keyin jazıladı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 35\nassert output == 'Hot\\nDone\\n'\n#---\n# stdin: 20\nassert output == 'Done\\n'\n#---\n# stdin: 30\nassert output == 'Done\\n'\n#---\n# stdin: 31\nassert output == 'Hot\\nDone\\n'\n",
+      "solution_code": "t = int(input())\nif t > 30:\n    print(\"Hot\")\nprint(\"Done\")\n",
+      "solution_explanation_ru": "Отступ решает, что входит в блок. `print(\"Done\")` стоит на уровне `if`, поэтому выполняется всегда. Тест с `30` проверяет строгое «больше»: `30 > 30` ложно.",
+      "solution_explanation_qq": "Sheginis blokqa ne kiretuǵının sheshedi. `print(\"Done\")` `if` penen bir dárejede tur, sonlıqtan hár dayım orınlanadı. `30` penen test qatań «úlken» di tekseredi: `30 > 30` jalǵan."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте целое число и выведите `Even`, если оно чётное, иначе `Odd`. Используйте `if / else`.",
+      "statement_qq": "Pútin sandı oqıń hám ol jup bolsa `Even`, bolmasa `Odd` shıǵarıń. `if / else` qollanıń.",
+      "hint_ru": "Чётность проверяет остаток: `n % 2 == 0`. В ветке `else` условие не пишется.",
+      "hint_qq": "Juplıqtı qaldıq tekseredi: `n % 2 == 0`. `else` tarmaǵında shárt jazılmaydı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 4\nassert output == 'Even\\n'\n#---\n# stdin: 7\nassert output == 'Odd\\n'\n#---\n# stdin: 0\nassert output == 'Even\\n'\n#---\n# stdin: -3\nassert output == 'Odd\\n'\n",
+      "solution_code": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")\n",
+      "solution_explanation_ru": "Выполняется ровно одна ветка. `0` — чётное число (`0 % 2 == 0`). Для `-3` в Python `-3 % 2` равно `1`, поэтому ответ `Odd`, как и ожидается.",
+      "solution_explanation_qq": "Dál bir tarmaq orınlanadı. `0` — jup san (`0 % 2 == 0`). Python da `-3` ushın `-3 % 2` `1` ge teń, sonlıqtan juwap kútilgendey `Odd`."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Считайте целое число и выведите `Positive`, если оно больше нуля, `Negative` — если меньше, и `Zero` — если равно нулю.",
+      "statement_qq": "Pútin sandı oqıń hám ol nolden úlken bolsa `Positive`, kishi bolsa `Negative`, nolge teń bolsa `Zero` shıǵarıń.",
+      "hint_ru": "Три варианта — значит, `if`, `elif` и `else`. Для нуля отдельное условие не нужно: если число не больше и не меньше нуля, это ноль.",
+      "hint_qq": "Úsh variant — demek, `if`, `elif` hám `else`. Nol ushın bólek shárttiń keregi joq: san nolden úlken de, kishi de bolmasa, bul nol.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\nassert output == 'Positive\\n'\n#---\n# stdin: -2\nassert output == 'Negative\\n'\n#---\n# stdin: 0\nassert output == 'Zero\\n'\n",
+      "solution_code": "n = int(input())\nif n > 0:\n    print(\"Positive\")\nelif n < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")\n",
+      "solution_explanation_ru": "Цепочка охватывает все случаи без пересечений. `else` получает единственный оставшийся вариант — ноль, поэтому проверять `n == 0` не нужно.",
+      "solution_explanation_qq": "Dizbek barlıq jaǵdaylardı bir-birine kirmey qamtıydı. `else` jalǵız qalǵan variant — noldı aladı, sonlıqtan `n == 0` di tekseriw kerek emes."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте балл (целое число) и выведите оценку: `A` для 90–100, `B` для 75–89, `C` для 60–74, `F` для 0–59. Если балл меньше 0 или больше 100, выведите `Invalid`.",
+      "statement_qq": "Balldı (pútin san) oqıń hám bahanı shıǵarıń: 90–100 ushın `A`, 75–89 ushın `B`, 60–74 ushın `C`, 0–59 ushın `F`. Ball 0 den kishi yamasa 100 den úlken bolsa, `Invalid` shıǵarıń.",
+      "hint_ru": "Первым поставьте проверку на неверный балл: `score < 0 or score > 100`. Затем пороги по убыванию: `>= 90`, `>= 75`, `>= 60`, остальное — `else`.",
+      "hint_qq": "Birinshi qáte balldı tekseriwdi qoyıń: `score < 0 or score > 100`. Keyin shegaralardı kemeyiw tártibinde: `>= 90`, `>= 75`, `>= 60`, qalǵanı — `else`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 100\nassert output == 'A\\n'\n#---\n# stdin: 90\nassert output == 'A\\n'\n#---\n# stdin: 89\nassert output == 'B\\n'\n#---\n# stdin: 75\nassert output == 'B\\n'\n#---\n# stdin: 60\nassert output == 'C\\n'\n#---\n# stdin: 59\nassert output == 'F\\n'\n#---\n# stdin: 0\nassert output == 'F\\n'\n#---\n# stdin: 101\nassert output == 'Invalid\\n'\n#---\n# stdin: -1\nassert output == 'Invalid\\n'\n",
+      "solution_code": "score = int(input())\nif score < 0 or score > 100:\n    print(\"Invalid\")\nelif score >= 90:\n    print(\"A\")\nelif score >= 75:\n    print(\"B\")\nelif score >= 60:\n    print(\"C\")\nelse:\n    print(\"F\")\n",
+      "solution_explanation_ru": "Порядок решает всё: если бы `score >= 60` стояло первым, `100` получило бы `C`. Если бы проверка `Invalid` стояла после `>= 90`, балл `101` получил бы `A`. Тесты проверяют каждую границу диапазонов.",
+      "solution_explanation_qq": "Tártip hámmesin sheshedi: eger `score >= 60` birinshi tursa, `100` `C` alar edi. Eger `Invalid` tekseriwi `>= 90` nan keyin tursa, `101` ball `A` alar edi. Testler aralıqlardıń hár bir shegarasın tekseredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Считайте три целых числа (каждое на своей строке) и выведите наибольшее. Функцию `max()` не используйте — решите через условия.",
+      "statement_qq": "Úsh pútin sandı oqıń (hár biri óz qatarında) hám eń úlkenin shıǵarıń. `max()` funkciyasın qollanbań — shártler arqalı sheshiń.",
+      "hint_ru": "Если `a` не меньше и `b`, и `c` (`a >= b and a >= c`) — ответ `a`. Иначе выбор только между `b` и `c`: `elif b >= c`.",
+      "hint_qq": "Eger `a` `b` dan da, `c` dan da kishi bolmasa (`a >= b and a >= c`) — juwap `a`. Bolmasa tańlaw tek `b` hám `c` arasında: `elif b >= c`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: 7\n# stdin: 5\nassert output == '7\\n'\n#---\n# stdin: 9\n# stdin: 2\n# stdin: 9\nassert output == '9\\n'\n#---\n# stdin: -1\n# stdin: -5\n# stdin: -3\nassert output == '-1\\n'\n#---\n# stdin: 4\n# stdin: 4\n# stdin: 4\nassert output == '4\\n'\n#---\n# stdin: 1\n# stdin: 2\n# stdin: 3\nassert output == '3\\n'\n",
+      "solution_code": "a = int(input())\nb = int(input())\nc = int(input())\nif a >= b and a >= c:\n    print(a)\nelif b >= c:\n    print(b)\nelse:\n    print(c)\n",
+      "solution_explanation_ru": "Во второй ветке не нужно сравнивать `b` с `a`: раз первая ветка не сработала, `a` точно не самое большое. Равные числа тоже обработаны: при `9, 2, 9` сразу срабатывает первая ветка, при `4, 4, 4` — тоже. Со строгим `>` ответ остался бы верным (его дал бы `else`), но `>=` точнее передаёт мысль «`a` не меньше остальных».",
+      "solution_explanation_qq": "Ekinshi tarmaqta `b` nı `a` menen salıstırıwdıń keregi joq: birinshi tarmaq islemegen eken, `a` anıq eń úlken emes. Teń sanlar da esapqa alınǵan: `9, 2, 9` da birden birinshi tarmaq isleydi, `4, 4, 4` te de solay. Qatań `>` penen de juwap durıs bolar edi (onı `else` berer edi), biraq `>=` «`a` qalǵanlarınan kishi emes» degen oydı anıǵıraq bildiredi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Стоимость доставки.** Считайте сумму заказа и расстояние в км (целые, каждое на своей строке). Правила проверяются по порядку:\n\n1. расстояние больше 15 км — `No delivery`;\n2. сумма заказа от 200000 — `Delivery: 0`;\n3. расстояние до 5 км включительно — `Delivery: 10000`;\n4. иначе — `Delivery: 20000`.",
+      "statement_qq": "**Jetkerip beriw bahası.** Buyırtpa summasın hám km degi aralıqtı oqıń (pútin sanlar, hár biri óz qatarında). Qaǵıydalar tártip penen tekseriledi:\n\n1. aralıq 15 km den úlken — `No delivery`;\n2. buyırtpa summası 200000 hám onnan joqarı — `Delivery: 0`;\n3. aralıq 5 km ge shekem (kirgen halda) — `Delivery: 10000`;\n4. bolmasa — `Delivery: 20000`.",
+      "hint_ru": "Четыре правила — это `if`, два `elif` и `else` ровно в том порядке, как в условии. Первым идёт отказ по расстоянию: даже большой заказ не везут дальше 15 км.",
+      "hint_qq": "Tórt qaǵıyda — bul shárttegi tártip penen `if`, eki `elif` hám `else`. Birinshi aralıq boyınsha bas tartıw keledi: úlken buyırtpa da 15 km den alısqa jetkerilmeydi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 250000\n# stdin: 3\nassert output == 'Delivery: 0\\n'\n#---\n# stdin: 250000\n# stdin: 16\nassert output == 'No delivery\\n'\n#---\n# stdin: 50000\n# stdin: 5\nassert output == 'Delivery: 10000\\n'\n#---\n# stdin: 50000\n# stdin: 6\nassert output == 'Delivery: 20000\\n'\n#---\n# stdin: 199999\n# stdin: 15\nassert output == 'Delivery: 20000\\n'\n#---\n# stdin: 200000\n# stdin: 15\nassert output == 'Delivery: 0\\n'\n",
+      "solution_code": "total = int(input())\ndistance = int(input())\nif distance > 15:\n    print(\"No delivery\")\nelif total >= 200000:\n    print(\"Delivery: 0\")\nelif distance <= 5:\n    print(\"Delivery: 10000\")\nelse:\n    print(\"Delivery: 20000\")\n",
+      "solution_explanation_ru": "Это типичное бизнес-правило с приоритетами. Если поставить проверку суммы первой, заказ на `250000` за `16` км получил бы бесплатную доставку, которой нет. Тесты проверяют границы `15`/`16` км, `5`/`6` км и `199999`/`200000`.",
+      "solution_explanation_qq": "Bul ústinlikleri bar tipik biznes-qaǵıyda. Eger summa tekseriwin birinshi qoysańız, `16` km ge `250000` buyırtpa joq biypul jetkeriwdi alar edi. Testler `15`/`16` km, `5`/`6` km hám `199999`/`200000` shegaraların tekseredi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Счёт за электричество.** Считайте расход в кВт·ч (целое). Первые 100 кВт·ч стоят 600 за единицу, всё, что сверх 100, — 900 за единицу. Выведите сумму к оплате. Если расход отрицательный, выведите `Invalid`. Для `150` — `105000`.",
+      "statement_qq": "**Elektr ushın esap.** Sarıplawdı kVt·s ta (pútin) oqıń. Birinshi 100 kVt·s birligine 600, 100 den artıǵınıń bári birligine 900 turadı. Tólenetuǵın summanı shıǵarıń. Sarıplaw teris bolsa, `Invalid` shıǵarıń. `150` ushın — `105000`.",
+      "hint_ru": "Три случая: отрицательный расход; расход до 100 — `kwh * 600`; больше 100 — `100 * 600 + (kwh - 100) * 900`.",
+      "hint_qq": "Úsh jaǵday: teris sarıplaw; 100 ge shekem sarıplaw — `kwh * 600`; 100 den kóp — `100 * 600 + (kwh - 100) * 900`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 80\nassert output == '48000\\n'\n#---\n# stdin: 100\nassert output == '60000\\n'\n#---\n# stdin: 150\nassert output == '105000\\n'\n#---\n# stdin: 0\nassert output == '0\\n'\n#---\n# stdin: -5\nassert output == 'Invalid\\n'\n#---\n# stdin: 101\nassert output == '60900\\n'\n",
+      "solution_code": "kwh = int(input())\nif kwh < 0:\n    print(\"Invalid\")\nelif kwh <= 100:\n    print(kwh * 600)\nelse:\n    print(100 * 600 + (kwh - 100) * 900)\n",
+      "solution_explanation_ru": "Так устроены многие реальные тарифы: дорогая цена действует только на часть **сверх** порога. Для `150`: `100 * 600 = 60000` плюс `50 * 900 = 45000`, итого `105000`. Тест `101` проверяет, что дорогой тариф применяется только к одному «лишнему» киловатту.",
+      "solution_explanation_qq": "Kóp haqıyqıy tarifler usılay dúzilgen: qımbat baha tek shegaradan **artıq** bólimge qollanıladı. `150` ushın: `100 * 600 = 60000` hám `50 * 900 = 45000`, jámi `105000`. `101` testi qımbat tarif tek bir «artıq» kilovattqa qollanılatuǵının tekseredi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Тип треугольника.** Считайте три длины сторон (целые, каждая на своей строке). Если треугольник с такими сторонами не существует, выведите `Not a triangle`. Иначе выведите `Equilateral` (все стороны равны), `Isosceles` (ровно две равны) или `Scalene` (все разные). Треугольник существует, если **каждая** сторона меньше суммы двух других.",
+      "statement_qq": "**Úshmúyeshliktiń túri.** Úsh tárepiniń uzınlıǵın oqıń (pútin sanlar, hár biri óz qatarında). Eger usınday tárepli úshmúyeshlik joq bolsa, `Not a triangle` shıǵarıń. Bolmasa `Equilateral` (barlıq tárepleri teń), `Isosceles` (dál ekewi teń) yamasa `Scalene` (barlıǵı ártúrli) shıǵarıń. Úshmúyeshlik bar bolıwı ushın **hár bir** tárep qalǵan ekewiniń qosındısınan kishi bolıwı kerek.",
+      "hint_ru": "Сначала проверка существования: `a + b > c and a + c > b and b + c > a`; если нет — `Not a triangle`. Затем `a == b == c`, затем «хотя бы две равны»: `a == b or b == c or a == c`.",
+      "hint_qq": "Aldın bar ekenin tekseriw: `a + b > c and a + c > b and b + c > a`; joq bolsa — `Not a triangle`. Keyin `a == b == c`, keyin «keminde ekewi teń»: `a == b or b == c or a == c`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: 3\n# stdin: 3\nassert output == 'Equilateral\\n'\n#---\n# stdin: 3\n# stdin: 3\n# stdin: 5\nassert output == 'Isosceles\\n'\n#---\n# stdin: 5\n# stdin: 3\n# stdin: 3\nassert output == 'Isosceles\\n'\n#---\n# stdin: 3\n# stdin: 4\n# stdin: 5\nassert output == 'Scalene\\n'\n#---\n# stdin: 1\n# stdin: 2\n# stdin: 3\nassert output == 'Not a triangle\\n'\n#---\n# stdin: 1\n# stdin: 1\n# stdin: 10\nassert output == 'Not a triangle\\n'\n",
+      "solution_code": "a = int(input())\nb = int(input())\nc = int(input())\nif not (a + b > c and a + c > b and b + c > a):\n    print(\"Not a triangle\")\nelif a == b == c:\n    print(\"Equilateral\")\nelif a == b or b == c or a == c:\n    print(\"Isosceles\")\nelse:\n    print(\"Scalene\")\n",
+      "solution_explanation_ru": "Три приёма урока в одной задаче: защитная проверка первой, `not` перед скобками и порядок «от частного к общему». Равносторонний треугольник проверяется раньше равнобедренного, иначе `3, 3, 3` попал бы в `Isosceles` (у него тоже есть две равные стороны). `1, 2, 3` — «сплющенный» случай: `1 + 2` не больше `3`, поэтому треугольника нет.",
+      "solution_explanation_qq": "Bir tapsırmada sabaqtıń úsh usılı: qorǵawshı tekseriw birinshi, qawsırma aldında `not` hám «jeke jaǵdaydan ulıwmaǵa» tártibi. Teń tárepli úshmúyeshlik teń qaptallıdan aldın tekseriledi, bolmasa `3, 3, 3` `Isosceles` ke túser edi (onıń da eki teń tárepi bar). `1, 2, 3` — «jalpaq» jaǵday: `1 + 2` `3` ten úlken emes, sonlıqtan úshmúyeshlik joq."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Какой символ обязательно ставится в конце строки `if x > 0`?",
+      "text_qq": "`if x > 0` qatarınıń aqırında qaysı belgi mindetli túrde qoyıladı?",
+      "options_ru": [
+        "`;`",
+        "`:`",
+        "`{`",
+        "Ничего не нужно"
+      ],
+      "options_qq": [
+        "`;`",
+        "`:`",
+        "`{`",
+        "Hesh nárse kerek emes"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "После условия в `if`, `elif` и после `else` ставится двоеточие `:`. Без него Python выдаст `SyntaxError`. Фигурные скобки в Python для блоков не используются — блок задаётся отступом.",
+      "explanation_qq": "`if`, `elif` shártinen keyin hám `else` ten keyin qos noqat `:` qoyıladı. Onsız Python `SyntaxError` beredi. Python da bloklar ushın figuralı qawsırmalar qollanılmaydı — blok sheginis penen belgilenedi."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет код?\n\nx = 5\nif x > 3:\n    print(\"A\")\nelif x > 1:\n    print(\"B\")\nelse:\n    print(\"C\")",
+      "text_qq": "Kod ne shıǵaradı?\n\nx = 5\nif x > 3:\n    print(\"A\")\nelif x > 1:\n    print(\"B\")\nelse:\n    print(\"C\")",
+      "options_ru": [
+        "`A`",
+        "`B`",
+        "`A` и `B` на двух строках",
+        "`C`"
+      ],
+      "options_qq": [
+        "`A`",
+        "`B`",
+        "eki qatarda `A` hám `B`",
+        "`C`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Условие `5 > 3` истинно, поэтому выполняется первая ветка. Хотя `5 > 1` тоже верно, `elif` уже не проверяется: в цепочке срабатывает только **первая** истинная ветка.",
+      "explanation_qq": "`5 > 3` shárti haqıyqat, sonlıqtan birinshi tarmaq orınlanadı. `5 > 1` de durıs bolsa da, `elif` endi tekserilmeydi: dizbekte tek **birinshi** haqıyqat tarmaq isleydi."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет код?\n\nx = 0\nif x:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+      "text_qq": "Kod ne shıǵaradı?\n\nx = 0\nif x:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+      "options_ru": [
+        "`yes`",
+        "Ошибку: в условии нет сравнения",
+        "Ничего",
+        "`no`"
+      ],
+      "options_qq": [
+        "`yes`",
+        "Qátelik: shártte salıstırıw joq",
+        "Hesh nárse",
+        "`no`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "В условии может стоять любое значение. `0` — ложное (falsy), поэтому выполняется ветка `else`. Ошибки нет: сравнение в условии не обязательно.",
+      "explanation_qq": "Shártte qálegen mán turıwı múmkin. `0` — jalǵan (falsy), sonlıqtan `else` tarmaǵı orınlanadı. Qátelik joq: shártte salıstırıw mindetli emes."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что произойдёт при запуске?\n\nif True:\nprint(\"hi\")",
+      "text_qq": "Iske túsirgende ne boladı?\n\nif True:\nprint(\"hi\")",
+      "options_ru": [
+        "Выведется `hi`",
+        "Ничего не выведется",
+        "`IndentationError`",
+        "`SyntaxError`: не хватает `else`"
+      ],
+      "options_qq": [
+        "`hi` shıǵadı",
+        "Hesh nárse shıqpaydı",
+        "`IndentationError`",
+        "`SyntaxError`: `else` jetispeydi"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "После строки с двоеточием Python ждёт блок с отступом. Строка `print` написана без отступа, поэтому возникает `IndentationError`. `else` не обязателен.",
+      "explanation_qq": "Qos noqatlı qatardan keyin Python sheginisli bloktı kútedi. `print` qatarı sheginissiz jazılǵan, sonlıqtan `IndentationError` payda boladı. `else` mindetli emes."
+    },
+    {
+      "number": 5,
+      "text_ru": "Какую оценку получит `score = 95`?\n\nif score >= 60:\n    grade = \"C\"\nelif score >= 90:\n    grade = \"A\"",
+      "text_qq": "`score = 95` qanday baha aladı?\n\nif score >= 60:\n    grade = \"C\"\nelif score >= 90:\n    grade = \"A\"",
+      "options_ru": [
+        "`A`",
+        "`C`",
+        "Сначала `C`, потом `A`",
+        "Ни одной: возникнет ошибка"
+      ],
+      "options_qq": [
+        "`A`",
+        "`C`",
+        "Aldın `C`, keyin `A`",
+        "Hesh birin: qátelik payda boladı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Первое условие `95 >= 60` истинно, и сработает ветка `C`; до `elif` выполнение не дойдёт. Это ошибка порядка: самое строгое условие (`>= 90`) должно стоять первым.",
+      "explanation_qq": "Birinshi `95 >= 60` shárti haqıyqat, `C` tarmaǵı isleydi; orınlaw `elif` ke jetpeydi. Bul tártip qátesi: eń qatań shárt (`>= 90`) birinshi turıwı kerek."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет код?\n\nx = 10\nif x > 5:\n    print(\"big\")\nif x > 8:\n    print(\"huge\")",
+      "text_qq": "Kod ne shıǵaradı?\n\nx = 10\nif x > 5:\n    print(\"big\")\nif x > 8:\n    print(\"huge\")",
+      "options_ru": [
+        "Только `big`",
+        "Только `huge`",
+        "Ничего",
+        "`big` и `huge` на двух строках"
+      ],
+      "options_qq": [
+        "Tek `big`",
+        "Tek `huge`",
+        "Hesh nárse",
+        "eki qatarda `big` hám `huge`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Это два **независимых** `if`, а не цепочка. Каждый проверяется отдельно, оба условия верны, поэтому выводятся обе строки. С `elif` вместо второго `if` вывелось бы только `big`.",
+      "explanation_qq": "Bul dizbek emes, eki **óz aldına** `if`. Hár biri bólek tekseriledi, eki shárt te durıs, sonlıqtan eki qatar da shıǵadı. Ekinshi `if` tiń ornına `elif` bolǵanda, tek `big` shıǵar edi."
+    },
+    {
+      "number": 7,
+      "text_ru": "Какая запись проверки «иначе, если x < 0» правильная?",
+      "text_qq": "«bolmasa, eger x < 0» tekseriwiniń qaysı jazılıwı durıs?",
+      "options_ru": [
+        "`elif x < 0:`",
+        "`else x < 0:`",
+        "`else if x < 0:`",
+        "`elseif x < 0:`"
+      ],
+      "options_qq": [
+        "`elif x < 0:`",
+        "`else x < 0:`",
+        "`else if x < 0:`",
+        "`elseif x < 0:`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "В Python используется одно слово `elif`. У `else` условия быть не может, а записи `else if` и `elseif` из других языков в Python вызовут ошибку.",
+      "explanation_qq": "Python da bir sóz `elif` qollanıladı. `else` te shárt bolıwı múmkin emes, al basqa tillerdegi `else if` hám `elseif` jazıwları Python da qátelik beredi."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что делает команда `pass` в блоке `if`?",
+      "text_qq": "`if` blogındaǵı `pass` buyrıǵı ne isleydi?",
+      "options_ru": [
+        "Завершает программу",
+        "Пропускает следующую ветку `elif`",
+        "Ничего не делает: нужна, чтобы блок не был пустым",
+        "Повторяет проверку условия"
+      ],
+      "options_qq": [
+        "Baǵdarlamanı tawsadı",
+        "Keyingi `elif` tarmaǵın ótkizip jiberedi",
+        "Hesh nárse islemeydi: blok bos bolmawı ushın kerek",
+        "Shárt tekseriwin qaytaladı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Блок не может быть пустым — это вызовет `IndentationError`. `pass` — команда «ничего не делать», которая занимает место в блоке. На ход программы она не влияет.",
+      "explanation_qq": "Blok bos bola almaydı — bul `IndentationError` beredi. `pass` — blokta orın iyeleytuǵın «hesh nárse islemew» buyrıǵı. Ol baǵdarlamanıń barısına tásir etpeydi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\nx = 5\ny = -1\nif x > 0:\n    if y > 0:\n        print(\"A\")\n    else:\n        print(\"B\")\nelse:\n    print(\"C\")",
+      "text_qq": "Kod ne shıǵaradı?\n\nx = 5\ny = -1\nif x > 0:\n    if y > 0:\n        print(\"A\")\n    else:\n        print(\"B\")\nelse:\n    print(\"C\")",
+      "options_ru": [
+        "`A`",
+        "`B`",
+        "`C`",
+        "Ничего"
+      ],
+      "options_qq": [
+        "`A`",
+        "`B`",
+        "`C`",
+        "Hesh nárse"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Внешнее условие `5 > 0` истинно — заходим внутрь. Внутреннее `-1 > 0` ложно, а `else` с отступом 4 пробела относится к **внутреннему** `if`, поэтому выводится `B`. Внешний `else` сработал бы только при `x <= 0`.",
+      "explanation_qq": "Sırtqı `5 > 0` shárti haqıyqat — ishke kiremiz. Ishki `-1 > 0` jalǵan, al 4 probel sheginisli `else` **ishki** `if` ke tiyisli, sonlıqtan `B` shıǵadı. Sırtqı `else` tek `x <= 0` bolǵanda isler edi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что произойдёт при запуске?\n\nx = 3\nif x > 5:\n    message = \"big\"\nprint(message)",
+      "text_qq": "Iske túsirgende ne boladı?\n\nx = 3\nif x > 5:\n    message = \"big\"\nprint(message)",
+      "options_ru": [
+        "Выведется `big`",
+        "Выведется пустая строка",
+        "Выведется `None`",
+        "`NameError`"
+      ],
+      "options_qq": [
+        "`big` shıǵadı",
+        "Bos qatar shıǵadı",
+        "`None` shıǵadı",
+        "`NameError`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Условие `3 > 5` ложно, блок не выполнился, и переменная `message` так и не была создана. Обращение к несуществующей переменной вызывает `NameError`. Решение — дать ей значение во всех ветках, например через `else`.",
+      "explanation_qq": "`3 > 5` shárti jalǵan, blok orınlanbadı hám `message` ózgeriwshisi jaratılmadı. Joq ózgeriwshini qollanıw `NameError` beredi. Sheshimi — oǵan barlıq tarmaqlarda mán beriw, mısalı `else` arqalı."
+    }
+  ]
+}

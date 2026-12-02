@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l18",
+    "order": 18,
+    "title_ru": "Множества (set)",
+    "title_qq": "Toplamlar (set)",
+    "analogy_ru": "В школе работают два кружка: **шахматы** и **программирование**. У каждого кружка есть список участников, и в нём никто не записан дважды — человек либо в кружке, либо нет. Порядок записи не важен: «Neslixan, Ruslan» и «Ruslan, Neslixan» — один и тот же кружок.\n\nЭто и есть **множество**: набор **уникальных** элементов без порядка. Самое интересное начинается, когда множеств два:\n- кто ходит **в оба** кружка? — пересечение `A & B`;\n- кто ходит **хотя бы в один**? — объединение `A | B`;\n- кто ходит **только в шахматы**? — разность `A - B`.\n\nЕсли нарисовать кружки двумя кругами, получится диаграмма Венна — посмотрите на схему.",
+    "analogy_qq": "Mektepte eki kurjok isleydi: **shaxmat** hám **programmalastırıw**. Hár kurjoktıń qatnasıwshılar dizimi bar hám onda hesh kim eki ret jazılmaǵan — adam kurjokta yamasa bar, yamasa joq. Jazılıw tártibi áhmiyetli emes: «Neslixan, Ruslan» hám «Ruslan, Neslixan» — bir kurjok.\n\nBul — **toplam** (set): tártipsiz **qaytalanbaytuǵın** elementler jıynaǵı. Eń qızıǵı toplamlar ekew bolǵanda baslanadı:\n- **ekewine de** kim qatnasadı? — kesilisiw `A & B`;\n- **keminde birewine** kim qatnasadı? — birlesiw `A | B`;\n- **tek shaxmatqa** kim qatnasadı? — ayırma `A - B`.\n\nKurjoklardı eki sheńber menen sızsańız, Venn diagramması shıǵadı — sxemaǵa qarań.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"set operations venn diagram\"><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Множество: только уникальные элементы + операции над наборами</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Toplam: tek qaytalanbaytuǵın elementler + toplamlar ústinde ámeller</text><text data-l=\"ru\" x=\"120\" y=\"48\" text-anchor=\"middle\" class=\"dg-cap2\">A = шахматы</text><text data-l=\"qq\" x=\"120\" y=\"48\" text-anchor=\"middle\" class=\"dg-cap2\">A = shaxmat</text><text data-l=\"ru\" x=\"330\" y=\"48\" text-anchor=\"middle\" class=\"dg-cap2\">B = программирование</text><text data-l=\"qq\" x=\"330\" y=\"48\" text-anchor=\"middle\" class=\"dg-cap2\">B = programmalastırıw</text><circle cx=\"165\" cy=\"155\" r=\"98\" class=\"dg-box dg-str\" fill-opacity=\"0.75\"/><circle cx=\"290\" cy=\"155\" r=\"98\" class=\"dg-box dg-int\" fill-opacity=\"0.75\"/><text x=\"112\" y=\"150\" text-anchor=\"middle\" class=\"dg-name\">Neslixan</text><text x=\"112\" y=\"174\" text-anchor=\"middle\" class=\"dg-name\">Maman</text><text x=\"228\" y=\"150\" text-anchor=\"middle\" class=\"dg-name\">Ruslan</text><text x=\"228\" y=\"174\" text-anchor=\"middle\" class=\"dg-name\">Gulzira</text><text x=\"334\" y=\"150\" text-anchor=\"middle\" class=\"dg-name\">Ernazar</text><text x=\"334\" y=\"174\" text-anchor=\"middle\" class=\"dg-name\">Shaxsanem</text><text data-l=\"ru\" x=\"228\" y=\"196\" text-anchor=\"middle\" class=\"dg-cap2\">A &amp; B</text><text data-l=\"qq\" x=\"228\" y=\"196\" text-anchor=\"middle\" class=\"dg-cap2\">A &amp; B</text><rect x=\"420\" y=\"40\" width=\"320\" height=\"230\" rx=\"12\" class=\"dg-card\"/><text x=\"436\" y=\"68\" text-anchor=\"start\" class=\"dg-mono-s\">A | B</text><text data-l=\"ru\" x=\"436\" y=\"86\" text-anchor=\"start\" class=\"dg-cap2\">→ все шестеро</text><text data-l=\"qq\" x=\"436\" y=\"86\" text-anchor=\"start\" class=\"dg-cap2\">→ altawı da</text><text x=\"436\" y=\"110\" text-anchor=\"start\" class=\"dg-mono-s\">A &amp; B</text><text data-l=\"ru\" x=\"436\" y=\"128\" text-anchor=\"start\" class=\"dg-cap2\">→ Ruslan, Gulzira — в обоих</text><text data-l=\"qq\" x=\"436\" y=\"128\" text-anchor=\"start\" class=\"dg-cap2\">→ Ruslan, Gulzira — ekewinde de</text><text x=\"436\" y=\"152\" text-anchor=\"start\" class=\"dg-mono-s\">A - B</text><text data-l=\"ru\" x=\"436\" y=\"170\" text-anchor=\"start\" class=\"dg-cap2\">→ Neslixan, Maman — только в A</text><text data-l=\"qq\" x=\"436\" y=\"170\" text-anchor=\"start\" class=\"dg-cap2\">→ Neslixan, Maman — tek A da</text><text x=\"436\" y=\"194\" text-anchor=\"start\" class=\"dg-mono-s\">A ^ B</text><text data-l=\"ru\" x=\"436\" y=\"212\" text-anchor=\"start\" class=\"dg-cap2\">→ ровно в одном кружке</text><text data-l=\"qq\" x=\"436\" y=\"212\" text-anchor=\"start\" class=\"dg-cap2\">→ dál bir kurjokta</text><text x=\"436\" y=\"236\" text-anchor=\"start\" class=\"dg-mono-s\">\"Gulzira\" in A</text><text data-l=\"ru\" x=\"436\" y=\"254\" text-anchor=\"start\" class=\"dg-cap2\">→ True — мгновенно</text><text data-l=\"qq\" x=\"436\" y=\"254\" text-anchor=\"start\" class=\"dg-cap2\">→ True — birden</text><line x1=\"20\" y1=\"284\" x2=\"740\" y2=\"284\" class=\"dg-line\"/><text x=\"20\" y=\"308\" text-anchor=\"start\" class=\"dg-mono-s\">set([1, 2, 2, 3, 3]) → {1, 2, 3}</text><text data-l=\"ru\" x=\"420\" y=\"308\" text-anchor=\"start\" class=\"dg-cap2\">{} — это dict! Пустое множество: set()</text><text data-l=\"qq\" x=\"420\" y=\"308\" text-anchor=\"start\" class=\"dg-cap2\">{} — bul dict! Bos toplam: set()</text><text data-l=\"ru\" x=\"380\" y=\"333\" text-anchor=\"middle\" class=\"dg-cap\">Порядка и индексов нет; элементы — только неизменяемые</text><text data-l=\"qq\" x=\"380\" y=\"333\" text-anchor=\"middle\" class=\"dg-cap\">Tártip hám indeksler joq; elementler — tek ózgermeytuǵın</text></svg>",
+    "theory_ru": "## Создание множества\n\n```python\ncolors = {\"красный\", \"зелёный\", \"синий\"}\nnums = set([3, 1, 3, 2, 1])     # из списка — повторы исчезают\nprint(nums)                     # {1, 2, 3}\nletters = set(\"молоко\")         # {'м', 'о', 'л', 'к'} — одна 'о'\nempty = set()                   # пустое множество\nnot_a_set = {}                  # ВНИМАНИЕ: это пустой словарь!\n```\n\nМножество записывается в фигурных скобках, как словарь, но без двоеточий. Пустое множество создаётся **только** через `set()`.\n\n## Главные свойства\n\n1. **Уникальность:** каждый элемент хранится один раз. Добавление существующего элемента ничего не меняет.\n2. **Нет порядка:** у множества нет индексов, `s[0]` → `TypeError`. Порядок при выводе может быть любым — на него нельзя полагаться.\n3. **Быстрый `in`:** проверка «есть ли элемент» мгновенная, как у ключей словаря.\n4. **Элементы — неизменяемые:** числа, строки, кортежи. Список положить в множество нельзя (`TypeError: unhashable type`).\n\n## Вывод в предсказуемом порядке\n\nТак как порядок не гарантирован, для вывода множество обычно сортируют. Встроенная функция `sorted()` возвращает **новый отсортированный список** из любой коллекции (подробнее — в уроке 20):\n\n```python\ntags = {\"sql\", \"python\", \"git\"}\nprint(sorted(tags))       # ['git', 'python', 'sql']\nprint(*sorted(tags))      # git python sql\n```\n\n## Добавление и удаление\n\n```python\ns = {1, 2}\ns.add(3)          # {1, 2, 3}\ns.add(2)          # ничего не изменилось\ns.remove(1)       # {2, 3}; если элемента нет — KeyError\ns.discard(10)     # удалить, если есть; ошибки нет\nprint(len(s))     # 2\n```\n\n## Операции над множествами\n\n```python\na = {\"Neslixan\", \"Ruslan\", \"Gulzira\", \"Maman\"}\nb = {\"Ruslan\", \"Gulzira\", \"Ernazar\", \"Shaxsanem\"}\n\nprint(a | b)    # объединение: все, кто хоть где-то\nprint(a & b)    # пересечение: {'Ruslan', 'Gulzira'}\nprint(a - b)    # разность: {'Neslixan', 'Maman'} — в a, но не в b\nprint(a ^ b)    # симметрическая разность: кто ровно в одном\n```\n\n| Операция | Знак | Метод | Смысл |\n|---|---|---|---|\n| объединение | `a \\| b` | `a.union(b)` | есть хотя бы в одном |\n| пересечение | `a & b` | `a.intersection(b)` | есть в обоих |\n| разность | `a - b` | `a.difference(b)` | есть в `a`, но нет в `b` |\n| симм. разность | `a ^ b` | `a.symmetric_difference(b)` | есть ровно в одном |\n\nРазность **не симметрична**: `a - b` и `b - a` — разные множества.\n\n## Сравнение множеств\n\n```python\nneed = {\"python\", \"sql\"}\nhave = {\"python\", \"sql\", \"git\"}\nprint(need <= have)          # True — need подмножество have («всё нужное есть»)\nprint(have >= need)          # True — то же с другой стороны\nprint(need == {\"sql\", \"python\"})   # True — порядок не важен\nprint({1, 2}.isdisjoint({3}))      # True — общих элементов нет\n```\n\n## Когда что использовать\n\n| Нужно | Структура |\n|---|---|\n| порядок, повторы, доступ по номеру | `list` |\n| фиксированная запись | `tuple` |\n| значение по ключу | `dict` |\n| уникальность, быстрый `in`, операции над наборами | `set` |\n\n## Убрать повторы, сохранив порядок\n\n`set(lst)` убирает повторы, но теряет порядок. Если порядок важен, используют множество как «память» о встреченных элементах:\n\n```python\nseen = set()\nresult = []\nfor x in [3, 1, 3, 2, 1]:\n    if x not in seen:\n        seen.add(x)\n        result.append(x)\nprint(result)      # [3, 1, 2]\n```\n\nВ уроке 15 то же делали через `x not in result`, но для длинных списков проверка во множестве намного быстрее.",
+    "theory_qq": "## Toplam jaratıw\n\n```python\ncolors = {\"qızıl\", \"jasıl\", \"kók\"}\nnums = set([3, 1, 3, 2, 1])     # dizimnen — qaytalawlar joǵaladı\nprint(nums)                     # {1, 2, 3}\nletters = set(\"alma\")           # {'a', 'l', 'm'} — bir 'a'\nempty = set()                   # bos toplam\nnot_a_set = {}                  # ITIBAR: bul bos sózlik!\n```\n\nToplam sózlik sıyaqlı figuralı qawsırmalarda, biraq qos noqatlarsız jazıladı. Bos toplam **tek** `set()` arqalı jaratıladı.\n\n## Tiykarǵı qásiyetler\n\n1. **Qaytalanbaw:** hár element bir ret saqlanadı. Bar elementti qosıw hesh nárseni ózgertpeydi.\n2. **Tártip joq:** toplamda indeksler joq, `s[0]` → `TypeError`. Shıǵarıwdaǵı tártip qálegen bolıwı múmkin — oǵan súyeniwge bolmaydı.\n3. **Tez `in`:** «element bar ma» tekseriwi sózlik giltleri sıyaqlı birden boladı.\n4. **Elementler — ózgermeytuǵın:** sanlar, qatarlar, kortejler. Dizimdi toplamǵa salıwǵa bolmaydı (`TypeError: unhashable type`).\n\n## Boljawlı tártipte shıǵarıw\n\nTártip kepillenbegenlikten, shıǵarıw ushın toplamdı ádette tártipleydi. Ishki `sorted()` funkciyası qálegen kollekciyadan **jańa tártiplengen dizim** qaytaradı (tolıǵıraq — 20-sabaqta):\n\n```python\ntags = {\"sql\", \"python\", \"git\"}\nprint(sorted(tags))       # ['git', 'python', 'sql']\nprint(*sorted(tags))      # git python sql\n```\n\n## Qosıw hám óshiriw\n\n```python\ns = {1, 2}\ns.add(3)          # {1, 2, 3}\ns.add(2)          # hesh nárse ózgermedi\ns.remove(1)       # {2, 3}; element joq bolsa — KeyError\ns.discard(10)     # bar bolsa óshiriw; qátelik joq\nprint(len(s))     # 2\n```\n\n## Toplamlar ústinde ámeller\n\n```python\na = {\"Neslixan\", \"Ruslan\", \"Gulzira\", \"Maman\"}\nb = {\"Ruslan\", \"Gulzira\", \"Ernazar\", \"Shaxsanem\"}\n\nprint(a | b)    # birlesiw: qay jerde bolsa da barlıǵı\nprint(a & b)    # kesilisiw: {'Ruslan', 'Gulzira'}\nprint(a - b)    # ayırma: {'Neslixan', 'Maman'} — a da bar, b da joq\nprint(a ^ b)    # simmetriyalı ayırma: dál birewinde barlar\n```\n\n| Ámel | Belgi | Metod | Mánisi |\n|---|---|---|---|\n| birlesiw | `a \\| b` | `a.union(b)` | keminde birewinde bar |\n| kesilisiw | `a & b` | `a.intersection(b)` | ekewinde de bar |\n| ayırma | `a - b` | `a.difference(b)` | `a` da bar, `b` da joq |\n| simm. ayırma | `a ^ b` | `a.symmetric_difference(b)` | dál birewinde bar |\n\nAyırma **simmetriyalı emes**: `a - b` hám `b - a` — ártúrli toplamlar.\n\n## Toplamlardı salıstırıw\n\n```python\nneed = {\"python\", \"sql\"}\nhave = {\"python\", \"sql\", \"git\"}\nprint(need <= have)          # True — need have tiń bólimi («kerekliniń bári bar»)\nprint(have >= need)          # True — sol nárse basqa tárepten\nprint(need == {\"sql\", \"python\"})   # True — tártip áhmiyetli emes\nprint({1, 2}.isdisjoint({3}))      # True — ulıwma elementler joq\n```\n\n## Qashan neni qollanıw kerek\n\n| Kerek | Dúzilis |\n|---|---|\n| tártip, qaytalawlar, nomer boyınsha alıw | `list` |\n| turaqlı jazba | `tuple` |\n| gilt boyınsha mán | `dict` |\n| qaytalanbaw, tez `in`, toplamlar ústinde ámeller | `set` |\n\n## Tártipti saqlap, qaytalawlardı alıp taslaw\n\n`set(lst)` qaytalawlardı alıp taslaydı, biraq tártipti joǵaltadı. Tártip áhmiyetli bolsa, toplamdı ushırasqan elementlerdiń «yadı» retinde qollanadı:\n\n```python\nseen = set()\nresult = []\nfor x in [3, 1, 3, 2, 1]:\n    if x not in seen:\n        seen.add(x)\n        result.append(x)\nprint(result)      # [3, 1, 2]\n```\n\n15-sabaqta bunı `x not in result` arqalı islegen edik, biraq uzın dizimler ushın toplamda tekseriw ádewir tezirek.",
+    "code_example_ru": "a = set(input().split())\nb = set(input().split())\n\nprint(\"В обоих:\", *sorted(a & b))\nprint(\"Хотя бы в одном:\", *sorted(a | b))\nprint(\"Только в первом:\", *sorted(a - b))\nprint(\"Ровно в одном:\", *sorted(a ^ b))\n\nprint(len(a), \"docker\" in a)\nprint({\"python\", \"git\"} <= a)",
+    "code_example_qq": "a = set(input().split())\nb = set(input().split())\n\nprint(\"Ekewinde de:\", *sorted(a & b))\nprint(\"Keminde birewinde:\", *sorted(a | b))\nprint(\"Tek birinshisinde:\", *sorted(a - b))\nprint(\"Dál birewinde:\", *sorted(a ^ b))\n\nprint(len(a), \"docker\" in a)\nprint({\"python\", \"git\"} <= a)",
+    "code_walkthrough_ru": "Пусть ввод: `python sql git docker python` и `python git linux`.\n\n1. `a = set(input().split())` — `split()` даёт список из 5 слов, `set` убирает повторное `python`: в `a` 4 навыка.\n2. `b = set(input().split())` — `{'python', 'git', 'linux'}`.\n3. `a & b` — что есть в обоих: `git python`. `sorted` возвращает отсортированный список, `*` печатает его через пробел. Вывод: `В обоих: git python`.\n4. `a | b` — всё вместе без повторов: `Хотя бы в одном: docker git linux python sql`.\n5. `a - b` — есть в первом, нет во втором: `Только в первом: docker sql`.\n6. `a ^ b` — ровно в одном из двух: `Ровно в одном: docker linux sql`.\n7. `print(len(a), \"docker\" in a)` — `4 True`: повтор `python` не посчитан, проверка `in` мгновенная.\n8. `{\"python\", \"git\"} <= a` — все ли нужные навыки есть в `a`? Да: `True`.\n\nБез `sorted` порядок слов при каждом запуске мог бы отличаться — поэтому множества почти всегда сортируют перед выводом.",
+    "code_walkthrough_qq": "Kirgiziw: `python sql git docker python` hám `python git linux` dep esaplayıq.\n\n1. `a = set(input().split())` — `split()` 5 sózden dizim beredi, `set` qaytalanǵan `python` dı alıp taslaydı: `a` da 4 kónlikpe.\n2. `b = set(input().split())` — `{'python', 'git', 'linux'}`.\n3. `a & b` — ekewinde de bar: `git python`. `sorted` tártiplengen dizim qaytaradı, `*` onı probel arqalı basadı. Shıǵarıw: `Ekewinde de: git python`.\n4. `a | b` — barlıǵı birge, qaytalawsız: `Keminde birewinde: docker git linux python sql`.\n5. `a - b` — birinshisinde bar, ekinshisinde joq: `Tek birinshisinde: docker sql`.\n6. `a ^ b` — ekewiniń dál birewinde: `Dál birewinde: docker linux sql`.\n7. `print(len(a), \"docker\" in a)` — `4 True`: qaytalanǵan `python` esaplanbadı, `in` tekseriwi birden.\n8. `{\"python\", \"git\"} <= a` — kerekli barlıq kónlikpeler `a` da bar ma? Awa: `True`.\n\n`sorted` siz sózlerdiń tártibi hár iske túsiriwde ózgeriwi múmkin edi — sonlıqtan toplamlardı shıǵarıwdan aldın derlik hár dayım tártipleydi.",
+    "common_mistakes_ru": "1. **`{}` вместо `set()`:** `{}` — пустой словарь. `s = {}; s.add(1)` → `AttributeError`.\n2. **Обращение по индексу:** `s[0]` → `TypeError: 'set' object is not subscriptable`. Нужен элемент — переберите `for` или превратите в список.\n3. **Полагаются на порядок вывода:** порядок элементов множества не гарантирован. Для стабильного вывода — `sorted(s)`.\n4. **`remove` отсутствующего элемента:** `KeyError`. Если элемента может не быть — `discard`.\n5. **Список как элемент:** `s.add([1, 2])` → `TypeError: unhashable type: 'list'`. Используйте кортеж.\n6. **Путают `a - b` и `b - a`:** разность не симметрична.\n7. **`set(\"hello world\")` вместо множества слов:** получится множество **символов**. Для слов — `set(text.split())`.\n8. **Ожидают, что `set(lst)` сохранит порядок:** не сохранит. Для «уникальных в порядке появления» используйте шаблон `seen`.\n9. **Числа из `input()` — строки:** `{\"10\", \"9\"}` отсортируется как текст. Превращайте в `int` до добавления в множество.",
+    "common_mistakes_qq": "1. **`set()` tiń ornına `{}`:** `{}` — bos sózlik. `s = {}; s.add(1)` → `AttributeError`.\n2. **Indeks boyınsha alıw:** `s[0]` → `TypeError: 'set' object is not subscriptable`. Element kerek bolsa — `for` penen aylanıń yamasa dizimge aylandırıń.\n3. **Shıǵarıw tártibine súyeniw:** toplam elementleriniń tártibi kepillenbegen. Turaqlı shıǵarıw ushın — `sorted(s)`.\n4. **Joq elementti `remove` etiw:** `KeyError`. Element bolmawı múmkin bolsa — `discard`.\n5. **Element retinde dizim:** `s.add([1, 2])` → `TypeError: unhashable type: 'list'`. Kortej qollanıń.\n6. **`a - b` hám `b - a` ni shatastırıw:** ayırma simmetriyalı emes.\n7. **Sózler toplamınıń ornına `set(\"hello world\")`:** **belgiler** toplamı shıǵadı. Sózler ushın — `set(text.split())`.\n8. **`set(lst)` tártipti saqlaydı dep kútiw:** saqlamaydı. «Payda bolıw tártibindegi qaytalanbaytuǵınlar» ushın `seen` úlgisin qollanıń.\n9. **`input()` tan alınǵan sanlar — qatarlar:** `{\"10\", \"9\"}` tekst sıyaqlı tártiplenedi. Toplamǵa qosıwdan aldın `int` ke aylandırıń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте строку слов и выведите, сколько среди них **разных** слов.",
+      "statement_qq": "Sózler qatarın oqıń hám olardıń arasında neshe **ártúrli** sóz bar ekenin shıǵarıń.",
+      "hint_ru": "`len(set(input().split()))` — множество само выбросит повторы.",
+      "hint_qq": "`len(set(input().split()))` — toplam qaytalawlardı ózi alıp taslaydı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: to be or not to be\nassert output == '4\\n'\n#---\n# stdin: a a a\nassert output == '1\\n'\n#---\n# stdin: one two three\nassert output == '3\\n'\n#---\n# stdin: Cat cat\nassert output == '2\\n'\n",
+      "solution_code": "words = input().split()\nprint(len(set(words)))\n",
+      "solution_explanation_ru": "Задача, которую в уроке 15 решали циклом и проверкой `not in`, со множеством решается одной строкой. Регистр учитывается: `Cat` и `cat` — разные элементы.",
+      "solution_explanation_qq": "15-sabaqta cikl hám `not in` tekseriwi menen sheshilgen másele toplam menen bir qatarda sheshiledi. Registr esapqa alınadı: `Cat` hám `cat` — ártúrli elementler."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте целые числа в одной строке и выведите все **различные** числа по возрастанию через пробел.",
+      "statement_qq": "Bir qatardaǵı pútin sanlardı oqıń hám barlıq **ártúrli** sanlardı ósiw tártibinde probel arqalı shıǵarıń.",
+      "hint_ru": "Превратите каждую часть в `int` и сложите в множество (`add` в цикле). Затем `print(*sorted(nums))`.",
+      "hint_qq": "Hár bólimdi `int` ke aylandırıp, toplamǵa salıń (cikl ishinde `add`). Keyin `print(*sorted(nums))`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3 1 3 2 1\nassert output == '1 2 3\\n'\n#---\n# stdin: 10 9 100 9\nassert output == '9 10 100\\n'\n#---\n# stdin: -1 -1 0\nassert output == '-1 0\\n'\n#---\n# stdin: 7\nassert output == '7\\n'\n",
+      "solution_code": "nums = set()\nfor p in input().split():\n    nums.add(int(p))\nprint(*sorted(nums))\n",
+      "solution_explanation_ru": "`sorted` возвращает новый отсортированный список, а `*` печатает его через пробел. Превращение в `int` важно: иначе `\"10\"` встал бы перед `\"9\"`.",
+      "solution_explanation_qq": "`sorted` jańa tártiplengen dizim qaytaradı, al `*` onı probel arqalı basadı. `int` ke aylandırıw áhmiyetli: bolmasa `\"10\"` `\"9\"` dan aldın turar edi."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Даны две строки с целыми числами. Выведите числа, которые есть **в обеих** строках, по возрастанию через пробел. Если общих нет — `None`.",
+      "statement_qq": "Pútin sanlar jazılǵan eki qatar berilgen. **Eki qatarda da** bar sanlardı ósiw tártibinde probel arqalı shıǵarıń. Ulıwmaları joq bolsa — `None`.",
+      "hint_ru": "Два множества чисел и пересечение `a & b`. Пустое множество ложно, поэтому `if common:` проверяет, есть ли общие.",
+      "hint_qq": "Sanlardıń eki toplamı hám `a & b` kesilisiwi. Bos toplam jalǵan, sonlıqtan `if common:` ulıwmaları bar-joǵın tekseredi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 1 2 3 4\n# stdin: 3 4 5 6\nassert output == '3 4\\n'\n#---\n# stdin: 1 2\n# stdin: 3 4\nassert output == 'None\\n'\n#---\n# stdin: 5 5 5\n# stdin: 5\nassert output == '5\\n'\n",
+      "solution_code": "a = set()\nfor p in input().split():\n    a.add(int(p))\nb = set()\nfor p in input().split():\n    b.add(int(p))\ncommon = a & b\nif common:\n    print(*sorted(common))\nelse:\n    print(\"None\")\n",
+      "solution_explanation_ru": "Пересечение заменяет вложенный цикл «для каждого из первого проверить второй». Повторы (`5 5 5`) исчезают автоматически.",
+      "solution_explanation_qq": "Kesilisiw «birinshisiniń hár biri ushın ekinshisin tekseriw» ishki ciklin almastıradı. Qaytalawlar (`5 5 5`) avtomat joǵaladı."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте строку и выведите `Yes`, если все символы в ней разные, иначе `No`.",
+      "statement_qq": "Qatardı oqıń hám ondaǵı barlıq belgiler ártúrli bolsa `Yes`, bolmasa `No` shıǵarıń.",
+      "hint_ru": "Если повторов нет, длина множества символов равна длине строки: `len(set(s)) == len(s)`.",
+      "hint_qq": "Qaytalaw joq bolsa, belgiler toplamınıń uzınlıǵı qatar uzınlıǵına teń: `len(set(s)) == len(s)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: python\nassert output == 'Yes\\n'\n#---\n# stdin: hello\nassert output == 'No\\n'\n#---\n# stdin: Aa\nassert output == 'Yes\\n'\n#---\n# stdin: ab cd\nassert output == 'Yes\\n'\n#---\n# stdin: a b c\nassert output == 'No\\n'\n",
+      "solution_code": "s = input()\nif len(set(s)) == len(s):\n    print(\"Yes\")\nelse:\n    print(\"No\")\n",
+      "solution_explanation_ru": "Множество «сжимает» повторы, поэтому разница длин сразу выдаёт, были ли повторы. Пробел — тоже символ: в `a b c` два пробела, значит ответ `No`.",
+      "solution_explanation_qq": "Toplam qaytalawlardı «qısadı», sonlıqtan uzınlıqlar ayırması qaytalawlardıń bar-joǵın birden kórsetedi. Probel de — belgi: `a b c` da eki probel bar, demek juwap `No`."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "**Панграмма.** Считайте предложение и проверьте, есть ли в нём все 26 латинских букв (регистр не важен, остальные символы игнорируйте). Выведите `Yes` или `Missing: <недостающие буквы по алфавиту без пробелов>`.",
+      "statement_qq": "**Pangramma.** Gápti oqıń hám onda barlıq 26 latın háribi bar-joǵın tekseriń (registr áhmiyetli emes, basqa belgilerdi itibarǵa almań). `Yes` yamasa `Missing: <jetispeytuǵın háripler álipbe boyınsha probelsiz>` shıǵarıń.",
+      "hint_ru": "Множество букв: `ch.lower()` для каждого символа, если `\"a\" <= ch <= \"z\"`. Алфавит: `set(\"abcdefghijklmnopqrstuvwxyz\")`. Недостающие — разность. Склеить буквы: `\"\".join(sorted(missing))`.",
+      "hint_qq": "Háripler toplamı: `\"a\" <= ch <= \"z\"` bolsa, hár belgi ushın `ch.lower()`. Álipbe: `set(\"abcdefghijklmnopqrstuvwxyz\")`. Jetispeytuǵınları — ayırma. Háriplerdi biriktiriw: `\"\".join(sorted(missing))`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: The quick brown fox jumps over the lazy dog\nassert output == 'Yes\\n'\n#---\n# stdin: Hello world\nassert output == 'Missing: abcfgijkmnpqstuvxyz\\n'\n#---\n# stdin: abcdefghijklmnopqrstuvwxy!\nassert output == 'Missing: z\\n'\n",
+      "solution_code": "letters = set()\nfor ch in input().lower():\n    if \"a\" <= ch <= \"z\":\n        letters.add(ch)\nalphabet = set(\"abcdefghijklmnopqrstuvwxyz\")\nmissing = alphabet - letters\nif missing:\n    print(\"Missing: \" + \"\".join(sorted(missing)))\nelse:\n    print(\"Yes\")\n",
+      "solution_explanation_ru": "`set(\"abc…z\")` — быстрый способ получить множество символов строки. Разность `alphabet - letters` отвечает прямо на вопрос «чего не хватает». `sorted` строк букв даёт алфавитный порядок, `join` склеивает их без пробелов.",
+      "solution_explanation_qq": "`set(\"abc…z\")` — qatar belgileriniń toplamın alıwdıń tez usılı. `alphabet - letters` ayırması «neler jetispeydi» degen sorawǵa tuwrıdan-tuwrı juwap beredi. Háripler qatarların `sorted` álipbe tártibin beredi, `join` olardı probelsiz biriktiredi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Отбор кандидатов.** В первой строке — обязательные навыки через пробел. Затем вводится `n`, а потом `n` строк `<имя> <навык1> <навык2> …`. Выведите через пробел имена тех, у кого есть **все** обязательные навыки (в порядке ввода), или `Nobody`.",
+      "statement_qq": "**Kandidatlardı saylaw.** Birinshi qatarda — probel arqalı mindetli kónlikpeler. Keyin `n`, sońınan `<at> <kónlikpe1> <kónlikpe2> …` túrindegi `n` qatar kirgiziledi. **Barlıq** mindetli kónlikpeleri bar adamlardıń atların probel arqalı (kirgiziw tártibinde) yamasa `Nobody` shıǵarıń.",
+      "hint_ru": "`need = set(input().split())`. Для кандидата: `name, *skills = input().split()` (распаковка из урока 16), затем проверка подмножества `need <= set(skills)`.",
+      "hint_qq": "`need = set(input().split())`. Kandidat ushın: `name, *skills = input().split()` (16-sabaqtaǵı tarqatıw), keyin bólim toplam tekseriwi `need <= set(skills)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: python sql\n# stdin: 3\n# stdin: Neslixan python sql git\n# stdin: Ruslan python\n# stdin: Gulzira sql python docker\nassert output == 'Neslixan Gulzira\\n'\n#---\n# stdin: docker\n# stdin: 2\n# stdin: Ernazar python\n# stdin: Shaxsanem sql\nassert output == 'Nobody\\n'\n",
+      "solution_code": "need = set(input().split())\nn = int(input())\nchosen = []\nfor _ in range(n):\n    name, *skills = input().split()\n    if need <= set(skills):\n        chosen.append(name)\nif chosen:\n    print(*chosen)\nelse:\n    print(\"Nobody\")\n",
+      "solution_explanation_ru": "Условие «есть все нужные навыки» — это ровно «множество требований — подмножество навыков» (`<=`). Лишние навыки (`git`, `docker`) не мешают, порядок навыков в строке не важен. Имена храним в списке, чтобы сохранить порядок ввода.",
+      "solution_explanation_qq": "«Kerekli barlıq kónlikpeler bar» shárti — dál «talaplar toplamı kónlikpelerdiń bólimi» (`<=`). Artıq kónlikpeler (`git`, `docker`) kesent bermeydi, qatardaǵı kónlikpeler tártibi áhmiyetli emes. Kirgiziw tártibin saqlaw ushın atlardı dizimde saqlaymız."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Сверка выгрузок.** В первой строке — id пользователей вчера, во второй — сегодня (слова через пробел). Выведите три строки:\n\n```\nAdded: <новые id по алфавиту через пробел>\nRemoved: <пропавшие id по алфавиту>\nKept: <сколько id остались>\n```\n\nЕсли список пуст, вместо id выведите `-`.",
+      "statement_qq": "**Júklemelerdi salıstırıw.** Birinshi qatarda — keshegi paydalanıwshılar id leri, ekinshisinde — búgingi (probel arqalı sózler). Úsh qatar shıǵarıń:\n\n```\nAdded: <jańa id ler álipbe boyınsha probel arqalı>\nRemoved: <joǵalǵan id ler álipbe boyınsha>\nKept: <neshe id qaldı>\n```\n\nDizim bos bolsa, id lerdiń ornına `-` shıǵarıń.",
+      "hint_ru": "`old` и `new` — множества. Новые — `new - old`, пропавшие — `old - new`, оставшиеся — `old & new`. Для вывода пустого — проверка `if added:`.",
+      "hint_qq": "`old` hám `new` — toplamlar. Jańaları — `new - old`, joǵalǵanları — `old - new`, qalǵanları — `old & new`. Bos shıǵarıw ushın — `if added:` tekseriwi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: u1 u2 u3 u4\n# stdin: u2 u4 u5\nassert output == 'Added: u5\\nRemoved: u1 u3\\nKept: 2\\n'\n#---\n# stdin: a b\n# stdin: a b\nassert output == 'Added: -\\nRemoved: -\\nKept: 2\\n'\n#---\n# stdin: x\n# stdin: y z\nassert output == 'Added: y z\\nRemoved: x\\nKept: 0\\n'\n",
+      "solution_code": "old = set(input().split())\nnew = set(input().split())\nadded = sorted(new - old)\nremoved = sorted(old - new)\nif added:\n    print(\"Added:\", *added)\nelse:\n    print(\"Added: -\")\nif removed:\n    print(\"Removed:\", *removed)\nelse:\n    print(\"Removed: -\")\nprint(\"Kept:\", len(old & new))\n",
+      "solution_explanation_ru": "Сравнение двух наборов данных — ежедневная задача бэкенда: синхронизация пользователей, товаров, подписок. Две разности в разные стороны и одно пересечение отвечают на все три вопроса без единого вложенного цикла.",
+      "solution_explanation_qq": "Eki maǵlıwmat toplamın salıstırıw — bekendtiń kúndelikli máselesi: paydalanıwshılardı, tovarlardı, jazılıwlardı sinxronlaw. Hár tárepke eki ayırma hám bir kesilisiw úsh sorawǵa da bir de ishki ciklsiz juwap beredi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Первый повтор.** Считайте слова в одной строке и выведите слово, которое **первым встретилось повторно** (то есть то, чей второй раз наступил раньше всех). Если повторов нет — `No repeats`. Для `a b c b a` — `b`.",
+      "statement_qq": "**Birinshi qaytalaw.** Bir qatardaǵı sózlerdi oqıń hám **birinshi bolıp qaytadan ushırasqan** sózdi (yaǵnıy ekinshi ret hámmesinen aldın ushırasqanın) shıǵarıń. Qaytalaw joq bolsa — `No repeats`. `a b c b a` ushın — `b`.",
+      "hint_ru": "Идите по словам слева направо и храните множество `seen` уже встреченных. Если слово уже в `seen` — это ответ, `break`. Иначе `seen.add(word)`. Вывод `No repeats` удобно поставить в `else` цикла `for` (урок 11).",
+      "hint_qq": "Sózler boyınsha shepten ońǵa júrip, ushırasqanlardıń `seen` toplamın saqlań. Eger sóz `seen` de bolsa — bul juwap, `break`. Bolmasa `seen.add(word)`. `No repeats` shıǵarıwın `for` cikliniń `else` ine (11-sabaq) qoyǵan qolaylı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: a b c b a\nassert output == 'b\\n'\n#---\n# stdin: x y z\nassert output == 'No repeats\\n'\n#---\n# stdin: red blue red blue\nassert output == 'red\\n'\n#---\n# stdin: 5 3 3 5\nassert output == '3\\n'\n",
+      "solution_code": "seen = set()\nfor word in input().split():\n    if word in seen:\n        print(word)\n        break\n    seen.add(word)\nelse:\n    print(\"No repeats\")\n",
+      "solution_explanation_ru": "Ловушка: ответ — не «первое слово, у которого есть пара» (для `a b c b a` это было бы `a`), а то, чей **повтор** случился раньше. Один проход со множеством `seen` находит его сразу. `for … else` выводит `No repeats` только если `break` так и не случился.",
+      "solution_explanation_qq": "Qaqpan: juwap — «jubı bar birinshi sóz» emes (`a b c b a` ushın ol `a` bolar edi), al **qaytalawı** aldınıraq bolǵan sóz. `seen` toplamı menen bir ótiw onı birden tabadı. `for … else` `No repeats` ti tek `break` bolmaǵanda shıǵaradı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Чему равно `len({1, 2, 2, 3, 3, 3})`?",
+      "text_qq": "`len({1, 2, 2, 3, 3, 3})` nege teń?",
+      "options_ru": [
+        "`6`",
+        "`2`",
+        "`3`",
+        "`1`"
+      ],
+      "options_qq": [
+        "`6`",
+        "`2`",
+        "`3`",
+        "`1`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Множество хранит каждый элемент один раз: `{1, 2, 3}`. Длина — 3.",
+      "explanation_qq": "Toplam hár elementti bir ret saqlaydı: `{1, 2, 3}`. Uzınlıǵı — 3."
+    },
+    {
+      "number": 2,
+      "text_ru": "Какого типа значение `{}`?",
+      "text_qq": "`{}` mánisi qanday túrde?",
+      "options_ru": [
+        "`dict`",
+        "`set`",
+        "`list`",
+        "`tuple`"
+      ],
+      "options_qq": [
+        "`dict`",
+        "`set`",
+        "`list`",
+        "`tuple`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Пустые фигурные скобки — это пустой **словарь**. Пустое множество создаётся только через `set()`.",
+      "explanation_qq": "Bos figuralı qawsırmalar — bul bos **sózlik**. Bos toplam tek `set()` arqalı jaratıladı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что даёт `{1, 2, 3} & {2, 3, 4}`?",
+      "text_qq": "`{1, 2, 3} & {2, 3, 4}` neni beredi?",
+      "options_ru": [
+        "`{1, 2, 3, 4}`",
+        "`{2, 3}`",
+        "`{1, 4}`",
+        "`{1}`"
+      ],
+      "options_qq": [
+        "`{1, 2, 3, 4}`",
+        "`{2, 3}`",
+        "`{1, 4}`",
+        "`{1}`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`&` — пересечение: элементы, которые есть в **обоих** множествах.",
+      "explanation_qq": "`&` — kesilisiw: **ekewinde de** bar elementler."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что даёт `{1, 2, 3} - {2, 3, 4}`?",
+      "text_qq": "`{1, 2, 3} - {2, 3, 4}` neni beredi?",
+      "options_ru": [
+        "`{4}`",
+        "`{2, 3}`",
+        "`{1, 4}`",
+        "`{1}`"
+      ],
+      "options_qq": [
+        "`{4}`",
+        "`{2, 3}`",
+        "`{1, 4}`",
+        "`{1}`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Разность — элементы первого множества, которых нет во втором. `4` есть только во втором, поэтому в результат не попадает. `{4}` дало бы `b - a`.",
+      "explanation_qq": "Ayırma — birinshi toplamnıń ekinshisinde joq elementleri. `4` tek ekinshisinde bar, sonlıqtan nátiyjege túspeydi. `{4}` ti `b - a` berer edi."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что произойдёт при `s[0]`, где `s = {10, 20}`?",
+      "text_qq": "`s = {10, 20}` bolǵanda `s[0]` de ne boladı?",
+      "options_ru": [
+        "Вернётся `10`",
+        "Вернётся `20`",
+        "`TypeError`",
+        "`KeyError`"
+      ],
+      "options_qq": [
+        "`10` qaytadı",
+        "`20` qaytadı",
+        "`TypeError`",
+        "`KeyError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "У множества нет порядка и нет индексов: `TypeError: 'set' object is not subscriptable`.",
+      "explanation_qq": "Toplamda tártip hám indeksler joq: `TypeError: 'set' object is not subscriptable`."
+    },
+    {
+      "number": 6,
+      "text_ru": "Какой метод удаляет элемент, **не вызывая ошибку**, если его нет?",
+      "text_qq": "Qaysı metod element joq bolsa **qátelik bermey** óshiredi?",
+      "options_ru": [
+        "`remove`",
+        "`pop`",
+        "`del`",
+        "`discard`"
+      ],
+      "options_qq": [
+        "`remove`",
+        "`pop`",
+        "`del`",
+        "`discard`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`discard(x)` молча ничего не делает, если `x` нет. `remove(x)` в этом случае вызывает `KeyError`.",
+      "explanation_qq": "`x` joq bolsa, `discard(x)` únsiz hesh nárse islemeydi. Bul jaǵdayda `remove(x)` `KeyError` beredi."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что выведет `print({1, 2} <= {1, 2, 3})`?",
+      "text_qq": "`print({1, 2} <= {1, 2, 3})` ne shıǵaradı?",
+      "options_ru": [
+        "`True`",
+        "`False`",
+        "`{1, 2}`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`True`",
+        "`False`",
+        "`{1, 2}`",
+        "`TypeError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Для множеств `<=` означает «является подмножеством»: все элементы левого есть в правом.",
+      "explanation_qq": "Toplamlar ushın `<=` «bólim toplamı bolıp tabıladı» degendi bildiredi: shep táreptiń barlıq elementleri oń tárepte bar."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что даёт `{1, 2} ^ {2, 3}`?",
+      "text_qq": "`{1, 2} ^ {2, 3}` neni beredi?",
+      "options_ru": [
+        "`{2}`",
+        "`{1, 3}`",
+        "`{1, 2, 3}`",
+        "`{}`"
+      ],
+      "options_qq": [
+        "`{2}`",
+        "`{1, 3}`",
+        "`{1, 2, 3}`",
+        "`{}`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`^` — симметрическая разность: элементы, которые есть **ровно в одном** из множеств. `2` есть в обоих, поэтому исключается.",
+      "explanation_qq": "`^` — simmetriyalı ayırma: toplamlardıń **dál birewinde** bar elementler. `2` ekewinde de bar, sonlıqtan alıp taslanadı."
+    },
+    {
+      "number": 9,
+      "text_ru": "Чему равно `len(set(\"hello\"))`?",
+      "text_qq": "`len(set(\"hello\"))` nege teń?",
+      "options_ru": [
+        "`5`",
+        "`1`",
+        "`4`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`5`",
+        "`1`",
+        "`4`",
+        "`TypeError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`set` из строки — множество её **символов**: `h`, `e`, `l`, `o`. Вторая `l` — повтор, поэтому длина 4.",
+      "explanation_qq": "Qatardan alınǵan `set` — onıń **belgileriniń** toplamı: `h`, `e`, `l`, `o`. Ekinshi `l` — qaytalaw, sonlıqtan uzınlıǵı 4."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что из этого **нельзя** добавить в множество?",
+      "text_qq": "Bulardıń qaysısın toplamǵa **qosıwǵa bolmaydı**?",
+      "options_ru": [
+        "`\"text\"`",
+        "`(1, 2)`",
+        "`3.5`",
+        "`[1, 2]`"
+      ],
+      "options_qq": [
+        "`\"text\"`",
+        "`(1, 2)`",
+        "`3.5`",
+        "`[1, 2]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Элементы множества, как и ключи словаря, должны быть неизменяемыми. Список изменяемый: `TypeError: unhashable type: 'list'`. Кортеж подходит.",
+      "explanation_qq": "Toplam elementleri sózlik giltleri sıyaqlı ózgermeytuǵın bolıwı kerek. Dizim ózgeriwshi: `TypeError: unhashable type: 'list'`. Kortej sáykes keledi."
+    }
+  ]
+}

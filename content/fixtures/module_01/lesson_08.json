@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l08",
+    "order": 8,
+    "title_ru": "Ввод данных: input() и преобразование типов",
+    "title_qq": "Maǵlıwmat kirgiziw: input() hám túrdi ózgertiw",
+    "analogy_ru": "Представьте окошко в банке. Клиент пишет заявку **на бумажке** и просовывает её кассиру. Что бы он ни написал — «17», «Neslixan» или «3.5», — кассир получает просто **бумажку с текстом**. Если нужно посчитать, кассиру придётся самому «прочитать» число с бумажки.\n\n`input()` работает точно так же: программа останавливается, ждёт, пока человек напечатает ответ и нажмёт Enter, и получает его **всегда как текст** (`str`). Чтобы использовать ответ как число, вы сами превращаете его через `int()` или `float()`.",
+    "analogy_qq": "Bankteǵi terezeni kóz aldıńızǵa keltiriń. Klient arzasın **qaǵazǵa** jazıp, kassirge usınadı. Ol ne jazsa da — «17», «Neslixan» yamasa «3.5» — kassir tek **tekst jazılǵan qaǵaz** aladı. Esaplaw kerek bolsa, kassirdiń ózi qaǵazdaǵı sandı «oqıwı» kerek.\n\n`input()` dál solay isleydi: baǵdarlama toqtap, adam juwabın jazıp Enter basqansha kútedi hám onı **hár dayım tekst** (`str`) retinde aladı. Juwapqa san retinde qollanıw ushın, onı `int()` yamasa `float()` arqalı ózińiz aylandırasız.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"input -> str -> int -> result\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Путь значения: от клавиатуры до результата</text><text data-l=\"qq\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Mánniń jolı: klaviaturadan nátiyjege shekem</text><text data-l=\"ru\" x=\"80\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">ввод</text><text data-l=\"qq\" x=\"80\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">kiriw</text><text data-l=\"ru\" x=\"230\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">функция</text><text data-l=\"qq\" x=\"230\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">funkciya</text><text data-l=\"ru\" x=\"380\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">всегда str!</text><text data-l=\"qq\" x=\"380\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">hámme waqıt str!</text><text data-l=\"ru\" x=\"530\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">превращаем</text><text data-l=\"qq\" x=\"530\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">aylandıramız</text><text data-l=\"ru\" x=\"680\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">число</text><text data-l=\"qq\" x=\"680\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">san</text><rect x=\"20\" y=\"70\" width=\"120\" height=\"80\" rx=\"14\" class=\"dg-card\"/><text x=\"80\" y=\"119\" text-anchor=\"middle\" class=\"dg-val\">17⏎</text><rect x=\"170\" y=\"70\" width=\"120\" height=\"80\" rx=\"14\" class=\"dg-box dg-none\"/><text x=\"230.0\" y=\"118.0\" text-anchor=\"middle\" class=\"dg-code\">input()</text><rect x=\"320\" y=\"70\" width=\"120\" height=\"80\" rx=\"14\" class=\"dg-box dg-str\"/><text x=\"380.0\" y=\"118.0\" text-anchor=\"middle\" class=\"dg-val\">\"17\"</text><rect x=\"470\" y=\"70\" width=\"120\" height=\"80\" rx=\"14\" class=\"dg-box dg-none\"/><text x=\"530.0\" y=\"118.0\" text-anchor=\"middle\" class=\"dg-code\">int()</text><rect x=\"620\" y=\"70\" width=\"120\" height=\"80\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"680.0\" y=\"118.0\" text-anchor=\"middle\" class=\"dg-val\">17</text><line x1=\"142\" y1=\"110\" x2=\"168\" y2=\"110\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"292\" y1=\"110\" x2=\"318\" y2=\"110\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"442\" y1=\"110\" x2=\"468\" y2=\"110\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"592\" y1=\"110\" x2=\"618\" y2=\"110\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"380\" y=\"178\" text-anchor=\"middle\" class=\"dg-cap2\">text, а не число: \"17\" + 1 → ошибка</text><text data-l=\"qq\" x=\"380\" y=\"178\" text-anchor=\"middle\" class=\"dg-cap2\">tekst, san emes: \"17\" + 1 → qátelik</text><line x1=\"40\" y1=\"200\" x2=\"720\" y2=\"200\" class=\"dg-line\"/><text x=\"380\" y=\"240\" text-anchor=\"middle\" class=\"dg-code\">age = int(input())</text><text x=\"380\" y=\"272\" text-anchor=\"middle\" class=\"dg-code\">print(age + 1)   # 18</text><text data-l=\"ru\" x=\"380\" y=\"304\" text-anchor=\"middle\" class=\"dg-cap\">Шаблон любой программы: ввод → обработка → вывод</text><text data-l=\"qq\" x=\"380\" y=\"304\" text-anchor=\"middle\" class=\"dg-cap\">Qálegen baǵdarlama úlgisi: kiriw → islew → shıǵarıw</text></svg>",
+    "theory_ru": "## `input()` — получаем данные от пользователя\n\n```python\nname = input()\nprint(\"Привет,\", name)\n```\n\nКогда программа доходит до `input()`, она **останавливается** и ждёт, пока пользователь напечатает строку и нажмёт Enter. Введённый текст возвращается как результат функции.\n\n## Подсказка внутри `input`\n\nВ скобках можно передать текст, который увидит пользователь:\n\n```python\nname = input(\"Как вас зовут? \")\n```\n\nПодсказка не входит в ответ: в переменную попадает только то, что напечатал человек.\n\n## `input()` всегда возвращает строку\n\nДаже если человек ввёл цифры, это текст:\n\n```python\nage = input(\"Возраст: \")     # человек набрал 17\nprint(age + 1)               # TypeError: age — это \"17\", а не 17\nprint(age + \"1\")             # 171 — склейка текстов!\n```\n\nЧтобы получить число, **превращаем** строку функциями `int()` и `float()`:\n\n```python\nage = int(input(\"Возраст: \"))        # 17\nheight = float(input(\"Рост, м: \"))   # 1.65\nprint(age + 1)                       # 18\n```\n\n## Если ввод — не число\n\n`int(\"abc\")` и `int(\"17.5\")` вызывают `ValueError`. Пробелы по краям допустимы: `int(\" 17 \")` даёт `17`. Позже вы научитесь обрабатывать такие ошибки через `try / except`.\n\n## Несколько значений в одной строке\n\nМетод `split()` разбивает строку по пробелам, и результат можно распаковать в переменные:\n\n```python\na, b = input(\"Два числа: \").split()   # \"3 4\" → a = \"3\", b = \"4\"\nprint(int(a) + int(b))                # 7\n```\n\nОбратите внимание: `a` и `b` — это по-прежнему **строки**, их нужно превращать в числа.\n\n## Лишние пробелы\n\nЕсли пользователь может случайно поставить пробелы, добавьте `strip()`:\n\n```python\nname = input().strip()\n```\n\n## Шаблон программы: ввод → обработка → вывод\n\nПочти любая простая программа состоит из трёх шагов: прочитать данные, посчитать, показать результат. Старайтесь не смешивать их.\n\n> На платформе ввод в задачах подаётся автоматически, поэтому в `input()` не передавайте подсказку: она попадёт в вывод и проверка не пройдёт.",
+    "theory_qq": "## `input()` — paydalanıwshıdan maǵlıwmat alıw\n\n```python\nname = input()\nprint(\"Sálem,\", name)\n```\n\nBaǵdarlama `input()` ke jetkende, ol **toqtaydı** hám paydalanıwshı qatar jazıp, Enter basqansha kútedi. Kirgizilgen tekst funkciyanıń nátiyjesi retinde qaytarıladı.\n\n## `input` ishindegi kórsetpe\n\nQawsırma ishine paydalanıwshı kóretuǵın tekstti beriwge boladı:\n\n```python\nname = input(\"Atıńız kim? \")\n```\n\nKórsetpe juwapqa kirmeydi: ózgeriwshige tek adam jazǵanı túsedi.\n\n## `input()` hár dayım qatar qaytaradı\n\nAdam cifrlar kirgizse de, bul — tekst:\n\n```python\nage = input(\"Jası: \")        # adam 17 jazdı\nprint(age + 1)               # TypeError: age — bul \"17\", 17 emes\nprint(age + \"1\")             # 171 — tekstlerdi jalǵaw!\n```\n\nSan alıw ushın qatardı `int()` hám `float()` funkciyaları menen **aylandıramız**:\n\n```python\nage = int(input(\"Jası: \"))           # 17\nheight = float(input(\"Boyı, m: \"))   # 1.65\nprint(age + 1)                       # 18\n```\n\n## Kirgizilgen san bolmasa\n\n`int(\"abc\")` hám `int(\"17.5\")` `ValueError` beredi. Shetindegi probeller múmkin: `int(\" 17 \")` `17` ni beredi. Bunday qátelerdi `try / except` penen islewdi keyin úyrenesiz.\n\n## Bir qatarda birneshe mán\n\n`split()` metodı qatardı probeller boyınsha bóledi, nátiyjeni ózgeriwshilerge tarqatıwǵa boladı:\n\n```python\na, b = input(\"Eki san: \").split()   # \"3 4\" → a = \"3\", b = \"4\"\nprint(int(a) + int(b))              # 7\n```\n\nItibar beriń: `a` hám `b` burınǵıday **qatarlar**, olardı sanlarǵa aylandırıw kerek.\n\n## Artıq probeller\n\nPaydalanıwshı tosınnan probel qoyıwı múmkin bolsa, `strip()` qosıń:\n\n```python\nname = input().strip()\n```\n\n## Baǵdarlama úlgisi: kiriw → islew → shıǵarıw\n\nDerlik hár ápiwayı baǵdarlama úsh qádemnen turadı: maǵlıwmattı oqıw, esaplaw, nátiyjeni kórsetiw. Olardı aralastırmawǵa tırısıń.\n\n> Platformada tapsırmalardaǵı kiriw avtomat beriledi, sonlıqtan `input()` ke kórsetpe bermeń: ol shıǵarıwǵa túsip, tekseriw ótpeydi.",
+    "code_example_ru": "name = input(\"Ваше имя: \")\nage = int(input(\"Ваш возраст: \"))\nheight = float(input(\"Рост (м): \"))\nprint(f\"{name}, через год вам будет {age + 1}\")\nprint(f\"Рост: {height:.2f} м\")\n\na, b = input(\"Два числа: \").split()    # \"3 4\" -> a = \"3\", b = \"4\"\nprint(int(a) + int(b))                   # 7",
+    "code_example_qq": "name = input(\"Atıńız: \")\nage = int(input(\"Jasıńız: \"))\nheight = float(input(\"Boyıńız (m): \"))\nprint(f\"{name}, bir jıldan keyin jasıńız {age + 1}\")\nprint(f\"Boy: {height:.2f} m\")\n\na, b = input(\"Eki san: \").split()    # \"3 4\" -> a = \"3\", b = \"4\"\nprint(int(a) + int(b))                   # 7",
+    "code_walkthrough_ru": "1. `name = input(\"Ваше имя: \")` — программа показывает подсказку, ждёт ввод и сохраняет введённый **текст** в `name`.\n2. `age = int(input(\"Ваш возраст: \"))` — `input` возвращает строку, `int` сразу превращает её в целое число. Вызовы вложены: сначала работает внутренний.\n3. `height = float(input(\"Рост (м): \"))` — то же для дробного числа: `\"1.65\"` → `1.65`.\n4. `print(f\"{name}, через год вам будет {age + 1}\")` — с `age` можно считать, потому что это уже число.\n5. `print(f\"Рост: {height:.2f} м\")` — выводим рост с двумя знаками после точки.\n6. `a, b = input(\"Два числа: \").split()` — `split()` разбивает `\"3 4\"` на `\"3\"` и `\"4\"`, и пара записывается в две переменные.\n7. `print(int(a) + int(b))` — `a` и `b` всё ещё строки, поэтому перед сложением превращаем каждую в число: `3 + 4 = 7`.",
+    "code_walkthrough_qq": "1. `name = input(\"Atıńız: \")` — baǵdarlama kórsetpeni shıǵaradı, kirgiziwdi kútedi hám kirgizilgen **tekstti** `name` ge saqlaydı.\n2. `age = int(input(\"Jasıńız: \"))` — `input` qatar qaytaradı, `int` onı birden pútin sanǵa aylandıradı. Shaqırıwlar ishme-ish: aldın ishkisi isleydi.\n3. `height = float(input(\"Boyıńız (m): \"))` — bólshek san ushın sol nárse: `\"1.65\"` → `1.65`.\n4. `print(f\"{name}, bir jıldan keyin jasıńız {age + 1}\")` — `age` penen esaplawǵa boladı, sebebi ol endi san.\n5. `print(f\"Boy: {height:.2f} m\")` — boydı noqattan keyin eki xana menen shıǵaramız.\n6. `a, b = input(\"Eki san: \").split()` — `split()` `\"3 4\"` ti `\"3\"` hám `\"4\"` ke bóledi, jup eki ózgeriwshige jazıladı.\n7. `print(int(a) + int(b))` — `a` hám `b` ele qatar, sonlıqtan qosıwdan aldın hár birin sanǵa aylandıramız: `3 + 4 = 7`.",
+    "common_mistakes_ru": "1. **Забыли `int()`:** `input()` возвращает строку, поэтому `input() + 1` → `TypeError`.\n2. **Складывают строки вместо чисел:** `input() + input()` для `3` и `4` даёт `\"34\"`, а не `7`.\n3. **Нецелое в `int()`:** `int(\"17.5\")` → `ValueError`. Нужно `float(\"17.5\")` или `int(float(\"17.5\"))`.\n4. **Запятая в дроби:** `float(\"1,65\")` → `ValueError`; в Python дробная часть отделяется точкой.\n5. **Буквы вместо числа:** `int(\"abc\")` → `ValueError`. Программа не должна рассчитывать, что пользователь всегда прав.\n6. **`int(input)` без скобок:** `input` без `()` — это сама функция, а не введённый текст.\n7. **Забывают, что `split()` возвращает строки:** `a, b = input().split()` даёт два текста, а не два числа.\n8. **Лишние пробелы и перевод строки:** если пользователь добавил пробелы в начале или конце, используйте `strip()`.\n9. **Нет данных для чтения:** если ввода нет (файл закончился), `input()` вызовет `EOFError`.",
+    "common_mistakes_qq": "1. **`int()` di umıtadı:** `input()` qatar qaytaradı, sonlıqtan `input() + 1` → `TypeError`.\n2. **Sanlardıń ornına qatarlardı qosadı:** `3` hám `4` ushın `input() + input()` `7` emes, `\"34\"` ti beredi.\n3. **`int()` ke pútin emes san:** `int(\"17.5\")` → `ValueError`. `float(\"17.5\")` yamasa `int(float(\"17.5\"))` kerek.\n4. **Bólshekte útir:** `float(\"1,65\")` → `ValueError`; Python da bólshek bólek noqat penen ajıratıladı.\n5. **San ornına hárip:** `int(\"abc\")` → `ValueError`. Baǵdarlama paydalanıwshı hár dayım durıs islep atır dep esaplamawı kerek.\n6. **Qawsırmasız `int(input)`:** `()` siz `input` — kirgizilgen tekst emes, funkciyanıń ózi.\n7. **`split()` qatarlar qaytarıwın umıtadı:** `a, b = input().split()` eki san emes, eki tekst beredi.\n8. **Artıq probeller hám jańa qatar:** paydalanıwshı basına yamasa aqırına probel qossa, `strip()` qollanıń.\n9. **Oqıw ushın maǵlıwmat joq:** kirgiziw bolmasa (fayl pitse), `input()` `EOFError` beredi."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте имя с помощью `input()` и выведите `Hello, <имя>!`. Например, для `Neslixan` на экране должно быть `Hello, Neslixan!`. Подсказку в `input()` не передавайте.",
+      "statement_qq": "`input()` járdeminde atın oqıń hám `Hello, <at>!` shıǵarıń. Mısalı, `Neslixan` ushın ekranda `Hello, Neslixan!` bolıwı kerek. `input()` ke kórsetpe bermeń.",
+      "hint_ru": "`name = input()`, затем `print(f\"Hello, {name}!\")`.",
+      "hint_qq": "`name = input()`, keyin `print(f\"Hello, {name}!\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: Neslixan\nassert output == 'Hello, Neslixan!\\n'\n#---\n# stdin: Ruslan\nassert output == 'Hello, Ruslan!\\n'\n",
+      "solution_code": "name = input()\nprint(f\"Hello, {name}!\")\n",
+      "solution_explanation_ru": "`input()` останавливает программу и возвращает введённую строку. Платформа проверяет программу на нескольких разных вводах, поэтому имя нельзя «зашить» в код: оно должно читаться из `input()`.",
+      "solution_explanation_qq": "`input()` baǵdarlamanı toqtatıp, kirgizilgen qatardı qaytaradı. Platforma baǵdarlamanı birneshe túrli kirgiziwde tekseredi, sonlıqtan atın kodqa «jazıp qoyıwǵa» bolmaydı: ol `input()` den oqılıwı kerek."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте возраст как целое число и выведите, сколько лет будет через год. Для `17` должно вывестись `18`.",
+      "statement_qq": "Jastı pútin san retinde oqıń hám bir jıldan keyin neshe jas bolatuǵının shıǵarıń. `17` ushın `18` shıǵıwı kerek.",
+      "hint_ru": "`input()` даёт строку. Превратите её в число: `age = int(input())`, потом `print(age + 1)`.",
+      "hint_qq": "`input()` qatar beredi. Onı sanǵa aylandırıń: `age = int(input())`, keyin `print(age + 1)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 17\nassert output == '18\\n'\n#---\n# stdin: 99\nassert output == '100\\n'\n",
+      "solution_code": "age = int(input())\nprint(age + 1)\n",
+      "solution_explanation_ru": "Без `int()` выражение `\"17\" + 1` вызвало бы `TypeError`. После преобразования мы работаем с числом `17`, и `17 + 1 = 18`. Метод `print` сам превращает результат в текст.",
+      "solution_explanation_qq": "`int()` siz `\"17\" + 1` ańlatpası `TypeError` bergen bolar edi. Aylandırıwdan keyin biz `17` sanı menen islemiz, `17 + 1 = 18`. `print` nátiyjeni ózi tekstke aylandıradı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Программа получает два целых числа, каждое на своей строке. Выведите их сумму. Например, для `12` и `30` — `42`.",
+      "statement_qq": "Baǵdarlama hár biri óz qatarında eki pútin san aladı. Olardıń qosındısın shıǵarıń. Mısalı, `12` hám `30` ushın — `42`.",
+      "hint_ru": "Два вызова `input()` подряд: первый читает первую строку, второй — вторую. Не забудьте `int()` для каждого.",
+      "hint_qq": "Izbe-iz eki `input()` shaqırıwı: birinshisi birinshi qatardı, ekinshisi ekinshisin oqıydı. Hár biri ushın `int()` dı umıtpań.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 12\n# stdin: 30\nassert output == '42\\n'\n#---\n# stdin: -5\n# stdin: 5\nassert output == '0\\n'\n#---\n# stdin: 100\n# stdin: 200\nassert output == '300\\n'\n",
+      "solution_code": "a = int(input())\nb = int(input())\nprint(a + b)\n",
+      "solution_explanation_ru": "Каждый вызов `input()` читает следующую строку ввода. Если не превратить строки в числа, `\"12\" + \"30\"` дало бы `\"1230\"`. Тест проверяет и отрицательные числа, и ноль.",
+      "solution_explanation_qq": "Hár `input()` shaqırıwı kirgiziwdiń keyingi qatarın oqıydı. Qatarlardı sanǵa aylandırmasańız, `\"12\" + \"30\"` `\"1230\"` bergen bolar edi. Test teris sanlardı da, nol mánin de tekseredi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Цена за килограмм вводится дробным числом, количество — целым (каждое на своей строке). Выведите стоимость, округлённую до двух знаков после точки. Для `2.5` и `4` — `10.00`.",
+      "statement_qq": "Bir kilogramnıń bahası bólshek san, sanı — pútin san retinde kirgiziledi (hár biri óz qatarında). Qunın noqattan keyin eki xanaǵa shekem jaqınlastırıp shıǵarıń. `2.5` hám `4` ushın — `10.00`.",
+      "hint_ru": "Цена — `float(input())`, количество — `int(input())`. Вывод: `print(f\"{price * qty:.2f}\")`.",
+      "hint_qq": "Baha — `float(input())`, sanı — `int(input())`. Shıǵarıw: `print(f\"{price * qty:.2f}\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 2.5\n# stdin: 4\nassert output == '10.00\\n'\n#---\n# stdin: 19.99\n# stdin: 3\nassert output == '59.97\\n'\n#---\n# stdin: 0.5\n# stdin: 1\nassert output == '0.50\\n'\n",
+      "solution_code": "price = float(input())\nqty = int(input())\nprint(f\"{price * qty:.2f}\")\n",
+      "solution_explanation_ru": "Для цены нужен `float`, для количества — `int`. Спецификация `.2f` из прошлого урока гарантирует ровно два знака, даже если результат `10.0` или `0.5`.",
+      "solution_explanation_qq": "Baha ushın `float`, sanı ushın `int` kerek. Aldıńǵı sabaqtaǵı `.2f` spetsifikaciyası nátiyje `10.0` yamasa `0.5` bolsa da, dál eki xananı kepillendiredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Считайте длину и ширину прямоугольника (целые числа, каждое на своей строке). Выведите на двух строках сначала площадь, затем периметр. Для `6` и `4`: `24` и `20`.",
+      "statement_qq": "Tuwrı múyeshliktiń uzınlıǵın hám keńligin oqıń (pútin sanlar, hár biri óz qatarında). Eki qatarda aldın maydandı, keyin perimetrdi shıǵarıń. `6` hám `4` ushın: `24` hám `20`.",
+      "hint_ru": "Площадь — `a * b`, периметр — `2 * (a + b)`. Два вызова `print` — две строки.",
+      "hint_qq": "Maydan — `a * b`, perimetr — `2 * (a + b)`. Eki `print` shaqırıwı — eki qatar.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 6\n# stdin: 4\nassert output == '24\\n20\\n'\n#---\n# stdin: 10\n# stdin: 3\nassert output == '30\\n26\\n'\n",
+      "solution_code": "a = int(input())\nb = int(input())\nprint(a * b)\nprint(2 * (a + b))\n",
+      "solution_explanation_ru": "Данные читаются один раз, а затем используются дважды. Это и есть шаблон «ввод → обработка → вывод»: сначала два `input`, затем вычисления, затем два `print`.",
+      "solution_explanation_qq": "Maǵlıwmat bir ret oqıladı, keyin eki ret qollanıladı. Bul «kiriw → islew → shıǵarıw» úlgisi: aldın eki `input`, keyin esaplawlar, keyin eki `print`."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Индекс массы тела.** Считайте вес в кг (целое) и рост в метрах (дробное), каждое на своей строке. Выведите `BMI: <значение>` с одним знаком после точки. Формула: `вес / (рост * рост)`. Для `64` и `1.65` — `BMI: 23.5`.",
+      "statement_qq": "**Deneniń massa indeksi.** Salmaqtı kg da (pútin) hám boydı metrde (bólshek) oqıń, hár biri óz qatarında. `BMI: <mán>` dep noqattan keyin bir xana menen shıǵarıń. Formula: `salmaq / (boy * boy)`. `64` hám `1.65` ushın — `BMI: 23.5`.",
+      "hint_ru": "`weight = int(input())`, `height = float(input())`. Затем `bmi = weight / (height * height)` и `print(f\"BMI: {bmi:.1f}\")`.",
+      "hint_qq": "`weight = int(input())`, `height = float(input())`. Keyin `bmi = weight / (height * height)` hám `print(f\"BMI: {bmi:.1f}\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 64\n# stdin: 1.65\nassert output == 'BMI: 23.5\\n'\n#---\n# stdin: 80\n# stdin: 1.8\nassert output == 'BMI: 24.7\\n'\n#---\n# stdin: 50\n# stdin: 1.7\nassert output == 'BMI: 17.3\\n'\n",
+      "solution_code": "weight = int(input())\nheight = float(input())\nbmi = weight / (height * height)\nprint(f\"BMI: {bmi:.1f}\")\n",
+      "solution_explanation_ru": "Это полноценная мини-программа: два ввода разного типа, формула и аккуратный вывод. Для `80` и `1.8` получается `24.69…`, а `.1f` округляет до `24.7`.",
+      "solution_explanation_qq": "Bul tolıq kishi baǵdarlama: túrli túrdegi eki kirgiziw, formula hám tazalıqlı shıǵarıw. `80` hám `1.8` ushın `24.69…` shıǵadı, al `.1f` onı `24.7` ge jaqınlastıradı."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Счёт в кафе.** Считайте сумму счёта (дробное), число человек (целое) и процент чаевых (целое), каждое на своей строке. Выведите, сколько платит каждый, с двумя знаками после точки. Формула: `счёт * (100 + чаевые) / 100 / число_людей`. Для `250000`, `4`, `10` — `68750.00`.",
+      "statement_qq": "**Kafedegi esap.** Esap summasın (bólshek), adamlar sanın (pútin) hám shay puli procentin (pútin) oqıń, hár biri óz qatarında. Hár biri qansha tólewin noqattan keyin eki xana menen shıǵarıń. Formula: `esap * (100 + shay_puli) / 100 / adamlar_sanı`. `250000`, `4`, `10` ushın — `68750.00`.",
+      "hint_ru": "Прочитайте три значения: `bill = float(input())`, `people = int(input())`, `tip = int(input())`. Затем `each = bill * (100 + tip) / 100 / people`.",
+      "hint_qq": "Úsh mándi oqıń: `bill = float(input())`, `people = int(input())`, `tip = int(input())`. Keyin `each = bill * (100 + tip) / 100 / people`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 250000\n# stdin: 4\n# stdin: 10\nassert output == '68750.00\\n'\n#---\n# stdin: 100\n# stdin: 3\n# stdin: 0\nassert output == '33.33\\n'\n#---\n# stdin: 90\n# stdin: 2\n# stdin: 20\nassert output == '54.00\\n'\n",
+      "solution_code": "bill = float(input())\npeople = int(input())\ntip = int(input())\neach = bill * (100 + tip) / 100 / people\nprint(f\"{each:.2f}\")\n",
+      "solution_explanation_ru": "Порядок ввода важен: значения читаются в том порядке, в котором их подаёт пользователь. Чаевые `0` — тоже допустимый случай: тест проверяет его, чтобы формула не ломалась на краевых значениях.",
+      "solution_explanation_qq": "Kirgiziw tártibi áhmiyetli: mánler paydalanıwshı beretuǵın tártipte oqıladı. `0` shay puli de jaramlı jaǵday: test onı formula shegaralıq mánlerde buzılmawı ushın tekseredi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Секунды в часы.** Считайте количество секунд (целое) и выведите время в формате `ч:мм:сс`, где минуты и секунды всегда двузначные. Для `3725` — `1:02:05`, для `59` — `0:00:59`.",
+      "statement_qq": "**Sekundlar saatqa.** Sekundlar sanın (pútin) oqıń hám waqıttı `s:mm:ss` formatında shıǵarıń, bunda minut hám sekund hár dayım eki xanalı. `3725` ushın — `1:02:05`, `59` ushın — `0:00:59`.",
+      "hint_ru": "Часы: `total // 3600`. Остаток после часов: `total % 3600`; из него минуты — `// 60`, секунды — `% 60`. Двузначность: спецификация `02d`.",
+      "hint_qq": "Saatlar: `total // 3600`. Saatlardan keyingi qaldıq: `total % 3600`; sonnan minutlar — `// 60`, sekundlar — `% 60`. Eki xanalılıq: `02d` spetsifikaciyası.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3725\nassert output == '1:02:05\\n'\n#---\n# stdin: 59\nassert output == '0:00:59\\n'\n#---\n# stdin: 7200\nassert output == '2:00:00\\n'\n#---\n# stdin: 86399\nassert output == '23:59:59\\n'\n",
+      "solution_code": "total = int(input())\nh = total // 3600\nrest = total % 3600\nm = rest // 60\ns = rest % 60\nprint(f\"{h}:{m:02d}:{s:02d}\")\n",
+      "solution_explanation_ru": "`3725 // 3600 = 1` час, остаётся `3725 % 3600 = 125` секунд, из них `125 // 60 = 2` минуты и `125 % 60 = 5` секунд. Спецификация `02d` добавляет ведущий ноль: `2` → `02`. Четыре разных ввода гарантируют, что формула работает на любых значениях.",
+      "solution_explanation_qq": "`3725 // 3600 = 1` saat, `3725 % 3600 = 125` sekund qaladı, onnan `125 // 60 = 2` minut hám `125 % 60 = 5` sekund. `02d` spetsifikaciyası aldıńǵı nol qosadı: `2` → `02`. Tórt túrli kirgiziw formulanıń qálegen mánde isleytuǵının kepillendiredi."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Какого типа значение возвращает `input()`?",
+      "text_qq": "`input()` qanday túrdegi mándi qaytaradı?",
+      "options_ru": [
+        "`int`",
+        "`str`",
+        "`float`",
+        "Тип зависит от того, что ввёл пользователь"
+      ],
+      "options_qq": [
+        "`int`",
+        "`str`",
+        "`float`",
+        "Túri paydalanıwshı ne kirgizgenine baylanıslı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`input()` всегда возвращает строку (`str`), даже если пользователь ввёл только цифры. Превращать её в число нужно самостоятельно.",
+      "explanation_qq": "`input()` hár dayım qatar (`str`) qaytaradı, paydalanıwshı tek cifrlar kirgizse de. Onı sanǵa ózińiz aylandırıwıńız kerek."
+    },
+    {
+      "number": 2,
+      "text_ru": "Пользователь вводит `5`. Что произойдёт при выполнении `x = input()` и затем `x + 1`?",
+      "text_qq": "Paydalanıwshı `5` kirgizedi. `x = input()` hám keyin `x + 1` orınlanǵanda ne boladı?",
+      "options_ru": [
+        "Получится `6`",
+        "Получится `\"51\"`",
+        "Получится `5`",
+        "Возникнет `TypeError`"
+      ],
+      "options_qq": [
+        "`6` shıǵadı",
+        "`\"51\"` shıǵadı",
+        "`5` shıǵadı",
+        "`TypeError` payda boladı"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`x` — это строка `\"5\"`, а строку нельзя складывать с числом: Python вызовет `TypeError`. Нужно сначала написать `int(x)`.",
+      "explanation_qq": "`x` — `\"5\"` qatarı, al qatardı san menen qosıwǵa bolmaydı: Python `TypeError` beredi. Aldın `int(x)` dep jazıw kerek."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт `int(input())`, если пользователь ввёл `42`?",
+      "text_qq": "Paydalanıwshı `42` kirgizse, `int(input())` ne qaytaradı?",
+      "options_ru": [
+        "Число `42` типа `int`",
+        "Строку `\"42\"`",
+        "Число `42.0`",
+        "Ошибку `ValueError`"
+      ],
+      "options_qq": [
+        "`int` túrindegi `42` sanın",
+        "`\"42\"` qatarın",
+        "`42.0` sanın",
+        "`ValueError` qátesin"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Сначала `input()` возвращает строку `\"42\"`, затем `int()` превращает её в целое число `42`. Ошибки нет, потому что строка состоит из цифр.",
+      "explanation_qq": "Aldın `input()` `\"42\"` qatarın qaytaradı, keyin `int()` onı `42` pútin sanına aylandıradı. Qátelik joq, sebebi qatar cifrlardan turadı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что получится при выполнении `input() + input()`, если ввести `3`, а затем `4`?",
+      "text_qq": "`3`, keyin `4` kirgizilse, `input() + input()` orınlanǵanda ne shıǵadı?",
+      "options_ru": [
+        "`7`",
+        "`7.0`",
+        "`34` — число",
+        "`\"34\"` — строка"
+      ],
+      "options_qq": [
+        "`7`",
+        "`7.0`",
+        "`34` — san",
+        "`\"34\"` — qatar"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Оба значения — строки, а `+` для строк означает склейку: `\"3\" + \"4\" = \"34\"`. Чтобы сложить как числа, нужно `int(input()) + int(input())`.",
+      "explanation_qq": "Eki mán de qatar, al qatarlar ushın `+` jalǵaw degeni: `\"3\" + \"4\" = \"34\"`. San sıyaqlı qosıw ushın `int(input()) + int(input())` kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Зачем в `input(\"Name: \")` нужен текст в скобках?",
+      "text_qq": "`input(\"Name: \")` degi qawsırma ishindegi tekst ne ushın kerek?",
+      "options_ru": [
+        "Он сохраняется в переменную как ответ",
+        "Он показывается пользователю как подсказка перед вводом",
+        "Он задаёт тип вводимого значения",
+        "Он обязателен: без него `input` не работает"
+      ],
+      "options_qq": [
+        "Ol juwap retinde ózgeriwshige saqlanadı",
+        "Ol kirgiziwden aldın paydalanıwshıǵa kórsetpe retinde kórsetiledi",
+        "Ol kirgiziletuǵın mánniń túrin belgileydi",
+        "Ol májbúriy: onsız `input` islemeydi"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Текст в скобках — всего лишь подсказка для человека, она выводится перед ожиданием ввода. В переменную попадает только то, что человек напечатал. Аргумент необязателен.",
+      "explanation_qq": "Qawsırma ishindegi tekst — adam ushın kórsetpe, ol kirgiziwdi kútkenge shekem shıǵarıladı. Ózgeriwshige tek adam jazǵanı túsedi. Argument májbúriy emes."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что произойдёт при `int(input())`, если пользователь ввёл `abc`?",
+      "text_qq": "Paydalanıwshı `abc` kirgizse, `int(input())` de ne boladı?",
+      "options_ru": [
+        "Получится `0`",
+        "Получится `None`",
+        "Возникнет `ValueError`",
+        "Получится строка `\"abc\"`"
+      ],
+      "options_qq": [
+        "`0` shıǵadı",
+        "`None` shıǵadı",
+        "`ValueError` payda boladı",
+        "`\"abc\"` qatarı shıǵadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`int()` не может превратить `\"abc\"` в число и вызывает `ValueError`. Программы, которые принимают ввод от людей, должны уметь обрабатывать такие ошибки (этому учат позже).",
+      "explanation_qq": "`int()` `\"abc\"` tekstin sanǵa aylandıra almaydı hám `ValueError` beredi. Adamlardan kirgiziw qabıllaytuǵın baǵdarlamalar bunday qátelerdi isley alıwı kerek (buǵan keyin úyretiledi)."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что вернёт `float(input())`, если пользователь ввёл `2.5`?",
+      "text_qq": "Paydalanıwshı `2.5` kirgizse, `float(input())` ne qaytaradı?",
+      "options_ru": [
+        "Число `2.5` типа `float`",
+        "Строку `\"2.5\"`",
+        "Число `2`",
+        "Ошибку"
+      ],
+      "options_qq": [
+        "`float` túrindegi `2.5` sanın",
+        "`\"2.5\"` qatarın",
+        "`2` sanın",
+        "Qátelikti"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`float()` превращает текст с точкой в дробное число `2.5`. Если ввести `2,5` с запятой, будет `ValueError`.",
+      "explanation_qq": "`float()` noqatlı tekstti `2.5` bólshek sanına aylandıradı. `2,5` dep útir menen kirgizilse, `ValueError` boladı."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что окажется в `a` и `b` после `a, b = input().split()`, если ввести `3 4`?",
+      "text_qq": "`3 4` kirgizilse, `a, b = input().split()` den keyin `a` hám `b` de ne boladı?",
+      "options_ru": [
+        "`a = 3`, `b = 4` — числа",
+        "`a = 7`, `b = None`",
+        "Ошибка: нельзя присвоить два значения",
+        "`a = \"3\"`, `b = \"4\"` — строки"
+      ],
+      "options_qq": [
+        "`a = 3`, `b = 4` — sanlar",
+        "`a = 7`, `b = None`",
+        "Qátelik: eki mándi tapsırıwǵa bolmaydı",
+        "`a = \"3\"`, `b = \"4\"` — qatarlar"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`split()` разбивает строку по пробелам на части, которые остаются строками: `\"3\"` и `\"4\"`. Чтобы считать, их нужно превратить в числа через `int()`.",
+      "explanation_qq": "`split()` qatardı probeller boyınsha bólekke bóledi, olar qatar bolıp qaladı: `\"3\"` hám `\"4\"`. Esaplaw ushın olardı `int()` arqalı sanǵa aylandırıw kerek."
+    },
+    {
+      "number": 9,
+      "text_ru": "Какой порядок шагов у типичной простой программы?",
+      "text_qq": "Tipik ápiwayı baǵdarlamanıń qádemler tártibi qanday?",
+      "options_ru": [
+        "вывод → ввод → обработка",
+        "обработка → вывод → ввод",
+        "ввод → обработка → вывод",
+        "вывод → обработка → ввод"
+      ],
+      "options_qq": [
+        "shıǵarıw → kiriw → islew",
+        "islew → shıǵarıw → kiriw",
+        "kiriw → islew → shıǵarıw",
+        "shıǵarıw → islew → kiriw"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Сначала читаем данные, затем их обрабатываем (считаем) и только после этого показываем результат. Такая последовательность делает программу понятной и удобной для проверки.",
+      "explanation_qq": "Aldın maǵlıwmat oqıladı, keyin ol islenedi (esaplanadı) hám tek usıdan keyin nátiyje kórsetiledi. Bunday izbe-izlik baǵdarlamanı túsinikli hám tekseriwge qolaylı etedi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что вернёт `int(\" 17 \")`?",
+      "text_qq": "`int(\" 17 \")` ne qaytaradı?",
+      "options_ru": [
+        "Ошибку `ValueError` из-за пробелов",
+        "`\" 17 \"`",
+        "`17`",
+        "`None`"
+      ],
+      "options_qq": [
+        "Probeller sebepli `ValueError` qátesin",
+        "`\" 17 \"`",
+        "`17`",
+        "`None`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`int()` игнорирует пробелы по краям строки и возвращает `17`. Пробелы внутри числа (`\"1 7\"`) уже вызовут `ValueError`.",
+      "explanation_qq": "`int()` qatardıń shetindegi probellerdi itibarǵa almaydı hám `17` qaytaradı. Sannıń ishindegi probeller (`\"1 7\"`) bolsa `ValueError` beredi."
+    }
+  ]
+}

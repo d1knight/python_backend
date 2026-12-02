@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l12",
+    "order": 12,
+    "title_ru": "Цикл for и range",
+    "title_qq": "for cikli hám range",
+    "analogy_ru": "Представьте **почтальона**, которому нужно разнести письма в дома с номерами от 1 до 10. Он не спрашивает себя перед каждым шагом «а не пора ли остановиться?», как в `while`. У него в руках **готовый список адресов**, и он просто проходит его по порядку: дом 1, дом 2, …, дом 10. В каждом доме он делает одно и то же — опускает письмо в ящик.\n\nЭто цикл `for`: «**для каждого** элемента из набора — выполни действие». А `range` — это способ быстро составить список номеров:\n- `range(1, 11)` — дома с 1 по 10 (номер 11 — это граница, туда не заходим);\n- `range(2, 11, 2)` — только чётные дома (шаг 2);\n- `range(10, 0, -1)` — обход с конца улицы.",
+    "analogy_qq": "1 den 10 ǵa shekemgi nomerli úylerge xatlar tarqatıwı kerek bolǵan **pochtalondı** kóz aldıńızǵa keltiriń. Ol `while` ciklindegidey hár qádemnen aldın «toqtaytuǵın waqıt boldı ma?» dep ózinen soramaydı. Onıń qolında **tayın mánziller dizimi** bar hám ol onı tártip penen ótip shıǵadı: 1-úy, 2-úy, …, 10-úy. Hár úyde ol birdey háreketti isleydi — xattı jáshikke saladı.\n\nBul — `for` cikli: «toplamdaǵı **hár bir** element ushın — háreketti orınla». Al `range` — nomerler dizimin tez dúziw usılı:\n- `range(1, 11)` — 1 den 10 ǵa shekemgi úyler (11 nomer — shegara, oǵan kirmeymiz);\n- `range(2, 11, 2)` — tek jup nomerli úyler (qádem 2);\n- `range(10, 0, -1)` — kósheniń aqırınan baslap aylanıw.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"range examples\"><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">range(start, stop, step): какие числа получит переменная цикла</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">range(start, stop, step): cikl ózgeriwshisi qanday sanlardı aladı</text><text x=\"20\" y=\"77\" text-anchor=\"start\" class=\"dg-mono-s\">range(5)</text><rect x=\"175\" y=\"50\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"200\" y=\"78\" text-anchor=\"middle\" class=\"dg-val\">0</text><rect x=\"235\" y=\"50\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"260\" y=\"78\" text-anchor=\"middle\" class=\"dg-val\">1</text><rect x=\"295\" y=\"50\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"320\" y=\"78\" text-anchor=\"middle\" class=\"dg-val\">2</text><rect x=\"355\" y=\"50\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"380\" y=\"78\" text-anchor=\"middle\" class=\"dg-val\">3</text><rect x=\"415\" y=\"50\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"440\" y=\"78\" text-anchor=\"middle\" class=\"dg-val\">4</text><rect x=\"475\" y=\"50\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\" stroke-dasharray=\"5 4\" opacity=\"0.6\"/><text x=\"500\" y=\"76\" text-anchor=\"middle\" class=\"dg-mono-s\" opacity=\"0.7\">5</text><text data-l=\"ru\" x=\"537\" y=\"75\" text-anchor=\"start\" class=\"dg-cap2\">← stop, не входит</text><text data-l=\"qq\" x=\"537\" y=\"75\" text-anchor=\"start\" class=\"dg-cap2\">← stop, kirmeydi</text><text x=\"20\" y=\"137\" text-anchor=\"start\" class=\"dg-mono-s\">range(2, 7)</text><rect x=\"175\" y=\"110\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"200\" y=\"138\" text-anchor=\"middle\" class=\"dg-val\">2</text><rect x=\"235\" y=\"110\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"260\" y=\"138\" text-anchor=\"middle\" class=\"dg-val\">3</text><rect x=\"295\" y=\"110\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"320\" y=\"138\" text-anchor=\"middle\" class=\"dg-val\">4</text><rect x=\"355\" y=\"110\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"380\" y=\"138\" text-anchor=\"middle\" class=\"dg-val\">5</text><rect x=\"415\" y=\"110\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"440\" y=\"138\" text-anchor=\"middle\" class=\"dg-val\">6</text><rect x=\"475\" y=\"110\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\" stroke-dasharray=\"5 4\" opacity=\"0.6\"/><text x=\"500\" y=\"136\" text-anchor=\"middle\" class=\"dg-mono-s\" opacity=\"0.7\">7</text><text data-l=\"ru\" x=\"537\" y=\"135\" text-anchor=\"start\" class=\"dg-cap2\">← stop, не входит</text><text data-l=\"qq\" x=\"537\" y=\"135\" text-anchor=\"start\" class=\"dg-cap2\">← stop, kirmeydi</text><text x=\"20\" y=\"197\" text-anchor=\"start\" class=\"dg-mono-s\">range(1, 10, 3)</text><rect x=\"175\" y=\"170\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"200\" y=\"198\" text-anchor=\"middle\" class=\"dg-val\">1</text><rect x=\"235\" y=\"170\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"260\" y=\"198\" text-anchor=\"middle\" class=\"dg-val\">4</text><rect x=\"295\" y=\"170\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"320\" y=\"198\" text-anchor=\"middle\" class=\"dg-val\">7</text><rect x=\"355\" y=\"170\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\" stroke-dasharray=\"5 4\" opacity=\"0.6\"/><text x=\"380\" y=\"196\" text-anchor=\"middle\" class=\"dg-mono-s\" opacity=\"0.7\">10</text><text data-l=\"ru\" x=\"417\" y=\"195\" text-anchor=\"start\" class=\"dg-cap2\">← stop, не входит</text><text data-l=\"qq\" x=\"417\" y=\"195\" text-anchor=\"start\" class=\"dg-cap2\">← stop, kirmeydi</text><text x=\"20\" y=\"257\" text-anchor=\"start\" class=\"dg-mono-s\">range(5, 0, -1)</text><rect x=\"175\" y=\"230\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"200\" y=\"258\" text-anchor=\"middle\" class=\"dg-val\">5</text><rect x=\"235\" y=\"230\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"260\" y=\"258\" text-anchor=\"middle\" class=\"dg-val\">4</text><rect x=\"295\" y=\"230\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"320\" y=\"258\" text-anchor=\"middle\" class=\"dg-val\">3</text><rect x=\"355\" y=\"230\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"380\" y=\"258\" text-anchor=\"middle\" class=\"dg-val\">2</text><rect x=\"415\" y=\"230\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"440\" y=\"258\" text-anchor=\"middle\" class=\"dg-val\">1</text><rect x=\"475\" y=\"230\" width=\"50\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\" stroke-dasharray=\"5 4\" opacity=\"0.6\"/><text x=\"500\" y=\"256\" text-anchor=\"middle\" class=\"dg-mono-s\" opacity=\"0.7\">0</text><text data-l=\"ru\" x=\"537\" y=\"255\" text-anchor=\"start\" class=\"dg-cap2\">← stop, не входит</text><text data-l=\"qq\" x=\"537\" y=\"255\" text-anchor=\"start\" class=\"dg-cap2\">← stop, kirmeydi</text><text data-l=\"ru\" x=\"380\" y=\"314\" text-anchor=\"middle\" class=\"dg-cap\">Шаг step: +1 по умолчанию, может быть больше 1 или отрицательным</text><text data-l=\"qq\" x=\"380\" y=\"314\" text-anchor=\"middle\" class=\"dg-cap\">step qádemi: ádette +1, 1 den úlken yamasa teris bolıwı múmkin</text></svg>",
+    "theory_ru": "## `for` — для каждого элемента\n\n```python\nfor ch in \"кот\":\n    print(ch)\n```\n\nВывод — три строки: `к`, `о`, `т`. Как это работает:\n\n1. `for` берёт из строки `\"кот\"` первый символ и кладёт его в **переменную цикла** `ch`.\n2. Выполняется тело (с отступом, как у `if` и `while`).\n3. `for` берёт следующий символ, и так — пока элементы не закончатся.\n\nИмя переменной цикла выбираете вы: `ch`, `letter`, `i` — что понятнее. Условие, счётчик и `+= 1` писать не нужно: `for` делает это сам, поэтому **случайно получить бесконечный цикл** с ним почти невозможно.\n\n## `range` — последовательность чисел\n\nЧтобы повторить действие нужное число раз или пройти по числам, используют `range`:\n\n| Запись | Числа | Смысл |\n|---|---|---|\n| `range(5)` | 0, 1, 2, 3, 4 | от 0 до 5, **не включая** 5 |\n| `range(2, 7)` | 2, 3, 4, 5, 6 | от 2 до 7, не включая 7 |\n| `range(1, 10, 3)` | 1, 4, 7 | с шагом 3 |\n| `range(5, 0, -1)` | 5, 4, 3, 2, 1 | обратный отсчёт |\n| `range(5, 1)` | — | пусто: шаг +1 не может дойти от 5 до 1 |\n\nГлавное правило: **`stop` никогда не входит** в диапазон. Поэтому `range(n)` даёт ровно `n` чисел, а чтобы получить числа от 1 до `n` включительно, пишут `range(1, n + 1)`.\n\n```python\nfor i in range(3):\n    print(\"Привет\")      # выведется 3 раза\n```\n\nУвидеть числа диапазона целиком можно так: `print(list(range(5)))` → `[0, 1, 2, 3, 4]`. Квадратные скобки — это список, его подробно изучим в уроке 15.\n\n## Накопители работают так же\n\n```python\nn = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)       # 15\n```\n\nСравните с `while` из прошлого урока: исчезли строки `i = 1` и `i += 1`, а значит, и шанс забыть одну из них.\n\nДля произведения накопитель начинают с `1`:\n\n```python\nfact = 1\nfor i in range(1, 6):\n    fact *= i\nprint(fact)        # 120 = 1·2·3·4·5\n```\n\n## Индексы символов: `range(len(s))`\n\nЕсли нужен не только символ, но и его номер, проходим по индексам:\n\n```python\nword = \"код\"\nfor i in range(len(word)):\n    print(i, word[i])     # 0 к, 1 о, 2 д\n```\n\n## Вывод в одну строку\n\nПо умолчанию `print` переходит на новую строку. Параметр `end` (урок 2) это меняет:\n\n```python\nfor i in range(1, 4):\n    print(i, end=\" \")\nprint()               # завершаем строку: 1 2 3\n```\n\n## `_` — когда переменная не нужна\n\nЕсли номер итерации не используется, его принято называть `_`:\n\n```python\nfor _ in range(3):\n    print(\"-\" * 10)\n```\n\n## `break`, `continue` и `else` в `for`\n\nВсё из прошлого урока работает и здесь: `break` прерывает цикл, `continue` переходит к следующему элементу, а `else` выполняется, если цикл прошёл до конца без `break`.\n\n```python\nfor ch in \"привет\":\n    if ch == \"в\":\n        break\n    print(ch)        # п, р, и\n```\n\n## Менять переменную цикла бесполезно\n\n```python\nfor i in range(3):\n    print(i)\n    i += 10          # не влияет: на следующей итерации i = следующее число\n```\n\n`for` на каждой итерации **заново** записывает в `i` следующий элемент, поэтому изменения внутри тела теряются. Если нужно управлять шагом вручную, используйте `while`.\n\n## `for` или `while`?\n\n- **`for`** — когда известно, **по чему** идём или **сколько раз** повторяем: символы строки, числа от 1 до `n`, 10 попыток.\n- **`while`** — когда известно только **условие остановки**: «пока пользователь не ввёл 0», «пока сумма меньше цели».\n\nПосле цикла переменная хранит **последнее** значение: после `for i in range(4)` значение `i` равно `3`.",
+    "theory_qq": "## `for` — hár bir element ushın\n\n```python\nfor ch in \"qus\":\n    print(ch)\n```\n\nShıǵarıw — úsh qatar: `q`, `u`, `s`. Bul qalay isleydi:\n\n1. `for` `\"qus\"` qatarınan birinshi belgini alıp, onı **cikl ózgeriwshisine** `ch` qa saladı.\n2. Dene orınlanadı (`if` hám `while` sıyaqlı, sheginis penen).\n3. `for` keyingi belgini aladı hám solay — elementler tawsılǵansha.\n\nCikl ózgeriwshisiniń atın ózińiz tańlaysız: `ch`, `letter`, `i` — qaysısı túsiniklirek bolsa. Shárt, sanawısh hám `+= 1` jazıwdıń keregi joq: `for` bunı ózi isleydi, sonlıqtan onıń menen **tosınnan sheksiz cikl alıw** derlik múmkin emes.\n\n## `range` — sanlar izbe-izligi\n\nHáreketti kerekli sanda qaytalaw yamasa sanlar boyınsha ótiw ushın `range` qollanıladı:\n\n| Jazıw | Sanlar | Mánisi |\n|---|---|---|\n| `range(5)` | 0, 1, 2, 3, 4 | 0 den 5 ke shekem, 5 **kirmeydi** |\n| `range(2, 7)` | 2, 3, 4, 5, 6 | 2 den 7 ge shekem, 7 kirmeydi |\n| `range(1, 10, 3)` | 1, 4, 7 | 3 qádem menen |\n| `range(5, 0, -1)` | 5, 4, 3, 2, 1 | keri sanaw |\n| `range(5, 1)` | — | bos: +1 qádem 5 ten 1 ge jete almaydı |\n\nBas qaǵıyda: **`stop` hesh qashan** diapazonǵa **kirmeydi**. Sonlıqtan `range(n)` dál `n` san beredi, al 1 den `n` ge shekemgi sanlardı (`n` di qosıp) alıw ushın `range(1, n + 1)` dep jazıladı.\n\n```python\nfor i in range(3):\n    print(\"Sálem\")      # 3 ret shıǵadı\n```\n\nDiapazon sanların tolıq kóriw usılı: `print(list(range(5)))` → `[0, 1, 2, 3, 4]`. Kvadrat qawsırmalar — bul dizim (list), onı 15-sabaqta tolıq úyrenemiz.\n\n## Jıynaǵıshlar dál solay isleydi\n\n```python\nn = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)       # 15\n```\n\nÓtken sabaqtaǵı `while` penen salıstırıń: `i = 1` hám `i += 1` qatarları joǵaldı, demek olardıń birewin umıtıw múmkinshiligi de joǵaldı.\n\nKóbeyme ushın jıynaǵısh `1` den baslanadı:\n\n```python\nfact = 1\nfor i in range(1, 6):\n    fact *= i\nprint(fact)        # 120 = 1·2·3·4·5\n```\n\n## Belgilerdiń indeksleri: `range(len(s))`\n\nEger belginiń ózi ǵana emes, onıń nomeri de kerek bolsa, indeksler boyınsha ótemiz:\n\n```python\nword = \"kod\"\nfor i in range(len(word)):\n    print(i, word[i])     # 0 k, 1 o, 2 d\n```\n\n## Bir qatarǵa shıǵarıw\n\nÁdette `print` jańa qatarǵa ótedi. `end` parametri (2-sabaq) bunı ózgertedi:\n\n```python\nfor i in range(1, 4):\n    print(i, end=\" \")\nprint()               # qatardı tawsamız: 1 2 3\n```\n\n## `_` — ózgeriwshi kerek bolmaǵanda\n\nEger iteraciya nomeri qollanılmasa, onı `_` dep ataw qabıl etilgen:\n\n```python\nfor _ in range(3):\n    print(\"-\" * 10)\n```\n\n## `for` ciklindegi `break`, `continue` hám `else`\n\nÓtken sabaqtaǵınıń bári bul jerde de isleydi: `break` cikldı úzedi, `continue` keyingi elementke ótedi, al `else` cikl `break` siz aqırına shekem ótkende orınlanadı.\n\n```python\nfor ch in \"sálem\":\n    if ch == \"l\":\n        break\n    print(ch)        # s, á\n```\n\n## Cikl ózgeriwshisin ózgertiw paydasız\n\n```python\nfor i in range(3):\n    print(i)\n    i += 10          # tásir etpeydi: keyingi iteraciyada i = keyingi san\n```\n\n`for` hár iteraciyada `i` ge keyingi elementti **qaytadan** jazadı, sonlıqtan dene ishindegi ózgerisler joǵaladı. Qádemdi qolda basqarıw kerek bolsa, `while` qollanıń.\n\n## `for` pa yamasa `while` pa?\n\n- **`for`** — **neniń boyınsha** júretuǵınımız yamasa **neshe ret** qaytalaytuǵınımız belgili bolǵanda: qatardıń belgileri, 1 den `n` ge shekemgi sanlar, 10 urınıw.\n- **`while`** — tek **toqtaw shárti** belgili bolǵanda: «paydalanıwshı 0 kirgizbegenshe», «summa maqsetten kem bolǵansha».\n\nCikldan keyin ózgeriwshi **sońǵı** mándi saqlaydı: `for i in range(4)` ten keyin `i` tiń mánisi `3`.",
+    "code_example_ru": "n = int(input())\n\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(\"Сумма:\", total)\n\nfor i in range(n, 0, -1):\n    print(i, end=\" \")\nprint()\n\nword = \"Python\"\nfor i in range(len(word)):\n    if word[i] in \"aeiouy\":\n        print(\"Гласная на позиции\", i, \"->\", word[i])",
+    "code_example_qq": "n = int(input())\n\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(\"Qosındı:\", total)\n\nfor i in range(n, 0, -1):\n    print(i, end=\" \")\nprint()\n\nword = \"Python\"\nfor i in range(len(word)):\n    if word[i] in \"aeiouy\":\n        print(\"Dawıslı hárip\", i, \"->\", word[i])",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3`.\n\n1. `n = int(input())` — `n = 3`.\n2. `total = 0` — накопитель создаётся до цикла.\n3. `for i in range(1, n + 1):` — `range(1, 4)` даёт `1, 2, 3`. Пишем `n + 1`, потому что `stop` не входит.\n4. `total += i` — после трёх итераций `total = 1 + 2 + 3 = 6`.\n5. `print(\"Сумма:\", total)` — выводит `Сумма: 6`, один раз, потому что стоит после цикла.\n6. `for i in range(n, 0, -1):` — шаг `-1`, от 3 вниз до 1 (`0` не входит).\n7. `print(i, end=\" \")` — числа печатаются в одну строку через пробел: `3 2 1 `.\n8. `print()` — пустой `print` завершает эту строку переводом строки.\n9. `word = \"Python\"` и `for i in range(len(word)):` — `len(word)` равно 6, поэтому `i` пробегает индексы `0…5`.\n10. `if word[i] in \"aeiouy\":` — оператор `in` из урока о строках проверяет, гласная ли буква.\n11. `print(\"Гласная на позиции\", i, \"->\", word[i])` — для `\"Python\"` выведет `Гласная на позиции 1 -> y` и `Гласная на позиции 4 -> o`.",
+    "code_walkthrough_qq": "Paydalanıwshı `3` kirgizdi dep esaplayıq.\n\n1. `n = int(input())` — `n = 3`.\n2. `total = 0` — jıynaǵısh cikldan aldın jaratıladı.\n3. `for i in range(1, n + 1):` — `range(1, 4)` `1, 2, 3` beredi. `n + 1` dep jazamız, sebebi `stop` kirmeydi.\n4. `total += i` — úsh iteraciyadan keyin `total = 1 + 2 + 3 = 6`.\n5. `print(\"Qosındı:\", total)` — `Qosındı: 6` shıǵaradı, bir ret, sebebi cikldan keyin tur.\n6. `for i in range(n, 0, -1):` — `-1` qádem, 3 ten tómenge 1 ge shekem (`0` kirmeydi).\n7. `print(i, end=\" \")` — sanlar bir qatarǵa probel arqalı basıladı: `3 2 1 `.\n8. `print()` — bos `print` bul qatardı jańa qatarǵa ótiw menen tawsadı.\n9. `word = \"Python\"` hám `for i in range(len(word)):` — `len(word)` 6 ǵa teń, sonlıqtan `i` `0…5` indeksleri boyınsha ótedi.\n10. `if word[i] in \"aeiouy\":` — qatarlar sabaǵındaǵı `in` operatorı háriptiń dawıslı ekenin tekseredi.\n11. `print(\"Dawıslı hárip\", i, \"->\", word[i])` — `\"Python\"` ushın `Dawıslı hárip 1 -> y` hám `Dawıslı hárip 4 -> o` shıǵaradı.",
+    "common_mistakes_ru": "1. **Забыли, что `stop` не входит:** `range(1, 10)` заканчивается на 9. Для чисел от 1 до `n` пишите `range(1, n + 1)`.\n2. **`range(5)` начинается с 0:** чисел пять, но это `0…4`, а не `1…5`.\n3. **Обратный цикл без отрицательного шага:** `range(5, 0)` пуст. Нужно `range(5, 0, -1)`.\n4. **Нецелые аргументы:** `range(2.5)` и `range(input())` → `TypeError`. В `range` передаются только целые числа: `range(int(input()))`.\n5. **Накопитель внутри цикла:** `total = 0` в теле обнуляет сумму на каждой итерации.\n6. **Произведение с нуля:** `fact = 0` → результат всегда `0`. Для произведения стартуют с `1`.\n7. **Попытка «перепрыгнуть» итерации через `i += …`:** в `for` это не работает, следующее значение всё равно возьмётся из `range`.\n8. **`range(len(s))` там, где нужен сам символ:** если индекс не нужен, проще и понятнее `for ch in s:`.\n9. **`print` с отступом вместо без отступа:** итог, напечатанный внутри цикла, выведется на каждой итерации.\n10. **Не завершили строку после `end=\" \"`:** следующий вывод «приклеится» к той же строке. Добавьте пустой `print()` после цикла.",
+    "common_mistakes_qq": "1. **`stop` kirmeytuǵının umıtıw:** `range(1, 10)` 9 da tawsıladı. 1 den `n` ge shekemgi sanlar ushın `range(1, n + 1)` dep jazıń.\n2. **`range(5)` 0 den baslanadı:** sanlar bes, biraq olar `1…5` emes, `0…4`.\n3. **Teris qádemsiz keri cikl:** `range(5, 0)` bos. `range(5, 0, -1)` kerek.\n4. **Pútin emes argumentler:** `range(2.5)` hám `range(input())` → `TypeError`. `range` ke tek pútin sanlar beriledi: `range(int(input()))`.\n5. **Jıynaǵısh cikl ishinde:** denedegi `total = 0` hár iteraciyada qosındını nolge túsiredi.\n6. **Kóbeyme nolden:** `fact = 0` → nátiyje hár dayım `0`. Kóbeyme ushın `1` den baslaydı.\n7. **`i += …` arqalı iteraciyalardan «sekiriwge» urınıw:** `for` ta bul islemeydi, keyingi mán báribir `range` ten alınadı.\n8. **Belginiń ózi kerek jerde `range(len(s))`:** indeks kerek bolmasa, `for ch in s:` ápiwayıraq hám túsiniklirek.\n9. **Sheginissiz ornına sheginisli `print`:** cikl ishinde basılǵan juwmaq hár iteraciyada shıǵadı.\n10. **`end=\" \"` ten keyin qatardı tawsamaw:** keyingi shıǵarıw sol qatarǵa «jabısıp» qaladı. Cikldan keyin bos `print()` qosıń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте слово и выведите каждую его букву на отдельной строке. Используйте `for` по строке.",
+      "statement_qq": "Sózdi oqıń hám onıń hár bir háribin bólek qatarda shıǵarıń. Qatar boyınsha `for` qollanıń.",
+      "hint_ru": "`for ch in word:` и внутри `print(ch)`.",
+      "hint_qq": "`for ch in word:` hám ishinde `print(ch)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: cat\nassert output == 'c\\na\\nt\\n'\n#---\n# stdin: Python\nassert output == 'P\\ny\\nt\\nh\\no\\nn\\n'\n#---\n# stdin: A\nassert output == 'A\\n'\n",
+      "solution_code": "word = input()\nfor ch in word:\n    print(ch)\n",
+      "solution_explanation_ru": "`for` сам перебирает символы строки по порядку — ни счётчика, ни `len`, ни индексов не нужно. Каждый `print` выводит один символ и переходит на новую строку.",
+      "solution_explanation_qq": "`for` qatardıń belgilerin ózi tártip penen aylanıp shıǵadı — sanawısh, `len` hám indeksler kerek emes. Hár `print` bir belgini shıǵarıp, jańa qatarǵa ótedi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте целое `n` (не меньше 2) и выведите все чётные числа от 2 до `n` **включительно**, каждое на своей строке. Используйте `range` с шагом.",
+      "statement_qq": "`n` pútin sanın (2 den kem emes) oqıń hám 2 den `n` ge shekemgi (`n` di **qosıp**) barlıq jup sanlardı hár birin óz qatarında shıǵarıń. Qádemli `range` qollanıń.",
+      "hint_ru": "`range(2, n + 1, 2)`: старт 2, шаг 2, а `n + 1` — чтобы `n` вошло, если оно чётное.",
+      "hint_qq": "`range(2, n + 1, 2)`: start 2, qádem 2, al `n + 1` — eger `n` jup bolsa, ol kiriwi ushın.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 10\nassert output == '2\\n4\\n6\\n8\\n10\\n'\n#---\n# stdin: 7\nassert output == '2\\n4\\n6\\n'\n#---\n# stdin: 2\nassert output == '2\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(2, n + 1, 2):\n    print(i)\n",
+      "solution_explanation_ru": "Шаг 2 сразу перескакивает через нечётные числа, проверка `% 2` не нужна. Для `n = 10` без `+ 1` число 10 не попало бы в вывод; для нечётного `n = 7` `range(2, 8, 2)` корректно заканчивается на 6.",
+      "solution_explanation_qq": "2 qádem taq sanlardan birden sekirip ótedi, `% 2` tekseriwi kerek emes. `n = 10` ushın `+ 1` siz 10 sanı shıǵarıwǵa túspes edi; taq `n = 7` ushın `range(2, 8, 2)` durıs 6 da tawsıladı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "**Факториал.** Считайте целое `n` (не меньше 0) и выведите `n!` — произведение `1 · 2 · … · n`. По определению `0! = 1`. Для `5` — `120`.",
+      "statement_qq": "**Faktorial.** `n` pútin sanın (0 den kem emes) oqıń hám `n!` — `1 · 2 · … · n` kóbeymesin shıǵarıń. Anıqlama boyınsha `0! = 1`. `5` ushın — `120`.",
+      "hint_ru": "Накопитель для произведения начинается с `1`. Цикл: `for i in range(1, n + 1): fact *= i`.",
+      "hint_qq": "Kóbeyme ushın jıynaǵısh `1` den baslanadı. Cikl: `for i in range(1, n + 1): fact *= i`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\nassert output == '120\\n'\n#---\n# stdin: 0\nassert output == '1\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 10\nassert output == '3628800\\n'\n",
+      "solution_code": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)\n",
+      "solution_explanation_ru": "При `n = 0` диапазон `range(1, 1)` пуст, тело не выполняется, и остаётся стартовое значение `1` — как раз `0! = 1`, без отдельной проверки. Python работает с целыми любой длины, поэтому `20!` тоже посчитается точно.",
+      "solution_explanation_qq": "`n = 0` bolǵanda `range(1, 1)` diapazonı bos, dene orınlanbaydı hám baslanǵısh `1` mánisi qaladı — dál `0! = 1`, bólek tekseriwsiz. Python qálegen uzınlıqtaǵı pútin sanlar menen isleydi, sonlıqtan `20!` te dál esaplanadı."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте строку, а затем одну букву (каждое на своей строке). Выведите, сколько раз эта буква встречается в строке. Метод `.count()` не используйте — посчитайте циклом. Регистр важен: `A` и `a` — разные буквы.",
+      "statement_qq": "Qatardı, keyin bir háripti oqıń (hár biri óz qatarında). Bul háriptiń qatarda neshe ret ushırasatuǵının shıǵarıń. `.count()` metodın qollanbań — cikl menen sanań. Registr áhmiyetli: `A` hám `a` — ártúrli háripler.",
+      "hint_ru": "Счётчик `count = 0`, затем `for ch in text:` и `if ch == letter: count += 1`.",
+      "hint_qq": "`count = 0` sanawıshı, keyin `for ch in text:` hám `if ch == letter: count += 1`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: banana\n# stdin: a\nassert output == '3\\n'\n#---\n# stdin: hello\n# stdin: z\nassert output == '0\\n'\n#---\n# stdin: Mississippi\n# stdin: s\nassert output == '4\\n'\n#---\n# stdin: Aa\n# stdin: a\nassert output == '1\\n'\n",
+      "solution_code": "text = input()\nletter = input()\ncount = 0\nfor ch in text:\n    if ch == letter:\n        count += 1\nprint(count)\n",
+      "solution_explanation_ru": "Это шаблон «счётчик с условием»: проходим все элементы и увеличиваем счётчик только для подходящих. Именно так `.count()` работает внутри. Последний тест проверяет, что `A` не считается за `a`.",
+      "solution_explanation_qq": "Bul «shártli sanawısh» úlgisi: barlıq elementlerden ótip, sanawıshtı tek sáykesleri ushın arttıramız. `.count()` ishten dál usılay isleydi. Sońǵı test `A` nıń `a` dep esaplanbaytuǵının tekseredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "**Таблица умножения.** Считайте целое `n` и выведите 10 строк вида `n x i = результат` для `i` от 1 до 10. Для `7` первая строка — `7 x 1 = 7`, последняя — `7 x 10 = 70`.",
+      "statement_qq": "**Kóbeytiw kestesi.** `n` pútin sanın oqıń hám 1 den 10 ǵa shekemgi `i` ushın `n x i = nátiyje` túrindegi 10 qatardı shıǵarıń. `7` ushın birinshi qatar — `7 x 1 = 7`, sońǵısı — `7 x 10 = 70`.",
+      "hint_ru": "`for i in range(1, 11):` и f-строка: `print(f\"{n} x {i} = {n * i}\")`.",
+      "hint_qq": "`for i in range(1, 11):` hám f-qatar: `print(f\"{n} x {i} = {n * i}\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 7\nassert output == '7 x 1 = 7\\n7 x 2 = 14\\n7 x 3 = 21\\n7 x 4 = 28\\n7 x 5 = 35\\n7 x 6 = 42\\n7 x 7 = 49\\n7 x 8 = 56\\n7 x 9 = 63\\n7 x 10 = 70\\n'\n#---\n# stdin: 1\nassert output == '1 x 1 = 1\\n1 x 2 = 2\\n1 x 3 = 3\\n1 x 4 = 4\\n1 x 5 = 5\\n1 x 6 = 6\\n1 x 7 = 7\\n1 x 8 = 8\\n1 x 9 = 9\\n1 x 10 = 10\\n'\n#---\n# stdin: 12\nassert output == '12 x 1 = 12\\n12 x 2 = 24\\n12 x 3 = 36\\n12 x 4 = 48\\n12 x 5 = 60\\n12 x 6 = 72\\n12 x 7 = 84\\n12 x 8 = 96\\n12 x 9 = 108\\n12 x 10 = 120\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")\n",
+      "solution_explanation_ru": "`range(1, 11)` даёт ровно 10 чисел от 1 до 10. Переменная цикла `i` используется прямо внутри f-строки — так цикл и форматирование из урока 7 работают вместе.",
+      "solution_explanation_qq": "`range(1, 11)` 1 den 10 ǵa shekem dál 10 san beredi. `i` cikl ózgeriwshisi tuwrıdan-tuwrı f-qatar ishinde qollanıladı — usılay cikl hám 7-sabaqtaǵı formatlaw birge isleydi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Надёжность пароля.** Считайте пароль и выведите `Strong`, если выполнены все три правила, иначе `Weak`:\n\n1. длина не меньше 8 символов;\n2. есть хотя бы одна цифра;\n3. есть хотя бы одна заглавная латинская буква.",
+      "statement_qq": "**Paroldiń isenimliligi.** Paroldi oqıń hám barlıq úsh qaǵıyda orınlansa `Strong`, bolmasa `Weak` shıǵarıń:\n\n1. uzınlıǵı 8 belgiden kem emes;\n2. keminde bir cifr bar;\n3. keminde bir bas latın háribi bar.",
+      "hint_ru": "Заведите флаги `has_digit = False` и `has_upper = False`. В цикле по символам: `if ch.isdigit(): has_digit = True`, а заглавную букву проверьте сравнением из урока 9: `\"A\" <= ch <= \"Z\"`. После цикла объедините всё через `and`.",
+      "hint_qq": "`has_digit = False` hám `has_upper = False` belgilerin (flag) jaratıń. Belgiler boyınsha cikl ishinde: `if ch.isdigit(): has_digit = True`, al bas háripti 9-sabaqtaǵı salıstırıw menen tekseriń: `\"A\" <= ch <= \"Z\"`. Cikldan keyin hámmesin `and` penen biriktiriń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: Passw0rd\nassert output == 'Strong\\n'\n#---\n# stdin: password1\nassert output == 'Weak\\n'\n#---\n# stdin: Pass1\nassert output == 'Weak\\n'\n#---\n# stdin: PASSWORDX\nassert output == 'Weak\\n'\n#---\n# stdin: Abcdefg1\nassert output == 'Strong\\n'\n",
+      "solution_code": "password = input()\nhas_digit = False\nhas_upper = False\nfor ch in password:\n    if ch.isdigit():\n        has_digit = True\n    if \"A\" <= ch <= \"Z\":\n        has_upper = True\nif len(password) >= 8 and has_digit and has_upper:\n    print(\"Strong\")\nelse:\n    print(\"Weak\")\n",
+      "solution_explanation_ru": "Шаблон «флаг»: переменная `bool` стартует с `False` и переключается в `True`, как только найден подходящий символ. Итоговое решение принимается **после** цикла, когда просмотрены все символы. Тесты проверяют каждое правило по отдельности и границу длины ровно в 8 символов.",
+      "solution_explanation_qq": "«Flag» úlgisi: `bool` ózgeriwshi `False` tan baslanadı hám sáykes belgi tabılıwı menen `True` ǵa ótedi. Juwmaqlawshı sheshim barlıq belgiler qaralǵannan **keyin**, cikldan soń qabıl etiledi. Testler hár qaǵıydanı bólek hám dál 8 belgili uzınlıq shegarasın tekseredi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Чек покупок.** Сначала вводится количество товаров `n` (не меньше 1), затем `n` цен — целые числа, каждая на своей строке. Выведите две строки: `Total: <сумма>` и `Max: <самая дорогая цена>`. Функции `sum()` и `max()` не используйте.",
+      "statement_qq": "**Satıp alıw cheki.** Aldın tovarlar sanı `n` (1 den kem emes), keyin `n` baha — pútin sanlar, hár biri óz qatarında kirgiziledi. Eki qatar shıǵarıń: `Total: <summa>` hám `Max: <eń qımbat baha>`. `sum()` hám `max()` funkciyaların qollanbań.",
+      "hint_ru": "Повторить чтение `n` раз — `for _ in range(n):`. Внутри: `price = int(input())`, `total += price`, и `if price > biggest: biggest = price`. Начальное `biggest` удобно взять `0`, так как цены положительные.",
+      "hint_qq": "Oqıwdı `n` ret qaytalaw — `for _ in range(n):`. Ishinde: `price = int(input())`, `total += price` hám `if price > biggest: biggest = price`. Bahalar oń bolǵanlıqtan, baslanǵısh `biggest` ti `0` dep alǵan qolaylı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: 15000\n# stdin: 42000\n# stdin: 8000\nassert output == 'Total: 65000\\nMax: 42000\\n'\n#---\n# stdin: 1\n# stdin: 500\nassert output == 'Total: 500\\nMax: 500\\n'\n#---\n# stdin: 4\n# stdin: 100\n# stdin: 100\n# stdin: 100\n# stdin: 100\nassert output == 'Total: 400\\nMax: 100\\n'\n#---\n# stdin: 2\n# stdin: 9000\n# stdin: 1000\nassert output == 'Total: 10000\\nMax: 9000\\n'\n",
+      "solution_code": "n = int(input())\ntotal = 0\nbiggest = 0\nfor _ in range(n):\n    price = int(input())\n    total += price\n    if price > biggest:\n        biggest = price\nprint(f\"Total: {total}\")\nprint(f\"Max: {biggest}\")\n",
+      "solution_explanation_ru": "Здесь `for` повторяет **чтение**: число повторений известно заранее — это `n`. Переменная цикла не нужна, поэтому `_`. Один проход сразу ведёт два накопителя: сумму и текущий максимум. Последний тест проверяет случай, когда самая дорогая цена — первая.",
+      "solution_explanation_qq": "Bul jerde `for` **oqıwdı** qaytalaydı: qaytalawlar sanı aldınnan belgili — bul `n`. Cikl ózgeriwshisi kerek emes, sonlıqtan `_`. Bir ótiw birden eki jıynaǵıshtı júrgizedi: qosındı hám házirgi eń úlken mán. Sońǵı test eń qımbat baha birinshi bolǵan jaǵdaydı tekseredi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**FizzBuzz.** Считайте целое `n` и выведите числа от 1 до `n`, каждое на своей строке, но:\n\n- вместо чисел, кратных 3, — `Fizz`;\n- вместо кратных 5 — `Buzz`;\n- вместо кратных и 3, и 5 — `FizzBuzz`.\n\nДля `15` последняя строка — `FizzBuzz`.",
+      "statement_qq": "**FizzBuzz.** `n` pútin sanın oqıń hám 1 den `n` ge shekemgi sanlardı hár birin óz qatarında shıǵarıń, biraq:\n\n- 3 ke eseli sanlardıń ornına — `Fizz`;\n- 5 ke eselilerdiń ornına — `Buzz`;\n- 3 ke de, 5 ke de eselilerdiń ornına — `FizzBuzz`.\n\n`15` ushın sońǵı qatar — `FizzBuzz`.",
+      "hint_ru": "Порядок проверок решает задачу: **сначала** «кратно и 3, и 5» (`i % 15 == 0` или `i % 3 == 0 and i % 5 == 0`), затем 3, затем 5, иначе само число.",
+      "hint_qq": "Tekseriwler tártibi máseleni sheshedi: **aldın** «3 ke de, 5 ke de eseli» (`i % 15 == 0` yamasa `i % 3 == 0 and i % 5 == 0`), keyin 3, keyin 5, bolmasa sannıń ózi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 15\nassert output == '1\\n2\\nFizz\\n4\\nBuzz\\nFizz\\n7\\n8\\nFizz\\nBuzz\\n11\\nFizz\\n13\\n14\\nFizzBuzz\\n'\n#---\n# stdin: 5\nassert output == '1\\n2\\nFizz\\n4\\nBuzz\\n'\n#---\n# stdin: 1\nassert output == '1\\n'\n#---\n# stdin: 30\nassert output == '1\\n2\\nFizz\\n4\\nBuzz\\nFizz\\n7\\n8\\nFizz\\nBuzz\\n11\\nFizz\\n13\\n14\\nFizzBuzz\\n16\\n17\\nFizz\\n19\\nBuzz\\nFizz\\n22\\n23\\nFizz\\nBuzz\\n26\\nFizz\\n28\\n29\\nFizzBuzz\\n'\n",
+      "solution_code": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+      "solution_explanation_ru": "Знаменитая задача с собеседований проверяет одно: понимаете ли вы порядок `elif`. Если поставить `i % 3 == 0` первым, число 15 получит `Fizz` — до проверки на `FizzBuzz` дело не дойдёт. Это тот же принцип «сначала самое строгое условие», что и в уроке 10, только внутри цикла.",
+      "solution_explanation_qq": "Sóylesiwlerdegi belgili tapsırma bir nárseni tekseredi: `elif` tártibin túsinesiz be. Eger `i % 3 == 0` birinshi qoyılsa, 15 sanı `Fizz` aladı — `FizzBuzz` tekseriwine jetpeydi. Bul 10-sabaqtaǵı «aldın eń qatań shárt» principi, tek cikl ishinde."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Какие числа даёт `range(5)`?",
+      "text_qq": "`range(5)` qanday sanlardı beredi?",
+      "options_ru": [
+        "1, 2, 3, 4, 5",
+        "0, 1, 2, 3, 4, 5",
+        "0, 1, 2, 3, 4",
+        "1, 2, 3, 4"
+      ],
+      "options_qq": [
+        "1, 2, 3, 4, 5",
+        "0, 1, 2, 3, 4, 5",
+        "0, 1, 2, 3, 4",
+        "1, 2, 3, 4"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "С одним аргументом `range` начинает с `0` и останавливается **перед** `stop`. Получается ровно 5 чисел: от 0 до 4.",
+      "explanation_qq": "Bir argument penen `range` `0` den baslanadı hám `stop` tan **aldın** toqtaydı. Dál 5 san shıǵadı: 0 den 4 ke shekem."
+    },
+    {
+      "number": 2,
+      "text_ru": "Какие числа даёт `range(2, 8, 2)`?",
+      "text_qq": "`range(2, 8, 2)` qanday sanlardı beredi?",
+      "options_ru": [
+        "2, 4, 6, 8",
+        "2, 4, 6",
+        "4, 6, 8",
+        "2, 3, 4, 5, 6, 7"
+      ],
+      "options_qq": [
+        "2, 4, 6, 8",
+        "2, 4, 6",
+        "4, 6, 8",
+        "2, 3, 4, 5, 6, 7"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Старт 2, шаг 2: 2, 4, 6. Следующее было бы 8, но `stop = 8` не входит в диапазон.",
+      "explanation_qq": "Start 2, qádem 2: 2, 4, 6. Keyingisi 8 bolar edi, biraq `stop = 8` diapazonǵa kirmeydi."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет `print(list(range(5, 0, -1)))`?",
+      "text_qq": "`print(list(range(5, 0, -1)))` ne shıǵaradı?",
+      "options_ru": [
+        "`[5, 4, 3, 2, 1, 0]`",
+        "`[0, 1, 2, 3, 4, 5]`",
+        "`[]`",
+        "`[5, 4, 3, 2, 1]`"
+      ],
+      "options_qq": [
+        "`[5, 4, 3, 2, 1, 0]`",
+        "`[0, 1, 2, 3, 4, 5]`",
+        "`[]`",
+        "`[5, 4, 3, 2, 1]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Отрицательный шаг считает вниз от 5. `stop = 0` не входит, поэтому последнее число — 1.",
+      "explanation_qq": "Teris qádem 5 ten tómenge sanaydı. `stop = 0` kirmeydi, sonlıqtan sońǵı san — 1."
+    },
+    {
+      "number": 4,
+      "text_ru": "Сколько раз выполнится тело цикла `for i in range(5, 1):`?",
+      "text_qq": "`for i in range(5, 1):` cikliniń denesi neshe ret orınlanadı?",
+      "options_ru": [
+        "0",
+        "4",
+        "5",
+        "Возникнет ошибка"
+      ],
+      "options_qq": [
+        "0",
+        "4",
+        "5",
+        "Qátelik payda boladı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Шаг по умолчанию `+1`, а двигаться вверх от 5 до 1 невозможно. Диапазон пуст, тело не выполнится ни разу. Ошибки нет. Для обратного счёта нужен шаг `-1`.",
+      "explanation_qq": "Ádettegi qádem `+1`, al 5 ten 1 ge joqarıǵa qaray júriw múmkin emes. Diapazon bos, dene bir ret te orınlanbaydı. Qátelik joq. Keri sanaw ushın `-1` qádem kerek."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет код?\n\nfor ch in \"abc\":\n    print(ch)",
+      "text_qq": "Kod ne shıǵaradı?\n\nfor ch in \"abc\":\n    print(ch)",
+      "options_ru": [
+        "`abc` в одну строку",
+        "`a`, `b`, `c` — каждая на своей строке",
+        "`0`, `1`, `2`",
+        "Ошибку: по строке нельзя пройти циклом"
+      ],
+      "options_qq": [
+        "Bir qatarda `abc`",
+        "`a`, `b`, `c` — hár biri óz qatarında",
+        "`0`, `1`, `2`",
+        "Qátelik: qatar boyınsha cikl menen ótiwge bolmaydı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`for` по строке перебирает её **символы**: на каждой итерации `ch` — очередная буква. Каждый `print` выводит одну букву на новой строке. Индексы `0, 1, 2` получились бы при `for i in range(len(s))`.",
+      "explanation_qq": "Qatar boyınsha `for` onıń **belgilerin** aylanıp shıǵadı: hár iteraciyada `ch` — gezektegi hárip. Hár `print` bir háripti jańa qatarda shıǵaradı. `0, 1, 2` indeksleri `for i in range(len(s))` bolǵanda shıǵar edi."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет код (каждое число на своей строке)?\n\nfor i in range(3):\n    print(i)\n    i += 10",
+      "text_qq": "Kod ne shıǵaradı (hár san óz qatarında)?\n\nfor i in range(3):\n    print(i)\n    i += 10",
+      "options_ru": [
+        "0 1 2",
+        "Только 0",
+        "0 10 20",
+        "0 11 22"
+      ],
+      "options_qq": [
+        "0 1 2",
+        "Tek 0",
+        "0 10 20",
+        "0 11 22"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "На каждой итерации `for` заново записывает в `i` следующее число из `range`, поэтому `i += 10` теряется. Вывод — `0, 1, 2`. Управлять шагом вручную можно только в `while`.",
+      "explanation_qq": "Hár iteraciyada `for` `i` ge `range` tegi keyingi sandı qaytadan jazadı, sonlıqtan `i += 10` joǵaladı. Shıǵarıw — `0, 1, 2`. Qádemdi qolda tek `while` ta basqarıwǵa boladı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что выведет код?\n\nfor i in range(4):\n    pass\nprint(i)",
+      "text_qq": "Kod ne shıǵaradı?\n\nfor i in range(4):\n    pass\nprint(i)",
+      "options_ru": [
+        "`4`",
+        "`0`",
+        "`NameError`",
+        "`3`"
+      ],
+      "options_qq": [
+        "`4`",
+        "`0`",
+        "`NameError`",
+        "`3`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "После цикла переменная хранит **последнее** значение, которое ей присвоил `for`. `range(4)` заканчивается на 3, значит, `i = 3`. В отличие от `while`, до значения `4` дело не доходит.",
+      "explanation_qq": "Cikldan keyin ózgeriwshi `for` oǵan bergen **sońǵı** mándi saqlaydı. `range(4)` 3 te tawsıladı, demek `i = 3`. `while` tan ayırmashılıǵı, `4` mánisine jetpeydi."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что выведет код?\n\ntotal = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+      "text_qq": "Kod ne shıǵaradı?\n\ntotal = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+      "options_ru": [
+        "`10`",
+        "`3`",
+        "`6`",
+        "`4`"
+      ],
+      "options_qq": [
+        "`10`",
+        "`3`",
+        "`6`",
+        "`4`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`range(1, 4)` даёт 1, 2, 3. Накопитель: `0 + 1 + 2 + 3 = 6`. `10` получилось бы, если бы 4 входило в диапазон.",
+      "explanation_qq": "`range(1, 4)` 1, 2, 3 ti beredi. Jıynaǵısh: `0 + 1 + 2 + 3 = 6`. Eger 4 diapazonǵa kirgende, `10` shıǵar edi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Программа должна читать слова, пока пользователь не введёт `stop`. Какой цикл подходит лучше?",
+      "text_qq": "Baǵdarlama paydalanıwshı `stop` kirgizbegenshe sózlerdi oqıwı kerek. Qaysı cikl jaqsıraq sáykes keledi?",
+      "options_ru": [
+        "`while True` с `break` по слову `stop`",
+        "`for i in range(10)`",
+        "`for ch in \"stop\"`",
+        "Подходит любой `for`, разницы нет"
+      ],
+      "options_qq": [
+        "`stop` sózi boyınsha `break` penen `while True`",
+        "`for i in range(10)`",
+        "`for ch in \"stop\"`",
+        "Qálegen `for` sáykes, ayırmashılıq joq"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Число слов заранее неизвестно, известно только условие остановки — это задача для `while`. `range(10)` прочитает ровно 10 строк, а `for ch in \"stop\"` просто переберёт буквы слова.",
+      "explanation_qq": "Sózler sanı aldınnan belgisiz, tek toqtaw shárti belgili — bul `while` ushın tapsırma. `range(10)` dál 10 qatar oqıydı, al `for ch in \"stop\"` sózdiń háriplerin ǵana aylanıp shıǵadı."
+    },
+    {
+      "number": 10,
+      "text_ru": "Сколько чисел в `range(0, 10, 3)`?",
+      "text_qq": "`range(0, 10, 3)` te neshe san bar?",
+      "options_ru": [
+        "3",
+        "4",
+        "10",
+        "9"
+      ],
+      "options_qq": [
+        "3",
+        "4",
+        "10",
+        "9"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Числа: 0, 3, 6, 9 — четыре штуки. Следующее было бы 12, но оно не меньше `stop = 10`. Число 9 входит, потому что оно меньше 10.",
+      "explanation_qq": "Sanlar: 0, 3, 6, 9 — tórt dana. Keyingisi 12 bolar edi, biraq ol `stop = 10` nan kishi emes. 9 sanı kiredi, sebebi ol 10 nan kishi."
+    }
+  ]
+}

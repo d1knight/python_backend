@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l26",
+    "order": 26,
+    "title_ru": "Исключения: try/except/else/finally, raise, свои исключения",
+    "title_qq": "Ayrıqsha jaǵdaylar (exceptions): try/except/else/finally, raise, óz qátelikleriń",
+    "analogy_ru": "Представьте курьера, который везёт заказ. Обычно всё идёт по плану, но иногда случается **исключительная ситуация**: адреса не существует, клиент не берёт трубку, посылка порвалась.\n\nПлохой курьер в такой ситуации бросает самокат посреди дороги — так ведёт себя программа без обработки ошибок: она **падает** с traceback.\n\nХороший курьер действует по инструкции:\n- **`try`** — «пробую доставить»;\n- **`except`** — «если адрес не найден — звоню диспетчеру» (план Б для конкретной проблемы);\n- **`else`** — «если всё прошло гладко — отмечаю заказ выполненным»;\n- **`finally`** — «что бы ни случилось, вечером возвращаю самокат на базу»;\n- **`raise`** — курьер сам поднимает тревогу: «посылка повреждена, доставлять нельзя».\n\nИсключение — это не «поломка» Python, а способ сообщить: «случилось то, что я сам решить не могу, — пусть решит тот, кто знает как».",
+    "analogy_qq": "Buyırtpanı alıp baratırǵan kurerdi kóz aldıńızǵa keltiriń. Ádette hámme nárse joba boyınsha ketedi, biraq geyde **ayrıqsha jaǵday** júz beredi: bunday adres joq, klient telefondı almaydı, posılka jırtılıp qalǵan.\n\nJaman kurer bunday jaǵdayda samokatın jol ortasında taslap ketedi — qátelikti islemeytuǵın baǵdarlama da usılay qıladı: ol traceback penen **toqtap qaladı**.\n\nJaqsı kurer instrukciya boyınsha háreket etedi:\n- **`try`** — «jetkerip kóremen»;\n- **`except`** — «adres tabılmasa — dispetcherge qońıraw etemen» (anıq mashqala ushın B jobası);\n- **`else`** — «hámme nárse jaqsı ótse — buyırtpanı orınlandı dep belgileymen»;\n- **`finally`** — «ne bolsa da, keshte samokattı bazaǵa qaytaraman»;\n- **`raise`** — kurerdiń ózi dabıl beredi: «posılka búlingen, jetkeriwge bolmaydı».\n\nAyrıqsha jaǵday (exception) — Pythonnıń «buzılıwı» emes, al xabar beriw usılı: «men ózim sheshe almaytuǵın nárse boldı — onı qalay sheshiwdi biletuǵın adam sheshsin».",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"try except else finally flow and exception hierarchy\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Исключения: путь выполнения и дерево типов</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Ayrıqsha jaǵdaylar: orınlaw jolı hám túrler teregi</text><rect x=\"140\" y=\"44\" width=\"140\" height=\"36\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"210\" y=\"67\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">try:</text><rect x=\"20\" y=\"130\" width=\"180\" height=\"36\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"110\" y=\"153\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">except ValueError:</text><rect x=\"240\" y=\"130\" width=\"150\" height=\"36\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"315\" y=\"153\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">else:</text><rect x=\"120\" y=\"214\" width=\"180\" height=\"36\" rx=\"10\" class=\"dg-box dg-float\"/><text x=\"210\" y=\"237\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">finally:</text><line x1=\"185\" y1=\"81\" x2=\"120\" y2=\"124\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"235\" y1=\"81\" x2=\"305\" y2=\"124\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"140\" y=\"104\" text-anchor=\"end\" class=\"dg-cap2\">ошибка</text><text data-l=\"qq\" x=\"140\" y=\"104\" text-anchor=\"end\" class=\"dg-cap2\">qátelik</text><text data-l=\"ru\" x=\"282\" y=\"104\" text-anchor=\"start\" class=\"dg-cap2\">без ошибок</text><text data-l=\"qq\" x=\"282\" y=\"104\" text-anchor=\"start\" class=\"dg-cap2\">qáteliksiz</text><line x1=\"110\" y1=\"167\" x2=\"177\" y2=\"208\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"315\" y1=\"167\" x2=\"243\" y2=\"208\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"210\" y=\"272\" text-anchor=\"middle\" class=\"dg-cap2\">finally выполняется всегда</text><text data-l=\"qq\" x=\"210\" y=\"272\" text-anchor=\"middle\" class=\"dg-cap2\">finally hár dayım orınlanadı</text><text data-l=\"ru\" x=\"20\" y=\"300\" text-anchor=\"start\" class=\"dg-cap2\">Нет подходящего except → ошибка летит выше,</text><text data-l=\"qq\" x=\"20\" y=\"300\" text-anchor=\"start\" class=\"dg-cap2\">Sáykes except joq → qátelik joqarıǵa ushadı,</text><text data-l=\"ru\" x=\"20\" y=\"318\" text-anchor=\"start\" class=\"dg-cap2\">и программа падает с traceback</text><text data-l=\"qq\" x=\"20\" y=\"318\" text-anchor=\"start\" class=\"dg-cap2\">hám baǵdarlama traceback penen toqtaydı</text><line x1=\"410\" y1=\"40\" x2=\"410\" y2=\"326\" class=\"dg-line\"/><rect x=\"510\" y=\"44\" width=\"140\" height=\"32\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"580\" y=\"65\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">Exception</text><rect x=\"420\" y=\"114\" width=\"104\" height=\"32\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"472\" y=\"135\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">ValueError</text><rect x=\"532\" y=\"114\" width=\"104\" height=\"32\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"584\" y=\"135\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">LookupError</text><rect x=\"644\" y=\"114\" width=\"96\" height=\"32\" rx=\"10\" class=\"dg-box dg-bool\"/><text x=\"692\" y=\"135\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">ShopError</text><rect x=\"540\" y=\"178\" width=\"88\" height=\"32\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"584\" y=\"199\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">KeyError</text><rect x=\"644\" y=\"178\" width=\"96\" height=\"32\" rx=\"10\" class=\"dg-box dg-bool\"/><text x=\"692\" y=\"199\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">OutOfStock</text><line x1=\"560\" y1=\"77\" x2=\"472\" y2=\"113\" class=\"dg-link\"/><line x1=\"584\" y1=\"77\" x2=\"584\" y2=\"113\" class=\"dg-link\"/><line x1=\"608\" y1=\"77\" x2=\"692\" y2=\"113\" class=\"dg-link\"/><line x1=\"584\" y1=\"147\" x2=\"584\" y2=\"177\" class=\"dg-link\"/><line x1=\"692\" y1=\"147\" x2=\"692\" y2=\"177\" class=\"dg-link\"/><text data-l=\"ru\" x=\"420\" y=\"240\" text-anchor=\"start\" class=\"dg-cap2\">ShopError, OutOfStock — свои, остальные — встроенные</text><text data-l=\"qq\" x=\"420\" y=\"240\" text-anchor=\"start\" class=\"dg-cap2\">ShopError, OutOfStock — ózimizdiki, qalǵanları — ishki</text><text data-l=\"ru\" x=\"420\" y=\"262\" text-anchor=\"start\" class=\"dg-cap2\">except ShopError поймает и OutOfStock</text><text data-l=\"qq\" x=\"420\" y=\"262\" text-anchor=\"start\" class=\"dg-cap2\">except ShopError OutOfStock tı da uslaydı</text><text data-l=\"ru\" x=\"420\" y=\"284\" text-anchor=\"start\" class=\"dg-cap2\">except LookupError поймает KeyError</text><text data-l=\"qq\" x=\"420\" y=\"284\" text-anchor=\"start\" class=\"dg-cap2\">except LookupError KeyError dı uslaydı</text><text data-l=\"ru\" x=\"420\" y=\"312\" text-anchor=\"start\" class=\"dg-cap2\">raise OutOfStock(\"...\") — ошибка от нас</text><text data-l=\"qq\" x=\"420\" y=\"312\" text-anchor=\"start\" class=\"dg-cap2\">raise OutOfStock(\"...\") — qátelikti ózimiz</text></svg>",
+    "theory_ru": "## Что такое исключение\n\n```python\nage = int(\"двадцать\")\n```\n\n```\nTraceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    age = int(\"двадцать\")\nValueError: invalid literal for int() with base 10: 'двадцать'\n```\n\nКогда Python не может выполнить операцию, он создаёт объект-**исключение** (здесь `ValueError`) и «выбрасывает» его. Если никто его не **поймает**, программа останавливается и печатает traceback (урок 14). Строки после ошибки уже не выполнятся.\n\n## try / except — поймать ошибку\n\n```python\ntext = \"двадцать\"\ntry:\n    age = int(text)\n    print(\"Возраст:\", age)\nexcept ValueError:\n    print(\"Введите число цифрами\")\nprint(\"Программа работает дальше\")\n```\n\nКак это выполняется: Python начинает блок `try`. На `int(text)` возникает `ValueError` — остаток блока `try` (`print(\"Возраст:\", age)`) **пропускается**, и выполнение прыгает в подходящий `except`. После него программа продолжает работу как обычно.\n\n## Ловите конкретный тип\n\n```python\ntry:\n    result = 10 / int(text)\nexcept ValueError:\n    print(\"Не число\")\nexcept ZeroDivisionError:\n    print(\"На ноль делить нельзя\")\nexcept (TypeError, KeyError) as e:        # несколько типов сразу\n    print(\"Другая ошибка:\", e)\n```\n\n- Ветки `except` проверяются **сверху вниз**, срабатывает первая подходящая — только одна.\n- `as e` кладёт объект ошибки в переменную: `str(e)` — её текст, `type(e).__name__` — имя типа.\n- Если ни один `except` не подошёл, ошибка летит дальше — как будто `try` не было.\n\nЧастые встроенные исключения:\n\n| Исключение | Когда | Пример |\n|---|---|---|\n| `ValueError` | значение не подходит | `int(\"abc\")` |\n| `TypeError` | тип не подходит | `\"5\" + 5` |\n| `ZeroDivisionError` | деление на ноль | `1 / 0` |\n| `KeyError` | нет ключа в словаре | `{}[\"x\"]` |\n| `IndexError` | нет индекса в списке | `[1, 2][5]` |\n| `FileNotFoundError` | нет файла | `open(\"нет.txt\")` |\n| `AttributeError` | нет атрибута или метода | `(5).upper()` |\n\n## Иерархия: родитель ловит детей\n\nИсключения образуют дерево. `except Родитель` ловит и всех его потомков:\n\n```\nBaseException\n ├── KeyboardInterrupt          (Ctrl+C)\n └── Exception                  ← почти все «обычные» ошибки\n      ├── ValueError\n      ├── TypeError\n      ├── ArithmeticError\n      │    └── ZeroDivisionError\n      ├── LookupError\n      │    ├── KeyError\n      │    └── IndexError\n      └── OSError\n           └── FileNotFoundError\n```\n\nПоэтому порядок важен: **сначала конкретные, потом общие**. Если первым написать `except Exception`, до `except ValueError` очередь никогда не дойдёт.\n\n## else и finally\n\n```python\ndef read_number(text):\n    try:\n        n = int(text)\n    except ValueError:\n        print(\"ошибка\")\n        return None\n    else:\n        print(\"успех\")        # только если в try НЕ было ошибки\n        return n\n    finally:\n        print(\"проверено\")    # ВСЕГДА: и после ошибки, и после return\n\nread_number(\"7\")    # успех, проверено\nread_number(\"x\")    # ошибка, проверено\n```\n\n- `else` — код, который должен выполниться, только если всё прошло без ошибок. Держите в `try` лишь «опасную» строку, а продолжение — в `else`: так `except` случайно не поймает чужую ошибку.\n- `finally` — уборка: закрыть файл, освободить ресурс, записать в журнал. Выполняется даже при `return` и при непойманной ошибке. Конструкция `with` из урока 25 делает такую уборку за вас.\n\nПорядок блоков строгий: `try` → `except` (ноль или несколько) → `else` → `finally`.\n\n## raise — сообщить об ошибке самому\n\n```python\ndef set_age(age):\n    if age < 0:\n        raise ValueError(\"возраст не может быть отрицательным\")\n    return age\n\ntry:\n    set_age(-3)\nexcept ValueError as e:\n    print(\"Отклонено:\", e)     # Отклонено: возраст не может быть отрицательным\n```\n\n`raise` немедленно прерывает функцию — как `return`, только вместо результата наверх летит ошибка. Если данные неверны, функция не должна «молча» возвращать что-то странное (`-1`, `None`): громкая ошибка лучше тихой поломки.\n\nВнутри `except` можно написать просто `raise` — та же ошибка полетит дальше (например, после записи в журнал):\n\n```python\ntry:\n    value = int(text)\nexcept ValueError:\n    print(\"журнал: плохие данные\")\n    raise\n```\n\n## Свои исключения\n\nВстроенных типов не всегда хватает. Своё исключение объявляется одной строкой — это класс, унаследованный от `Exception` (подробно о классах — в уроках 27–29, пока используйте как шаблон):\n\n```python\nclass ShopError(Exception):          # общая ошибка магазина\n    pass\n\nclass OutOfStock(ShopError):         # частный случай: товар закончился\n    pass\n\ndef buy(stock, item):\n    if stock.get(item, 0) == 0:\n        raise OutOfStock(f\"{item} закончился\")\n    stock[item] -= 1\n\ntry:\n    buy({\"хлеб\": 0}, \"хлеб\")\nexcept ShopError as e:               # ловит и OutOfStock — он «ребёнок» ShopError\n    print(\"Магазин:\", e)             # Магазин: хлеб закончился\n```\n\nИмя своей ошибки само объясняет проблему, а общий родитель позволяет поймать «все ошибки магазина» одним `except`.\n\n## EAFP: проще попросить прощения\n\nВ Python популярен стиль «сначала попробуй, потом разбирайся» (EAFP — *Easier to Ask Forgiveness than Permission*):\n\n```python\n# LBYL — проверить заранее\nif text.isdigit():\n    n = int(text)\nelse:\n    n = 0\n\n# EAFP — попробовать\ntry:\n    n = int(text)\nexcept ValueError:\n    n = 0\n```\n\nEAFP надёжнее: `isdigit()` не пропустит `\"-5\"`, а `int` с ним справится. Но исключения — для **исключительных** ситуаций: обычную логику (`if x > 0`) через `try` не пишут.\n\n## Золотые правила\n\n1. Ловите **конкретный** тип, а не всё подряд.\n2. Никогда не пишите `except: pass` — ошибка исчезнет бесследно, и вы будете часами искать, почему программа «ничего не делает».\n3. Держите блок `try` маленьким — только строки, которые могут упасть.",
+    "theory_qq": "## Ayrıqsha jaǵday degen ne\n\n```python\nage = int(\"jigirma\")\n```\n\n```\nTraceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    age = int(\"jigirma\")\nValueError: invalid literal for int() with base 10: 'jigirma'\n```\n\nPython ámeldi orınlay almasa, **ayrıqsha jaǵday** (exception) obyektin jaratadı (bul jerde `ValueError`) hám onı «ılaqtıradı». Eger onı hesh kim **uslamasa**, baǵdarlama toqtaydı hám traceback shıǵaradı (14-sabaq). Qátelikten keyingi qatarlar endi orınlanbaydı.\n\n## try / except — qátelikti uslaw\n\n```python\ntext = \"jigirma\"\ntry:\n    age = int(text)\n    print(\"Jas:\", age)\nexcept ValueError:\n    print(\"Sandı cifrlar menen kirgiziń\")\nprint(\"Baǵdarlama dawam etedi\")\n```\n\nQalay orınlanadı: Python `try` blogın baslaydı. `int(text)` te `ValueError` payda boladı — `try` blogınıń qalǵan bólegi (`print(\"Jas:\", age)`) **ótkerip jiberiledi**, hám orınlaw sáykes `except` ke sekiredi. Onnan keyin baǵdarlama ádettegidey isin dawam etedi.\n\n## Anıq túrdi uslań\n\n```python\ntry:\n    result = 10 / int(text)\nexcept ValueError:\n    print(\"San emes\")\nexcept ZeroDivisionError:\n    print(\"Nolge bóliwge bolmaydı\")\nexcept (TypeError, KeyError) as e:        # bir neshe túr birden\n    print(\"Basqa qátelik:\", e)\n```\n\n- `except` tarmaqları **joqarıdan tómenge** tekseriledi, birinshi sáykes kelgeni isleydi — tek birewi.\n- `as e` qátelik obyektin ózgeriwshige saladı: `str(e)` — onıń teksti, `type(e).__name__` — túriniń atı.\n- Eger hesh bir `except` sáykes kelmese, qátelik ári qaray ushadı — `try` bolmaǵanday.\n\nKóp ushırasatuǵın ishki ayrıqsha jaǵdaylar:\n\n| Ayrıqsha jaǵday | Qashan | Mısal |\n|---|---|---|\n| `ValueError` | mánis sáykes emes | `int(\"abc\")` |\n| `TypeError` | túr sáykes emes | `\"5\" + 5` |\n| `ZeroDivisionError` | nolge bóliw | `1 / 0` |\n| `KeyError` | sózlikte gilt joq | `{}[\"x\"]` |\n| `IndexError` | dizimde indeks joq | `[1, 2][5]` |\n| `FileNotFoundError` | fayl joq | `open(\"joq.txt\")` |\n| `AttributeError` | atribut yamasa metod joq | `(5).upper()` |\n\n## Iyerarxiya: ata klass balaların da uslaydı\n\nAyrıqsha jaǵdaylar terek dúzedi. `except Ata` onıń barlıq balaların da uslaydı:\n\n```\nBaseException\n ├── KeyboardInterrupt          (Ctrl+C)\n └── Exception                  ← derlik barlıq «ádettegi» qátelikler\n      ├── ValueError\n      ├── TypeError\n      ├── ArithmeticError\n      │    └── ZeroDivisionError\n      ├── LookupError\n      │    ├── KeyError\n      │    └── IndexError\n      └── OSError\n           └── FileNotFoundError\n```\n\nSonlıqtan tártip áhmiyetli: **aldın anıqları, keyin ulıwmaları**. Eger birinshi `except Exception` jazılsa, `except ValueError` ge gezek hesh qashan kelmeydi.\n\n## else hám finally\n\n```python\ndef read_number(text):\n    try:\n        n = int(text)\n    except ValueError:\n        print(\"qátelik\")\n        return None\n    else:\n        print(\"tabıslı\")      # tek try ta qátelik BOLMASA\n        return n\n    finally:\n        print(\"tekserildi\")   # HÁR DAYÍM: qátelikten keyin de, return nan keyin de\n\nread_number(\"7\")    # tabıslı, tekserildi\nread_number(\"x\")    # qátelik, tekserildi\n```\n\n- `else` — tek hámme nárse qáteliksiz ótkende orınlanıwı kerek bolǵan kod. `try` ta tek «qáwipli» qatardı saqlań, al dawamın `else` ke jazıń: sonda `except` basqa qátelikti tosınnan uslap almaydı.\n- `finally` — jıynastırıw: fayldı jabıw, resurstı bosatıw, jurnalǵa jazıw. Ol `return` bolsa da, uslanbaǵan qátelik bolsa da orınlanadı. 25-sabaqtaǵı `with` dúzilisi bunday jıynastırıwdı siz ushın isleydi.\n\nBloklardıń tártibi qatań: `try` → `except` (nol yamasa bir neshe) → `else` → `finally`.\n\n## raise — qátelikti ózimiz payda etiw\n\n```python\ndef set_age(age):\n    if age < 0:\n        raise ValueError(\"jas teris bolıwı múmkin emes\")\n    return age\n\ntry:\n    set_age(-3)\nexcept ValueError as e:\n    print(\"Biykarlandı:\", e)     # Biykarlandı: jas teris bolıwı múmkin emes\n```\n\n`raise` funkciyanı dárhal toqtatadı — `return` sıyaqlı, tek nátiyjeniń ornına joqarıǵa qátelik ushadı. Eger maǵlıwmat nadurıs bolsa, funkciya «únsiz» qanday da bir túsiniksiz mánisti (`-1`, `None`) qaytarmawı kerek: dawıslı qátelik únsiz buzılıwdan jaqsıraq.\n\n`except` ishinde tek `raise` dep jazıwǵa boladı — sol qátelik ári qaray ushadı (mısalı, jurnalǵa jazǵannan keyin):\n\n```python\ntry:\n    value = int(text)\nexcept ValueError:\n    print(\"jurnal: nadurıs maǵlıwmat\")\n    raise\n```\n\n## Óz ayrıqsha jaǵdaylarımız\n\nIshki túrler hár dayım jetkilikli bola bermeydi. Óz ayrıqsha jaǵdayımız bir qatar menen járiyalanadı — bul `Exception` nan miyras alǵan klass (klaslar haqqında tolıq — 27–29-sabaqlarda, házirshe úlgi retinde paydalanıń):\n\n```python\nclass ShopError(Exception):          # dúkannıń ulıwma qáteligi\n    pass\n\nclass OutOfStock(ShopError):         # jeke jaǵday: tovar tawsıldı\n    pass\n\ndef buy(stock, item):\n    if stock.get(item, 0) == 0:\n        raise OutOfStock(f\"{item} tawsıldı\")\n    stock[item] -= 1\n\ntry:\n    buy({\"nan\": 0}, \"nan\")\nexcept ShopError as e:               # OutOfStock tı da uslaydı — ol ShopError dıń «balası»\n    print(\"Dúkan:\", e)               # Dúkan: nan tawsıldı\n```\n\nÓz qáteligimizdiń atı mashqalanı ózi túsindiredi, al ulıwma ata klass «dúkannıń barlıq qáteliklerin» bir `except` penen uslawǵa imkaniyat beredi.\n\n## EAFP: ruqsat sorawdan keshirim soraw ańsat\n\nPython da «aldın urınıp kór, keyin anıqla» stili keń tarqalǵan (EAFP — *Easier to Ask Forgiveness than Permission*):\n\n```python\n# LBYL — aldınan tekseriw\nif text.isdigit():\n    n = int(text)\nelse:\n    n = 0\n\n# EAFP — urınıp kóriw\ntry:\n    n = int(text)\nexcept ValueError:\n    n = 0\n```\n\nEAFP isenimlirek: `isdigit()` `\"-5\"` ti ótkermeydi, al `int` onı durıs isleydi. Biraq ayrıqsha jaǵdaylar — **ayrıqsha** jaǵdaylar ushın: ádettegi logikanı (`if x > 0`) `try` arqalı jazbaydı.\n\n## Altın qaǵıydalar\n\n1. Hámmesin emes, **anıq** túrdi uslań.\n2. Hesh qashan `except: pass` jazbań — qátelik iz qaldırmay joǵaladı, hám baǵdarlamanıń nege «hesh nárse islemeytuǵının» saatlap izleysiz.\n3. `try` blogın kishi saqlań — tek qátelik beriwi múmkin bolǵan qatarlar.",
+    "code_example_ru": "class ShopError(Exception):\n    pass\n\n\nclass OutOfStock(ShopError):\n    pass\n\n\nstock = {\"хлеб\": 3, \"молоко\": 0}\n\n\ndef buy(item, amount):\n    if amount <= 0:\n        raise ValueError(\"количество должно быть больше нуля\")\n    if stock[item] < amount:\n        raise OutOfStock(f\"{item}: осталось {stock[item]}\")\n    stock[item] -= amount\n    return stock[item]\n\n\norders = [(\"хлеб\", \"2\"), (\"молоко\", \"1\"), (\"сыр\", \"1\"), (\"хлеб\", \"два\"), (\"хлеб\", \"-1\")]\nchecked = 0\nfor item, raw in orders:\n    try:\n        left = buy(item, int(raw))\n    except ValueError as e:\n        print(\"Ошибка ввода:\", e)\n    except KeyError as e:\n        print(\"Нет такого товара:\", e)\n    except ShopError as e:\n        print(\"Магазин:\", e)\n    else:\n        print(\"Куплено:\", item, \"- осталось\", left)\n    finally:\n        checked += 1\n\nprint(\"Проверено заказов:\", checked)\nprint(stock)\n",
+    "code_example_qq": "class ShopError(Exception):\n    pass\n\n\nclass OutOfStock(ShopError):\n    pass\n\n\nstock = {\"nan\": 3, \"sút\": 0}\n\n\ndef buy(item, amount):\n    if amount <= 0:\n        raise ValueError(\"muǵdar nolden úlken bolıwı kerek\")\n    if stock[item] < amount:\n        raise OutOfStock(f\"{item}: {stock[item]} qaldı\")\n    stock[item] -= amount\n    return stock[item]\n\n\norders = [(\"nan\", \"2\"), (\"sút\", \"1\"), (\"irimshik\", \"1\"), (\"nan\", \"eki\"), (\"nan\", \"-1\")]\nchecked = 0\nfor item, raw in orders:\n    try:\n        left = buy(item, int(raw))\n    except ValueError as e:\n        print(\"Kirgiziw qáteligi:\", e)\n    except KeyError as e:\n        print(\"Bunday tovar joq:\", e)\n    except ShopError as e:\n        print(\"Dúkan:\", e)\n    else:\n        print(\"Satıp alındı:\", item, \"-\", left, \"qaldı\")\n    finally:\n        checked += 1\n\nprint(\"Tekserilgen buyırtpalar:\", checked)\nprint(stock)\n",
+    "code_walkthrough_ru": "1. `class ShopError(Exception): pass` — своя «общая ошибка магазина». `class OutOfStock(ShopError)` — её частный случай: всё, что ловит `ShopError`, поймает и `OutOfStock`.\n2. `stock = {\"хлеб\": 3, \"молоко\": 0}` — склад: хлеба 3, молока 0.\n3. В `buy` проверки стоят **до** изменения склада: количество `<= 0` → `raise ValueError(...)`; `stock[item]` для неизвестного товара сам выбросит `KeyError`; товара мало → `raise OutOfStock(...)`. Каждый `raise` сразу прерывает функцию.\n4. Если проверки пройдены — уменьшаем остаток и возвращаем его.\n5. `for item, raw in orders:` — пять заказов; количество `raw` пришло строкой, как из `input()`.\n6. `try: left = buy(item, int(raw))` — в `try` только «опасная» строка: упасть могут и `int`, и `buy`.\n7. `(\"хлеб\", \"2\")` — ошибок нет, срабатывает `else`: `Куплено: хлеб - осталось 1`.\n8. `(\"молоко\", \"1\")` — `OutOfStock`. Ветки `except ValueError` и `except KeyError` не подходят, а `except ShopError` подходит — родитель ловит ребёнка: `Магазин: молоко: осталось 0`.\n9. `(\"сыр\", \"1\")` — `KeyError`: `Нет такого товара: 'сыр'`. Текст у `KeyError` — это сам ключ в кавычках.\n10. `(\"хлеб\", \"два\")` — падает уже `int(\"два\")`, `buy` даже не вызывается: `Ошибка ввода: invalid literal for int() with base 10: 'два'` (тексты встроенных ошибок Python — на английском). `(\"хлеб\", \"-1\")` — срабатывает наш `raise`: `Ошибка ввода: количество должно быть больше нуля`. Одна ветка `except ValueError` ловит оба случая.\n11. `finally: checked += 1` выполняется для каждого заказа — и удачного, и с ошибкой: `Проверено заказов: 5`. Склад `{'хлеб': 1, 'молоко': 0}` — неудачные заказы его не испортили.",
+    "code_walkthrough_qq": "1. `class ShopError(Exception): pass` — óz «dúkannıń ulıwma qáteligimiz». `class OutOfStock(ShopError)` — onıń jeke jaǵdayı: `ShopError` dı uslaytuǵınnıń bári `OutOfStock` tı da uslaydı.\n2. `stock = {\"nan\": 3, \"sút\": 0}` — sklad: nan 3, sút 0.\n3. `buy` ishinde tekseriwler skladtı ózgertiwden **aldın** turadı: muǵdar `<= 0` → `raise ValueError(...)`; belgisiz tovar ushın `stock[item]` ózi `KeyError` ılaqtıradı; tovar az → `raise OutOfStock(...)`. Hár `raise` funkciyanı dárhal toqtatadı.\n4. Tekseriwlerden ótse — qaldıqtı azaytamız hám onı qaytaramız.\n5. `for item, raw in orders:` — bes buyırtpa; `raw` muǵdarı `input()` tan kelgendey, qatar bolıp keldi.\n6. `try: left = buy(item, int(raw))` — `try` ta tek «qáwipli» qatar: `int` te, `buy` ta qátelik beriwi múmkin.\n7. `(\"nan\", \"2\")` — qátelik joq, `else` isleydi: `Satıp alındı: nan - 1 qaldı`.\n8. `(\"sút\", \"1\")` — `OutOfStock`. `except ValueError` hám `except KeyError` tarmaqları sáykes kelmeydi, al `except ShopError` sáykes keledi — ata klass balasın uslaydı: `Dúkan: sút: 0 qaldı`.\n9. `(\"irimshik\", \"1\")` — `KeyError`: `Bunday tovar joq: 'irimshik'`. `KeyError` dıń teksti — tırnaqshadaǵı giltiń ózi.\n10. `(\"nan\", \"eki\")` — `int(\"eki\")` tıń ózinde qátelik boladı, `buy` shaqırılmaydı da: `Kirgiziw qáteligi: invalid literal for int() with base 10: 'eki'` (Pythonnıń ishki qátelikleriniń tekstleri — inglis tilinde). `(\"nan\", \"-1\")` — biziń `raise` isleydi: `Kirgiziw qáteligi: muǵdar nolden úlken bolıwı kerek`. Bir `except ValueError` tarmaǵı eki jaǵdaydı da uslaydı.\n11. `finally: checked += 1` hár buyırtpa ushın orınlanadı — tabıslısı ushın da, qátelikli ushın da: `Tekserilgen buyırtpalar: 5`. Sklad `{'nan': 1, 'sút': 0}` — tabıssız buyırtpalar onı buzbadı.",
+    "common_mistakes_ru": "1. **`except: pass` или `except Exception: pass`:** ошибка исчезает бесследно — вместе с опечатками в вашем коде. Ловите конкретный тип и хотя бы сообщайте о проблеме.\n2. **Слишком большой блок `try`:** в него попадает код, который «не должен» падать, и `except` ловит чужую ошибку. В `try` — только опасная строка, продолжение — в `else`.\n3. **Общий `except` выше конкретного:** `except Exception` перед `except ValueError` — вторая ветка никогда не сработает.\n4. **Ловят не тот тип:** `except ValueError` не поймает `1 / 0` — там `ZeroDivisionError`, и программа всё равно упадёт.\n5. **Ждут, что после `except` выполнение вернётся в `try`:** остаток блока `try` пропускается навсегда; продолжение идёт после всей конструкции.\n6. **`return ValueError(...)` вместо `raise`:** функция просто вернёт объект ошибки как обычное значение, никакой ошибки не будет.\n7. **Возвращают `-1` или `None` вместо исключения:** вызывающий код может не проверить результат, и неверные данные «поедут» дальше.\n8. **Используют `e` после блока `except`:** Python удаляет переменную `e` при выходе из ветки — получите `NameError`. Нужна ошибка позже — сохраните её в другую переменную.\n9. **Своё исключение без родителя `Exception`:** `class MyError: pass` нельзя выбросить — `TypeError: exceptions must derive from BaseException`.\n10. **`try` вместо обычного `if`:** исключения — для исключительных ситуаций; проверку вроде `if amount > 0` пишите обычным условием.",
+    "common_mistakes_qq": "1. **`except: pass` yamasa `except Exception: pass`:** qátelik iz qaldırmay joǵaladı — kodıńızdaǵı qáte jazılǵan sózler menen birge. Anıq túrdi uslań hám keminde mashqala haqqında xabar beriń.\n2. **Júdá úlken `try` blogı:** oǵan qátelik bermewi «tiyis» kod túsedi hám `except` basqa qátelikti uslap aladı. `try` ta — tek qáwipli qatar, dawamı — `else` te.\n3. **Ulıwma `except` anıqtan joqarıda:** `except ValueError` den aldın `except Exception` — ekinshi tarmaq hesh qashan islemeydi.\n4. **Basqa túrdi uslaw:** `except ValueError` `1 / 0` di uslamaydı — onda `ZeroDivisionError`, hám baǵdarlama bári bir toqtaydı.\n5. **`except` ten keyin orınlaw `try` ǵa qaytadı dep kútiw:** `try` blogınıń qalǵan bólegi pútkilley ótkerip jiberiledi; dawamı pútkil dúzilisten keyin baradı.\n6. **`raise` tıń ornına `return ValueError(...)`:** funkciya qátelik obyektin ádettegi mánis sıyaqlı qaytaradı, hesh qanday qátelik bolmaydı.\n7. **Ayrıqsha jaǵdaydıń ornına `-1` yamasa `None` qaytarıw:** shaqırǵan kod nátiyjeni tekserip kórmewi múmkin, hám nadurıs maǵlıwmat ári qaray «ketedi».\n8. **`except` blogınan keyin `e` ni qollanıw:** tarmaqtan shıqqanda Python `e` ózgeriwshisin óshiredi — `NameError` alasız. Qátelik keyin kerek bolsa, onı basqa ózgeriwshige saqlań.\n9. **`Exception` ata klassı joq óz ayrıqsha jaǵdayı:** `class MyError: pass` ti ılaqtırıwǵa bolmaydı — `TypeError: exceptions must derive from BaseException`.\n10. **Ádettegi `if` tıń ornına `try`:** ayrıqsha jaǵdaylar — ayrıqsha situaciyalar ushın; `if amount > 0` sıyaqlı tekseriwdi ádettegi shárt penen jazıń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Напишите `safe_int(text)`: вернуть `int(text)`, а если строка не превращается в целое число — вернуть `None`. Используйте `try/except ValueError`.",
+      "statement_qq": "`safe_int(text)` funkciyasın jazıń: `int(text)` ti qaytarsın, al eger qatar pútin sanǵa aylanbasa — `None` qaytarsın. `try/except ValueError` ti qollanıń.",
+      "hint_ru": "В `try` — `return int(text)`, в `except ValueError:` — `return None`. Пробелы по краям и знак минус `int` понимает сам.",
+      "hint_qq": "`try` ta — `return int(text)`, `except ValueError:` ta — `return None`. Shetlerdegi boslıqlar menen minus belgisin `int` ózi túsinedi.",
+      "starter_code": "def safe_int(text):\n    # try int(text); on ValueError return None\n    pass\n",
+      "test_code": "assert safe_int(\"42\") == 42\nassert safe_int(\" -7 \") == -7\nassert safe_int(\"abc\") is None\nassert safe_int(\"3.5\") is None\nassert safe_int(\"\") is None\n",
+      "solution_code": "def safe_int(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n",
+      "solution_explanation_ru": "Ловим только `ValueError` — именно его выбрасывает `int` для неподходящей строки. `\"3.5\"` — тоже `ValueError`: `int` не превращает дробную запись в целое. Если бы мы написали `except Exception`, то случайный `safe_int(None)` (это `TypeError`, то есть ошибка программиста) тихо вернул бы `None` вместо честного сообщения.",
+      "solution_explanation_qq": "Tek `ValueError` ti uslaymız — `int` sáykes kelmeytuǵın qatar ushın tap sonı ılaqtıradı. `\"3.5\"` — bul da `ValueError`: `int` bólshek jazıwdı pútin sanǵa aylandırmaydı. Eger `except Exception` dep jazsaq, tosınnan jazılǵan `safe_int(None)` (bul `TypeError`, yaǵnıy programmisttiń qáteligi) haqıyqıy xabardıń ornına únsiz `None` qaytarar edi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Напишите `check_age(age)`: если `age` меньше 0 или больше 150 — выбросьте `ValueError` (текст любой), иначе верните `age`.",
+      "statement_qq": "`check_age(age)` funkciyasın jazıń: eger `age` 0 den kishi yamasa 150 den úlken bolsa — `ValueError` ılaqtırıń (teksti qálegenshe), bolmasa `age` ti qaytarıń.",
+      "hint_ru": "`if age < 0 or age > 150:` → `raise ValueError(f\"bad age: {age}\")`. После `raise` код функции дальше не идёт, поэтому `return age` можно писать без `else`.",
+      "hint_qq": "`if age < 0 or age > 150:` → `raise ValueError(f\"bad age: {age}\")`. `raise` tan keyin funkciya kodı ári qaray barmaydı, sonlıqtan `return age` ti `else` siz jazıwǵa boladı.",
+      "starter_code": "def check_age(age):\n    # raise ValueError if age is outside 0..150\n    return age\n",
+      "test_code": "assert check_age(0) == 0\nassert check_age(150) == 150\nassert check_age(25) == 25\nfor bad in (-1, 151, -100):\n    try:\n        check_age(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"no ValueError for {bad}\")\n",
+      "solution_code": "def check_age(age):\n    if age < 0 or age > 150:\n        raise ValueError(f\"bad age: {age}\")\n    return age\n",
+      "solution_explanation_ru": "Границы 0 и 150 разрешены — проверяем строгими `<` и `>`. Тест проверяет ошибку конструкцией `try/except/else`: если `ValueError` не случился, срабатывает `else` и сам тест выбрасывает `AssertionError`. Так же проверяют исключения в настоящих тестах (`pytest.raises`, модуль 7).",
+      "solution_explanation_qq": "0 hám 150 shegaraları ruqsat etilgen — qatań `<` hám `>` penen tekseremiz. Test qátelikti `try/except/else` arqalı tekseredi: eger `ValueError` bolmasa, `else` isleydi hám testtiń ózi `AssertionError` ılaqtıradı. Haqıyqıy testlerde de ayrıqsha jaǵdaylar usılay tekseriledi (`pytest.raises`, 7-modul)."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Дан список строк, например `[\"10\", \"x\", \"5\", \"\", \"-3\"]`. Напишите `sum_valid(items)`, которая возвращает кортеж `(сумма, количество_плохих)`: складывает строки, которые превращаются в `int`, и считает те, что не превращаются. Для примера ответ — `(12, 2)`.",
+      "statement_qq": "Qatarlar dizimi berilgen, mısalı `[\"10\", \"x\", \"5\", \"\", \"-3\"]`. `sum_valid(items)` funkciyasın jazıń, ol `(qosındı, jaman_sanı)` kortejin qaytarsın: `int` ke aylanatuǵın qatarlardı qosadı hám aylanbaytuǵınların sanaydı. Mısal ushın juwap — `(12, 2)`.",
+      "hint_ru": "`try/except` ставится **внутри** цикла: тогда одна плохая строка не прерывает обработку остальных. В `try` — `total += int(item)`, в `except ValueError` — `bad += 1`.",
+      "hint_qq": "`try/except` cikldıń **ishine** qoyıladı: sonda bir jaman qatar qalǵanların islewdi toqtatpaydı. `try` ta — `total += int(item)`, `except ValueError` ta — `bad += 1`.",
+      "starter_code": "def sum_valid(items):\n    total = 0\n    bad = 0\n    # loop over items with try/except inside\n    return total, bad\n",
+      "test_code": "assert sum_valid([\"10\", \"x\", \"5\", \"\", \"-3\"]) == (12, 2)\nassert sum_valid([]) == (0, 0)\nassert sum_valid([\"1.5\", \"2\"]) == (2, 1)\nassert sum_valid([\"7\"]) == (7, 0)\nassert sum_valid([\"a\", \"b\"]) == (0, 2)\n",
+      "solution_code": "def sum_valid(items):\n    total = 0\n    bad = 0\n    for item in items:\n        try:\n            total += int(item)\n        except ValueError:\n            bad += 1\n    return total, bad\n",
+      "solution_explanation_ru": "Если обернуть в `try` весь цикл, первая же плохая строка оборвала бы его, и остальные числа не сложились бы. `try` внутри цикла — типичный приём для обработки «пачки» данных: журналов, CSV-строк, ответов от пользователей.",
+      "solution_explanation_qq": "Eger pútkil cikldı `try` ǵa orasaq, birinshi jaman qatar onı úzer edi hám qalǵan sanlar qosılmas edi. Cikl ishindegi `try` — maǵlıwmatlar «toplamın» islewdiń ádettegi usılı: jurnallar, CSV qatarları, paydalanıwshılardıń juwapları."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Напишите `convert(value)`: вернуть `int(value)`, а если возникла ошибка `ValueError` или `TypeError` — вернуть **имя типа ошибки** строкой: `\"ValueError\"` или `\"TypeError\"`. Например, `convert(\"abc\")` → `\"ValueError\"`, `convert(None)` → `\"TypeError\"`.",
+      "statement_qq": "`convert(value)` funkciyasın jazıń: `int(value)` ti qaytarsın, al `ValueError` yamasa `TypeError` qáteligi bolsa — **qátelik túriniń atın** qatar bolıp qaytarsın: `\"ValueError\"` yamasa `\"TypeError\"`. Mısalı, `convert(\"abc\")` → `\"ValueError\"`, `convert(None)` → `\"TypeError\"`.",
+      "hint_ru": "Два типа ловятся одной веткой: `except (ValueError, TypeError) as e:`. Имя типа объекта — `type(e).__name__`.",
+      "hint_qq": "Eki túr bir tarmaq penen uslanadı: `except (ValueError, TypeError) as e:`. Obyekt túriniń atı — `type(e).__name__`.",
+      "starter_code": "def convert(value):\n    # return int(value) or the name of the error type\n    pass\n",
+      "test_code": "assert convert(\"12\") == 12\nassert convert(3.9) == 3\nassert convert(\"abc\") == \"ValueError\"\nassert convert(\"\") == \"ValueError\"\nassert convert(None) == \"TypeError\"\nassert convert([1, 2]) == \"TypeError\"\n",
+      "solution_code": "def convert(value):\n    try:\n        return int(value)\n    except (ValueError, TypeError) as e:\n        return type(e).__name__\n",
+      "solution_explanation_ru": "`int(\"abc\")` — строка есть, но значение не то → `ValueError`. `int(None)` и `int([1, 2])` — такой тип вообще нельзя превратить в число → `TypeError`. Разница между этими двумя ошибками — частый вопрос на собеседованиях. `int(3.9)` отбрасывает дробную часть без ошибки.",
+      "solution_explanation_qq": "`int(\"abc\")` — qatar bar, biraq mánisi sáykes emes → `ValueError`. `int(None)` hám `int([1, 2])` — bunday túrdi sanǵa pútkilley aylandırıwǵa bolmaydı → `TypeError`. Usı eki qátelik arasındaǵı parıq — sáwbetlesiwlerde jiyi beriletuǵın soraw. `int(3.9)` bólshek bólegin qáteliksiz taslap jiberedi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Напишите `divide_log(a, b)`, которая делит `a / b` в конструкции `try/except/else/finally` и возвращает список-журнал этапов: в `try` добавьте `\"try\"`, в `except ZeroDivisionError` — `\"except\"`, в `else` — сам результат деления, в `finally` — `\"finally\"`. Пример: `divide_log(6, 3)` → `[\"try\", 2.0, \"finally\"]`, `divide_log(1, 0)` → `[\"try\", \"except\", \"finally\"]`. Другие ошибки (например, `TypeError`) не ловите — они должны вылететь наружу.",
+      "statement_qq": "`divide_log(a, b)` funkciyasın jazıń, ol `a / b` bóliwin `try/except/else/finally` dúzilisinde orınlap, basqıshlardıń jurnal-dizimin qaytarsın: `try` ta `\"try\"` qosıń, `except ZeroDivisionError` ta — `\"except\"`, `else` te — bóliwdiń nátiyjesin, `finally` de — `\"finally\"`. Mısal: `divide_log(6, 3)` → `[\"try\", 2.0, \"finally\"]`, `divide_log(1, 0)` → `[\"try\", \"except\", \"finally\"]`. Basqa qáteliklerdi (mısalı, `TypeError`) uslamań — olar sırtqa shıǵıwı kerek.",
+      "hint_ru": "Создайте `log = []` до `try`. Результат деления сохраните в переменную в `try`, а добавляйте в журнал уже в `else`. `return log` поставьте после всей конструкции.",
+      "hint_qq": "`try` dan aldın `log = []` jaratıń. Bóliw nátiyjesin `try` ta ózgeriwshige saqlań, al jurnalǵa `else` te qosıń. `return log` ti pútkil dúzilisten keyin qoyıń.",
+      "starter_code": "def divide_log(a, b):\n    log = []\n    # try / except ZeroDivisionError / else / finally\n    return log\n",
+      "test_code": "assert divide_log(6, 3) == [\"try\", 2.0, \"finally\"]\nassert divide_log(5, 2) == [\"try\", 2.5, \"finally\"]\nassert divide_log(1, 0) == [\"try\", \"except\", \"finally\"]\ntry:\n    divide_log(\"a\", 1)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"TypeError must not be caught\")\n",
+      "solution_code": "def divide_log(a, b):\n    log = []\n    try:\n        log.append(\"try\")\n        result = a / b\n    except ZeroDivisionError:\n        log.append(\"except\")\n    else:\n        log.append(result)\n    finally:\n        log.append(\"finally\")\n    return log\n",
+      "solution_explanation_ru": "Журнал показывает порядок: `else` бывает **только** без ошибки, `finally` — **всегда**. При `divide_log(\"a\", 1)` возникает `TypeError`: подходящего `except` нет, `finally` всё равно выполняется, а затем ошибка летит наружу — до `return log` дело не доходит.",
+      "solution_explanation_qq": "Jurnal tártipti kórsetedi: `else` **tek** qátelik bolmaǵanda, `finally` — **hár dayım**. `divide_log(\"a\", 1)` de `TypeError` payda boladı: sáykes `except` joq, `finally` bári bir orınlanadı, keyin qátelik sırtqa ushadı — `return log` qa gezek kelmeydi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Банкомат.** Объявите своё исключение `InsufficientFunds` (наследник `Exception`). Напишите `withdraw(balance, amount)`: если `amount <= 0` — выбросьте `ValueError`; если `amount > balance` — выбросьте `InsufficientFunds` с текстом ровно `\"need 500, have 300\"` (числа подставляются); иначе верните новый баланс.",
+      "statement_qq": "**Bankomat.** Óz `InsufficientFunds` ayrıqsha jaǵdayıńızdı járiyalań (`Exception` nıń miyrasxorı). `withdraw(balance, amount)` funkciyasın jazıń: eger `amount <= 0` bolsa — `ValueError` ılaqtırıń; eger `amount > balance` bolsa — tekstti dál `\"need 500, have 300\"` bolǵan `InsufficientFunds` ılaqtırıń (sanlar qoyıladı); bolmasa jańa balanstı qaytarıń.",
+      "hint_ru": "Над функцией: `class InsufficientFunds(Exception):` и `pass` на следующей строке с отступом. Текст — f-строкой: `f\"need {amount}, have {balance}\"`.",
+      "hint_qq": "Funkciyanıń ústinde: `class InsufficientFunds(Exception):` hám keyingi qatarda sheginis penen `pass`. Tekst — f-qatar menen: `f\"need {amount}, have {balance}\"`.",
+      "starter_code": "# declare class InsufficientFunds(Exception) here\n\n\ndef withdraw(balance, amount):\n    # ValueError if amount <= 0, InsufficientFunds if amount > balance\n    return balance - amount\n",
+      "test_code": "assert issubclass(InsufficientFunds, Exception)\nassert withdraw(1000, 300) == 700\nassert withdraw(500, 500) == 0\ntry:\n    withdraw(300, 500)\nexcept InsufficientFunds as e:\n    assert str(e) == \"need 500, have 300\", str(e)\nelse:\n    raise AssertionError(\"expected InsufficientFunds\")\nfor bad in (0, -50):\n    try:\n        withdraw(100, bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"expected ValueError for {bad}\")\n",
+      "solution_code": "class InsufficientFunds(Exception):\n    pass\n\n\ndef withdraw(balance, amount):\n    if amount <= 0:\n        raise ValueError(\"amount must be positive\")\n    if amount > balance:\n        raise InsufficientFunds(f\"need {amount}, have {balance}\")\n    return balance - amount\n",
+      "solution_explanation_ru": "Два разных типа — для двух разных проблем: `ValueError` значит «запрос бессмысленный» (снять 0 сумов), `InsufficientFunds` — «запрос нормальный, но денег не хватает». Вызывающий код может по-разному реагировать на каждую: на первую — показать ошибку ввода, на вторую — предложить сумму поменьше. Снять ровно весь баланс разрешено — поэтому `>`, а не `>=`.",
+      "solution_explanation_qq": "Eki túrli mashqala ushın — eki túrli túr: `ValueError` «sorawdıń mánisi joq» (0 swm alıw) degendi bildiredi, `InsufficientFunds` — «soraw durıs, biraq aqsha jetpeydi». Shaqırǵan kod hárqaysısına hár túrli juwap bere aladı: birinshisine — kirgiziw qáteligin kórsetiw, ekinshisine — kishirek summanı usınıw. Balanstıń hámmesin alıwǵa ruqsat — sonlıqtan `>=` emes, `>`."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Журнал оценок.** В текстовом файле каждая строка — `имя,балл`. Напишите `load_scores(path)`, которая возвращает кортеж `(scores, bad_lines)`: `scores` — словарь `{имя: балл}` (балл — `int`) из корректных строк, `bad_lines` — список **номеров** строк (с 1), которые разобрать не удалось (нет запятой, лишние запятые, балл не число). Пустые строки пропускайте молча. Если файла нет — верните `({}, [])`. Пробелы вокруг имени и балла убирайте.",
+      "statement_qq": "**Bahalar jurnalı.** Tekst faylında hár qatar — `at,ball`. `load_scores(path)` funkciyasın jazıń, ol `(scores, bad_lines)` kortejin qaytarsın: `scores` — durıs qatarlardan `{at: ball}` sózligi (ball — `int`), `bad_lines` — talqılaw múmkin bolmaǵan qatarlardıń **nomerleri** dizimi (1 den baslap): útir joq, artıqsha útirler bar, ball san emes. Bos qatarlardı únsiz ótkerip jiberiń. Eger fayl joq bolsa — `({}, [])` qaytarıń. At hám ball átirapındaǵı boslıqlardı alıp taslań.",
+      "hint_ru": "Два `try`: первый вокруг открытия файла (`except FileNotFoundError: return {}, []`), второй — внутри цикла по строкам. `name, score = line.split(\",\")` выбрасывает `ValueError`, если частей не две, а `int(score)` — если балл не число. Значит, одна ветка `except ValueError` закрывает все три случая.",
+      "hint_qq": "Eki `try`: birinshisi fayldı ashıwdıń átirapında (`except FileNotFoundError: return {}, []`), ekinshisi — qatarlar boyınsha cikldıń ishinde. Eger bólekler eki bolmasa, `name, score = line.split(\",\")` `ValueError` ılaqtıradı, al ball san bolmasa — `int(score)`. Demek, bir `except ValueError` tarmaǵı úsh jaǵdaydıń hámmesin jabadı.",
+      "starter_code": "def load_scores(path):\n    scores = {}\n    bad_lines = []\n    # read the file, skip empty lines, collect numbers of bad lines\n    return scores, bad_lines\n",
+      "test_code": "from pathlib import Path\nPath(\"s1.txt\").write_text(\"Maman,90\\nRuslan,abc\\nGulzira\\n\\nNeslixan, 75\\nErnazar,1,2\\n\", encoding=\"utf-8\")\nassert load_scores(\"s1.txt\") == ({\"Maman\": 90, \"Neslixan\": 75}, [2, 3, 6])\nassert load_scores(\"no_such_file.txt\") == ({}, [])\nPath(\"s2.txt\").write_text(\"Shaxsanem,100\\n\", encoding=\"utf-8\")\nassert load_scores(\"s2.txt\") == ({\"Shaxsanem\": 100}, [])\nPath(\"s3.txt\").write_text(\" Iymanbay , 88 \\n\\n\\nAjiniyaz;70\\n\", encoding=\"utf-8\")\nassert load_scores(\"s3.txt\") == ({\"Iymanbay\": 88}, [4])\n",
+      "solution_code": "def load_scores(path):\n    scores = {}\n    bad_lines = []\n    try:\n        with open(path, encoding=\"utf-8\") as f:\n            lines = f.read().splitlines()\n    except FileNotFoundError:\n        return {}, []\n    for number, line in enumerate(lines, start=1):\n        if not line.strip():\n            continue\n        try:\n            name, score = line.split(\",\")\n            scores[name.strip()] = int(score)\n        except ValueError:\n            bad_lines.append(number)\n    return scores, bad_lines\n",
+      "solution_explanation_ru": "Распаковка `name, score = ...` сама проверяет количество частей: `\"Gulzira\"` даёт одну часть, `\"Ernazar,1,2\"` — три, и в обоих случаях Python выбрасывает `ValueError`. `int(\" 75\")` пробелы прощает. Нумерация идёт по всем строкам файла (`enumerate` до проверки на пустоту), поэтому у `Ajiniyaz;70` номер 4, хотя перед ней две пустые строки. Блок `try` вокруг `open` маленький: в него не попал разбор строк, и `FileNotFoundError` не спутается с другими ошибками.",
+      "solution_explanation_qq": "`name, score = ...` ashıw bóleklerdiń sanın ózi tekseredi: `\"Gulzira\"` bir bólek beredi, `\"Ernazar,1,2\"` — úsh, hám eki jaǵdayda da Python `ValueError` ılaqtıradı. `int(\" 75\")` boslıqlardı keshiredi. Nomerlew fayldıń barlıq qatarları boyınsha baradı (`enumerate` boslıqqa tekseriwden aldın), sonlıqtan aldında eki bos qatar bolsa da, `Ajiniyaz;70` tıń nomeri 4. `open` átirapındaǵı `try` blogı kishi: oǵan qatarlardı talqılaw kirmedi, hám `FileNotFoundError` basqa qátelikler menen aralaspaydı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Повторные попытки.** Запросы по сети иногда падают случайно, и их просто повторяют. Напишите `retry(func, attempts)`: вызывайте `func()` (без аргументов) до `attempts` раз подряд. Как только вызов прошёл без ошибки — сразу верните его результат (лишних вызовов быть не должно). Если упали **все** попытки — выбросьте наружу **последнюю** ошибку. Ловите `Exception`. Гарантируется `attempts >= 1`.",
+      "statement_qq": "**Qayta urınıwlar.** Tarmaq arqalı sorawlar geyde tosınnan qátelik beredi, hám olardı ápiwayı qaytalaydı. `retry(func, attempts)` funkciyasın jazıń: `func()` ti (argumentsiz) izbe-iz `attempts` retke shekem shaqırıń. Shaqırıw qáteliksiz ótiwi menen — onıń nátiyjesin dárhal qaytarıń (artıqsha shaqırıwlar bolmawı kerek). Eger **barlıq** urınıwlar qátelik berse — **sońǵı** qátelikti sırtqa ılaqtırıń. `Exception` dı uslań. `attempts >= 1` ekenligi kepillengen.",
+      "hint_ru": "`for _ in range(attempts):` → внутри `try: return func()` — `return` из `try` сразу завершит функцию при успехе. В `except Exception as e:` сохраните ошибку: `last_error = e` (переменная `e` удаляется после ветки `except`!). После цикла — `raise last_error`.",
+      "hint_qq": "`for _ in range(attempts):` → ishinde `try: return func()` — tabıslı bolsa, `try` taǵı `return` funkciyanı dárhal tamamlaydı. `except Exception as e:` ta qátelikti saqlań: `last_error = e` (`e` ózgeriwshisi `except` tarmaǵınan keyin óshiriledi!). Cikldan keyin — `raise last_error`.",
+      "starter_code": "def retry(func, attempts):\n    # call func() up to `attempts` times; re-raise the last error\n    pass\n",
+      "test_code": "calls = []\n\ndef flaky():\n    calls.append(1)\n    if len(calls) < 3:\n        raise ConnectionError(f\"fail {len(calls)}\")\n    return \"ok\"\n\nassert retry(flaky, 5) == \"ok\"\nassert len(calls) == 3, len(calls)\ncalls.clear()\ntry:\n    retry(flaky, 2)\nexcept ConnectionError as e:\n    assert str(e) == \"fail 2\", str(e)\nelse:\n    raise AssertionError(\"expected ConnectionError\")\nassert len(calls) == 2\nassert retry(lambda: 42, 1) == 42\n\ndef always_bad():\n    raise ValueError(\"bad\")\n\ntry:\n    retry(always_bad, 3)\nexcept ValueError as e:\n    assert str(e) == \"bad\"\nelse:\n    raise AssertionError(\"expected ValueError\")\n",
+      "solution_code": "def retry(func, attempts):\n    last_error = None\n    for _ in range(attempts):\n        try:\n            return func()\n        except Exception as e:\n            last_error = e\n    raise last_error\n",
+      "solution_explanation_ru": "Логика: цикл — это «попытки», `return` внутри `try` — «успех, выходим», `except` — «запомнить неудачу и попробовать ещё». До строки `raise last_error` мы доходим, только если ни один `return` не сработал, то есть упали все попытки. Без `last_error` не обойтись: Python удаляет `e` после ветки `except`, чтобы не держать в памяти объект ошибки. Так устроены повторы в Celery (`retry`, модуль 6) и в HTTP-клиентах.",
+      "solution_explanation_qq": "Logika: cikl — bul «urınıwlar», `try` ishindegi `return` — «tabıs, shıǵamız», `except` — «sátsizlikti este saqlap, taǵı urınıp kóriw». `raise last_error` qatarına tek hesh bir `return` islemese, yaǵnıy barlıq urınıwlar qátelik berse ǵana jetemiz. `last_error` siz bolmaydı: qátelik obyektin yadta uslap turmaw ushın Python `except` tarmaǵınan keyin `e` ni óshiredi. Celery degi (`retry`, 6-modul) hám HTTP-klientlerdegi qaytalawlar usılay dúzilgen."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет код?\n\n```python\ntry:\n    print(\"A\")\n    x = 1 / 0\n    print(\"B\")\nexcept ZeroDivisionError:\n    print(\"C\")\nprint(\"D\")\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\ntry:\n    print(\"A\")\n    x = 1 / 0\n    print(\"B\")\nexcept ZeroDivisionError:\n    print(\"C\")\nprint(\"D\")\n```",
+      "options_ru": [
+        "A B C D",
+        "A C D",
+        "A D",
+        "A, затем traceback"
+      ],
+      "options_qq": [
+        "A B C D",
+        "A C D",
+        "A D",
+        "A, keyin traceback"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`A` печатается до ошибки. На `1 / 0` возникает `ZeroDivisionError` — остаток `try` (`print(\"B\")`) пропускается, выполняется подходящий `except` (`C`), затем программа идёт дальше (`D`). Traceback не будет: ошибка поймана.",
+      "explanation_qq": "`A` qátelikten aldın shıǵadı. `1 / 0` de `ZeroDivisionError` payda boladı — `try` tıń qalǵanı (`print(\"B\")`) ótkerip jiberiledi, sáykes `except` orınlanadı (`C`), keyin baǵdarlama ári qaray baradı (`D`). Traceback bolmaydı: qátelik uslandı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Когда выполняется блок `else` в конструкции `try/except/else`?",
+      "text_qq": "`try/except/else` dúzilisinde `else` blogı qashan orınlanadı?",
+      "options_ru": [
+        "Всегда после `try`",
+        "Только если в `try` была ошибка",
+        "Только если сработал `finally`",
+        "Только если в `try` не было исключения"
+      ],
+      "options_qq": [
+        "Hár dayım `try` dan keyin",
+        "Tek `try` ta qátelik bolsa",
+        "Tek `finally` islese",
+        "Tek `try` ta ayrıqsha jaǵday bolmasa"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`else` — «всё прошло гладко». Туда кладут продолжение работы, которое имеет смысл только после успешного `try`. «Всегда» — это про `finally`, а «при ошибке» — про `except`.",
+      "explanation_qq": "`else` — «hámme nárse jaqsı ótti». Oǵan tek tabıslı `try` tan keyin mánisi bar jumıstıń dawamı qoyıladı. «Hár dayım» — bul `finally` haqqında, al «qátelikte» — `except` haqqında."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет код?\n\n```python\ndef f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\")\n\nprint(f())\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\ndef f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\")\n\nprint(f())\n```",
+      "options_ru": [
+        "`finally`, затем `try`",
+        "Только `try`",
+        "Только `finally`",
+        "`SyntaxError`: нельзя `return` внутри `try`"
+      ],
+      "options_qq": [
+        "`finally`, keyin `try`",
+        "Tek `try`",
+        "Tek `finally`",
+        "`SyntaxError`: `try` ishinde `return` qa bolmaydı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`return` внутри `try` разрешён. Перед тем как функция действительно вернёт значение, Python выполняет `finally` — он печатает `finally`. Затем внешний `print` печатает возвращённое `try`.",
+      "explanation_qq": "`try` ishinde `return` ke ruqsat. Funkciya mánisti haqıyqatında qaytarıwdan aldın Python `finally` di orınlaydı — ol `finally` dep shıǵaradı. Keyin sırtqı `print` qaytarılǵan `try` tı shıǵaradı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет код?\n\n```python\ntry:\n    int(\"x\")\nexcept Exception:\n    print(\"общая\")\nexcept ValueError:\n    print(\"значение\")\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\ntry:\n    int(\"x\")\nexcept Exception:\n    print(\"ulıwma\")\nexcept ValueError:\n    print(\"mánis\")\n```",
+      "options_ru": [
+        "`значение`",
+        "`общая`, затем `значение`",
+        "`общая`",
+        "Ничего — ошибка вылетит наружу"
+      ],
+      "options_qq": [
+        "`mánis`",
+        "`ulıwma`, keyin `mánis`",
+        "`ulıwma`",
+        "Hesh nárse — qátelik sırtqa ushadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Ветки проверяются сверху вниз, срабатывает только первая подходящая. `ValueError` — потомок `Exception`, поэтому подходит уже первая ветка. Вторая никогда не выполнится — конкретные типы пишут выше общих.",
+      "explanation_qq": "Tarmaqlar joqarıdan tómenge tekseriledi, tek birinshi sáykes kelgeni isleydi. `ValueError` — `Exception` nıń balası, sonlıqtan birinshi tarmaqtıń ózi sáykes keledi. Ekinshisi hesh qashan orınlanbaydı — anıq túrler ulıwmalardan joqarı jazıladı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Какая ветка поймает ошибку из выражения `{\"a\": 1}[\"b\"]`?",
+      "text_qq": "`{\"a\": 1}[\"b\"]` ańlatpasınan shıqqan qátelikti qaysı tarmaq uslaydı?",
+      "options_ru": [
+        "`except IndexError`",
+        "`except LookupError`",
+        "`except ValueError`",
+        "`except TypeError`"
+      ],
+      "options_qq": [
+        "`except IndexError`",
+        "`except LookupError`",
+        "`except ValueError`",
+        "`except TypeError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Отсутствующий ключ даёт `KeyError`. Его родитель — `LookupError` (общий родитель с `IndexError`), а родитель ловит всех потомков. `IndexError` — «брат», а не родитель, поэтому `KeyError` он не ловит.",
+      "explanation_qq": "Joq gilt `KeyError` beredi. Onıń ata klassı — `LookupError` (`IndexError` penen ulıwma ata klass), al ata klass barlıq balaların uslaydı. `IndexError` — ata klass emes, «tuwısqan», sonlıqtan ol `KeyError` dı uslamaydı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что делает одиночное слово `raise` внутри блока `except`?",
+      "text_qq": "`except` blogınıń ishindegi jalǵız `raise` sózi ne isleydi?",
+      "options_ru": [
+        "Создаёт новую пустую ошибку",
+        "Подавляет ошибку",
+        "Вызывает `SyntaxError`",
+        "Выбрасывает дальше ту же пойманную ошибку"
+      ],
+      "options_qq": [
+        "Jańa bos qátelik jaratadı",
+        "Qátelikti basıp qaladı",
+        "`SyntaxError` payda etedi",
+        "Sol uslanǵan qátelikti ári qaray ılaqtıradı"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`raise` без аргументов повторно выбрасывает текущую ошибку с её исходным traceback. Так делают, когда нужно что-то сделать при ошибке (записать в журнал, откатить изменения), но решать проблему должен вызывающий код.",
+      "explanation_qq": "Argumentsiz `raise` házirgi qátelikti onıń dáslepki traceback i menen qayta ılaqtıradı. Qátelik bolǵanda bir nárse islew kerek bolsa (jurnalǵa jazıw, ózgerislerdi biykarlaw), biraq mashqalanı shaqırǵan kod sheshiwi kerek bolsa, usılay isleydi."
+    },
+    {
+      "number": 7,
+      "text_ru": "Как правильно объявить своё исключение `PaymentError`?",
+      "text_qq": "Óz `PaymentError` ayrıqsha jaǵdayımızdı qalay durıs járiyalaw kerek?",
+      "options_ru": [
+        "`class PaymentError(Exception): pass`",
+        "`PaymentError = Exception(\"payment\")`",
+        "`def PaymentError(): raise Exception`",
+        "`exception PaymentError: pass`"
+      ],
+      "options_qq": [
+        "`class PaymentError(Exception): pass`",
+        "`PaymentError = Exception(\"payment\")`",
+        "`def PaymentError(): raise Exception`",
+        "`exception PaymentError: pass`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Новый тип ошибки — это класс-потомок `Exception`. Второй вариант создаёт **объект** обычного `Exception`, а не новый тип: `except PaymentError` с ним не сработает. Третий — просто функция. Ключевого слова `exception` в Python нет.",
+      "explanation_qq": "Jańa qátelik túri — bul `Exception` nıń bala klassı. Ekinshi variant jańa túrdi emes, ádettegi `Exception` nıń **obyektin** jaratadı: onıń menen `except PaymentError` islemeydi. Úshinshisi — ápiwayı funkciya. Python da `exception` gilt sózi joq."
+    },
+    {
+      "number": 8,
+      "text_ru": "Почему `except: pass` считается опасным?",
+      "text_qq": "Nege `except: pass` qáwipli dep esaplanadı?",
+      "options_ru": [
+        "Он сильно замедляет программу",
+        "Это `SyntaxError` в Python 3",
+        "Он глушит все ошибки — даже опечатки и Ctrl+C, и баги становятся невидимыми",
+        "Он ловит только `ValueError`"
+      ],
+      "options_qq": [
+        "Ol sebepli baǵdarlama júdá áste isleydi",
+        "Bul Python 3 te `SyntaxError`",
+        "Ol barlıq qáteliklerdi basadı — qáte jazılǵan sózlerdi hám Ctrl+C dı da, hám qátelikler kórinbey qaladı",
+        "Ol tek `ValueError` dı uslaydı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Голый `except` ловит вообще всё, включая `NameError` из-за опечатки и `KeyboardInterrupt` (Ctrl+C). А `pass` выбрасывает информацию о проблеме. Программа «работает», но делает не то — и найти причину очень трудно.",
+      "explanation_qq": "Jalańash `except` pútkilley hámmesin uslaydı, sonıń ishinde qáte jazılǵan sózden bolǵan `NameError` di hám `KeyboardInterrupt` tı (Ctrl+C). Al `pass` mashqala haqqındaǵı maǵlıwmattı taslap jiberedi. Baǵdarlama «isleydi», biraq basqa nárseni isleydi — hám sebebin tabıw júdá qıyın."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\n```python\ntry:\n    raise ValueError(\"мало денег\")\nexcept ValueError as e:\n    print(e)\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\ntry:\n    raise ValueError(\"aqsha az\")\nexcept ValueError as e:\n    print(e)\n```",
+      "options_ru": [
+        "`ValueError`",
+        "`ValueError(\"мало денег\")`",
+        "`e`",
+        "`мало денег`"
+      ],
+      "options_qq": [
+        "`ValueError`",
+        "`ValueError(\"aqsha az\")`",
+        "`e`",
+        "`aqsha az`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`print(e)` печатает `str(e)` — текст, переданный при создании ошибки. Имя типа можно получить через `type(e).__name__`, а вид `ValueError('мало денег')` даёт `repr(e)`.",
+      "explanation_qq": "`print(e)` `str(e)` ni shıǵaradı — qátelik jaratılǵanda berilgen tekst. Túrdiń atın `type(e).__name__` arqalı alıwǵa boladı, al `ValueError('aqsha az')` kórinisin `repr(e)` beredi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Какой порядок блоков правильный?",
+      "text_qq": "Bloklardıń qaysı tártibi durıs?",
+      "options_ru": [
+        "`try` → `finally` → `except` → `else`",
+        "`try` → `except` → `else` → `finally`",
+        "`try` → `else` → `except` → `finally`",
+        "Любой — Python сам разберётся"
+      ],
+      "options_qq": [
+        "`try` → `finally` → `except` → `else`",
+        "`try` → `except` → `else` → `finally`",
+        "`try` → `else` → `except` → `finally`",
+        "Qálegen — Python ózi anıqlaydı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Порядок фиксирован: сначала `try`, затем ветки `except` (от конкретных к общим), потом `else` и последним `finally`. Любой другой порядок — `SyntaxError`. `except` и `else` необязательны, но если `else` есть, перед ним должен быть хотя бы один `except`.",
+      "explanation_qq": "Tártip turaqlı: aldın `try`, keyin `except` tarmaqları (anıqlardan ulıwmalarǵa), keyin `else` hám eń aqırında `finally`. Basqa qálegen tártip — `SyntaxError`. `except` hám `else` mindetli emes, biraq `else` bar bolsa, onıń aldında keminde bir `except` bolıwı kerek."
+    }
+  ]
+}

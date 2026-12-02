@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l02",
+    "order": 2,
+    "title_ru": "Редактор, терминал и первая программа: print",
+    "title_qq": "Redaktor, terminal hám birinshi baǵdarlama: print",
+    "analogy_ru": "Представьте кухню. Файл с кодом — это **рецепт** на бумаге. **Интерпретатор Python** — повар: он читает рецепт сверху вниз, строка за строкой, и выполняет каждое действие. **Терминал** — окно, через которое вы разговариваете с поваром: вы говорите «приготовь по рецепту `hello.py`» (команда `python hello.py`), а он отвечает вам оттуда же.\n\nА `print()` — это когда повар **говорит вслух**: всё, что вы попросили произнести, появляется на экране. Если в рецепте опечатка, повар остановится и скажет, на какой строке ему что-то непонятно.",
+    "analogy_qq": "Asxananı kóz aldıńızǵa keltiriń. Kod jazılǵan fayl — qaǵazdaǵı **retsept**. **Python interpretatorı** — asxanashı: ol retsepti joqarıdan tómenge qaray, qatarma-qatar oqıp, hár ámeldi orınlaydı. **Terminal** — asxanashı menen sóylesetuǵın tereze: siz «`hello.py` retsepti boyınsha tayarla» dep aytasız (`python hello.py` komandası), ol bolsa sol jerden juwap beredi.\n\n`print()` bolsa asxanashınıń **dawıslap aytıwı**: sizden soralǵan hár nárse ekranda payda boladı. Retseptte qátelik bolsa, asxanashı toqtap, qaysı qatarda ne túsiniksiz ekenin aytadı.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"file -> python -> terminal\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"120\" y=\"30\" text-anchor=\"middle\" class=\"dg-title\">Файл (рецепт)</text><text data-l=\"qq\" x=\"120\" y=\"30\" text-anchor=\"middle\" class=\"dg-title\">Fayl (retsept)</text><text data-l=\"ru\" x=\"380\" y=\"30\" text-anchor=\"middle\" class=\"dg-title\">Интерпретатор (повар)</text><text data-l=\"qq\" x=\"380\" y=\"30\" text-anchor=\"middle\" class=\"dg-title\">Interpretator (asxanashı)</text><text data-l=\"ru\" x=\"640\" y=\"30\" text-anchor=\"middle\" class=\"dg-title\">Терминал (экран)</text><text data-l=\"qq\" x=\"640\" y=\"30\" text-anchor=\"middle\" class=\"dg-title\">Terminal (ekran)</text><rect x=\"20\" y=\"50\" width=\"200\" height=\"170\" rx=\"12\" class=\"dg-card\"/><text x=\"36\" y=\"76\" class=\"dg-mono-s dg-strong\">hello.py</text><line x1=\"20\" y1=\"88\" x2=\"220\" y2=\"88\" class=\"dg-line2\"/><text x=\"34\" y=\"118\" class=\"dg-num\">1</text><text x=\"54\" y=\"118\" class=\"dg-mono-s\">name = \"Neslixan\"</text><text x=\"34\" y=\"152\" class=\"dg-num\">2</text><text x=\"54\" y=\"152\" class=\"dg-mono-s\">print(\"Hi,\", name)</text><text x=\"34\" y=\"186\" class=\"dg-num\">3</text><text x=\"54\" y=\"186\" class=\"dg-mono-s\">print(\"Bye!\")</text><line x1=\"26\" y1=\"100\" x2=\"26\" y2=\"205\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\" style=\"stroke-width:2\"/><rect x=\"300\" y=\"85\" width=\"160\" height=\"100\" rx=\"18\" class=\"dg-box dg-str\"/><text x=\"380\" y=\"127\" text-anchor=\"middle\" class=\"dg-val\" style=\"font-size:26px\">Python</text><text data-l=\"ru\" x=\"380\" y=\"157\" text-anchor=\"middle\" class=\"dg-cap2\">читает сверху вниз</text><text data-l=\"qq\" x=\"380\" y=\"157\" text-anchor=\"middle\" class=\"dg-cap2\">joqarıdan tómenge oqıydı</text><rect x=\"540\" y=\"50\" width=\"200\" height=\"170\" rx=\"12\" class=\"dg-term\"/><text x=\"556\" y=\"82\" class=\"dg-termtext dg-mono-s\">$ python hello.py</text><text x=\"556\" y=\"118\" class=\"dg-termgreen dg-mono-s\">Hi, Neslixan</text><text x=\"556\" y=\"152\" class=\"dg-termgreen dg-mono-s\">Bye!</text><text x=\"556\" y=\"186\" class=\"dg-termtext dg-mono-s\">$ _</text><line x1=\"226\" y1=\"135\" x2=\"294\" y2=\"135\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"466\" y1=\"135\" x2=\"534\" y2=\"135\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text data-l=\"ru\" x=\"260\" y=\"120\" text-anchor=\"middle\" class=\"dg-cap2\">запуск</text><text data-l=\"qq\" x=\"260\" y=\"120\" text-anchor=\"middle\" class=\"dg-cap2\">iske túsiriw</text><text data-l=\"ru\" x=\"500\" y=\"120\" text-anchor=\"middle\" class=\"dg-cap2\">print</text><text data-l=\"qq\" x=\"500\" y=\"120\" text-anchor=\"middle\" class=\"dg-cap2\">print</text><line x1=\"40\" y1=\"250\" x2=\"720\" y2=\"250\" class=\"dg-line\"/><text data-l=\"ru\" x=\"380\" y=\"282\" text-anchor=\"middle\" class=\"dg-cap\">Строки выполняются по порядку: 1 → 2 → 3.</text><text data-l=\"qq\" x=\"380\" y=\"282\" text-anchor=\"middle\" class=\"dg-cap\">Qatarlar izbe-iz orınlanadı: 1 → 2 → 3.</text><text data-l=\"ru\" x=\"380\" y=\"306\" text-anchor=\"middle\" class=\"dg-cap\">print() «говорит вслух»: его текст появляется в терминале.</text><text data-l=\"qq\" x=\"380\" y=\"306\" text-anchor=\"middle\" class=\"dg-cap\">print() «dawıslap aytadı»: onıń teksti terminalda payda boladı.</text></svg>",
+    "theory_ru": "## Программа — это файл\n\nКод Python хранится в текстовых файлах с расширением `.py`. Создайте в редакторе (VS Code, PyCharm) файл `hello.py` с одной строкой:\n\n```python\nprint(\"Hello!\")\n```\n\n## Запуск из терминала\n\nОткройте терминал в папке проекта. Если у вас есть виртуальное окружение `.venv`, сначала активируйте его:\n\n```text\n.venv\\Scripts\\activate          (Windows)\nsource .venv/bin/activate       (Linux / macOS)\n```\n\nКогда окружение активно, в начале строки терминала появляется `(.venv)`. Теперь запускаем программу:\n\n```text\npython hello.py\n```\n\nPython прочитает файл **сверху вниз** и выполнит каждую строку по очереди.\n\n## print — голос программы\n\n```python\nprint(\"Привет\")                # Привет\nprint(\"a\", \"b\", \"c\")           # a b c      (через пробел)\nprint(\"a\", \"b\", sep=\"-\")       # a-b        (свой разделитель)\nprint(\"Загрузка\", end=\"...\")   # без перевода строки\nprint(\"готово\")                # Загрузка...готово\n```\n\nПо умолчанию `print` разделяет аргументы пробелом (`sep=\" \"`) и в конце ставит перевод строки (`end=\"\\n\"`). Оба параметра можно заменить.\n\nВажно различать текст и вычисление: `print(\"2 + 3\")` выведет сам текст `2 + 3`, а `print(2 + 3)` вычислит и выведет `5`.\n\n## Специальные символы\n\n| Запись | Значение |\n|---|---|\n| `\\n` | новая строка |\n| `\\t` | табуляция (широкий отступ) |\n| `\\\\` | обратный слэш `\\` |\n| `\\\"` | кавычка внутри текста в кавычках |\n\n```python\nprint(\"Имя:\\tNeslixan\\nВозраст:\\t17\")\n```\n\n## Кавычки\n\nОдинарные `'...'` и двойные `\"...\"` кавычки равнозначны, главное — закрыть той же. Внутри одних можно писать другие: `\"It's fine\"`. Тройные кавычки `\"\"\"...\"\"\"` позволяют записать многострочный текст.\n\n## Комментарии\n\nВсё, что стоит после `#` до конца строки, Python игнорирует. Комментарий объясняет, **зачем** написан код, а не повторяет, что он делает.\n\n## Как читать ошибки\n\nЕсли что-то не так, Python остановится и покажет сообщение: тип ошибки, номер строки и подсказку. Читайте **с последней строки** — в ней суть.\n\n| Ошибка | Когда возникает | Пример |\n|---|---|---|\n| `SyntaxError` | нарушена грамматика: не закрыта кавычка или скобка | `print(\"Hi)` |\n| `NameError` | имя не существует (опечатка, регистр) | `Print(\"Hi\")` |\n| `IndentationError` | лишний пробел в начале строки | ` print(\"Hi\")` |",
+    "theory_qq": "## Baǵdarlama — bul fayl\n\nPython kodı `.py` keńeytpesi bar tekst fayllarında saqlanadı. Redaktorda (VS Code, PyCharm) bir qatarlı `hello.py` faylın jaratıń:\n\n```python\nprint(\"Hello!\")\n```\n\n## Terminaldan iske túsiriw\n\nJoybar papkasında terminaldı ashıń. Eger sizde `.venv` virtual ortalıǵı bolsa, aldın onı qosıń:\n\n```text\n.venv\\Scripts\\activate          (Windows)\nsource .venv/bin/activate       (Linux / macOS)\n```\n\nOrtalıq qosılǵanda, terminal qatarınıń basında `(.venv)` payda boladı. Endi baǵdarlamanı iske túsiremiz:\n\n```text\npython hello.py\n```\n\nPython faylın **joqarıdan tómenge qaray** oqıp, hár qatardı nawbet penen orınlaydı.\n\n## print — baǵdarlamanıń dawısı\n\n```python\nprint(\"Sálem\")                 # Sálem\nprint(\"a\", \"b\", \"c\")           # a b c      (probel menen)\nprint(\"a\", \"b\", sep=\"-\")       # a-b        (óz ajıratqıshımız)\nprint(\"Júklew\", end=\"...\")      # qatar almaspaydı\nprint(\"tayar\")                 # Júklew...tayar\n```\n\nÁdette `print` argumentlerdi probel (`sep=\" \"`) penen ajıratadı hám aqırında jańa qatarǵa ótedi (`end=\"\\n\"`). Bul eki parametrdi de almastırıwǵa boladı.\n\nTekst penen esaplawdı ajıratıw zárúr: `print(\"2 + 3\")` `2 + 3` tekstiniń ózin shıǵaradı, al `print(2 + 3)` esaplap, `5` ti shıǵaradı.\n\n## Arnawlı belgiler\n\n| Jazıwı | Mánisi |\n|---|---|\n| `\\n` | jańa qatar |\n| `\\t` | tabulyaciya (keń shegiriw) |\n| `\\\\` | keri slesh `\\` |\n| `\\\"` | tırnaqshadaǵı tekstiń ishindegi tırnaqsha |\n\n```python\nprint(\"Ati:\\tNeslixan\\nJası:\\t17\")\n```\n\n## Tırnaqshalar\n\nBir `'...'` hám qos `\"...\"` tırnaqshalar teń huqıqlı, tek ashılǵan menen jabıw kerek. Birewiniń ishinde ekinshisin jazıwǵa boladı: `\"It's fine\"`. Úshlik tırnaqsha `\"\"\"...\"\"\"` kóp qatarlı tekst jazıwǵa múmkinshilik beredi.\n\n## Túsinikler (komentariyler)\n\n`#` belgisinen qatar aqırına shekemgi hámme nárseni Python itibarǵa almaydı. Túsinik kodtıń **nege** jazılǵanın aytadı, onıń ne islewin qaytalamaydı.\n\n## Qátelerdi qalay oqıw kerek\n\nBir nárse durıs bolmasa, Python toqtap, xabar kórsetedi: qátelik túri, qatar nomeri hám kórsetpe. Oqıwdı **sońǵı qatardan** baslań — onda mánisi jazılǵan.\n\n| Qátelik | Qashan payda boladı | Mısal |\n|---|---|---|\n| `SyntaxError` | grammatika buzılǵan: tırnaqsha yamasa qawsırma jabılmaǵan | `print(\"Hi)` |\n| `NameError` | at joq (qátelik, úlken-kishi háripler) | `Print(\"Hi\")` |\n| `IndentationError` | qatar basında artıq probel | ` print(\"Hi\")` |",
+    "code_example_ru": "# моя первая программа\nname = \"Neslixan\"\nprint(\"Привет,\", name)              # Привет, Neslixan\nprint(\"a\", \"b\", \"c\", sep=\"-\")      # a-b-c\nprint(\"Загрузка\", end=\"...\")        # в конце нет перевода строки\nprint(\"готово\")                      # Загрузка...готово\nprint(\"Имя:\\tNeslixan\\nВозраст:\\t17\")    # \\t — табуляция, \\n — новая строка",
+    "code_example_qq": "# meniń birinshi baǵdarlamam\nname = \"Neslixan\"\nprint(\"Sálem,\", name)              # Sálem, Neslixan\nprint(\"a\", \"b\", \"c\", sep=\"-\")      # a-b-c\nprint(\"Júklenip atır\", end=\"...\")        # aqırında jańa qatar joq\nprint(\"tayın\")                      # Júklenip atır...tayın\nprint(\"Atı:\\tNeslixan\\nJası:\\t17\")    # \\t — tabulyaciya, \\n — jańa qatar",
+    "code_walkthrough_ru": "1. `# моя первая программа` — комментарий. Python пропускает эту строку, она написана для человека.\n2. `name = \"Neslixan\"` — создаём переменную с текстом (из прошлого урока).\n3. `print(\"Привет,\", name)` — два аргумента: текст и переменная. `print` ставит между ними пробел: `Привет, Neslixan`.\n4. `print(\"a\", \"b\", \"c\", sep=\"-\")` — параметр `sep` заменяет разделитель: `a-b-c`.\n5. `print(\"Загрузка\", end=\"...\")` — параметр `end` заменяет конец строки: перевода строки не будет, курсор останется после точек.\n6. `print(\"готово\")` — продолжает ту же строку, поэтому на экране `Загрузка...готово`.\n7. `print(\"Имя:\\tNeslixan\\nВозраст:\\t17\")` — `\\t` вставляет табуляцию, `\\n` переводит строку: получится две строки с выровненными значениями.",
+    "code_walkthrough_qq": "1. `# meniń birinshi baǵdarlamam` — túsinik. Python bul qatardı ótkizip jiberedi, ol adam ushın jazılǵan.\n2. `name = \"Neslixan\"` — tekst saqlaytuǵın ózgeriwshi jaratamız (aldınǵı sabaqtan).\n3. `print(\"Sálem,\", name)` — eki argument: tekst hám ózgeriwshi. `print` olardıń arasına probel qoyadı: `Sálem, Neslixan`.\n4. `print(\"a\", \"b\", \"c\", sep=\"-\")` — `sep` parametri ajıratqıshtı almastıradı: `a-b-c`.\n5. `print(\"Júklenip atır\", end=\"...\")` — `end` parametri qatar aqırın almastıradı: jańa qatarǵa ótiw bolmaydı, kursor noqatlardan keyin qaladı.\n6. `print(\"tayın\")` — sol qatardı dawam etedi, sonıń ushın ekranda `Júklenip atır...tayın` shıǵadı.\n7. `print(\"Atı:\\tNeslixan\\nJası:\\t17\")` — `\\t` tabulyaciya qosadı, `\\n` jańa qatarǵa ótkizedi: mánleri tegislengen eki qatar shıǵadı.",
+    "common_mistakes_ru": "1. **`Print` с большой буквы:** `Print(\"Hi\")` → `NameError`. Функции пишутся строчными буквами: `print`.\n2. **Не закрыли кавычку или скобку:** `print(\"Hi)` или `print(\"Hi\"` → `SyntaxError`.\n3. **Разные кавычки в начале и конце:** `\"abc'` — Python не найдёт закрывающую кавычку.\n4. **`print` без скобок:** `print \"Hi\"` — так писали в Python 2, сейчас это `SyntaxError`.\n5. **Лишний пробел в начале строки:** ` print(\"Hi\")` → `IndentationError`. В Python отступ несёт смысл.\n6. **Путают текст и вычисление:** `print(\"2 + 3\")` выводит `2 + 3`, а не `5`.\n7. **Ожидают, что `end` пустой:** по умолчанию каждый `print` заканчивается переводом строки, поэтому два `print` дают две строки.\n8. **Запускают не там:** `python hello` (без `.py`) или в другой папке → `can't open file`. Проверьте имя файла и текущую папку.\n9. **Забыли активировать `.venv`:** программа запустится, но пакеты, установленные в окружение, найдены не будут.",
+    "common_mistakes_qq": "1. **`Print` ti úlken háripten jazıw:** `Print(\"Hi\")` → `NameError`. Funkciyalar kishi háripler menen jazıladı: `print`.\n2. **Tırnaqsha yamasa qawsırma jabılmaǵan:** `print(\"Hi)` yamasa `print(\"Hi\"` → `SyntaxError`.\n3. **Basında hám aqırında túrli tırnaqsha:** `\"abc'` — Python jabıwshı tırnaqshanı tappaydı.\n4. **`print` qawsırmasız:** `print \"Hi\"` — bunı Python 2 de jazatuǵın edi, házir `SyntaxError`.\n5. **Qatar basında artıq probel:** ` print(\"Hi\")` → `IndentationError`. Python da shegiriwdiń mánisi bar.\n6. **Tekst penen esaplawdı aralastıradı:** `print(\"2 + 3\")` `5` emes, `2 + 3` tı shıǵaradı.\n7. **`end` bos dep oylaydı:** ádette hár `print` jańa qatarǵa ótiw menen tamamlanadı, sonıń ushın eki `print` eki qatar beredi.\n8. **Basqa jerde iske túsiredi:** `python hello` (`.py` siz) yamasa basqa papkada → `can't open file`. Fayl atın hám házirgi papkanı tekserip kóriń.\n9. **`.venv` di qosıwdı umıtadı:** baǵdarlama iske túsedi, biraq ortalıqqa ornatılǵan paketler tabılmaydı."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Выведите на экран текст `Hello, Python!` с помощью `print`.",
+      "statement_qq": "`print` járdeminde ekranǵa `Hello, Python!` tekstin shıǵarıń.",
+      "hint_ru": "Текст пишется в кавычках внутри скобок: `print(\"...\")`.",
+      "hint_qq": "Tekst qawsırma ishinde tırnaqshada jazıladı: `print(\"...\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert output == \"Hello, Python!\\n\"",
+      "solution_code": "print(\"Hello, Python!\")\n",
+      "solution_explanation_ru": "`print` выводит текст и добавляет перевод строки, поэтому на экране `Hello, Python!` и конец строки. Заглавные буквы, запятая и восклицательный знак должны совпадать с условием.",
+      "solution_explanation_qq": "`print` tekstti shıǵaradı hám qatar aqırın qosadı, sonlıqtan ekranda `Hello, Python!` hám qatar aqırı boladı. Úlken háripler, útir hám «!» belgisi shártke dál sáykes bolıwı kerek."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Выведите три строки, каждую отдельным `print`: `Python`, `is`, `fun`.",
+      "statement_qq": "Hár birin bólek `print` penen úsh qatar shıǵarıń: `Python`, `is`, `fun`.",
+      "hint_ru": "Три вызова `print` — три строки: каждый заканчивается переводом строки.",
+      "hint_qq": "Úsh `print` — úsh qatar: hár biri jańa qatarǵa ótiw menen tamamlanadı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert output == \"Python\\nis\\nfun\\n\"",
+      "solution_code": "print(\"Python\")\nprint(\"is\")\nprint(\"fun\")\n",
+      "solution_explanation_ru": "Каждый `print` по умолчанию заканчивает вывод переводом строки `\\n`, поэтому три вызова дают три строки. Порядок вывода равен порядку строк в коде.",
+      "solution_explanation_qq": "Ádette hár `print` shıǵarıwdı `\\n` jańa qatar menen tamamlaydı, sonlıqtan úsh shaqırıw úsh qatar beredi. Shıǵarıw tártibi koddaǵı qatarlar tártibine teń."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Одним вызовом `print` выведите числа `1`, `2`, `3` через дефис: `1-2-3`. Используйте параметр `sep`.",
+      "statement_qq": "Bir `print` shaqırıwı menen `1`, `2`, `3` sanların defis arqalı shıǵarıń: `1-2-3`. `sep` parametrin qollanıń.",
+      "hint_ru": "Передайте три аргумента через запятую и добавьте `sep=\"-\"` последним аргументом.",
+      "hint_qq": "Úsh argumentti útir menen beriń hám sońǵı argument retinde `sep=\"-\"` qosıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert output == \"1-2-3\\n\"",
+      "solution_code": "print(1, 2, 3, sep=\"-\")\n",
+      "solution_explanation_ru": "`sep` — это текст, который `print` ставит между аргументами. По умолчанию он равен одному пробелу, а мы заменили его на `-`. Числа выводятся без кавычек, потому что `print` сам превращает их в текст.",
+      "solution_explanation_qq": "`sep` — `print` argumentler arasına qoyatuǵın tekst. Ádette ol bir probelge teń, al biz onı `-` ge almastırdıq. Sanlar tırnaqshasız shıǵadı, sebebi `print` olardı ózi tekstke aylandıradı."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Двумя вызовами `print` получите на экране одну строку `Loading...done`. Первый вызов не должен переводить строку (параметр `end`).",
+      "statement_qq": "Eki `print` shaqırıwı menen ekranda bir `Loading...done` qatarın alıń. Birinshi shaqırıw jańa qatarǵa ótpewi kerek (`end` parametri).",
+      "hint_ru": "Первый вызов: `print(\"Loading\", end=\"...\")`. Второй — обычный `print(\"done\")`.",
+      "hint_qq": "Birinshi shaqırıw: `print(\"Loading\", end=\"...\")`. Ekinshisi — ápiwayı `print(\"done\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert output == \"Loading...done\\n\"",
+      "solution_code": "print(\"Loading\", end=\"...\")\nprint(\"done\")\n",
+      "solution_explanation_ru": "Параметр `end` задаёт, чем заканчивается вывод. Мы заменили перевод строки на `...`, поэтому следующий `print` продолжает ту же строку. Последний `print` с обычным `end` завершает строку.",
+      "solution_explanation_qq": "`end` parametri shıǵarıw neniń menen tamamlanatuǵının belgileydi. Biz jańa qatarǵa ótiwdi `...` ge almastırdıq, sonlıqtan keyingi `print` sol qatardı dawam etedi. Ádettegi `end` penen sońǵı `print` qatardı jabadı."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Одним вызовом `print` выведите две строки с табуляцией:\n```text\nName:\tNeslixan\nAge:\t17\n```\nИспользуйте специальные символы `\\t` и `\\n`.",
+      "statement_qq": "Bir `print` shaqırıwı menen tabulyaciyalı eki qatardı shıǵarıń:\n```text\nName:\tNeslixan\nAge:\t17\n```\n`\\t` hám `\\n` arnawlı belgilerin qollanıń.",
+      "hint_ru": "Всё записывается внутри одной строки в кавычках: `\"Name:\\tNeslixan\\nAge:\\t17\"`.",
+      "hint_qq": "Hámmesi tırnaqshadaǵı bir qatar ishine jazıladı: `\"Name:\\tNeslixan\\nAge:\\t17\"`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert output == \"Name:\\tNeslixan\\nAge:\\t17\\n\"",
+      "solution_code": "print(\"Name:\\tNeslixan\\nAge:\\t17\")\n",
+      "solution_explanation_ru": "`\\n` внутри текста — это перевод строки, `\\t` — табуляция. Python превращает их в настоящие символы при выводе. В конце `print` добавляет ещё один перевод строки.",
+      "solution_explanation_qq": "Tekst ishindegi `\\n` — jańa qatarǵa ótiw, `\\t` — tabulyaciya. Python olardı shıǵarıw waqtında haqıyqıy belgilerge aylandıradı. Aqırında `print` taǵı bir jańa qatar qosadı."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Визитка.** Даны переменные `name`, `job`, `phone`. С помощью `print` и f-строк выведите карточку ровно в таком виде:\n```text\n=== Business card ===\nName: Neslixan\nJob: Developer\nPhone: +998 90 123 45 67\n```",
+      "statement_qq": "**Vizitka.** `name`, `job`, `phone` ózgeriwshileri berilgen. `print` hám f-qatarlar járdeminde kartochkanı dál bılay shıǵarıń:\n```text\n=== Business card ===\nName: Neslixan\nJob: Developer\nPhone: +998 90 123 45 67\n```",
+      "hint_ru": "Четыре вызова `print`: первый — обычный текст, остальные — f-строки вида `f\"Name: {name}\"`.",
+      "hint_qq": "Tórt `print` shaqırıwı: birinshisi — ápiwayı tekst, qalǵanları `f\"Name: {name}\"` túrindegi f-qatarlar.",
+      "starter_code": "name = \"Neslixan\"\njob = \"Developer\"\nphone = \"+998 90 123 45 67\"\n# write your code below\n",
+      "test_code": "assert output == \"=== Business card ===\\nName: Neslixan\\nJob: Developer\\nPhone: +998 90 123 45 67\\n\"",
+      "solution_code": "name = \"Neslixan\"\njob = \"Developer\"\nphone = \"+998 90 123 45 67\"\nprint(\"=== Business card ===\")\nprint(f\"Name: {name}\")\nprint(f\"Job: {job}\")\nprint(f\"Phone: {phone}\")\n",
+      "solution_explanation_ru": "Заголовок — обычный текст, а в остальных строках значения подставляются из переменных через f-строку. Так визитку можно переиспользовать для другого человека, изменив только три переменные.",
+      "solution_explanation_qq": "Tolıq at — ápiwayı tekst, qalǵan qatarlarda mánler f-qatar arqalı ózgeriwshilerden qoyıladı. Usılay vizitkanı tek úsh ózgeriwshini almastırıp, basqa adam ushın qayta qollanıwǵa boladı."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Чек.** Даны цены `tea = 5000` и `bread = 3000`. Выведите чек:\n```text\nReceipt\nTea:\t5000\nBread:\t3000\nTotal:\t8000\n```\nИтог `8000` должен вычисляться в коде, а не вписываться вручную.",
+      "statement_qq": "**Chek.** `tea = 5000` hám `bread = 3000` bahaları berilgen. Chekti shıǵarıń:\n```text\nReceipt\nTea:\t5000\nBread:\t3000\nTotal:\t8000\n```\n`8000` juwmaǵı qolda jazılmay, kodta esaplanıwı kerek.",
+      "hint_ru": "Внутри f-строки можно писать выражение: `f\"Total:\\t{tea + bread}\"`. Табуляция `\\t` выравнивает значения.",
+      "hint_qq": "f-qatar ishine ańlatpa jazıwǵa boladı: `f\"Total:\\t{tea + bread}\"`. `\\t` tabulyaciyası mánlerdi tegisleydi.",
+      "starter_code": "tea = 5000\nbread = 3000\n# write your code below\n",
+      "test_code": "assert output == \"Receipt\\nTea:\\t5000\\nBread:\\t3000\\nTotal:\\t8000\\n\"\nassert \"{tea + bread}\" not in output",
+      "solution_code": "tea = 5000\nbread = 3000\nprint(\"Receipt\")\nprint(f\"Tea:\\t{tea}\")\nprint(f\"Bread:\\t{bread}\")\nprint(f\"Total:\\t{tea + bread}\")\n",
+      "solution_explanation_ru": "В фигурных скобках f-строки можно написать не только имя, но и выражение: Python вычислит `tea + bread` и подставит `8000`. Если цена изменится, итог пересчитается сам.",
+      "solution_explanation_qq": "f-qatardıń buwırshaqları ishine tek at emes, ańlatpa da jazıwǵa boladı: Python `tea + bread` tı esaplap, `8000` di qoyadı. Baha ózgerse, juwmaq ózi qayta esaplanadı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Пирамида.** Выведите треугольник из звёздочек высотой 3, выровненный по центру:\n```text\n  *\n ***\n*****\n```\nИспользуйте повторение строки (`\" \" * 2`, `\"*\" * 3`) и три вызова `print`.",
+      "statement_qq": "**Piramida.** Biyikligi 3 bolǵan, ortaǵa tegislengen juldızshalardan úshmúyeshlikti shıǵarıń:\n```text\n  *\n ***\n*****\n```\nQatardı qaytalawdı (`\" \" * 2`, `\"*\" * 3`) hám úsh `print` shaqırıwın qollanıń.",
+      "hint_ru": "В каждой строке сумма пробелов и звёздочек разная, но симметрия сохраняется: пробелов 2, 1, 0, а звёздочек 1, 3, 5. Склейте `\" \" * k + \"*\" * m`.",
+      "hint_qq": "Hár qatarda probel hám juldızshalar sanı túrlishe, biraq simmetriya saqlanadı: probeller 2, 1, 0, al juldızshalar 1, 3, 5. `\" \" * k + \"*\" * m` di jalǵań.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert output == \"  *\\n ***\\n*****\\n\"",
+      "solution_code": "print(\" \" * 2 + \"*\" * 1)\nprint(\" \" * 1 + \"*\" * 3)\nprint(\" \" * 0 + \"*\" * 5)\n",
+      "solution_explanation_ru": "Закономерность: на каждой строке пробелов на один меньше, а звёздочек на две больше. `\" \" * 2` повторяет пробел дважды, `+` склеивает куски текста. Пустое повторение `\" \" * 0` даёт пустую строку, поэтому последняя строка без отступа.",
+      "solution_explanation_qq": "Zańlılıq: hár qatarda probel bir-birge kem, al juldızshalar eki-egew artıq. `\" \" * 2` probeldi eki ret qaytalaydı, `+` tekst bólekterin jalǵaydı. `\" \" * 0` bos qatar beredi, sonıń ushın sońǵı qatar shegiriwsiz."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет `print(\"Hi\", \"there\")`?",
+      "text_qq": "`print(\"Hi\", \"there\")` ne shıǵaradı?",
+      "options_ru": [
+        "`Hithere`",
+        "`Hi there`",
+        "`Hi, there`",
+        "`\"Hi\" \"there\"`"
+      ],
+      "options_qq": [
+        "`Hithere`",
+        "`Hi there`",
+        "`Hi, there`",
+        "`\"Hi\" \"there\"`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Между аргументами `print` по умолчанию ставит один пробел (`sep=\" \"`). Кавычки в вывод не попадают: они лишь показывают, что это текст.",
+      "explanation_qq": "Argumentler arasına `print` ádette bir probel qoyadı (`sep=\" \"`). Tırnaqshalar shıǵarıwǵa túspeydi: olar tek bunıń tekst ekenin kórsetedi."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет `print(\"A\", \"B\", sep=\"\")`?",
+      "text_qq": "`print(\"A\", \"B\", sep=\"\")` ne shıǵaradı?",
+      "options_ru": [
+        "`AB`",
+        "`A B`",
+        "`A,B`",
+        "Ошибку: `sep` не может быть пустым"
+      ],
+      "options_qq": [
+        "`AB`",
+        "`A B`",
+        "`A,B`",
+        "Qátelik: `sep` bos bola almaydı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`sep=\"\"` задаёт пустой разделитель, поэтому аргументы выводятся вплотную: `AB`. Пустая строка — допустимое значение.",
+      "explanation_qq": "`sep=\"\"` bos ajıratqıshtı bildiredi, sonlıqtan argumentler jaqın shıǵadı: `AB`. Bos qatar — jaramlı mán."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет код?\n```python\nprint(\"a\", end=\"\")\nprint(\"b\")\n```",
+      "text_qq": "Kod ne shıǵaradı?\n```python\nprint(\"a\", end=\"\")\nprint(\"b\")\n```",
+      "options_ru": [
+        "`a` и `b` на двух разных строках",
+        "`a b`",
+        "`ab`",
+        "Ничего: код вызовет ошибку"
+      ],
+      "options_qq": [
+        "`a` hám `b` eki bólek qatarda",
+        "`a b`",
+        "`ab`",
+        "Hesh nárse: kod qátelik beredi"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`end=\"\"` отключает перевод строки после первого `print`, поэтому второй продолжает ту же строку: получается `ab`.",
+      "explanation_qq": "`end=\"\"` birinshi `print` ten keyingi jańa qatarǵa ótiwdi óshiredi, sonlıqtan ekinshisi sol qatardı dawam etedi: `ab` shıǵadı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Как в Python записывается комментарий?",
+      "text_qq": "Python da túsinik (komentariy) qalay jazıladı?",
+      "options_ru": [
+        "`// комментарий`",
+        "`<!-- комментарий -->`",
+        "`-- комментарий`",
+        "`# комментарий`"
+      ],
+      "options_qq": [
+        "`// túsinik`",
+        "`<!-- túsinik -->`",
+        "`-- túsinik`",
+        "`# túsinik`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Комментарий начинается со знака `#` и продолжается до конца строки. Остальные варианты — комментарии в других языках (C, HTML, SQL).",
+      "explanation_qq": "Túsinik `#` belgisinen baslanıp, qatar aqırına shekem dawam etedi. Qalǵan variantlar — basqa tillerdegi (C, HTML, SQL) túsinikler."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что означает `\\n` внутри строки?",
+      "text_qq": "Qatar ishindegi `\\n` ne ańlatadı?",
+      "options_ru": [
+        "Обратную косую черту и букву n",
+        "Переход на новую строку",
+        "Табуляцию",
+        "Пустую строку без символов"
+      ],
+      "options_qq": [
+        "Keri qıya sızıq hám n háribi",
+        "Jańa qatarǵa ótiwdi",
+        "Tabulyaciyanı",
+        "Belgisiz bos qatardı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`\\n` — специальный символ перевода строки. Табуляция записывается как `\\t`. Чтобы вывести саму обратную косую черту, пишут `\\\\`.",
+      "explanation_qq": "`\\n` — jańa qatarǵa ótiwdiń arnawlı belgisi. Tabulyaciya `\\t` retinde jazıladı. Keri qıya sızıqtıń ózin shıǵarıw ushın `\\\\` jazıladı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Какая ошибка возникнет при выполнении `print(\"Hi)`?",
+      "text_qq": "`print(\"Hi)` orınlanǵanda qanday qátelik payda boladı?",
+      "options_ru": [
+        "`NameError`",
+        "`TypeError`",
+        "`IndentationError`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`NameError`",
+        "`TypeError`",
+        "`IndentationError`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Не закрыта кавычка — это нарушение грамматики языка, поэтому `SyntaxError`. Python даже не начнёт выполнять программу: ошибка найдётся ещё при чтении файла.",
+      "explanation_qq": "Tırnaqsha jabılmaǵan — bul tildiń grammatikasın buzıw, sonlıqtan `SyntaxError`. Python baǵdarlamanı orınlawdı da baslamaydı: qátelik fayldı oqıw waqtında-aq tabıladı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что произойдёт при выполнении `Print(\"Hi\")`?",
+      "text_qq": "`Print(\"Hi\")` orınlanǵanda ne boladı?",
+      "options_ru": [
+        "Выведется `Hi`, регистр не важен",
+        "`NameError`: имя `Print` не определено",
+        "`SyntaxError`: нельзя писать с большой буквы",
+        "Выведется `None`"
+      ],
+      "options_qq": [
+        "`Hi` shıǵadı, háripler úlkenligi áhmiyetsiz",
+        "`NameError`: `Print` ati anıqlanbaǵan",
+        "`SyntaxError`: úlken háripten jazıwǵa bolmaydı",
+        "`None` shıǵadı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Python различает регистр. Встроенной функции `Print` нет, есть только `print`. Грамматика при этом не нарушена, поэтому ошибка именно `NameError`.",
+      "explanation_qq": "Python kishi hám úlken háripti ajıratadı. `Print` degen ishki funkciya joq, tek `print` bar. Grammatika buzılmaǵan, sonlıqtan qátelik dál `NameError`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Какая команда запускает файл `hello.py` из терминала?",
+      "text_qq": "`hello.py` faylın terminaldan qaysı komanda iske túsiredi?",
+      "options_ru": [
+        "`python hello.py`",
+        "`print hello.py`",
+        "`run hello`",
+        "`hello.py python`"
+      ],
+      "options_qq": [
+        "`python hello.py`",
+        "`print hello.py`",
+        "`run hello`",
+        "`hello.py python`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Сначала указывается интерпретатор `python`, затем имя файла. Расширение `.py` обязательно, а терминал должен быть открыт в папке с файлом (или нужно указать путь).",
+      "explanation_qq": "Aldın `python` interpretatorı, keyin fayl atı jazıladı. `.py` keńeytpesi májbúriy, al terminal fayl bar papkada ashıq bolıwı (yamasa jol kórsetilwi) kerek."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет `print(\"2 + 3\")`?",
+      "text_qq": "`print(\"2 + 3\")` ne shıǵaradı?",
+      "options_ru": [
+        "`5`",
+        "`23`",
+        "`2 + 3`",
+        "Ошибку `TypeError`"
+      ],
+      "options_qq": [
+        "`5`",
+        "`23`",
+        "`2 + 3`",
+        "`TypeError` qátesin"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Всё в кавычках — это текст, Python его не вычисляет и выводит как есть: `2 + 3`. Чтобы получить `5`, нужно написать `print(2 + 3)` без кавычек.",
+      "explanation_qq": "Tırnaqshadaǵı hámme nárse — tekst, Python onı esaplamaydı hám sol kóriniste shıǵaradı: `2 + 3`. `5` alıw ushın `print(2 + 3)` dep tırnaqshasız jazıw kerek."
+    },
+    {
+      "number": 10,
+      "text_ru": "Какое утверждение о кавычках в Python верно?",
+      "text_qq": "Python daǵı tırnaqshalar haqqındaǵı qaysı pikir durıs?",
+      "options_ru": [
+        "Одинарные и двойные кавычки равнозначны, главное — закрыть той же",
+        "Для текста разрешены только двойные кавычки",
+        "Одинарные кавычки используются только для чисел",
+        "Начать можно любой кавычкой, а закрыть — другой"
+      ],
+      "options_qq": [
+        "Bir hám qos tırnaqsha teń huqıqlı, tek ashqanı menen jabıw kerek",
+        "Tekst ushın tek qos tırnaqshaǵa ruxsat",
+        "Bir tırnaqsha tek sanlar ushın qollanıladı",
+        "Qálegen tırnaqsha menen ashıp, basqası menen jabıwǵa boladı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`'abc'` и `\"abc\"` — один и тот же текст. Тип открывающей и закрывающей кавычки должен совпадать. Это удобно: внутри `\"...\"` можно писать `'`, например `\"It's\"`.",
+      "explanation_qq": "`'abc'` hám `\"abc\"` — bir tekst. Ashılatuǵın hám jabılatuǵın tırnaqshanıń túri sáykes kelwi kerek. Bul qolaylı: `\"...\"` ishinde `'` jazıwǵa boladı, mısalı `\"It's\"`."
+    }
+  ]
+}

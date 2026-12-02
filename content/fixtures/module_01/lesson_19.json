@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l19",
+    "order": 19,
+    "title_ru": "Генераторы списков, словарей и множеств",
+    "title_qq": "Dizim, sózlik hám toplam generatorları",
+    "analogy_ru": "Представьте **конвейер на фабрике сухофруктов**. С одной стороны в него засыпают абрикосы из ящика. По пути стоит **сито**, которое отбрасывает испорченные плоды, потом **станок**, который режет каждый плод пополам, а в конце всё падает в **новую коробку**.\n\nГенератор списка (list comprehension) — такой же конвейер в одну строку:\n\n```python\nhalves = [cut(a) for a in box if a.is_good]\n#         станок  откуда брать   сито\n```\n\nВы описываете **что** получить, **откуда** брать элементы и **какие** пропускать — а Python сам проходит по ящику и складывает результат в новый список. Исходный ящик при этом не меняется.",
+    "analogy_qq": "**Qurǵaq miyweler fabrikasınıń konveyerin** kóz aldıńızǵa keltiriń. Onıń bir tárepine jáshikten órikler salınadı. Jolda buzılǵan miywelerdi taslap jiberetuǵın **ǵalbır** (súzgi), keyin hár miyweni ortasınan kesetuǵın **stanok** tur, al aqırında barlıǵı **jańa qutıǵa** túsedi.\n\nDizim generatorı (list comprehension) — bir qatardaǵı usınday konveyer:\n\n```python\nhalves = [cut(a) for a in box if a.is_good]\n#         stanok  qaydan alıw     ǵalbır\n```\n\nSiz **neni** alıw kerekligin, elementlerdi **qaydan** alıwdı hám **qaysıların** ótkiziwdi súwretleysiz — al Python jáshikti ózi aylanıp, nátiyjeni jańa dizimge saladı. Dáslepki jáshik bunda ózgermeydi.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"list comprehension as a conveyor\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Генератор списка: конвейер «взять → отсеять → преобразовать»</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Dizim generatorı: «alıw → súziw → ózgertiw» konveyeri</text><text x=\"31\" y=\"61\" text-anchor=\"middle\" class=\"dg-mono-s\">[</text><rect x=\"46\" y=\"38\" width=\"100\" height=\"34\" rx=\"8\" class=\"dg-box dg-int\"/><text data-l=\"ru\" x=\"96\" y=\"92\" text-anchor=\"middle\" class=\"dg-cap2\">что положить</text><text data-l=\"qq\" x=\"96\" y=\"92\" text-anchor=\"middle\" class=\"dg-cap2\">neni salıw</text><text x=\"96\" y=\"61\" text-anchor=\"middle\" class=\"dg-mono-s\">x * x</text><rect x=\"152\" y=\"38\" width=\"170\" height=\"34\" rx=\"8\" class=\"dg-box dg-str\"/><text data-l=\"ru\" x=\"237\" y=\"92\" text-anchor=\"middle\" class=\"dg-cap2\">откуда брать</text><text data-l=\"qq\" x=\"237\" y=\"92\" text-anchor=\"middle\" class=\"dg-cap2\">qaydan alıw</text><text x=\"237\" y=\"61\" text-anchor=\"middle\" class=\"dg-mono-s\">for x in nums</text><rect x=\"328\" y=\"38\" width=\"110\" height=\"34\" rx=\"8\" class=\"dg-box dg-bool\"/><text data-l=\"ru\" x=\"383\" y=\"92\" text-anchor=\"middle\" class=\"dg-cap2\">фильтр (не обяз.)</text><text data-l=\"qq\" x=\"383\" y=\"92\" text-anchor=\"middle\" class=\"dg-cap2\">súzgi (mindetli emes)</text><text x=\"383\" y=\"61\" text-anchor=\"middle\" class=\"dg-mono-s\">if x &gt; 0</text><text x=\"455\" y=\"61\" text-anchor=\"middle\" class=\"dg-mono-s\">]</text><text data-l=\"ru\" x=\"480\" y=\"61\" text-anchor=\"start\" class=\"dg-mono-s\">= [9, 16, 36]</text><text data-l=\"qq\" x=\"480\" y=\"61\" text-anchor=\"start\" class=\"dg-mono-s\">= [9, 16, 36]</text><rect x=\"20\" y=\"116\" width=\"170\" height=\"44\" rx=\"10\" class=\"dg-card\"/><text x=\"105\" y=\"143\" text-anchor=\"middle\" class=\"dg-mono-s\">[3, -1, 4, -2, 6]</text><text data-l=\"ru\" x=\"105\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">nums</text><text data-l=\"qq\" x=\"105\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">nums</text><line x1=\"192\" y1=\"138\" x2=\"236\" y2=\"138\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"240\" y=\"116\" width=\"130\" height=\"44\" rx=\"10\" class=\"dg-box dg-bool\"/><text x=\"305\" y=\"143\" text-anchor=\"middle\" class=\"dg-mono-s\">if x &gt; 0</text><text data-l=\"ru\" x=\"305\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">сито: −1, −2 отсеяны</text><text data-l=\"qq\" x=\"305\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">súzgi: −1, −2 alınbadı</text><line x1=\"372\" y1=\"138\" x2=\"416\" y2=\"138\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"420\" y=\"116\" width=\"120\" height=\"44\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"480\" y=\"143\" text-anchor=\"middle\" class=\"dg-mono-s\">x * x</text><text data-l=\"ru\" x=\"480\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">станок</text><text data-l=\"qq\" x=\"480\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">stanok</text><line x1=\"542\" y1=\"138\" x2=\"586\" y2=\"138\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"590\" y=\"116\" width=\"150\" height=\"44\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"665\" y=\"143\" text-anchor=\"middle\" class=\"dg-mono-s\">[9, 16, 36]</text><text data-l=\"ru\" x=\"665\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">новый список</text><text data-l=\"qq\" x=\"665\" y=\"180\" text-anchor=\"middle\" class=\"dg-cap2\">jańa dizim</text><line x1=\"20\" y1=\"200\" x2=\"740\" y2=\"200\" class=\"dg-line\"/><text data-l=\"ru\" x=\"20\" y=\"224\" text-anchor=\"start\" class=\"dg-cap2\">Обычный цикл:</text><text data-l=\"qq\" x=\"20\" y=\"224\" text-anchor=\"start\" class=\"dg-cap2\">Ádettegi cikl:</text><text x=\"20\" y=\"248\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">result = []</text><text x=\"20\" y=\"268\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">for x in nums:</text><text x=\"20\" y=\"288\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    if x &gt; 0:</text><text x=\"20\" y=\"308\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">        result.append(x * x)</text><text data-l=\"ru\" x=\"400\" y=\"224\" text-anchor=\"start\" class=\"dg-cap2\">То же самое одной строкой:</text><text data-l=\"qq\" x=\"400\" y=\"224\" text-anchor=\"start\" class=\"dg-cap2\">Sol nárse bir qatarda:</text><rect x=\"400\" y=\"236\" width=\"340\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"570\" y=\"261\" text-anchor=\"middle\" class=\"dg-mono-s\">[x * x for x in nums if x &gt; 0]</text><text data-l=\"ru\" x=\"380\" y=\"330\" text-anchor=\"middle\" class=\"dg-cap\">Порядок в записи: что → откуда → при каком условии</text><text data-l=\"qq\" x=\"380\" y=\"330\" text-anchor=\"middle\" class=\"dg-cap\">Jazıwdaǵı tártip: ne → qaydan → qanday shárt penen</text></svg>",
+    "theory_ru": "## Из цикла — в одну строку\n\nС урока 15 мы много раз писали один и тот же шаблон: пустой список, цикл, `append`:\n\n```python\nsquares = []\nfor x in range(1, 6):\n    squares.append(x * x)\n```\n\nГенератор списка делает то же самое одной строкой:\n\n```python\nsquares = [x * x for x in range(1, 6)]    # [1, 4, 9, 16, 25]\n```\n\nЧитается почти как фраза: «**квадрат x** для каждого **x из range(1, 6)**». Слева — что кладём в новый список, справа — откуда берём.\n\n## Фильтр `if`\n\nУсловие в конце пропускает только подходящие элементы:\n\n```python\nnums = [3, -1, 4, -2, 6]\npositives = [x for x in nums if x > 0]          # [3, 4, 6]\npos_squares = [x * x for x in nums if x > 0]    # [9, 16, 36]\n```\n\n## `if-else` — в начале, фильтр — в конце\n\nЭто частая путаница. Условное выражение из урока 9 выбирает, **что** положить, и стоит **слева**. Фильтр решает, **брать ли** элемент вообще, и стоит **справа**:\n\n```python\nclipped = [x if x > 0 else 0 for x in nums]   # [3, 0, 4, 0, 6] — длина та же\nonly_pos = [x for x in nums if x > 0]         # [3, 4, 6]       — длина меньше\n# [x for x in nums if x > 0 else 0]           → SyntaxError\n```\n\n## Самое полезное: числа из ввода\n\nНаконец-то короткая запись для того, что мы делали циклом в каждом уроке:\n\n```python\nnums = [int(p) for p in input().split()]    # \"3 1 4\" → [3, 1, 4]\n```\n\n## Генератор словаря\n\nФигурные скобки и пара `ключ: значение`:\n\n```python\nnames = [\"Neslixan\", \"Ruslan\", \"Gulzira\"]\nlengths = {name: len(name) for name in names}\n# {'Neslixan': 8, 'Ruslan': 6, 'Gulzira': 7}\n\nprices = {\"чай\": 12000, \"молоко\": 9000}\ncheap = {k: v for k, v in prices.items() if v < 10000}   # {'молоко': 9000}\nflipped = {v: k for k, v in prices.items()}              # значения ↔ ключи\n```\n\n## Генератор множества\n\nФигурные скобки без двоеточия — получится множество (повторы исчезнут):\n\n```python\nwords = [\"to\", \"be\", \"or\", \"not\"]\nsizes = {len(w) for w in words}     # {2, 3}\n```\n\n## Вложенные генераторы\n\nТаблицу (список списков) удобно строить генератором внутри генератора:\n\n```python\ntable = [[i * j for j in range(1, 4)] for i in range(1, 4)]\n# [[1, 2, 3], [2, 4, 6], [3, 6, 9]]\n```\n\n**Ловушка умножения:** `[[0] * 3] * 2` создаёт два **одинаковых** вложенных списка — это один и тот же объект под двумя ссылками (урок 15):\n\n```python\nbad = [[0] * 3] * 2\nbad[0][0] = 1\nprint(bad)      # [[1, 0, 0], [1, 0, 0]] — изменились обе строки!\ngood = [[0] * 3 for _ in range(2)]   # каждая строка — новый список\n```\n\nДва `for` подряд «расплющивают» таблицу. Порядок `for` такой же, как во вложенных циклах:\n\n```python\nflat = [x for row in table for x in row]   # [1, 2, 3, 2, 4, 6, 3, 6, 9]\n```\n\n## Генератор без скобок в `sum`, `max`, `min`\n\nЕсли результат сразу передаётся в функцию, квадратные скобки можно опустить:\n\n```python\ntotal = sum(x * x for x in range(1, 6))    # 55\nlongest = max(len(w) for w in words)       # 3\n```\n\nПодробнее о таких «ленивых» генераторах — в уроке 31.\n\n## Когда лучше обычный цикл\n\nГенератор хорош для **простого** превращения или фильтра. Если внутри нужна сложная логика, несколько шагов или `print`, пишите обычный цикл: код должен легко читаться. Правило: если генератор не помещается в одну понятную строку — разверните его в цикл.",
+    "theory_qq": "## Cikldan — bir qatarǵa\n\n15-sabaqtan baslap biz bir úlgini kóp ret jazdıq: bos dizim, cikl, `append`:\n\n```python\nsquares = []\nfor x in range(1, 6):\n    squares.append(x * x)\n```\n\nDizim generatorı sol nárseni bir qatarda isleydi:\n\n```python\nsquares = [x * x for x in range(1, 6)]    # [1, 4, 9, 16, 25]\n```\n\nDerlik gáp sıyaqlı oqıladı: «**range(1, 6) daǵı** hár bir **x** ushın **x tiń kvadratı**». Shepte — jańa dizimge neni salamız, ońda — qaydan alamız.\n\n## `if` súzgisi\n\nAqırındaǵı shárt tek sáykes elementlerdi ótkizedi:\n\n```python\nnums = [3, -1, 4, -2, 6]\npositives = [x for x in nums if x > 0]          # [3, 4, 6]\npos_squares = [x * x for x in nums if x > 0]    # [9, 16, 36]\n```\n\n## `if-else` — basında, súzgi — aqırında\n\nBul jiyi ushırasatuǵın shatasıw. 9-sabaqtaǵı shártli ańlatpa **neni** salıwdı tańlaydı hám **shepte** turadı. Súzgi elementti ulıwma **alıw-almawdı** sheshedi hám **ońda** turadı:\n\n```python\nclipped = [x if x > 0 else 0 for x in nums]   # [3, 0, 4, 0, 6] — uzınlıǵı sonday\nonly_pos = [x for x in nums if x > 0]         # [3, 4, 6]       — uzınlıǵı kishi\n# [x for x in nums if x > 0 else 0]           → SyntaxError\n```\n\n## Eń paydalısı: kirgiziwden sanlar\n\nAqırı, hár sabaqta cikl menen islegen nársemiz ushın qısqa jazıw:\n\n```python\nnums = [int(p) for p in input().split()]    # \"3 1 4\" → [3, 1, 4]\n```\n\n## Sózlik generatorı\n\nFiguralı qawsırmalar hám `gilt: mán` jubı:\n\n```python\nnames = [\"Neslixan\", \"Ruslan\", \"Gulzira\"]\nlengths = {name: len(name) for name in names}\n# {'Neslixan': 8, 'Ruslan': 6, 'Gulzira': 7}\n\nprices = {\"shay\": 12000, \"sút\": 9000}\ncheap = {k: v for k, v in prices.items() if v < 10000}   # {'sút': 9000}\nflipped = {v: k for k, v in prices.items()}              # mánler ↔ giltler\n```\n\n## Toplam generatorı\n\nQos noqatsız figuralı qawsırmalar — toplam shıǵadı (qaytalawlar joǵaladı):\n\n```python\nwords = [\"to\", \"be\", \"or\", \"not\"]\nsizes = {len(w) for w in words}     # {2, 3}\n```\n\n## Ishki generatorlar\n\nKesteni (dizimler dizimin) generator ishindegi generator menen dúzgen qolaylı:\n\n```python\ntable = [[i * j for j in range(1, 4)] for i in range(1, 4)]\n# [[1, 2, 3], [2, 4, 6], [3, 6, 9]]\n```\n\n**Kóbeytiw qaqpanı:** `[[0] * 3] * 2` eki **birdey** ishki dizim jaratadı — bul eki siltemedegi bir obyekt (15-sabaq):\n\n```python\nbad = [[0] * 3] * 2\nbad[0][0] = 1\nprint(bad)      # [[1, 0, 0], [1, 0, 0]] — eki qatar da ózgerdi!\ngood = [[0] * 3 for _ in range(2)]   # hár qatar — jańa dizim\n```\n\nIzbe-iz eki `for` kesteni «jaypaqlaydı». `for` lardıń tártibi ishki cikllardaǵıday:\n\n```python\nflat = [x for row in table for x in row]   # [1, 2, 3, 2, 4, 6, 3, 6, 9]\n```\n\n## `sum`, `max`, `min` ishindegi qawsırmasız generator\n\nNátiyje birden funkciyaǵa berilse, kvadrat qawsırmalardı túsirip qaldırıwǵa boladı:\n\n```python\ntotal = sum(x * x for x in range(1, 6))    # 55\nlongest = max(len(w) for w in words)       # 3\n```\n\nUsınday «erinshek» generatorlar haqqında tolıǵıraq — 31-sabaqta.\n\n## Qashan ádettegi cikl jaqsıraq\n\nGenerator **ápiwayı** ózgertiw yamasa súziw ushın jaqsı. Eger ishinde quramalı logika, birneshe qádem yamasa `print` kerek bolsa, ádettegi cikl jazıń: kod ańsat oqılıwı kerek. Qaǵıyda: eger generator bir túsinikli qatarǵa sıymasa — onı ciklǵa jayıń.",
+    "code_example_ru": "nums = [int(p) for p in input().split()]\n\nsquares = [x * x for x in nums]\npositives = [x for x in nums if x > 0]\nclipped = [x if x > 0 else 0 for x in nums]\nprint(squares)\nprint(positives)\nprint(clipped)\n\nnames = [\"Neslixan\", \"Ruslan\", \"Gulzira\"]\nlengths = {name: len(name) for name in names}\nprint(lengths)\n\nremainders = {x % 3 for x in nums}\nprint(sorted(remainders))\n\ntable = [[i * j for j in range(1, 4)] for i in range(1, 4)]\nfor row in table:\n    print(*row)\nprint(sum(x for x in nums if x < 0))",
+    "code_example_qq": "nums = [int(p) for p in input().split()]\n\nsquares = [x * x for x in nums]\npositives = [x for x in nums if x > 0]\nclipped = [x if x > 0 else 0 for x in nums]\nprint(squares)\nprint(positives)\nprint(clipped)\n\nnames = [\"Neslixan\", \"Ruslan\", \"Gulzira\"]\nlengths = {name: len(name) for name in names}\nprint(lengths)\n\nremainders = {x % 3 for x in nums}\nprint(sorted(remainders))\n\ntable = [[i * j for j in range(1, 4)] for i in range(1, 4)]\nfor row in table:\n    print(*row)\nprint(sum(x for x in nums if x < 0))",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3 -1 4 -2 6`.\n\n1. `nums = [int(p) for p in input().split()]` — каждая часть строки превращается в число: `[3, -1, 4, -2, 6]`. Одна строка вместо цикла с `append`.\n2. `squares = [x * x for x in nums]` — квадрат каждого элемента: `[9, 1, 16, 4, 36]`.\n3. `positives = [x for x in nums if x > 0]` — фильтр в конце пропускает только положительные: `[3, 4, 6]`.\n4. `clipped = [x if x > 0 else 0 for x in nums]` — условное выражение в начале: каждый элемент остаётся, но отрицательные заменяются нулём: `[3, 0, 4, 0, 6]`.\n5. `lengths = {name: len(name) for name in names}` — генератор словаря: `{'Neslixan': 8, 'Ruslan': 6, 'Gulzira': 7}`.\n6. `remainders = {x % 3 for x in nums}` — генератор множества: остатки `0, 2, 1, 1, 0`, повторы исчезают. `sorted` даёт `[0, 1, 2]`.\n7. `table = [[i * j for j in range(1, 4)] for i in range(1, 4)]` — внешний генератор создаёт строки, внутренний — числа в строке. Цикл выводит таблицу `1 2 3`, `2 4 6`, `3 6 9`.\n8. `print(sum(x for x in nums if x < 0))` — генератор без скобок прямо внутри `sum`: `-1 + -2 = -3`.",
+    "code_walkthrough_qq": "Paydalanıwshı `3 -1 4 -2 6` kirgizdi dep esaplayıq.\n\n1. `nums = [int(p) for p in input().split()]` — qatardıń hár bólimi sanǵa aylanadı: `[3, -1, 4, -2, 6]`. `append` li ciklǵa ornına bir qatar.\n2. `squares = [x * x for x in nums]` — hár elementtiń kvadratı: `[9, 1, 16, 4, 36]`.\n3. `positives = [x for x in nums if x > 0]` — aqırındaǵı súzgi tek oń sanlardı ótkizedi: `[3, 4, 6]`.\n4. `clipped = [x if x > 0 else 0 for x in nums]` — basındaǵı shártli ańlatpa: hár element qaladı, biraq terisleri nolge almastırıladı: `[3, 0, 4, 0, 6]`.\n5. `lengths = {name: len(name) for name in names}` — sózlik generatorı: `{'Neslixan': 8, 'Ruslan': 6, 'Gulzira': 7}`.\n6. `remainders = {x % 3 for x in nums}` — toplam generatorı: qaldıqlar `0, 2, 1, 1, 0`, qaytalawlar joǵaladı. `sorted` `[0, 1, 2]` beredi.\n7. `table = [[i * j for j in range(1, 4)] for i in range(1, 4)]` — sırtqı generator qatarlardı, ishkisi qatardaǵı sanlardı jaratadı. Cikl `1 2 3`, `2 4 6`, `3 6 9` kestesin shıǵaradı.\n8. `print(sum(x for x in nums if x < 0))` — `sum` tıń tuwrıdan-tuwrı ishindegi qawsırmasız generator: `-1 + -2 = -3`.",
+    "common_mistakes_ru": "1. **`if-else` в конце:** `[x for x in a if x > 0 else 0]` → `SyntaxError`. Если нужен выбор значения — `[x if x > 0 else 0 for x in a]`.\n2. **Путают фильтр и выбор:** фильтр уменьшает длину списка, условное выражение — нет. Решите, что вам нужно.\n3. **`[[0] * m] * n`:** все строки — один и тот же список, изменение одной меняет все. Используйте `[[0] * m for _ in range(n)]`.\n4. **Неверный порядок двух `for`:** `[x for x in row for row in table]` → `NameError`. Внешний цикл пишется первым: `[x for row in table for x in row]`.\n5. **Слишком сложные генераторы:** три условия и два уровня вложенности в одной строке никто не прочитает. Разверните в цикл.\n6. **`print` внутри генератора:** `[print(x) for x in a]` создаёт ненужный список из `None`. Для действий — обычный цикл.\n7. **`{}` для пустого результата:** генератор `{x for x in []}` даёт пустое множество, но литерал `{}` — пустой словарь.\n8. **Ждут, что исходный список изменится:** генератор всегда создаёт **новый** список. Чтобы заменить старый, присвойте результат: `a = [... for x in a]`.\n9. **Генератор словаря с повторяющимися ключами:** при повторе ключа остаётся последнее значение — данные могут потеряться.",
+    "common_mistakes_qq": "1. **`if-else` aqırında:** `[x for x in a if x > 0 else 0]` → `SyntaxError`. Mán tańlaw kerek bolsa — `[x if x > 0 else 0 for x in a]`.\n2. **Súzgi menen tańlawdı shatastırıw:** súzgi dizim uzınlıǵın qısqartadı, shártli ańlatpa — joq. Sizge ne kerek ekenin sheshiń.\n3. **`[[0] * m] * n`:** barlıq qatarlar — bir dizim, birewin ózgertiw hámmesin ózgertedi. `[[0] * m for _ in range(n)]` qollanıń.\n4. **Eki `for` tiń qáte tártibi:** `[x for x in row for row in table]` → `NameError`. Sırtqı cikl birinshi jazıladı: `[x for row in table for x in row]`.\n5. **Júdá quramalı generatorlar:** bir qatardaǵı úsh shárt hám eki dárejeli ishme-ishlikti hesh kim oqımaydı. Ciklǵa jayıń.\n6. **Generator ishinde `print`:** `[print(x) for x in a]` `None` lardan kerek emes dizim jaratadı. Háreketler ushın — ádettegi cikl.\n7. **Bos nátiyje ushın `{}`:** `{x for x in []}` generatorı bos toplam beredi, biraq `{}` literalı — bos sózlik.\n8. **Dáslepki dizim ózgeredi dep kútiw:** generator hár dayım **jańa** dizim jaratadı. Eskisin almastırıw ushın nátiyjeni beriń: `a = [... for x in a]`.\n9. **Qaytalanatuǵın giltli sózlik generatorı:** gilt qaytalanǵanda sońǵı mán qaladı — maǵlıwmat joǵalıwı múmkin."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте `n` и выведите **список** квадратов чисел от 1 до `n` (как его печатает `print`, со скобками). Для `4` — `[1, 4, 9, 16]`. Используйте генератор списка.",
+      "statement_qq": "`n` di oqıń hám 1 den `n` ge shekemgi sanlardıń kvadratlarınan turatuǵın **dizimdi** (`print` basqanday, qawsırmalar menen) shıǵarıń. `4` ushın — `[1, 4, 9, 16]`. Dizim generatorın qollanıń.",
+      "hint_ru": "`[i * i for i in range(1, n + 1)]` и `print` этого списка.",
+      "hint_qq": "`[i * i for i in range(1, n + 1)]` hám bul dizimdi `print` etiw.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 4\nassert output == '[1, 4, 9, 16]\\n'\n#---\n# stdin: 1\nassert output == '[1]\\n'\n#---\n# stdin: 7\nassert output == '[1, 4, 9, 16, 25, 36, 49]\\n'\n",
+      "solution_code": "n = int(input())\nsquares = [i * i for i in range(1, n + 1)]\nprint(squares)\n",
+      "solution_explanation_ru": "Одна строка заменяет три: пустой список, цикл и `append`. `range(1, n + 1)` включает `n` — правило `stop` из урока 12 никуда не делось.",
+      "solution_explanation_qq": "Bir qatar úshewin almastıradı: bos dizim, cikl hám `append`. `range(1, n + 1)` `n` di óz ishine aladı — 12-sabaqtaǵı `stop` qaǵıydası saqlanadı."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Считайте целые числа в одной строке и выведите через пробел только **положительные**, в исходном порядке. Если таких нет, выведите пустую строку.",
+      "statement_qq": "Bir qatardaǵı pútin sanlardı oqıń hám tek **oń** sanlardı dáslepki tártipte probel arqalı shıǵarıń. Bunday sanlar joq bolsa, bos qatar shıǵarıń.",
+      "hint_ru": "Сначала числа: `nums = [int(p) for p in input().split()]`. Затем фильтр: `[x for x in nums if x > 0]` и `print(*...)`.",
+      "hint_qq": "Aldın sanlar: `nums = [int(p) for p in input().split()]`. Keyin súzgi: `[x for x in nums if x > 0]` hám `print(*...)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3 -1 4 -2 6\nassert output == '3 4 6\\n'\n#---\n# stdin: -5 0 -1\nassert output == '\\n'\n#---\n# stdin: 10\nassert output == '10\\n'\n",
+      "solution_code": "nums = [int(p) for p in input().split()]\npositives = [x for x in nums if x > 0]\nprint(*positives)\n",
+      "solution_explanation_ru": "Фильтр стоит в конце и решает, брать ли элемент. Ноль не положительный, поэтому отсеивается. `print(*[])` печатает просто перевод строки — это и есть пустая строка.",
+      "solution_explanation_qq": "Súzgi aqırında turadı hám elementti alıw-almawdı sheshedi. Nol oń emes, sonlıqtan súzilip qaladı. `print(*[])` tek jańa qatar belgisin basadı — bul bos qatar."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Считайте строку слов и выведите **словарь** «слово → длина», созданный генератором словаря (печатайте сам словарь через `print`). Для `Neslixan Ruslan` — `{'Neslixan': 8, 'Ruslan': 6}`.",
+      "statement_qq": "Sózler qatarın oqıń hám sózlik generatorı menen jaratılǵan «sóz → uzınlıq» **sózligin** shıǵarıń (sózliktiń ózin `print` arqalı basıń). `Neslixan Ruslan` ushın — `{'Neslixan': 8, 'Ruslan': 6}`.",
+      "hint_ru": "`{w: len(w) for w in input().split()}` — пара `ключ: значение` слева, источник справа.",
+      "hint_qq": "`{w: len(w) for w in input().split()}` — shepte `gilt: mán` jubı, ońda derek.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: Neslixan Ruslan\nassert output == \"{'Neslixan': 8, 'Ruslan': 6}\\n\"\n#---\n# stdin: a bb a ccc\nassert output == \"{'a': 1, 'bb': 2, 'ccc': 3}\\n\"\n#---\n# stdin: Gulzira\nassert output == \"{'Gulzira': 7}\\n\"\n",
+      "solution_code": "words = input().split()\nlengths = {w: len(w) for w in words}\nprint(lengths)\n",
+      "solution_explanation_ru": "Генератор словаря похож на генератор списка, но в фигурных скобках и с двоеточием. Повторное слово `a` не создаёт второй ключ — словарь хранит каждый ключ один раз.",
+      "solution_explanation_qq": "Sózlik generatorı dizim generatorına uqsas, biraq figuralı qawsırmalarda hám qos noqat penen. Qaytalanǵan `a` sózi ekinshi gilt jaratpaydı — sózlik hár giltti bir ret saqlaydı."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте целые числа в одной строке и выведите их через пробел, заменив каждое **отрицательное** число нулём. Количество чисел должно сохраниться.",
+      "statement_qq": "Bir qatardaǵı pútin sanlardı oqıń hám hár **teris** sandı nol menen almastırıp, probel arqalı shıǵarıń. Sanlar sanı saqlanıwı kerek.",
+      "hint_ru": "Здесь нужен не фильтр, а **выбор значения**: условное выражение ставится в начало — `[x if x >= 0 else 0 for x in nums]`.",
+      "hint_qq": "Bul jerde súzgi emes, **mán tańlaw** kerek: shártli ańlatpa basına qoyıladı — `[x if x >= 0 else 0 for x in nums]`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3 -1 4 -2 6\nassert output == '3 0 4 0 6\\n'\n#---\n# stdin: -5 -5\nassert output == '0 0\\n'\n#---\n# stdin: 0 7\nassert output == '0 7\\n'\n",
+      "solution_code": "nums = [int(p) for p in input().split()]\nclipped = [x if x >= 0 else 0 for x in nums]\nprint(*clipped)\n",
+      "solution_explanation_ru": "Сравните с задачей 2: там фильтр в конце уменьшал список, здесь `if-else` в начале оставляет каждый элемент, меняя только значение. Попытка написать `if-else` в конце даст `SyntaxError`.",
+      "solution_explanation_qq": "2-tapsırma menen salıstırıń: onda aqırındaǵı súzgi dizimdi qısqarttı, bul jerde basındaǵı `if-else` hár elementti qaldırıp, tek mánin ózgertedi. `if-else` ti aqırında jazıwǵa urınıw `SyntaxError` beredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Считайте два числа `n` и `m` (каждое на своей строке) и постройте таблицу `n × m`, заполненную числами `1, 2, 3…` по строкам. Создайте её **вложенным генератором**, затем выведите строки через пробел. Для `2` и `3`:\n\n```\n1 2 3\n4 5 6\n```",
+      "statement_qq": "`n` hám `m` eki sanın oqıń (hár biri óz qatarında) hám qatarlar boyınsha `1, 2, 3…` sanları menen toltırılǵan `n × m` kestesin dúziń. Onı **ishki generator** menen jaratıp, keyin qatarlardı probel arqalı shıǵarıń. `2` hám `3` ushın:\n\n```\n1 2 3\n4 5 6\n```",
+      "hint_ru": "Клетка в строке `i` и столбце `j` (с нуля) равна `i * m + j + 1`. Таблица: `[[i * m + j + 1 for j in range(m)] for i in range(n)]`. Вывод: `for row in table: print(*row)`.",
+      "hint_qq": "`i` qatar hám `j` baǵanadaǵı (nolden) kletka `i * m + j + 1` ge teń. Keste: `[[i * m + j + 1 for j in range(m)] for i in range(n)]`. Shıǵarıw: `for row in table: print(*row)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 2\n# stdin: 3\nassert output == '1 2 3\\n4 5 6\\n'\n#---\n# stdin: 3\n# stdin: 1\nassert output == '1\\n2\\n3\\n'\n#---\n# stdin: 1\n# stdin: 4\nassert output == '1 2 3 4\\n'\n",
+      "solution_code": "n = int(input())\nm = int(input())\ntable = [[i * m + j + 1 for j in range(m)] for i in range(n)]\nfor row in table:\n    print(*row)\n",
+      "solution_explanation_ru": "Внутренний генератор создаёт одну строку, внешний повторяет это `n` раз — каждая строка получается **новым** списком (в отличие от ловушки `[[0] * m] * n`). Формулу `i * m + j + 1` удобно проверить на углах: левый верхний — 1, правый нижний — `n * m`.",
+      "solution_explanation_qq": "Ishki generator bir qatardı jaratadı, sırtqısı bunı `n` ret qaytalaydı — hár qatar **jańa** dizim bolıp shıǵadı (`[[0] * m] * n` qaqpanınan ayırmashılıǵı). `i * m + j + 1` formulasın múyeshlerde tekseriw qolaylı: shep joqarǵısı — 1, oń tómengisi — `n * m`."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Распродажа.** Сначала вводится `n`, затем `n` строк `<товар> <цена>`. Скидка 10% действует только на товары от 10000. Выведите по алфавиту `<товар>: <цена со скидкой>` (цена — целая часть от `цена * 90 // 100`). Если таких товаров нет — `No discounts`.",
+      "statement_qq": "**Arzanlatıw.** Aldın `n`, keyin `<tovar> <baha>` túrindegi `n` qatar kirgiziledi. 10% arzanlatıw tek 10000 hám onnan qımbat tovarlarǵa isleydi. Álipbe boyınsha `<tovar>: <arzanlatılǵan baha>` shıǵarıń (baha — `baha * 90 // 100` diń pútin bólimi). Bunday tovarlar joq bolsa — `No discounts`.",
+      "hint_ru": "Прочитайте строки генератором: `rows = [input().split() for _ in range(n)]`. Словарь цен: `{name: int(price) for name, price in rows}`. Скидки — второй генератор словаря с фильтром `if v >= 10000`.",
+      "hint_qq": "Qatarlardı generator menen oqıń: `rows = [input().split() for _ in range(n)]`. Bahalar sózligi: `{name: int(price) for name, price in rows}`. Arzanlatıwlar — `if v >= 10000` súzgili ekinshi sózlik generatorı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 4\n# stdin: tea 12000\n# stdin: milk 9000\n# stdin: rice 25000\n# stdin: bread 4000\nassert output == 'rice: 22500\\ntea: 10800\\n'\n#---\n# stdin: 2\n# stdin: salt 3000\n# stdin: eggs 1500\nassert output == 'No discounts\\n'\n#---\n# stdin: 1\n# stdin: honey 10000\nassert output == 'honey: 9000\\n'\n",
+      "solution_code": "n = int(input())\nrows = [input().split() for _ in range(n)]\nprices = {name: int(price) for name, price in rows}\nsale = {name: price * 90 // 100 for name, price in prices.items() if price >= 10000}\nif sale:\n    for name in sorted(sale):\n        print(f\"{name}: {sale[name]}\")\nelse:\n    print(\"No discounts\")\n",
+      "solution_explanation_ru": "Три генератора подряд: чтение строк, словарь цен (с распаковкой пары прямо в `for`) и словарь скидок с фильтром. Граница `>= 10000` проверяется тестом `honey 10000`. Печать оставлена обычным циклом — генераторы для вычислений, а не для вывода.",
+      "solution_explanation_qq": "Izbe-iz úsh generator: qatarlardı oqıw, bahalar sózligi (juptı tuwrıdan-tuwrı `for` ta tarqatıw menen) hám súzgili arzanlatıwlar sózligi. `>= 10000` shegarası `honey 10000` testi menen tekseriledi. Basıw ádettegi cikl bolıp qaldırılǵan — generatorlar shıǵarıw ushın emes, esaplaw ushın."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Чистка рассылки.** Сначала вводится `n`, затем `n` адресов email. В адресах бывают лишние пробелы по краям и разный регистр (`Neslixan@Mail.uz ` и `neslixan@mail.uz` — один адрес). Выведите количество уникальных адресов, а затем сами адреса в нижнем регистре по алфавиту, каждый на своей строке.",
+      "statement_qq": "**Jiberiw dizimin tazalaw.** Aldın `n`, keyin `n` email mánzili kirgiziledi. Mánzillerde shetlerinde artıq probeller hám ártúrli registr boladı (`Neslixan@Mail.uz ` hám `neslixan@mail.uz` — bir mánzil). Qaytalanbaytuǵın mánzillerdiń sanın, keyin mánzillerdiń ózin kishi háripte álipbe boyınsha, hár birin óz qatarında shıǵarıń.",
+      "hint_ru": "Генератор **множества** с нормализацией: `{input().strip().lower() for _ in range(n)}` — повторы исчезнут сами. Затем `len` и `sorted`.",
+      "hint_qq": "Normallastırıwlı **toplam** generatorı: `{input().strip().lower() for _ in range(n)}` — qaytalawlar ózi joǵaladı. Keyin `len` hám `sorted`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 4\n# stdin: Neslixan@Mail.uz \n# stdin: neslixan@mail.uz\n# stdin:   ruslan@gmail.com\n# stdin: RUSLAN@GMAIL.COM\nassert output == '2\\nneslixan@mail.uz\\nruslan@gmail.com\\n'\n#---\n# stdin: 3\n# stdin: a@x.uz\n# stdin: c@x.uz\n# stdin: b@x.uz\nassert output == '3\\na@x.uz\\nb@x.uz\\nc@x.uz\\n'\n",
+      "solution_code": "n = int(input())\nemails = {input().strip().lower() for _ in range(n)}\nprint(len(emails))\nfor email in sorted(emails):\n    print(email)\n",
+      "solution_explanation_ru": "Нормализация (`strip` + `lower`) и удаление дублей делаются в одной строке генератором множества. Такую чистку данных делают перед каждой рассылкой, иначе один человек получит письмо дважды.",
+      "solution_explanation_qq": "Normallastırıw (`strip` + `lower`) hám qaytalawlardı alıp taslaw toplam generatorı menen bir qatarda orınlanadı. Maǵlıwmattı usınday tazalaw hár jiberiwden aldın orınlanadı, bolmasa bir adam xattı eki ret aladı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Транспонирование.** Сначала вводится `n`, затем `n` строк с одинаковым количеством целых чисел — таблица. Выведите **транспонированную** таблицу: строки становятся столбцами. Для\n\n```\n1 2 3\n4 5 6\n```\n\nответ:\n\n```\n1 4\n2 5\n3 6\n```",
+      "statement_qq": "**Transponirlew.** Aldın `n`, keyin sanlar sanı birdey bolǵan `n` qatar — keste kirgiziledi. **Transponirlengen** kesteni shıǵarıń: qatarlar baǵanaǵa aylanadı. Mısalı\n\n```\n1 2 3\n4 5 6\n```\n\njuwabı:\n\n```\n1 4\n2 5\n3 6\n```",
+      "hint_ru": "Прочитайте таблицу: `grid = [[int(p) for p in input().split()] for _ in range(n)]`. Новая строка номер `j` — это `j`-й элемент каждой старой строки: `[row[j] for row in grid]`. Перебирайте `j` по числу столбцов `len(grid[0])`.",
+      "hint_qq": "Kesteni oqıń: `grid = [[int(p) for p in input().split()] for _ in range(n)]`. `j` nomerli jańa qatar — hár eski qatardıń `j`-elementi: `[row[j] for row in grid]`. `j` ti baǵanalar sanı `len(grid[0])` boyınsha aylanıń.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 2\n# stdin: 1 2 3\n# stdin: 4 5 6\nassert output == '1 4\\n2 5\\n3 6\\n'\n#---\n# stdin: 3\n# stdin: 1 2\n# stdin: 3 4\n# stdin: 5 6\nassert output == '1 3 5\\n2 4 6\\n'\n#---\n# stdin: 1\n# stdin: 7 8 9\nassert output == '7\\n8\\n9\\n'\n",
+      "solution_code": "n = int(input())\ngrid = [[int(p) for p in input().split()] for _ in range(n)]\ncols = len(grid[0])\nflipped = [[row[j] for row in grid] for j in range(cols)]\nfor row in flipped:\n    print(*row)\n",
+      "solution_explanation_ru": "Ключевая мысль: столбец `j` — это набор `row[j]` из каждой строки. Внешний генератор идёт по номерам столбцов, внутренний — по строкам. Размеры меняются местами: таблица 2×3 становится 3×2, строка `7 8 9` становится столбцом.",
+      "solution_explanation_qq": "Tiykarǵı oy: `j` baǵana — hár qatardan alınǵan `row[j]` toplamı. Sırtqı generator baǵanalar nomerleri boyınsha, ishkisi — qatarlar boyınsha júredi. Ólshemler orın almasadı: 2×3 keste 3×2 ge aylanadı, `7 8 9` qatarı baǵanaǵa aylanadı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет `print([x * 2 for x in range(3)])`?",
+      "text_qq": "`print([x * 2 for x in range(3)])` ne shıǵaradı?",
+      "options_ru": [
+        "`[2, 4, 6]`",
+        "`[0, 2, 4]`",
+        "`[0, 1, 2]`",
+        "`6`"
+      ],
+      "options_qq": [
+        "`[2, 4, 6]`",
+        "`[0, 2, 4]`",
+        "`[0, 1, 2]`",
+        "`6`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`range(3)` даёт `0, 1, 2`, каждое умножается на 2: `[0, 2, 4]`.",
+      "explanation_qq": "`range(3)` `0, 1, 2` ni beredi, hár biri 2 ge kóbeytiledi: `[0, 2, 4]`."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет `print([x for x in range(6) if x % 2])`?",
+      "text_qq": "`print([x for x in range(6) if x % 2])` ne shıǵaradı?",
+      "options_ru": [
+        "`[0, 2, 4]`",
+        "`[1, 2, 3]`",
+        "`[0, 1, 0, 1, 0, 1]`",
+        "`[1, 3, 5]`"
+      ],
+      "options_qq": [
+        "`[0, 2, 4]`",
+        "`[1, 2, 3]`",
+        "`[0, 1, 0, 1, 0, 1]`",
+        "`[1, 3, 5]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`x % 2` равно 1 (истинно) для нечётных и 0 (ложно) для чётных. Фильтр оставляет нечётные: `[1, 3, 5]`.",
+      "explanation_qq": "`x % 2` taq sanlar ushın 1 (haqıyqat) hám jup sanlar ushın 0 (jalǵan). Súzgi taqların qaldıradı: `[1, 3, 5]`."
+    },
+    {
+      "number": 3,
+      "text_ru": "Какая запись **правильная**?",
+      "text_qq": "Qaysı jazıw **durıs**?",
+      "options_ru": [
+        "`[x for x in a if x > 0 else 0]`",
+        "`[x if x > 0 else 0 for x in a]`",
+        "`[for x in a: x]`",
+        "`[x for x in a else 0]`"
+      ],
+      "options_qq": [
+        "`[x for x in a if x > 0 else 0]`",
+        "`[x if x > 0 else 0 for x in a]`",
+        "`[for x in a: x]`",
+        "`[x for x in a else 0]`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Условное выражение `A if условие else B` выбирает значение и стоит **в начале**. В конце допускается только фильтр `if` без `else`.",
+      "explanation_qq": "`A if shárt else B` shártli ańlatpası mándi tańlaydı hám **basında** turadı. Aqırında tek `else` siz `if` súzgisine ruqsat bar."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что получится: `{x % 3 for x in range(6)}`?",
+      "text_qq": "Ne shıǵadı: `{x % 3 for x in range(6)}`?",
+      "options_ru": [
+        "`{0, 1, 2}`",
+        "`[0, 1, 2, 0, 1, 2]`",
+        "`{0: 0, 1: 1, 2: 2}`",
+        "`{0, 1, 2, 0, 1, 2}`"
+      ],
+      "options_qq": [
+        "`{0, 1, 2}`",
+        "`[0, 1, 2, 0, 1, 2]`",
+        "`{0: 0, 1: 1, 2: 2}`",
+        "`{0, 1, 2, 0, 1, 2}`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Фигурные скобки без двоеточия — генератор множества. Остатки `0, 1, 2, 0, 1, 2`, но во множестве повторы исчезают.",
+      "explanation_qq": "Qos noqatsız figuralı qawsırmalar — toplam generatorı. Qaldıqlar `0, 1, 2, 0, 1, 2`, biraq toplamda qaytalawlar joǵaladı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что получится: `{w: len(w) for w in [\"ab\", \"abc\"]}`?",
+      "text_qq": "Ne shıǵadı: `{w: len(w) for w in [\"ab\", \"abc\"]}`?",
+      "options_ru": [
+        "`{2, 3}`",
+        "`[2, 3]`",
+        "`{'ab': 2, 'abc': 3}`",
+        "`{2: 'ab', 3: 'abc'}`"
+      ],
+      "options_qq": [
+        "`{2, 3}`",
+        "`[2, 3]`",
+        "`{'ab': 2, 'abc': 3}`",
+        "`{2: 'ab', 3: 'abc'}`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Двоеточие делает генератор **словаря**: слева от `:` ключ (слово), справа значение (длина).",
+      "explanation_qq": "Qos noqat **sózlik** generatorın jasaydı: `:` tıń shepinde gilt (sóz), ońında mán (uzınlıq)."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет код?\n\ngrid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)",
+      "text_qq": "Kod ne shıǵaradı?\n\ngrid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)",
+      "options_ru": [
+        "`[[1, 0], [0, 0]]`",
+        "`[[1, 1], [0, 0]]`",
+        "`TypeError`",
+        "`[[1, 0], [1, 0]]`"
+      ],
+      "options_qq": [
+        "`[[1, 0], [0, 0]]`",
+        "`[[1, 1], [0, 0]]`",
+        "`TypeError`",
+        "`[[1, 0], [1, 0]]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`* 2` копирует **ссылку** на один и тот же внутренний список. Обе строки — один объект, поэтому изменение видно в обеих. Правильно: `[[0] * 2 for _ in range(2)]`.",
+      "explanation_qq": "`* 2` bir ishki dizimge **siltemeni** kóshiredi. Eki qatar da — bir obyekt, sonlıqtan ózgeris ekewinde de kórinedi. Durısı: `[[0] * 2 for _ in range(2)]`."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что получится: `[x for row in [[1, 2], [3]] for x in row]`?",
+      "text_qq": "Ne shıǵadı: `[x for row in [[1, 2], [3]] for x in row]`?",
+      "options_ru": [
+        "`[1, 2, 3]`",
+        "`[[1, 2], [3]]`",
+        "`[3, 1, 2]`",
+        "`NameError`"
+      ],
+      "options_qq": [
+        "`[1, 2, 3]`",
+        "`[[1, 2], [3]]`",
+        "`[3, 1, 2]`",
+        "`NameError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Два `for` работают как вложенные циклы в том же порядке: сначала берётся строка, затем каждый её элемент. Таблица «расплющивается» в один список.",
+      "explanation_qq": "Eki `for` sol tártipte ishki cikllar sıyaqlı isleydi: aldın qatar alınadı, keyin onıń hár elementi. Keste bir dizimge «jaypaqlanadı»."
+    },
+    {
+      "number": 8,
+      "text_ru": "Чему равно `len([c for c in \"banana\" if c == \"a\"])`?",
+      "text_qq": "`len([c for c in \"banana\" if c == \"a\"])` nege teń?",
+      "options_ru": [
+        "`6`",
+        "`1`",
+        "`3`",
+        "`2`"
+      ],
+      "options_qq": [
+        "`6`",
+        "`1`",
+        "`3`",
+        "`2`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Фильтр оставляет только буквы `a`: их в слове три. Получается список `['a', 'a', 'a']` длины 3.",
+      "explanation_qq": "Súzgi tek `a` háriplerin qaldıradı: sózde olar úshew. `['a', 'a', 'a']` dizimi shıǵadı, uzınlıǵı 3."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\ni = 10\nsquares = [i * i for i in range(3)]\nprint(i)",
+      "text_qq": "Kod ne shıǵaradı?\n\ni = 10\nsquares = [i * i for i in range(3)]\nprint(i)",
+      "options_ru": [
+        "`2`",
+        "`10`",
+        "`4`",
+        "`NameError`"
+      ],
+      "options_qq": [
+        "`2`",
+        "`10`",
+        "`4`",
+        "`NameError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Переменная внутри генератора существует только внутри него и не «вытекает» наружу. Внешняя `i` осталась равной 10. У обычного цикла `for` было бы иначе — после него `i` равнялась бы 2.",
+      "explanation_qq": "Generator ishindegi ózgeriwshi tek onıń ishinde bar bolıp, sırtqa «aǵıp» shıqpaydı. Sırtqı `i` 10 ǵa teń bolıp qaldı. Ádettegi `for` ciklinde basqasha bolar edi — onnan keyin `i` 2 ge teń bolar edi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Когда лучше написать обычный цикл вместо генератора?",
+      "text_qq": "Qashan generatordıń ornına ádettegi cikl jazǵan jaqsı?",
+      "options_ru": [
+        "Всегда: генераторы работают медленнее",
+        "Никогда: генератор всегда лучше",
+        "Когда логика сложная или нужно выполнить действие, например `print`",
+        "Только если список пустой"
+      ],
+      "options_qq": [
+        "Hár dayım: generatorlar ástelirek isleydi",
+        "Hesh qashan: generator hár dayım jaqsıraq",
+        "Logika quramalı bolǵanda yamasa háreket orınlaw kerek bolǵanda, mısalı `print`",
+        "Tek dizim bos bolsa"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Генератор хорош для простого преобразования или фильтра. Сложную логику и действия с побочными эффектами (печать, запись в файл) понятнее писать обычным циклом.",
+      "explanation_qq": "Generator ápiwayı ózgertiw yamasa súziw ushın jaqsı. Quramalı logikanı hám qosımsha tásirli háreketlerdi (basıw, faylǵa jazıw) ádettegi cikl menen jazǵan túsiniklirek."
+    }
+  ]
+}

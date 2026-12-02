@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l06",
+    "order": 6,
+    "title_ru": "Строки: индексы, срезы и методы",
+    "title_qq": "Qatarlar: indeksler, kesimler hám metodlar",
+    "analogy_ru": "Строка — это **улица**, на которой стоят дома-буквы. Нумерация начинается с нуля: первый дом имеет номер `0`, второй — `1`. Если считать от конца улицы, то последний дом — это `-1`, предпоследний — `-2`.\n\n**Срез** — это «выбрать подряд несколько домов»: от дома №1 до дома №4, но сам дом №4 не включаем. А **метод** — это услуга, которую оказывает строка: «сделай все буквы заглавными» (`upper`), «убери пробелы по краям» (`strip`). Важно, что услуга не перестраивает улицу, а выдаёт **новую** улицу, потому что строки неизменяемы.",
+    "analogy_qq": "Qatar — háripler-úyler turǵan **kóshe**. Nomerlew nolden baslanadı: birinshi úydiń nomeri `0`, ekinshisiniki — `1`. Kósheniń aqırınan sanasaq, sońǵı úy — `-1`, aldıńǵısı — `-2`.\n\n**Kesim** — «izbe-iz birneshe úydi tańlaw»: №1 úyden №4 úyge shekem, biraq №4 úydiń ózin kirgizbeymiz. **Metod** bolsa qatar kórsetetuǵın xızmet: «barlıq háriplerdi úlken et» (`upper`), «shetindegi probellerdi alıp taslaw» (`strip`). Xızmet kósheni qaytadan qurmaydı, al **jańa** kóshe beredi, sebebi qatarlar ózgermeydi.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 370\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"string indexes and slices\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Строка s = \"Python\": каждая буква имеет номер</text><text data-l=\"qq\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Qatar s = \"Python\": hár háripniń nomeri bar</text><rect x=\"80\" y=\"90\" width=\"100\" height=\"70\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"130.0\" y=\"133.0\" text-anchor=\"middle\" class=\"dg-val\">P</text><text x=\"130.0\" y=\"78\" text-anchor=\"middle\" class=\"dg-mono-s dg-strong\">0</text><text x=\"130.0\" y=\"182\" text-anchor=\"middle\" class=\"dg-num\" style=\"font-size:14px\">-6</text><rect x=\"180\" y=\"90\" width=\"100\" height=\"70\" rx=\"10\" class=\"dg-box dg-float\"/><text x=\"230.0\" y=\"133.0\" text-anchor=\"middle\" class=\"dg-val\">y</text><text x=\"230.0\" y=\"78\" text-anchor=\"middle\" class=\"dg-mono-s dg-strong\">1</text><text x=\"230.0\" y=\"182\" text-anchor=\"middle\" class=\"dg-num\" style=\"font-size:14px\">-5</text><rect x=\"280\" y=\"90\" width=\"100\" height=\"70\" rx=\"10\" class=\"dg-box dg-float\"/><text x=\"330.0\" y=\"133.0\" text-anchor=\"middle\" class=\"dg-val\">t</text><text x=\"330.0\" y=\"78\" text-anchor=\"middle\" class=\"dg-mono-s dg-strong\">2</text><text x=\"330.0\" y=\"182\" text-anchor=\"middle\" class=\"dg-num\" style=\"font-size:14px\">-4</text><rect x=\"380\" y=\"90\" width=\"100\" height=\"70\" rx=\"10\" class=\"dg-box dg-float\"/><text x=\"430.0\" y=\"133.0\" text-anchor=\"middle\" class=\"dg-val\">h</text><text x=\"430.0\" y=\"78\" text-anchor=\"middle\" class=\"dg-mono-s dg-strong\">3</text><text x=\"430.0\" y=\"182\" text-anchor=\"middle\" class=\"dg-num\" style=\"font-size:14px\">-3</text><rect x=\"480\" y=\"90\" width=\"100\" height=\"70\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"530.0\" y=\"133.0\" text-anchor=\"middle\" class=\"dg-val\">o</text><text x=\"530.0\" y=\"78\" text-anchor=\"middle\" class=\"dg-mono-s dg-strong\">4</text><text x=\"530.0\" y=\"182\" text-anchor=\"middle\" class=\"dg-num\" style=\"font-size:14px\">-2</text><rect x=\"580\" y=\"90\" width=\"100\" height=\"70\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"630.0\" y=\"133.0\" text-anchor=\"middle\" class=\"dg-val\">n</text><text x=\"630.0\" y=\"78\" text-anchor=\"middle\" class=\"dg-mono-s dg-strong\">5</text><text x=\"630.0\" y=\"182\" text-anchor=\"middle\" class=\"dg-num\" style=\"font-size:14px\">-1</text><text data-l=\"ru\" x=\"40\" y=\"78\" text-anchor=\"middle\" class=\"dg-cap2\">с начала</text><text data-l=\"qq\" x=\"40\" y=\"78\" text-anchor=\"middle\" class=\"dg-cap2\">basınan</text><text data-l=\"ru\" x=\"40\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">с конца</text><text data-l=\"qq\" x=\"40\" y=\"182\" text-anchor=\"middle\" class=\"dg-cap2\">aqırınan</text><path d=\"M184 192 q0 12 12 12 H464 q12 0 12 -12\" class=\"dg-brace\"/><text x=\"330.0\" y=\"232\" text-anchor=\"middle\" class=\"dg-code\">s[1:4] → \"yth\"</text><text data-l=\"ru\" x=\"330.0\" y=\"256\" text-anchor=\"middle\" class=\"dg-cap2\">с буквы №1 включительно до буквы №4 не включая</text><text data-l=\"qq\" x=\"330.0\" y=\"256\" text-anchor=\"middle\" class=\"dg-cap2\">1 nomerli háripten (kirgizilip) 4 nomerli háripke shekem (kirgizilmey)</text><line x1=\"40\" y1=\"276\" x2=\"720\" y2=\"276\" class=\"dg-line\"/><text x=\"20\" y=\"306\" class=\"dg-mono-s\">s[0]  →  \"P\"</text><text x=\"265\" y=\"306\" class=\"dg-mono-s\">s[-1]  →  \"n\"</text><text x=\"510\" y=\"306\" class=\"dg-mono-s\">s[:2]  →  \"Py\"</text><text x=\"20\" y=\"334\" class=\"dg-mono-s\">s[2:]  →  \"thon\"</text><text x=\"265\" y=\"334\" class=\"dg-mono-s\">s[::-1]  →  \"nohtyP\"</text><text x=\"510\" y=\"334\" class=\"dg-mono-s\">len(s)  →  6</text></svg>",
+    "theory_ru": "## Строка — последовательность символов\n\nСтрока `\"Python\"` состоит из символов, каждый из которых имеет **индекс** (порядковый номер). Индексы начинаются с **нуля**.\n\n```python\ns = \"Python\"\nprint(s[0])      # P  — первый символ\nprint(s[5])      # n  — последний\nprint(s[-1])     # n  — последний, счёт с конца\nprint(len(s))    # 6  — длина строки\n```\n\nИндекс последнего символа равен `len(s) - 1`. Обращение за пределы строки (`s[6]`) вызывает ошибку `IndexError`.\n\n## Срезы `s[start:stop:step]`\n\nСрез возвращает **новую** строку из части символов.\n\n```python\ns = \"Python\"\nprint(s[1:4])     # yth    — с индекса 1 до 4, но 4 НЕ включается\nprint(s[:2])      # Py     — с начала до индекса 2 (не включая)\nprint(s[2:])      # thon   — с индекса 2 до конца\nprint(s[::2])     # Pto    — каждый второй символ\nprint(s[::-1])    # nohtyP — строка задом наперёд\n```\n\nЛюбой из трёх параметров можно пропустить: `start` по умолчанию `0`, `stop` — конец строки, `step` — `1`. Отрицательный шаг идёт справа налево. Срез никогда не вызывает `IndexError`: слишком большие границы просто обрезаются.\n\n## Строки неизменяемы\n\n```python\ns = \"Python\"\ns[0] = \"J\"        # TypeError: строки нельзя менять по месту\ns = \"J\" + s[1:]   # правильно: собираем новую строку  → \"Jython\"\n```\n\n## Операции со строками\n\n- `+` склеивает, `*` повторяет: `\"ab\" + \"cd\"` → `\"abcd\"`, `\"ab\" * 3` → `\"ababab\"`;\n- `in` проверяет вхождение: `\"th\" in \"Python\"` → `True`;\n- сравнение `==` учитывает регистр: `\"a\" == \"A\"` → `False`.\n\n## Методы строк\n\nМетод вызывается через точку: `s.upper()`. Он **не меняет** исходную строку, а возвращает новую, поэтому результат нужно сохранить: `s = s.upper()`.\n\n| Метод | Что делает | Пример |\n|---|---|---|\n| `upper()` / `lower()` | все буквы заглавные / строчные | `\"Hi\".upper()` → `\"HI\"` |\n| `capitalize()` / `title()` | первая буква заглавная / каждое слово с заглавной | `\"hello world\".title()` → `\"Hello World\"` |\n| `strip()` | убирает пробелы и переводы строк по краям | `\"  hi \".strip()` → `\"hi\"` |\n| `replace(a, b)` | заменяет все `a` на `b` | `\"banana\".replace(\"a\", \"o\")` → `\"bonono\"` |\n| `find(x)` | индекс первого вхождения или `-1` | `\"banana\".find(\"n\")` → `2` |\n| `count(x)` | сколько раз встречается `x` | `\"banana\".count(\"a\")` → `3` |\n| `startswith(x)` / `endswith(x)` | начинается / заканчивается на `x` | `\"a.py\".endswith(\".py\")` → `True` |\n| `isdigit()` / `isalpha()` | только цифры / только буквы | `\"123\".isdigit()` → `True` |\n\n## Функция и метод\n\n`len(s)` — **функция**: строку ей передают в скобках. `s.upper()` — **метод**: он принадлежит самой строке и вызывается через точку.",
+    "theory_qq": "## Qatar — belgiler izbe-izligi\n\n`\"Python\"` qatarı belgilerden turadı, hár birinde **indeks** (tártip nomeri) bar. Indeksler **nolden** baslanadı.\n\n```python\ns = \"Python\"\nprint(s[0])      # P  — birinshi belgi\nprint(s[5])      # n  — sońǵı\nprint(s[-1])     # n  — sońǵı, aqırınan sanaw\nprint(len(s))    # 6  — qatar uzınlıǵı\n```\n\nSońǵı belginiń indeksi `len(s) - 1` ge teń. Qatardan shıǵıp ketiwshi shaqırıw (`s[6]`) `IndexError` qátesin beredi.\n\n## Kesimler `s[start:stop:step]`\n\nKesim belgilerdiń bir bóleginen **jańa** qatar qaytaradı.\n\n```python\ns = \"Python\"\nprint(s[1:4])     # yth    — 1 indeksten 4 ke shekem, biraq 4 KIRMEYDI\nprint(s[:2])      # Py     — basınan 2 indekske shekem (kirmeydi)\nprint(s[2:])      # thon   — 2 indeksten aqırına shekem\nprint(s[::2])     # Pto    — hár ekinshi belgi\nprint(s[::-1])    # nohtyP — qatar keri tártipte\n```\n\nÚsh parametrdiń qálegenin taslap ketiwge boladı: `start` ádette `0`, `stop` — qatar aqırı, `step` — `1`. Teris qádem ońnan shepke qaray júredi. Kesim hesh qashan `IndexError` bermeydi: artıq úlken shegaralar tek qıyılıp taslanadı.\n\n## Qatarlar ózgermeydi\n\n```python\ns = \"Python\"\ns[0] = \"J\"        # TypeError: qatardı orında ózgertiwge bolmaydı\ns = \"J\" + s[1:]   # durısı: jańa qatar jıynaymız  → \"Jython\"\n```\n\n## Qatarlar menen ámeller\n\n- `+` jalǵaydı, `*` qaytalaydı: `\"ab\" + \"cd\"` → `\"abcd\"`, `\"ab\" * 3` → `\"ababab\"`;\n- `in` kirgenin tekseredi: `\"th\" in \"Python\"` → `True`;\n- `==` salıstırıwı háriplerdiń úlken-kishiligin esapqa aladı: `\"a\" == \"A\"` → `False`.\n\n## Qatar metodları\n\nMetod noqat arqalı shaqırıladı: `s.upper()`. Ol dáslepki qatardı **ózgertpeydi**, al jańasın qaytaradı, sonlıqtan nátiyjeni saqlaw kerek: `s = s.upper()`.\n\n| Metod | Ne isleydi | Mısal |\n|---|---|---|\n| `upper()` / `lower()` | barlıq háripler úlken / kishi | `\"Hi\".upper()` → `\"HI\"` |\n| `capitalize()` / `title()` | birinshi hárip úlken / hár sóz úlken háripten | `\"hello world\".title()` → `\"Hello World\"` |\n| `strip()` | shetindegi probel hám jańa qatarlardı alıp taslaydı | `\"  hi \".strip()` → `\"hi\"` |\n| `replace(a, b)` | barlıq `a` nı `b` ge almastıradı | `\"banana\".replace(\"a\", \"o\")` → `\"bonono\"` |\n| `find(x)` | birinshi ushırasıw indeksi yamasa `-1` | `\"banana\".find(\"n\")` → `2` |\n| `count(x)` | `x` neshe ret ushırasadı | `\"banana\".count(\"a\")` → `3` |\n| `startswith(x)` / `endswith(x)` | `x` penen baslanadı / tawsıladı | `\"a.py\".endswith(\".py\")` → `True` |\n| `isdigit()` / `isalpha()` | tek cifrlar / tek háripler | `\"123\".isdigit()` → `True` |\n\n## Funkciya hám metod\n\n`len(s)` — **funkciya**: qatar oǵan qawsırma ishinde beriledi. `s.upper()` — **metod**: ol qatardıń ózine tiyisli hám noqat arqalı shaqırıladı.",
+    "code_example_ru": "s = \"Python\"\nprint(s[0], s[-1])                 # P n\nprint(len(s))                      # 6\nprint(s[1:4])                      # yth\nprint(s[:2], s[2:])                # Py thon\nprint(s[::-1])                     # nohtyP\nprint(\"th\" in s)                   # True\n\ntext = \"  Привет, мир!  \"\nprint(text.strip().upper())        # ПРИВЕТ, МИР!\nprint(\"банан\".count(\"а\"))          # 2\nprint(\"банан\".replace(\"а\", \"о\"))   # бонон\nprint(\"банан\".find(\"н\"))           # 2",
+    "code_example_qq": "s = \"Python\"\nprint(s[0], s[-1])                 # P n\nprint(len(s))                      # 6\nprint(s[1:4])                      # yth\nprint(s[:2], s[2:])                # Py thon\nprint(s[::-1])                     # nohtyP\nprint(\"th\" in s)                   # True\n\ntext = \"  Sálem, dúnya!  \"\nprint(text.strip().upper())        # SÁLEM, DÚNYA!\nprint(\"banan\".count(\"a\"))          # 2\nprint(\"banan\".replace(\"a\", \"o\"))   # bonon\nprint(\"banan\".find(\"n\"))           # 2",
+    "code_walkthrough_ru": "1. `s = \"Python\"` — строка из шести символов с индексами от 0 до 5.\n2. `s[0], s[-1]` — первый символ `P` и последний `n` (счёт с конца).\n3. `len(s)` — длина строки: `6`.\n4. `s[1:4]` — символы с индексами 1, 2, 3: `yth`. Индекс 4 не входит.\n5. `s[:2]` и `s[2:]` — две половины строки: `Py` и `thon`. Вместе они дают исходную строку.\n6. `s[::-1]` — шаг `-1` читает строку справа налево: `nohtyP`.\n7. `\"th\" in s` — проверка вхождения подстроки: `True`.\n8. `text.strip().upper()` — цепочка методов: сначала убираем пробелы по краям, затем делаем заглавными: `ПРИВЕТ, МИР!`.\n9. `\"банан\".count(\"а\")` — считает буквы `а`: две.\n10. `\"банан\".replace(\"а\", \"о\")` — заменяет все `а` на `о`: `бонон`.\n11. `\"банан\".find(\"н\")` — индекс первого `н`: `2`.",
+    "code_walkthrough_qq": "1. `s = \"Python\"` — indeksleri 0 den 5 ke shekem bolǵan altı belgili qatar.\n2. `s[0], s[-1]` — birinshi `P` hám sońǵı `n` belgi (aqırınan sanaw).\n3. `len(s)` — qatar uzınlıǵı: `6`.\n4. `s[1:4]` — indeksleri 1, 2, 3 bolǵan belgiler: `yth`. 4 indeks kirmeydi.\n5. `s[:2]` hám `s[2:]` — qatardıń eki yarımı: `Py` hám `thon`. Birge dáslepki qatardı beredi.\n6. `s[::-1]` — `-1` qádemi qatardı ońnan shepke qaray oqıydı: `nohtyP`.\n7. `\"th\" in s` — astıńǵı qatardıń kirgenin tekseriw: `True`.\n8. `text.strip().upper()` — metodlar shınjırı: aldın shetindegi probellerdi alıp taslaymız, keyin úlken háripler jasaymız: `SÁLEM, DÚNYA!`.\n9. `\"banan\".count(\"a\")` — `a` háriplerin sanaydı: eki.\n10. `\"banan\".replace(\"a\", \"o\")` — barlıq `a` nı `o` ǵa almastıradı: `bonon`.\n11. `\"banan\".find(\"n\")` — birinshi `n` niń indeksi: `2`.",
+    "common_mistakes_ru": "1. **`IndexError`:** у строки из 6 символов последний индекс — `5`, а не `6`. Индекс `s[6]` не существует.\n2. **Ошибка «на единицу» в срезе:** `s[1:4]` даёт 3 символа, а не 4: правая граница не входит.\n3. **Пытаются изменить строку:** `s[0] = \"J\"` → `TypeError`. Нужно создать новую строку: `\"J\" + s[1:]`.\n4. **Забывают сохранить результат метода:** `s.upper()` сама по себе ничего не меняет. Пишите `s = s.upper()`.\n5. **Забывают скобки:** `s.upper` без `()` — это сам метод, а не результат; вывод будет вида `<built-in method upper ...>`.\n6. **Считают, что `find` возвращает `False`:** если подстрока не найдена, `find` возвращает `-1`, а `-1` — тоже корректный индекс.\n7. **Путают регистр:** `\"Python\" == \"python\"` — `False`. Для сравнения без учёта регистра приведите обе строки к `lower()`.\n8. **Складывают строку с числом:** `\"Age: \" + 17` → `TypeError`; нужны `str(17)` или f-строка.\n9. **Умножают строку на строку:** `\"ab\" * \"3\"` → `TypeError`; множитель должен быть целым числом.",
+    "common_mistakes_qq": "1. **`IndexError`:** altı belgili qatarda sońǵı indeks — `5`, `6` emes. `s[6]` indeksi joq.\n2. **Kesimde «bir birlikke» qátelik:** `s[1:4]` 4 emes, 3 belgi beredi: ońǵı shegara kirmeydi.\n3. **Qatardı ózgertiwge urınadı:** `s[0] = \"J\"` → `TypeError`. Jańa qatar jaratıw kerek: `\"J\" + s[1:]`.\n4. **Metod nátiyjesin saqlawdı umıtadı:** `s.upper()` ózinshe hesh nárseni ózgertpeydi. `s = s.upper()` dep jazıń.\n5. **Qawsırmanı umıtadı:** `()` siz `s.upper` — nátiyje emes, metodtıń ózi; shıǵarıw `<built-in method upper ...>` túrinde boladı.\n6. **`find` `False` qaytaradı dep oylaydı:** astıńǵı qatar tabılmasa, `find` `-1` qaytaradı, al `-1` de durıs indeks.\n7. **Hárip úlkenligin aralastıradı:** `\"Python\" == \"python\"` — `False`. Úlken-kishi háripti esapqa almay salıstırıw ushın eki qatardı da `lower()` ge keltiriń.\n8. **Qatardı san menen qosadı:** `\"Age: \" + 17` → `TypeError`; `str(17)` yamasa f-qatar kerek.\n9. **Qatardı qatarǵa kóbeytedi:** `\"ab\" * \"3\"` → `TypeError`; kóbeytkish pútin san bolıwı kerek."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Дана строка `s = \"Python\"`. Запишите в `first` её первый символ, а в `last` — последний (с помощью отрицательного индекса).",
+      "statement_qq": "`s = \"Python\"` qatarı berilgen. `first` ke onıń birinshi belgisin, al `last` qa sońǵı belgisin (teris indeks járdeminde) jazıń.",
+      "hint_ru": "Индексы начинаются с нуля: первый символ — `s[0]`. Последний можно взять как `s[-1]`.",
+      "hint_qq": "Indeksler nolden baslanadı: birinshi belgi — `s[0]`. Sońǵısın `s[-1]` dep alıwǵa boladı.",
+      "starter_code": "s = \"Python\"\n# write your code below\n",
+      "test_code": "assert first == \"P\" and last == \"n\"",
+      "solution_code": "s = \"Python\"\nfirst = s[0]\nlast = s[-1]\n",
+      "solution_explanation_ru": "`s[0]` — символ с индексом 0, то есть `P`. Отрицательные индексы считают с конца: `-1` — последний символ, `n`. Это удобнее, чем писать `s[len(s) - 1]`.",
+      "solution_explanation_qq": "`s[0]` — 0 indeksli belgi, yaǵnıy `P`. Teris indekster aqırınan sanaydı: `-1` — sońǵı belgi, `n`. Bul `s[len(s) - 1]` dep jazıwdan qolaylı."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Для `s = \"Python\"` запишите в `length` длину строки, а в `middle` два средних символа (срез).",
+      "statement_qq": "`s = \"Python\"` ushın `length` ke qatar uzınlıǵın, al `middle` ke ortasındaǵı eki belgini (kesim) jazıń.",
+      "hint_ru": "Длина — `len(s)`. Средние символы `t` и `h` имеют индексы 2 и 3, значит срез `s[2:4]`.",
+      "hint_qq": "Uzınlıq — `len(s)`. Ortasındaǵı `t` hám `h` belgileriniń indeksleri 2 hám 3, demek kesim `s[2:4]`.",
+      "starter_code": "s = \"Python\"\n# write your code below\n",
+      "test_code": "assert length == 6 and middle == \"th\"",
+      "solution_code": "s = \"Python\"\nlength = len(s)\nmiddle = s[2:4]\n",
+      "solution_explanation_ru": "`len(s)` считает символы: их шесть. Правая граница среза не входит, поэтому чтобы взять индексы 2 и 3, пишем `s[2:4]`.",
+      "solution_explanation_qq": "`len(s)` belgilerdi sanaydı: olar altı. Kesimniń ońǵı shegarası kirmeydi, sonlıqtan 2 hám 3 indeksterdi alıw ushın `s[2:4]` dep jazamız."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Дано `s = \"programming\"`. Запишите в `head` первые три символа, в `tail` последние четыре, в `every_second` каждый второй символ (начиная с первого), в `reversed_s` — строку задом наперёд.",
+      "statement_qq": "`s = \"programming\"` berilgen. `head` qa birinshi úsh belgini, `tail` ge sońǵı tórt belgini, `every_second` qa hár ekinshi belgini (birinshiden baslap), `reversed_s` ke qatardı keri tártipte jazıń.",
+      "hint_ru": "Срезы: `s[:3]`, `s[-4:]`, `s[::2]`, `s[::-1]`.",
+      "hint_qq": "Kesimler: `s[:3]`, `s[-4:]`, `s[::2]`, `s[::-1]`.",
+      "starter_code": "s = \"programming\"\n# write your code below\n",
+      "test_code": "assert head == \"pro\" and tail == \"ming\"\nassert every_second == \"pormig\"\nassert reversed_s == \"gnimmargorp\"",
+      "solution_code": "s = \"programming\"\nhead = s[:3]\ntail = s[-4:]\nevery_second = s[::2]\nreversed_s = s[::-1]\n",
+      "solution_explanation_ru": "`s[:3]` — от начала до индекса 3 (не включая). `s[-4:]` — от четвёртого символа с конца до конца. Шаг `2` берёт символы с индексами 0, 2, 4, …, а шаг `-1` читает строку справа налево.",
+      "solution_explanation_qq": "`s[:3]` — basınan 3 indekske shekem (kirmeydi). `s[-4:]` — aqırınan tórtinshi belgiden aqırına shekem. `2` qádemi 0, 2, 4, … indeksli belgilerdi aladı, al `-1` qádemi qatardı ońnan shepke qaray oqıydı."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Дана строка `raw = \"   Hello, World!  \"` с лишними пробелами. Запишите в `clean` строку без пробелов по краям, в `upper` — её версию в верхнем регистре, в `lower` — в нижнем.",
+      "statement_qq": "Artıq probelli `raw = \"   Hello, World!  \"` qatarı berilgen. `clean` ke shetindegi probelsiz qatardı, `upper` ke onıń úlken háripli, al `lower` ge kishi háripli variantın jazıń.",
+      "hint_ru": "Метод `strip()` убирает пробелы по краям. Затем к результату применяйте `upper()` и `lower()`.",
+      "hint_qq": "`strip()` metodı shetindegi probellerdi alıp taslaydı. Keyin nátiyjege `upper()` hám `lower()` qollanıń.",
+      "starter_code": "raw = \"   Hello, World!  \"\n# write your code below\n",
+      "test_code": "assert clean == \"Hello, World!\"\nassert upper == \"HELLO, WORLD!\"\nassert lower == \"hello, world!\"\nassert raw == \"   Hello, World!  \"",
+      "solution_code": "raw = \"   Hello, World!  \"\nclean = raw.strip()\nupper = clean.upper()\nlower = clean.lower()\n",
+      "solution_explanation_ru": "Методы не меняют исходную строку (`raw` остаётся с пробелами), а возвращают новую, поэтому результат нужно сохранять в переменную. Метод `strip()` — обычный первый шаг при обработке пользовательского ввода.",
+      "solution_explanation_qq": "Metodlar dáslepki qatardı (`raw` probelli qaladı) ózgertpeydi, al jańasın qaytaradı, sonlıqtan nátiyjeni ózgeriwshige saqlaw kerek. `strip()` metodı paydalanıwshı kirgizgen maǵlıwmattı islewdiń ádettegi birinshi qádemi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Дана строка `text = \"banana\"`. Запишите в `count_a` сколько раз встречается `a`, в `replaced` — строку, где все `a` заменены на `o`, в `pos` — индекс первого символа `n`.",
+      "statement_qq": "`text = \"banana\"` qatarı berilgen. `count_a` ǵa `a` neshe ret ushırasatuǵının, `replaced` ke barlıq `a` `o` ǵa almastırılǵan qatardı, `pos` ke birinshi `n` belgisiniń indeksin jazıń.",
+      "hint_ru": "Подойдут методы `count(\"a\")`, `replace(\"a\", \"o\")` и `find(\"n\")`.",
+      "hint_qq": "`count(\"a\")`, `replace(\"a\", \"o\")` hám `find(\"n\")` metodları jaraydı.",
+      "starter_code": "text = \"banana\"\n# write your code below\n",
+      "test_code": "assert count_a == 3 and replaced == \"bonono\" and pos == 2",
+      "solution_code": "text = \"banana\"\ncount_a = text.count(\"a\")\nreplaced = text.replace(\"a\", \"o\")\npos = text.find(\"n\")\n",
+      "solution_explanation_ru": "В слове `banana` три буквы `a`. `replace` заменяет сразу все вхождения: `bonono`. Первая `n` стоит под индексом 2 (`b`=0, `a`=1, `n`=2).",
+      "solution_explanation_qq": "`banana` sózinde úsh `a` háripi bar. `replace` barlıq ushırasıwlardı birden almastıradı: `bonono`. Birinshi `n` 2 indeksinde turadı (`b`=0, `a`=1, `n`=2)."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Разбор адреса.** Дан `email = \"neslixan.karimova@example.com\"`. Найдите индекс символа `@` в `at`, запишите в `username` часть до `@`, в `domain` — часть после `@`, в `has_at` — есть ли в адресе `@` (`in`), в `is_com` — заканчивается ли адрес на `.com`.",
+      "statement_qq": "**Mánzildi talqılaw.** `email = \"neslixan.karimova@example.com\"` berilgen. `@` belgisiniń indeksin `at` qa tabıń, `username` ke `@` tan aldıńǵı bólekti, `domain` ge `@` tan keyingi bólekti, `has_at` qa mánzilde `@` bar-joqlıǵın (`in`), `is_com` ǵa mánzildiń `.com` menen tawsılıwın jazıń.",
+      "hint_ru": "`at = email.find(\"@\")`. До `@` — `email[:at]`, после — `email[at + 1:]` (плюс один, чтобы пропустить сам `@`). Проверки: `\"@\" in email` и `email.endswith(\".com\")`.",
+      "hint_qq": "`at = email.find(\"@\")`. `@` ǵa shekem — `email[:at]`, keyin — `email[at + 1:]` (`@` tıń ózin ótkizip jiberiw ushın bir qosıladı). Tekseriwler: `\"@\" in email` hám `email.endswith(\".com\")`.",
+      "starter_code": "email = \"neslixan.karimova@example.com\"\n# write your code below\n",
+      "test_code": "assert at == 17\nassert username == \"neslixan.karimova\"\nassert domain == \"example.com\"\nassert has_at is True and is_com is True",
+      "solution_code": "email = \"neslixan.karimova@example.com\"\nat = email.find(\"@\")\nusername = email[:at]\ndomain = email[at + 1:]\nhas_at = \"@\" in email\nis_com = email.endswith(\".com\")\n",
+      "solution_explanation_ru": "`@` стоит под индексом 17 (длина `neslixan.karimova` — 17 символов). Срез `email[:at]` берёт всё до него, а `email[at + 1:]` — всё после. Операторы `in` и метод `endswith` возвращают `bool`.",
+      "solution_explanation_qq": "`@` 17 indeksinde turadı (`neslixan.karimova` uzınlıǵı — 17 belgi). `email[:at]` kesimi onıń aldındaǵı hámmesin, al `email[at + 1:]` onnan keyingi hámmesin aladı. `in` operatorı hám `endswith` metodı `bool` qaytaradı."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Логин и инициалы.** Даны `first_name = \"Neslixan\"` и `last_name = \"Karimova\"`. Составьте `username` — первая буква имени + фамилия, всё строчными (`nkarimova`), и `initials` в виде `N.K.` (заглавные первые буквы с точками).",
+      "statement_qq": "**Login hám inicallar.** `first_name = \"Neslixan\"` hám `last_name = \"Karimova\"` berilgen. `username` ti — atınıń birinshi háribi + familiya, hámmesi kishi háriplerde (`nkarimova`) hám `N.K.` kórinisindegi `initials` tı (noqatlı úlken birinshi háripler) jasań.",
+      "hint_ru": "`username = (first_name[0] + last_name).lower()`. Для инициалов берите `first_name[0].upper()`, добавляйте `\".\"` и повторяйте для фамилии.",
+      "hint_qq": "`username = (first_name[0] + last_name).lower()`. Inicallar ushın `first_name[0].upper()` di alıń, `\".\"` qosıń hám familiya ushın qaytalań.",
+      "starter_code": "first_name = \"Neslixan\"\nlast_name = \"Karimova\"\n# write your code below\n",
+      "test_code": "assert username == \"nkarimova\"\nassert initials == \"N.K.\"",
+      "solution_code": "first_name = \"Neslixan\"\nlast_name = \"Karimova\"\nusername = (first_name[0] + last_name).lower()\ninitials = first_name[0].upper() + \".\" + last_name[0].upper() + \".\"\n",
+      "solution_explanation_ru": "Сначала склеиваем `N` и `Karimova` в `NKarimova`, затем одним `lower()` приводим всё к строчным. Методы можно вызывать прямо у результата выражения в скобках или у символа, взятого по индексу (`first_name[0].upper()`).",
+      "solution_explanation_qq": "Aldın `N` hám `Karimova` nı `NKarimova` ǵa jalǵaymız, keyin bir `lower()` penen hámmesin kishi háripke keltiremiz. Metodlardı qawsırmadaǵı ańlatpa nátiyjesinen yamasa indeks penen alınǵan belgiden tikkeley shaqırıwǵa boladı (`first_name[0].upper()`)."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Палиндромы.** Палиндром читается одинаково слева направо и справа налево. Даны `w1 = \"level\"` и `w2 = \"python\"`. Запишите в `p1` и `p2` результат проверки «слово равно самому себе задом наперёд».",
+      "statement_qq": "**Palindromlar.** Palindrom shepten ońǵa da, ońnan shepke de birdey oqıladı. `w1 = \"level\"` hám `w2 = \"python\"` berilgen. `p1` hám `p2` ge «sóz óziniń keri tártibine teń be» tekseriwiniń nátiyjesin jazıń.",
+      "hint_ru": "Задом наперёд — срез `w[::-1]`. Сравните слово с его перевёрнутой копией через `==`.",
+      "hint_qq": "Keri tártip — `w[::-1]` kesimi. Sózdi onıń awdarılǵan nusqası menen `==` arqalı salıstırıń.",
+      "starter_code": "w1 = \"level\"\nw2 = \"python\"\n# write your code below\n",
+      "test_code": "assert p1 is True and p2 is False",
+      "solution_code": "w1 = \"level\"\nw2 = \"python\"\np1 = w1 == w1[::-1]\np2 = w2 == w2[::-1]\n",
+      "solution_explanation_ru": "`\"level\"[::-1]` снова `\"level\"`, значит это палиндром. `\"python\"[::-1]` — `\"nohtyp\"`, строки не равны. Результат сравнения — это `bool`, его можно сразу записать в переменную.",
+      "solution_explanation_qq": "`\"level\"[::-1]` qaytadan `\"level\"`, demek bul palindrom. `\"python\"[::-1]` — `\"nohtyp\"`, qatarlar teń emes. Salıstırıw nátiyjesi — `bool`, onı tikkeley ózgeriwshige jazıwǵa boladı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что вернёт `\"Python\"[0]`?",
+      "text_qq": "`\"Python\"[0]` ne qaytaradı?",
+      "options_ru": [
+        "`'P'`",
+        "`'p'`",
+        "`'y'`",
+        "`'Python'`"
+      ],
+      "options_qq": [
+        "`'P'`",
+        "`'p'`",
+        "`'y'`",
+        "`'Python'`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Индексация начинается с нуля, поэтому символ с индексом 0 — первый: `'P'`. Регистр сохраняется.",
+      "explanation_qq": "Indekslew nolden baslanadı, sonlıqtan 0 indeksli belgi — birinshisi: `'P'`. Hárip úlkenligi saqlanadı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что вернёт `\"Python\"[-1]`?",
+      "text_qq": "`\"Python\"[-1]` ne qaytaradı?",
+      "options_ru": [
+        "`'P'`",
+        "`'o'`",
+        "`'n'`",
+        "Ошибку `IndexError`"
+      ],
+      "options_qq": [
+        "`'P'`",
+        "`'o'`",
+        "`'n'`",
+        "`IndexError` qátesin"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Отрицательный индекс считает с конца: `-1` — последний символ, то есть `'n'`. Ошибки нет, потому что индекс `-1` допустим.",
+      "explanation_qq": "Teris indeks aqırınan sanaydı: `-1` — sońǵı belgi, yaǵnıy `'n'`. Qátelik joq, sebebi `-1` indeksi jaramlı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт `\"Python\"[1:4]`?",
+      "text_qq": "`\"Python\"[1:4]` ne qaytaradı?",
+      "options_ru": [
+        "`'yt'`",
+        "`'yth'`",
+        "`'ytho'`",
+        "`'Pyt'`"
+      ],
+      "options_qq": [
+        "`'yt'`",
+        "`'yth'`",
+        "`'ytho'`",
+        "`'Pyt'`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Срез берёт индексы 1, 2 и 3 (`y`, `t`, `h`), правая граница 4 не входит. Получается `'yth'` — три символа.",
+      "explanation_qq": "Kesim 1, 2 hám 3 indeksterdi (`y`, `t`, `h`) aladı, ońǵı shegara 4 kirmeydi. `'yth'` shıǵadı — úsh belgi."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что вернёт `\"Python\"[::-1]`?",
+      "text_qq": "`\"Python\"[::-1]` ne qaytaradı?",
+      "options_ru": [
+        "`'Python'`",
+        "`'nohtyp'`",
+        "`'Pytho'`",
+        "`'nohtyP'`"
+      ],
+      "options_qq": [
+        "`'Python'`",
+        "`'nohtyp'`",
+        "`'Pytho'`",
+        "`'nohtyP'`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Шаг `-1` читает строку справа налево. Регистр букв сохраняется, поэтому заглавная `P` оказывается в конце: `'nohtyP'`.",
+      "explanation_qq": "`-1` qádemi qatardı ońnan shepke qaray oqıydı. Háripler úlkenligi saqlanadı, sonlıqtan úlken `P` aqırında turadı: `'nohtyP'`."
+    },
+    {
+      "number": 5,
+      "text_ru": "Чему равно `len(\"a b\")`?",
+      "text_qq": "`len(\"a b\")` nege teń?",
+      "options_ru": [
+        "`2`",
+        "`3`",
+        "`4`",
+        "Будет ошибка"
+      ],
+      "options_qq": [
+        "`2`",
+        "`3`",
+        "`4`",
+        "Qátelik boladı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Пробел — тоже символ. В строке `\"a b\"` три символа: `a`, пробел и `b`. Поэтому длина равна `3`.",
+      "explanation_qq": "Probel de belgi. `\"a b\"` qatarında úsh belgi bar: `a`, probel hám `b`. Sonlıqtan uzınlıq `3` ke teń."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что вернёт `\"  hi \".strip()`?",
+      "text_qq": "`\"  hi \".strip()` ne qaytaradı?",
+      "options_ru": [
+        "`'  hi '`",
+        "`'hi '`",
+        "`'hi'`",
+        "`' hi'`"
+      ],
+      "options_qq": [
+        "`'  hi '`",
+        "`'hi '`",
+        "`'hi'`",
+        "`' hi'`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`strip()` убирает пробелы с обоих краёв строки, внутри строки они не затрагиваются. Остаётся `'hi'`.",
+      "explanation_qq": "`strip()` qatardıń eki shetindegi probellerdi alıp taslaydı, qatar ishindegilerine tiymeydi. `'hi'` qaladı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что произойдёт при выполнении `s = \"Python\"; s[0] = \"J\"`?",
+      "text_qq": "`s = \"Python\"; s[0] = \"J\"` orınlanǵanda ne boladı?",
+      "options_ru": [
+        "Строка станет `'Jython'`",
+        "Строка станет `'Jython'`, а старая останется в памяти",
+        "Ничего не изменится, ошибки не будет",
+        "Возникнет `TypeError`: строки неизменяемы"
+      ],
+      "options_qq": [
+        "Qatar `'Jython'` bolıp qaladı",
+        "Qatar `'Jython'` boladı, al eskisi jadta qaladı",
+        "Hesh nárse ózgermeydi, qátelik bolmaydı",
+        "`TypeError` payda boladı: qatarlar ózgermeydi"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Строки неизменяемы: присваивание по индексу запрещено и вызывает `TypeError`. Чтобы «заменить» символ, строят новую строку: `\"J\" + s[1:]`.",
+      "explanation_qq": "Qatarlar ózgermeydi: indeks boyınsha mán beriw qadaǵan etilgen hám `TypeError` beredi. Belgini «almastırıw» ushın jańa qatar quraladı: `\"J\" + s[1:]`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Чему равно `\"Py\" in \"Python\"`?",
+      "text_qq": "`\"Py\" in \"Python\"` nege teń?",
+      "options_ru": [
+        "`True`",
+        "`False`",
+        "Ошибка",
+        "`'Py'`"
+      ],
+      "options_qq": [
+        "`True`",
+        "`False`",
+        "Qátelik",
+        "`'Py'`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Оператор `in` проверяет, входит ли подстрока в строку, и возвращает `bool`. `\"Py\"` встречается в начале слова, поэтому `True`.",
+      "explanation_qq": "`in` operatorı astıńǵı qatardıń qatarǵa kiretuǵının tekseredi hám `bool` qaytaradı. `\"Py\"` sózdiń basında ushırasadı, sonlıqtan `True`."
+    },
+    {
+      "number": 9,
+      "text_ru": "Чему равно `\"banana\".count(\"an\")`?",
+      "text_qq": "`\"banana\".count(\"an\")` nege teń?",
+      "options_ru": [
+        "`1`",
+        "`3`",
+        "`2`",
+        "`6`"
+      ],
+      "options_qq": [
+        "`1`",
+        "`3`",
+        "`2`",
+        "`6`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Подстрока `an` встречается дважды: в позициях 1 и 3 (`b-an-an-a`). Поэтому результат `2`.",
+      "explanation_qq": "`an` astıńǵı qatarı eki ret ushırasadı: 1 hám 3 pozitsiyalarda (`b-an-an-a`). Sonlıqtan nátiyje `2`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что вернёт `\"abc\".find(\"z\")`?",
+      "text_qq": "`\"abc\".find(\"z\")` ne qaytaradı?",
+      "options_ru": [
+        "`0`",
+        "`False`",
+        "Ошибку `ValueError`",
+        "`-1`"
+      ],
+      "options_qq": [
+        "`0`",
+        "`False`",
+        "`ValueError` qátesin",
+        "`-1`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Если подстрока не найдена, `find` возвращает `-1` и не вызывает ошибку. Поэтому результат нужно сравнивать с `-1`, а не с `False`.",
+      "explanation_qq": "Astıńǵı qatar tabılmasa, `find` `-1` qaytaradı hám qátelik bermeydi. Sonlıqtan nátiyjeni `False` penen emes, `-1` penen salıstırıw kerek."
+    }
+  ]
+}

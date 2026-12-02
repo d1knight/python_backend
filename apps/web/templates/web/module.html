@@ -1,0 +1,66 @@
+{% extends "web/base.html" %}
+{% load web_extras %}
+{% block title %}{{ module.title_ru }}{% endblock %}
+{% block content %}
+<nav class="crumbs">
+  <a class="back-btn" href="{% url 'home' %}" aria-label="Back">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </a>
+  <a href="{% url 'home' %}">{% bi "Главная" "Bas bet" %}</a>
+  <span class="crumbs__sep">›</span>
+  <span>{% tr module "title" %}</span>
+</nav>
+
+<section class="page-head">
+  <div>
+    <h1>{% tr module "title" %}</h1>
+    <p class="muted">{% tr module "description" %}</p>
+  </div>
+  <div class="module-summary">
+    <span class="pill-tag">{% bi "Пройдено" "Ótildi" %}: <strong>{{ done_count }}/{{ lessons|length }}</strong></span>
+  </div>
+</section>
+
+<section class="table-card">
+  <div class="lessons-head">
+    <span>№</span>
+    <span>{% bi "Урок" "Sabaq" %}</span>
+    <span class="lessons-head__code">{% bi "Код" "Kod" %}</span>
+    <span class="lessons-head__status">{% bi "Статус" "Jaǵdayı" %}</span>
+    <span></span>
+  </div>
+  <ol class="lessons">
+    {% for lesson in lessons %}
+    <li>
+      <a class="lesson-row" href="{% url 'lesson' lesson.slug %}">
+        <span class="lesson-row__num">{{ lesson.order }}</span>
+        <span class="lesson-row__title">
+          {% tr lesson "title" %}
+          {% if not lesson.is_published %}<span class="badge">draft</span>{% endif %}
+        </span>
+        <span class="lesson-row__code">
+          <span class="code-pill">{{ lesson.slug|upper }}</span>
+        </span>
+        <span class="lesson-row__status">
+          {% if lesson.is_done %}
+            <span class="badge badge--ok">✓ {% bi "Пройден" "Ótildi" %}</span>
+          {% else %}
+            <span class="badge">{% bi "Открыт" "Ashıq" %}</span>
+          {% endif %}
+        </span>
+        <span class="lesson-row__go" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+    </li>
+    {% empty %}
+    <li class="lessons-empty muted">{% bi "Уроки скоро появятся." "Sabaqlar tez arada payda boladı." %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

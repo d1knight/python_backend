@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l27",
+    "order": 27,
+    "title_ru": "Классы и объекты: __init__, атрибуты, методы",
+    "title_qq": "Klaslar hám obyektler: __init__, atributlar, metodlar",
+    "analogy_ru": "Архитектор рисует **чертёж** квартиры: две комнаты, кухня, где розетки, как работает дверной замок. По одному чертежу строят сотни настоящих квартир.\n\n- **Класс** — это чертёж. В нём описано, *какие* данные будут у каждой квартиры и *что* она умеет.\n- **Объект** — настоящая квартира, построенная по чертежу. У квартиры №12 свои жильцы и свой цвет стен, у квартиры №40 — свои. Это **атрибуты**.\n- **Методы** — то, что квартира умеет: открыть дверь, включить свет. Правила одинаковые для всех квартир, а результат у каждой свой: включив свет в №12, вы не зажжёте его в №40.\n- **`__init__`** — сдача квартиры жильцам: в момент создания в неё «заносят» начальные данные.\n- **`self`** — слова «эта квартира»: метод всегда знает, в какой именно квартире его вызвали.",
+    "analogy_qq": "Arxitektor kvartiranıń **sızılmasın** sızadı: eki bólme, as úy, rozetkalar qay jerde, esik qulpı qalay isleydi. Bir sızılma boyınsha júzlegen haqıyqıy kvartiralar salınadı.\n\n- **Klass** — bul sızılma. Onda hár kvartirada *qanday* maǵlıwmatlar bolatuǵını hám onıń *ne* isley alatuǵını jazılǵan.\n- **Obyekt** — sızılma boyınsha salınǵan haqıyqıy kvartira. 12-kvartiranıń óz turǵınları hám óz diywal reńi bar, 40-kvartiranıń — óziniki. Bular — **atributlar**.\n- **Metodlar** — kvartiranıń qolınan keletuǵın nárseler: esikti ashıw, shıraqtı jaǵıw. Qaǵıydalar barlıq kvartiralar ushın birdey, al nátiyje hárqaysısında óz aldına: 12-kvartirada shıraqtı jaqsańız, 40-kvartirada ol janbaydı.\n- **`__init__`** — kvartiranı turǵınlarǵa tapsırıw: jaratılǵan waqıtta oǵan baslanǵısh maǵlıwmatlar «kirgiziledi».\n- **`self`** — «usı kvartira» degen sóz: metod ózin qaysı kvartirada shaqırǵanın hár dayım biledi.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 350\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"class as a blueprint and two objects created from it\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Класс — чертёж, объекты — квартиры по нему</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Klass — sızılma, obyektler — ol boyınsha salınǵan kvartiralar</text><rect x=\"20\" y=\"44\" width=\"280\" height=\"214\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"44\" width=\"280\" height=\"32\" rx=\"12\" class=\"dg-box dg-float\"/><text x=\"160\" y=\"65\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">class Student</text><text data-l=\"ru\" x=\"36\" y=\"100\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">school = \"IT-академия\"</text><text data-l=\"qq\" x=\"36\" y=\"100\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">school = \"IT-akademiya\"</text><text data-l=\"ru\" x=\"36\" y=\"120\" text-anchor=\"start\" class=\"dg-cap2\">атрибут класса — один на всех</text><text data-l=\"qq\" x=\"36\" y=\"120\" text-anchor=\"start\" class=\"dg-cap2\">klass atributı — hámmesi ushın bireew</text><line x1=\"36\" y1=\"134\" x2=\"284\" y2=\"134\" class=\"dg-line2\"/><text x=\"36\" y=\"156\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">__init__(self, name, group)</text><text x=\"36\" y=\"178\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">add_grade(self, grade)</text><text x=\"36\" y=\"200\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">average(self)</text><text x=\"36\" y=\"222\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">describe(self)</text><text data-l=\"ru\" x=\"36\" y=\"246\" text-anchor=\"start\" class=\"dg-cap2\">методы — общие для всех объектов</text><text data-l=\"qq\" x=\"36\" y=\"246\" text-anchor=\"start\" class=\"dg-cap2\">metodlar — barlıq obyektler ushın ulıwma</text><rect x=\"440\" y=\"44\" width=\"300\" height=\"104\" rx=\"12\" class=\"dg-card\"/><rect x=\"440\" y=\"44\" width=\"300\" height=\"30\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"590\" y=\"64\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">neslixan</text><text x=\"456\" y=\"96\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">name   = \"Neslixan\"</text><text x=\"456\" y=\"116\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">group  = \"PY-1\"</text><text x=\"456\" y=\"136\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">grades = [5, 4, 5]</text><rect x=\"440\" y=\"164\" width=\"300\" height=\"104\" rx=\"12\" class=\"dg-card\"/><rect x=\"440\" y=\"164\" width=\"300\" height=\"30\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"590\" y=\"184\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">maman</text><text x=\"456\" y=\"216\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">name   = \"Maman\"</text><text x=\"456\" y=\"236\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">group  = \"PY-1\"</text><text x=\"456\" y=\"256\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">grades = [3]</text><line x1=\"302\" y1=\"96\" x2=\"436\" y2=\"80\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><line x1=\"302\" y1=\"200\" x2=\"436\" y2=\"214\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"370\" y=\"146\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">Student(...)</text><text data-l=\"ru\" x=\"370\" y=\"166\" text-anchor=\"middle\" class=\"dg-cap2\">создать</text><text data-l=\"qq\" x=\"370\" y=\"166\" text-anchor=\"middle\" class=\"dg-cap2\">jaratıw</text><text data-l=\"ru\" x=\"20\" y=\"294\" text-anchor=\"start\" class=\"dg-cap2\">self — это сам объект, у которого вызвали метод:</text><text data-l=\"qq\" x=\"20\" y=\"294\" text-anchor=\"start\" class=\"dg-cap2\">self — metod shaqırılǵan obyekttiń ózi:</text><text x=\"20\" y=\"318\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">neslixan.add_grade(5)   →   Student.add_grade(neslixan, 5)</text><text data-l=\"ru\" x=\"20\" y=\"340\" text-anchor=\"start\" class=\"dg-cap2\">атрибуты у каждого объекта свои, методы и school — одни на всех</text><text data-l=\"qq\" x=\"20\" y=\"340\" text-anchor=\"start\" class=\"dg-cap2\">atributlar hár obyekttiń óziniki, metodlar hám school — hámmesi ushın bireew</text></svg>",
+    "theory_ru": "## Зачем нужны классы\n\nДо сих пор данные и действия жили отдельно:\n\n```python\nstudent = {\"name\": \"Neslixan\", \"grades\": []}\n\ndef add_grade(student, grade):\n    student[\"grades\"].append(grade)\n```\n\nПока студент один — терпимо. Когда в программе появляются студенты, группы, курсы и платежи, легко передать в функцию не тот словарь или ошибиться в ключе (`\"grade\"` вместо `\"grades\"`). **Класс** собирает данные и функции для работы с ними в одном месте.\n\n## Класс и объект\n\n```python\nclass Student:          # имя класса — с большой буквы (CamelCase)\n    pass\n\ns1 = Student()          # создаём объект (экземпляр) — вызываем класс как функцию\ns2 = Student()\nprint(type(s1).__name__)          # Student\nprint(isinstance(s1, Student))    # True\nprint(s1 is s2)                   # False — это два разных объекта\n```\n\nКласс один, а объектов по нему можно создать сколько угодно. Вы уже пользовались объектами встроенных классов: `\"abc\"` — объект класса `str`, `[1, 2]` — объект класса `list`, а `.upper()` и `.append()` — их методы.\n\n## `__init__` и `self`\n\n```python\nclass Student:\n    def __init__(self, name, group):\n        self.name = name          # атрибут объекта\n        self.group = group\n        self.grades = []          # у каждого свой пустой список\n\nneslixan = Student(\"Neslixan\", \"PY-1\")\nprint(neslixan.name, neslixan.group)   # Neslixan PY-1\n```\n\n- `__init__` (по два подчёркивания с каждой стороны) Python вызывает **сам** сразу после создания объекта. Аргументы из `Student(\"Neslixan\", \"PY-1\")` попадают в `name` и `group`.\n- `self` — это создаваемый объект. `self.name = name` означает «сохрани имя **в этом объекте**».\n- Без `self.` переменная `name` осталась бы локальной и исчезла бы после `__init__`.\n\n## Методы\n\nМетод — это функция внутри класса. Её первый параметр всегда `self`:\n\n```python\nclass Student:\n    def __init__(self, name):\n        self.name = name\n        self.grades = []\n\n    def add_grade(self, grade):\n        self.grades.append(grade)\n\n    def average(self):\n        if not self.grades:\n            return 0\n        return sum(self.grades) / len(self.grades)\n\nmaman = Student(\"Maman\")\nmaman.add_grade(5)\nmaman.add_grade(4)\nprint(maman.average())        # 4.5\n```\n\nПри вызове `maman.add_grade(5)` Python сам подставляет объект в `self`. Эта запись — сокращение для `Student.add_grade(maman, 5)`. Поэтому в определении метода параметров на один больше, чем при вызове.\n\nМетод может вызывать другие методы того же объекта — тоже через `self`:\n\n```python\n    def describe(self):\n        return f\"{self.name}: {self.average()}\"\n```\n\n## Атрибуты класса\n\nПеременная, объявленная прямо в теле класса (вне методов), принадлежит **классу** и общая для всех объектов:\n\n```python\nclass Student:\n    school = \"IT-академия\"        # атрибут класса\n\n    def __init__(self, name):\n        self.name = name          # атрибут объекта\n\na = Student(\"Gulnara\")\nb = Student(\"Ruslan\")\nprint(a.school, b.school)       # IT-академия IT-академия\nStudent.school = \"Python-академия\"\nprint(a.school)                 # Python-академия — изменилось у всех\n```\n\nАтрибут ищется так: сначала в объекте, потом в классе. Если присвоить `a.school = \"...\"`, у объекта `a` появится **свой** атрибут, который заслонит классный, — остальные объекты этого не заметят.\n\n| | Атрибут объекта | Атрибут класса |\n|---|---|---|\n| Где создаётся | в `__init__` через `self.` | в теле класса |\n| Чей | у каждого объекта свой | один на всех |\n| Пример | имя, оценки, баланс | название школы, ставка налога, счётчик объектов |\n\n⚠️ Не делайте атрибутом класса **изменяемый** объект (`members = []`): список будет один на всех, и `append` у одного объекта «появится» у всех. Списки и словари создавайте в `__init__`.\n\n## Объекты — это ссылки\n\nКак и списки (урок 15), объекты не копируются при присваивании:\n\n```python\na = Student(\"Gulzira\")\nb = a                 # не копия! второе имя того же объекта\nb.name = \"Shaxsanem\"\nprint(a.name)         # Shaxsanem\n```\n\nПоэтому функция или метод, получившие объект, могут его изменить — и часто именно для этого объект и передают.\n\n## Печать объекта — пока некрасиво\n\n```python\nprint(a)      # <__main__.Student object at 0x0000021F...>\n```\n\nPython не знает, как показывать ваш объект, и печатает имя класса и адрес в памяти. Пока пишите метод вроде `describe()`; красивый вывод через `__str__` — в уроке 30.\n\n## Проверка данных в методах\n\nМетод — хорошее место, чтобы не пустить в объект неверные данные (урок 26):\n\n```python\n    def add_grade(self, grade):\n        if not 1 <= grade <= 5:\n            raise ValueError(\"оценка должна быть от 1 до 5\")\n        self.grades.append(grade)\n```\n\nОбъект сам следит за своей правильностью: через метод в `grades` не попадёт оценка `7`. Как запретить менять атрибуты напрямую, в обход методов, — урок 28.",
+    "theory_qq": "## Klaslar ne ushın kerek\n\nUsı waqıtqa shekem maǵlıwmatlar hám háreketler bólek jasadı:\n\n```python\nstudent = {\"name\": \"Neslixan\", \"grades\": []}\n\ndef add_grade(student, grade):\n    student[\"grades\"].append(grade)\n```\n\nStudent bireew bolsa — shıdawǵa boladı. Baǵdarlamada studentler, toparlar, kurslar hám tólemler payda bolǵanda, funkciyaǵa basqa sózlikti berip jiberiw yamasa giltte qátelesiw ańsat (`\"grades\"` tıń ornına `\"grade\"`). **Klass** maǵlıwmatlardı hám olar menen islewge arnalǵan funkciyalardı bir jerge jıynaydı.\n\n## Klass hám obyekt\n\n```python\nclass Student:          # klass atı — bas háripten (CamelCase)\n    pass\n\ns1 = Student()          # obyekt (nusqa) jaratamız — klasstı funkciya sıyaqlı shaqıramız\ns2 = Student()\nprint(type(s1).__name__)          # Student\nprint(isinstance(s1, Student))    # True\nprint(s1 is s2)                   # False — bul eki túrli obyekt\n```\n\nKlass bireew, al ol boyınsha qálegenshe obyekt jaratıwǵa boladı. Siz ishki klaslardıń obyektlerin burın da qollandıńız: `\"abc\"` — `str` klassınıń obyekti, `[1, 2]` — `list` klassınıń obyekti, al `.upper()` hám `.append()` — olardıń metodları.\n\n## `__init__` hám `self`\n\n```python\nclass Student:\n    def __init__(self, name, group):\n        self.name = name          # obyekt atributı\n        self.group = group\n        self.grades = []          # hárkimde óz bos dizimi\n\nneslixan = Student(\"Neslixan\", \"PY-1\")\nprint(neslixan.name, neslixan.group)   # Neslixan PY-1\n```\n\n- `__init__` ti (hár tárepinde eki astı sızıqsha) Python obyekt jaratılǵannan keyin dárhal **ózi** shaqıradı. `Student(\"Neslixan\", \"PY-1\")` degi argumentler `name` hám `group` qa túsedi.\n- `self` — jaratılıp atırǵan obyekt. `self.name = name` «attı **usı obyektke** saqla» degendi bildiredi.\n- `self.` bolmasa, `name` ózgeriwshisi lokal bolıp qalar edi hám `__init__` tan keyin joǵalar edi.\n\n## Metodlar\n\nMetod — bul klass ishindegi funkciya. Onıń birinshi parametri hár dayım `self`:\n\n```python\nclass Student:\n    def __init__(self, name):\n        self.name = name\n        self.grades = []\n\n    def add_grade(self, grade):\n        self.grades.append(grade)\n\n    def average(self):\n        if not self.grades:\n            return 0\n        return sum(self.grades) / len(self.grades)\n\nmaman = Student(\"Maman\")\nmaman.add_grade(5)\nmaman.add_grade(4)\nprint(maman.average())        # 4.5\n```\n\n`maman.add_grade(5)` shaqırılǵanda Python obyektti `self` ke ózi qoyadı. Bul jazıw — `Student.add_grade(maman, 5)` tıń qısqartpası. Sonlıqtan metodtıń anıqlamasında parametrler shaqırıwdaǵıdan birewge kóp.\n\nMetod sol obyekttiń basqa metodların da shaqıra aladı — bul da `self` arqalı:\n\n```python\n    def describe(self):\n        return f\"{self.name}: {self.average()}\"\n```\n\n## Klass atributları\n\nKlasstıń ishinde (metodlardan tısqarı) tikkeley járiyalanǵan ózgeriwshi **klassqa** tiyisli hám barlıq obyektler ushın ulıwma:\n\n```python\nclass Student:\n    school = \"IT-akademiya\"       # klass atributı\n\n    def __init__(self, name):\n        self.name = name          # obyekt atributı\n\na = Student(\"Gulnara\")\nb = Student(\"Ruslan\")\nprint(a.school, b.school)       # IT-akademiya IT-akademiya\nStudent.school = \"Python-akademiya\"\nprint(a.school)                 # Python-akademiya — hámmesinde ózgerdi\n```\n\nAtribut bılay izlenedi: aldın obyektten, keyin klasstan. Eger `a.school = \"...\"` dep mánis berseńiz, `a` obyektinde klasstıkın jabıp turatuǵın **óziniń** atributı payda boladı — basqa obyektler munı sezbeydi.\n\n| | Obyekt atributı | Klass atributı |\n|---|---|---|\n| Qay jerde jaratıladı | `__init__` ta `self.` arqalı | klasstıń ishinde |\n| Kimdiki | hár obyekttiń óziniki | barlıǵı ushın bireew |\n| Mısal | at, bahalar, balans | mekteptiń atı, salıq stavkası, obyektler sanawıshı |\n\n⚠️ Klass atributın **ózgermeli** obyekt etpeń (`members = []`): dizim barlıǵı ushın bireew boladı, hám bir obyekttegi `append` hámmesinde «payda boladı». Dizimler menen sózliklerdi `__init__` ta jaratıń.\n\n## Obyektler — bul siltemeler\n\nDizimler sıyaqlı (15-sabaq), obyektler mánis bergende kóshirilmeydi:\n\n```python\na = Student(\"Gulzira\")\nb = a                 # kóshirme emes! sol obyekttiń ekinshi atı\nb.name = \"Shaxsanem\"\nprint(a.name)         # Shaxsanem\n```\n\nSonlıqtan obyektti alǵan funkciya yamasa metod onı ózgerte aladı — kóbinese obyekt tap usı ushın beriledi.\n\n## Obyektti shıǵarıw — házirshe sulıw emes\n\n```python\nprint(a)      # <__main__.Student object at 0x0000021F...>\n```\n\nPython obyektińizdi qalay kórsetiwdi bilmeydi hám klasstıń atın hám yadtaǵı adresin shıǵaradı. Házirshe `describe()` sıyaqlı metod jazıń; `__str__` arqalı sulıw shıǵarıw — 30-sabaqta.\n\n## Metodlarda maǵlıwmattı tekseriw\n\nMetod — obyektke nadurıs maǵlıwmattı jibermewdiń jaqsı ornı (26-sabaq):\n\n```python\n    def add_grade(self, grade):\n        if not 1 <= grade <= 5:\n            raise ValueError(\"baha 1 den 5 ke shekem bolıwı kerek\")\n        self.grades.append(grade)\n```\n\nObyekt óziniń durıslıǵın ózi baqlaydı: metod arqalı `grades` qa `7` bahası túspeydi. Atributlardı metodlardı aylanıp ótip tikkeley ózgertiwdi qalay qadaǵan etiw — 28-sabaqta.",
+    "code_example_ru": "class Student:\n    school = \"IT-академия\"\n\n    def __init__(self, name, group):\n        self.name = name\n        self.group = group\n        self.grades = []\n\n    def add_grade(self, grade):\n        if not 1 <= grade <= 5:\n            raise ValueError(\"оценка должна быть от 1 до 5\")\n        self.grades.append(grade)\n\n    def average(self):\n        if not self.grades:\n            return 0\n        return round(sum(self.grades) / len(self.grades), 1)\n\n    def describe(self):\n        return f\"{self.name} ({self.group}): средний балл {self.average()}\"\n\n\nneslixan = Student(\"Neslixan\", \"PY-1\")\nmaman = Student(\"Maman\", \"PY-1\")\n\nfor g in [5, 4, 5]:\n    neslixan.add_grade(g)\nmaman.add_grade(3)\n\ntry:\n    maman.add_grade(7)\nexcept ValueError as e:\n    print(\"Ошибка:\", e)\n\nprint(neslixan.describe())\nprint(maman.describe())\nprint(neslixan.grades, maman.grades)\nprint(neslixan.school, maman.school)\n\nStudent.school = \"Python-академия\"\nprint(maman.school)\n\nbest = max([neslixan, maman], key=lambda s: s.average())\nprint(\"Лучший результат:\", best.name)\nprint(type(maman).__name__, isinstance(maman, Student))\n",
+    "code_example_qq": "class Student:\n    school = \"IT-akademiya\"\n\n    def __init__(self, name, group):\n        self.name = name\n        self.group = group\n        self.grades = []\n\n    def add_grade(self, grade):\n        if not 1 <= grade <= 5:\n            raise ValueError(\"baha 1 den 5 ke shekem bolıwı kerek\")\n        self.grades.append(grade)\n\n    def average(self):\n        if not self.grades:\n            return 0\n        return round(sum(self.grades) / len(self.grades), 1)\n\n    def describe(self):\n        return f\"{self.name} ({self.group}): ortasha ball {self.average()}\"\n\n\nneslixan = Student(\"Neslixan\", \"PY-1\")\nmaman = Student(\"Maman\", \"PY-1\")\n\nfor g in [5, 4, 5]:\n    neslixan.add_grade(g)\nmaman.add_grade(3)\n\ntry:\n    maman.add_grade(7)\nexcept ValueError as e:\n    print(\"Qátelik:\", e)\n\nprint(neslixan.describe())\nprint(maman.describe())\nprint(neslixan.grades, maman.grades)\nprint(neslixan.school, maman.school)\n\nStudent.school = \"Python-akademiya\"\nprint(maman.school)\n\nbest = max([neslixan, maman], key=lambda s: s.average())\nprint(\"Eń jaqsı nátiyje:\", best.name)\nprint(type(maman).__name__, isinstance(maman, Student))\n",
+    "code_walkthrough_ru": "1. `class Student:` — объявляем класс-чертёж. Строка `school = \"IT-академия\"` — атрибут класса, один на всех студентов.\n2. `def __init__(self, name, group):` — вызывается при каждом `Student(...)`: сохраняет имя и группу в объект и создаёт **свой** пустой список `grades`.\n3. `add_grade` проверяет оценку: вне диапазона 1..5 — `raise ValueError`, иначе добавляет её в `self.grades` — в список именно того объекта, у которого вызван метод.\n4. `average` для пустого списка возвращает 0 (без деления на ноль), иначе — среднее, округлённое до десятых.\n5. `describe` собирает строку и вызывает другой метод того же объекта: `self.average()`.\n6. `neslixan = Student(\"Neslixan\", \"PY-1\")` и `maman = Student(\"Maman\", \"PY-1\")` — два независимых объекта по одному чертежу.\n7. Цикл добавляет Neslixan оценки 5, 4, 5; Maman получает 3. Вызов `maman.add_grade(7)` выбрасывает ошибку, `except` печатает `Ошибка: оценка должна быть от 1 до 5`, а неверная оценка в список не попадает.\n8. `describe()` печатает `Neslixan (PY-1): средний балл 4.7` (14 / 3 ≈ 4.67 → 4.7) и `Maman (PY-1): средний балл 3.0`.\n9. `print(neslixan.grades, maman.grades)` → `[5, 4, 5] [3]`: списки разные, потому что каждый создан в своём вызове `__init__`.\n10. `neslixan.school, maman.school` → `IT-академия IT-академия`: своего `school` у объектов нет, Python находит его в классе. После `Student.school = \"Python-академия\"` новое значение видят все: `Python-академия`.\n11. `max(..., key=lambda s: s.average())` сравнивает объекты по результату метода (урок 20): `Лучший результат: Neslixan`. Последняя строка — `Student True`: имя класса объекта и проверка `isinstance`.",
+    "code_walkthrough_qq": "1. `class Student:` — klass-sızılmanı járiyalaymız. `school = \"IT-akademiya\"` qatarı — klass atributı, barlıq studentler ushın bireew.\n2. `def __init__(self, name, group):` — hár `Student(...)` te shaqırıladı: attı hám topardı obyektke saqlaydı hám **óziniń** bos `grades` dizimin jaratadı.\n3. `add_grade` bahanı tekseredi: 1..5 aralıǵınan tısqarı bolsa — `raise ValueError`, bolmasa onı `self.grades` qa qosadı — tap metod shaqırılǵan obyekttiń dizimine.\n4. `average` bos dizim ushın 0 di qaytaradı (nolge bóliwsiz), bolmasa — onlıqlarǵa shekem dóńgeleklengen ortasha mánisti.\n5. `describe` qatardı jıynaydı hám sol obyekttiń basqa metodın shaqıradı: `self.average()`.\n6. `neslixan = Student(\"Neslixan\", \"PY-1\")` hám `maman = Student(\"Maman\", \"PY-1\")` — bir sızılma boyınsha eki ǵárezsiz obyekt.\n7. Cikl Neslixanǵa 5, 4, 5 bahaların qosadı; Maman 3 aladı. `maman.add_grade(7)` shaqırıwı qátelik ılaqtıradı, `except` `Qátelik: baha 1 den 5 ke shekem bolıwı kerek` dep shıǵaradı, al nadurıs baha dizimge túspeydi.\n8. `describe()` `Neslixan (PY-1): ortasha ball 4.7` (14 / 3 ≈ 4.67 → 4.7) hám `Maman (PY-1): ortasha ball 3.0` shıǵaradı.\n9. `print(neslixan.grades, maman.grades)` → `[5, 4, 5] [3]`: dizimler hár túrli, sebebi hárqaysısı óz `__init__` shaqırıwında jaratılǵan.\n10. `neslixan.school, maman.school` → `IT-akademiya IT-akademiya`: obyektlerde óz `school` ı joq, Python onı klasstan tabadı. `Student.school = \"Python-akademiya\"` dan keyin jańa mánisti hámmesi kóredi: `Python-akademiya`.\n11. `max(..., key=lambda s: s.average())` obyektlerdi metodtıń nátiyjesi boyınsha salıstıradı (20-sabaq): `Eń jaqsı nátiyje: Neslixan`. Sońǵı qatar — `Student True`: obyekt klassınıń atı hám `isinstance` tekseriwi.",
+    "common_mistakes_ru": "1. **Забыли `self` в параметрах метода:** `def average():` → при вызове `s.average()` будет `TypeError: average() takes 0 positional arguments but 1 was given`.\n2. **Забыли `self.` перед атрибутом:** `name = name` в `__init__` создаёт локальную переменную, атрибута у объекта не будет — потом `AttributeError`.\n3. **Изменяемый атрибут класса:** `grades = []` в теле класса — один список на всех студентов. Списки и словари создавайте в `__init__`.\n4. **`self.count += 1` вместо `Student.count += 1`:** у объекта появляется свой атрибут `count`, а счётчик класса не меняется.\n5. **Метод без скобок:** `print(s.average)` печатает `<bound method ...>`, а не результат. Нужно `s.average()`.\n6. **Опечатка в `__init__`:** `_init_` или `__int__` — Python не вызовет такой метод, и `Student(\"Maman\")` упадёт с `TypeError: Student() takes no arguments`.\n7. **Передают `self` руками:** `s.add_grade(s, 5)` — объект уже подставлен автоматически, аргументов получается слишком много.\n8. **Вызывают метод у класса, а не у объекта:** `Student.add_grade(5)` — пятёрка попадёт в `self`, и не хватит аргумента `grade`.\n9. **Думают, что `b = a` копирует объект:** это второе имя того же объекта, изменения через `b` видны через `a`.\n10. **`return` значения из `__init__`:** `__init__` должен только заполнять объект; `return 5` в нём даст `TypeError: __init__() should return None`.",
+    "common_mistakes_qq": "1. **Metod parametrlerinde `self` umıtılǵan:** `def average():` → `s.average()` shaqırılǵanda `TypeError: average() takes 0 positional arguments but 1 was given` boladı.\n2. **Atributtıń aldında `self.` umıtılǵan:** `__init__` taǵı `name = name` lokal ózgeriwshi jaratadı, obyektte atribut bolmaydı — keyin `AttributeError`.\n3. **Ózgermeli klass atributı:** klass ishindegi `grades = []` — barlıq studentler ushın bir dizim. Dizimler menen sózliklerdi `__init__` ta jaratıń.\n4. **`Student.count += 1` diń ornına `self.count += 1`:** obyektte óz `count` atributı payda boladı, al klass sanawıshı ózgermeydi.\n5. **Qawsırmasız metod:** `print(s.average)` nátiyjeni emes, `<bound method ...>` ti shıǵaradı. `s.average()` kerek.\n6. **`__init__` te qáte jazıw:** `_init_` yamasa `__int__` — Python bunday metodtı shaqırmaydı, hám `Student(\"Maman\")` `TypeError: Student() takes no arguments` penen toqtaydı.\n7. **`self` ti qolda beriw:** `s.add_grade(s, 5)` — obyekt avtomat túrde qoyılǵan, argumentler júdá kóp bolıp ketedi.\n8. **Metodtı obyektten emes, klasstan shaqırıw:** `Student.add_grade(5)` — bes `self` ke túsedi hám `grade` argumenti jetispeydi.\n9. **`b = a` obyektti kóshiredi dep oylaw:** bul sol obyekttiń ekinshi atı, `b` arqalı ózgerisler `a` arqalı da kórinedi.\n10. **`__init__` ten mánis qaytarıw:** `__init__` tek obyektti toltırıwı kerek; onda `return 5` `TypeError: __init__() should return None` beredi."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Создайте класс `Rectangle`: в `__init__(self, width, height)` сохраните стороны в атрибуты `width` и `height`. Добавьте методы `area()` (площадь) и `perimeter()` (периметр).",
+      "statement_qq": "`Rectangle` klassın jaratıń: `__init__(self, width, height)` te tárepleri `width` hám `height` atributlarına saqlań. `area()` (maydanı) hám `perimeter()` (perimetri) metodların qosıń.",
+      "hint_ru": "В `__init__`: `self.width = width` и `self.height = height`. В методах обращайтесь к атрибутам через `self`: `return self.width * self.height`.",
+      "hint_qq": "`__init__` te: `self.width = width` hám `self.height = height`. Metodlarda atributlarǵa `self` arqalı múrájat etiń: `return self.width * self.height`.",
+      "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        # save width and height into self\n        pass\n\n    def area(self):\n        pass\n\n    def perimeter(self):\n        pass\n",
+      "test_code": "r = Rectangle(3, 4)\nassert r.width == 3 and r.height == 4\nassert r.area() == 12\nassert r.perimeter() == 14\nsq = Rectangle(5, 5)\nassert sq.area() == 25 and sq.perimeter() == 20\nassert r.area() == 12\n",
+      "solution_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n",
+      "solution_explanation_ru": "Методы не получают стороны аргументами — они берут их из самого объекта через `self`. Поэтому `r.area()` и `sq.area()` вызываются одинаково, а результат у каждого свой: Python подставляет в `self` то `r`, то `sq`.",
+      "solution_explanation_qq": "Metodlar táreplerdi argument retinde almaydı — olardı `self` arqalı obyekttiń ózinen aladı. Sonlıqtan `r.area()` hám `sq.area()` birdey shaqırıladı, al nátiyje hárqaysısında óziniki: Python `self` ke birese `r` dı, birese `sq` tı qoyadı."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Класс `Counter`: атрибут `value` начинается с `0`. Метод `increment()` увеличивает `value` на 1, метод `reset()` возвращает его к 0. Два счётчика должны работать независимо друг от друга.",
+      "statement_qq": "`Counter` klassı: `value` atributı `0` den baslanadı. `increment()` metodı `value` dı 1 ge kóbeytedi, `reset()` metodı onı 0 ge qaytaradı. Eki sanawısh bir-birinen ǵárezsiz islewi kerek.",
+      "hint_ru": "Внутри метода меняйте атрибут объекта: `self.value += 1`. Без `self.` вы получите `UnboundLocalError` — Python решит, что `value` — локальная переменная.",
+      "hint_qq": "Metod ishinde obyekt atributın ózgertiń: `self.value += 1`. `self.` bolmasa `UnboundLocalError` alasız — Python `value` dı lokal ózgeriwshi dep oylaydı.",
+      "starter_code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        # increase self.value by 1\n        pass\n\n    def reset(self):\n        pass\n",
+      "test_code": "a = Counter()\nb = Counter()\na.increment()\na.increment()\nb.increment()\nassert a.value == 2 and b.value == 1\na.reset()\nassert a.value == 0 and b.value == 1\nfor _ in range(10):\n    b.increment()\nassert b.value == 11\n",
+      "solution_code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\n    def reset(self):\n        self.value = 0\n",
+      "solution_explanation_ru": "У каждого объекта свой атрибут `value`, потому что он создаётся в `__init__` через `self`. Методы ничего не возвращают — они **меняют состояние** объекта. Это главное отличие объекта от обычной функции: он помнит данные между вызовами.",
+      "solution_explanation_qq": "Hár obyekttiń óz `value` atributı bar, sebebi ol `__init__` te `self` arqalı jaratıladı. Metodlar hesh nárse qaytarmaydı — olar obyekttiń **jaǵdayın ózgertedi**. Obyekttiń ápiwayı funkciyadan bas ayırmashılıǵı usı: ol shaqırıwlar arasında maǵlıwmattı este saqlaydı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Класс `BankAccount(owner, balance=0)` с атрибутами `owner`, `balance` и `history` (список операций, изначально пустой). Метод `deposit(amount)` прибавляет сумму, `withdraw(amount)` — вычитает. Каждая операция записывает в `history` число: `amount` при пополнении и `-amount` при снятии. Если `amount <= 0` или для снятия не хватает денег — выбросьте `ValueError`; баланс и история при этом не меняются.",
+      "statement_qq": "`owner`, `balance` hám `history` (ámeller dizimi, baslanǵıshta bos) atributları bar `BankAccount(owner, balance=0)` klassı. `deposit(amount)` metodı summanı qosadı, `withdraw(amount)` — aladı. Hár ámel `history` ge san jazadı: toltırıwda `amount`, alıwda `-amount`. Eger `amount <= 0` bolsa yamasa alıw ushın aqsha jetpese — `ValueError` ılaqtırıń; bunda balans hám tariyx ózgermeydi.",
+      "hint_ru": "Сначала проверки и `raise`, потом изменение: `self.balance += amount` и `self.history.append(amount)`. Тогда при ошибке объект останется в прежнем состоянии.",
+      "hint_qq": "Aldın tekseriwler hám `raise`, keyin ózgertiw: `self.balance += amount` hám `self.history.append(amount)`. Sonda qátelik bolǵanda obyekt burınǵı jaǵdayında qaladı.",
+      "starter_code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n        self.history = []\n\n    def deposit(self, amount):\n        pass\n\n    def withdraw(self, amount):\n        pass\n",
+      "test_code": "acc = BankAccount(\"Maman\")\nassert acc.owner == \"Maman\" and acc.balance == 0 and acc.history == []\nacc.deposit(100)\nacc.withdraw(30)\nassert acc.balance == 70 and acc.history == [100, -30]\nrich = BankAccount(\"Gulzira\", 500)\nassert rich.balance == 500 and rich.history == []\nfor bad in (lambda: acc.withdraw(1000), lambda: acc.deposit(0), lambda: acc.withdraw(-5)):\n    try:\n        bad()\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"expected ValueError\")\nassert acc.balance == 70 and acc.history == [100, -30]\nassert rich.history == []\n",
+      "solution_code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n        self.history = []\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"amount must be positive\")\n        self.balance += amount\n        self.history.append(amount)\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError(\"amount must be positive\")\n        if amount > self.balance:\n            raise ValueError(\"not enough money\")\n        self.balance -= amount\n        self.history.append(-amount)\n",
+      "solution_explanation_ru": "Порядок «сначала проверить, потом менять» делает операцию атомарной: она либо проходит целиком, либо не меняет ничего. `history` создаётся в `__init__`, поэтому у Maman и Gulzira разные журналы. Если бы список был параметром по умолчанию (`history=[]`), он стал бы общим — ловушка из урока 22.",
+      "solution_explanation_qq": "«Aldın tekseriw, keyin ózgertiw» tártibi ámeldi atomar etedi: ol yamasa tolıq orınlanadı, yamasa hesh nárseni ózgertpeydi. `history` `__init__` te jaratıladı, sonlıqtan Maman menen Gulziranıń jurnalları hár túrli. Eger dizim ádettegi mánisli parametr (`history=[]`) bolǵanda, ol ulıwma bolıp qalar edi — 22-sabaqtaǵı qaqpan."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Класс `Product(name, price)`. Атрибут класса `tax_rate = 0.12` — общий налог для всех товаров. Атрибут класса `count` считает, сколько товаров создано: каждый вызов `__init__` увеличивает его на 1. Метод `price_with_tax()` возвращает цену с налогом, округлённую до 2 знаков после запятой.",
+      "statement_qq": "`Product(name, price)` klassı. `tax_rate = 0.12` klass atributı — barlıq tovarlar ushın ulıwma salıq. `count` klass atributı neshe tovar jaratılǵanın sanaydı: `__init__` tiń hár shaqırılıwı onı 1 ge kóbeytedi. `price_with_tax()` metodı útirden keyin 2 belgige shekem dóńgeleklengen, salıq qosılǵan bahanı qaytaradı.",
+      "hint_ru": "Счётчик меняйте через имя класса: `Product.count += 1`. Запись `self.count += 1` создала бы у объекта **свой** атрибут, и общий счётчик остался бы нулём. Налог читать можно через `self.tax_rate` — Python найдёт его в классе.",
+      "hint_qq": "Sanawıshtı klass atı arqalı ózgertiń: `Product.count += 1`. `self.count += 1` jazıwı obyektte **óziniń** atributın jaratar edi, al ulıwma sanawısh nol bolıp qalar edi. Salıqtı `self.tax_rate` arqalı oqıwǵa boladı — Python onı klasstan tabadı.",
+      "starter_code": "class Product:\n    tax_rate = 0.12\n    count = 0\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        # increase the class counter here\n\n    def price_with_tax(self):\n        pass\n",
+      "test_code": "assert Product.count == 0\np1 = Product(\"tea\", 100)\np2 = Product(\"sugar\", 50)\nassert Product.count == 2\nassert \"count\" not in vars(p1), \"use Product.count, not self.count\"\nassert p1.price_with_tax() == 112.0\nassert p2.price_with_tax() == 56.0\nProduct.tax_rate = 0.2\nassert p1.price_with_tax() == 120.0 and p2.price_with_tax() == 60.0\nProduct(\"milk\", 10)\nassert Product.count == 3\n",
+      "solution_code": "class Product:\n    tax_rate = 0.12\n    count = 0\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        Product.count += 1\n\n    def price_with_tax(self):\n        return round(self.price * (1 + self.tax_rate), 2)\n",
+      "solution_explanation_ru": "Изменение `Product.tax_rate` сразу отражается на всех товарах: своего `tax_rate` у объектов нет, и при каждом вызове метода Python ищет его в классе. `round(..., 2)` нужен из-за неточности дробей (урок 4): `100 * 1.12` даёт `112.00000000000001`. Тест проверяет через `vars(p1)` — словарь собственных атрибутов объекта, — что счётчик не «прилип» к объекту.",
+      "solution_explanation_qq": "`Product.tax_rate` ti ózgertiw barlıq tovarlarda dárhal kórinedi: obyektlerde óz `tax_rate` ı joq, hám metod hár shaqırılǵanda Python onı klasstan izleydi. `round(..., 2)` bólsheklerdiń anıq emesligi sebepli kerek (4-sabaq): `100 * 1.12` `112.00000000000001` beredi. Test `vars(p1)` arqalı — obyekttiń óz atributlarınıń sózligi arqalı — sanawıshtıń obyektke «jabısıp» qalmaǵanın tekseredi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Класс `Playlist(name)` с собственным списком песен. Метод `add(title, seconds)` добавляет песню и возвращает `True`; если песня с таким названием уже есть — ничего не добавляет и возвращает `False`. Метод `titles()` возвращает список названий в порядке добавления. Метод `total_time()` возвращает общую длительность строкой `\"М:СС\"` (минуты без ведущего нуля, секунды двумя цифрами), например `\"7:05\"`.",
+      "statement_qq": "Qosıqlardıń óz dizimi bar `Playlist(name)` klassı. `add(title, seconds)` metodı qosıqtı qosadı hám `True` qaytaradı; eger usınday atlı qosıq bar bolsa — hesh nárse qospaydı hám `False` qaytaradı. `titles()` metodı qosılǵan tártibindegi atlar dizimin qaytaradı. `total_time()` metodı ulıwma uzaqlıqtı `\"M:SS\"` qatarı túrinde qaytaradı (minutlar aldıńǵı nolsiz, sekundlar eki cifr menen), mısalı `\"7:05\"`.",
+      "hint_ru": "В `__init__` создайте `self.songs = []` и храните пары `(title, seconds)`. Минуты и секунды — через `//` и `%` (урок 5), две цифры — `f\"{m}:{s:02d}\"` (урок 7).",
+      "hint_qq": "`__init__` te `self.songs = []` jaratıń hám `(title, seconds)` jupların saqlań. Minut hám sekundlar — `//` hám `%` arqalı (5-sabaq), eki cifr — `f\"{m}:{s:02d}\"` (7-sabaq).",
+      "starter_code": "class Playlist:\n    def __init__(self, name):\n        self.name = name\n        # create an empty list of songs here\n\n    def add(self, title, seconds):\n        pass\n\n    def titles(self):\n        pass\n\n    def total_time(self):\n        pass\n",
+      "test_code": "rock = Playlist(\"rock\")\nchill = Playlist(\"chill\")\nassert rock.add(\"Song A\", 200) is True\nassert rock.add(\"Song B\", 225) is True\nassert rock.add(\"Song A\", 999) is False\nassert rock.titles() == [\"Song A\", \"Song B\"]\nassert rock.total_time() == \"7:05\"\nassert chill.titles() == [] and chill.total_time() == \"0:00\"\nassert chill.add(\"Rain\", 59) is True\nassert chill.total_time() == \"0:59\"\nassert rock.titles() == [\"Song A\", \"Song B\"]\n",
+      "solution_code": "class Playlist:\n    def __init__(self, name):\n        self.name = name\n        self.songs = []\n\n    def add(self, title, seconds):\n        if title in self.titles():\n            return False\n        self.songs.append((title, seconds))\n        return True\n\n    def titles(self):\n        return [title for title, _ in self.songs]\n\n    def total_time(self):\n        total = sum(seconds for _, seconds in self.songs)\n        return f\"{total // 60}:{total % 60:02d}\"\n",
+      "solution_explanation_ru": "`add` использует другой метод того же объекта — `self.titles()`, чтобы не повторять код проверки. Секунды хранятся числом, а строка `\"М:СС\"` собирается только при выводе: так удобно складывать длительности. 425 секунд → `425 // 60 = 7` минут и `425 % 60 = 5` секунд → `\"7:05\"`.",
+      "solution_explanation_qq": "Tekseriw kodın qaytalamaw ushın `add` sol obyekttiń basqa metodın — `self.titles()` ti qollanadı. Sekundlar san bolıp saqlanadı, al `\"M:SS\"` qatarı tek shıǵarıwda jıynaladı: usılay uzaqlıqlardı qosıw qolaylı. 425 sekund → `425 // 60 = 7` minut hám `425 % 60 = 5` sekund → `\"7:05\"`."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Библиотека.** Класс `Book(title, copies)` хранит название и число экземпляров. Класс `Library` хранит книги в словаре `books` вида `{название: объект Book}`. Методы `Library`:\n- `add(book)` — добавить книгу (объект `Book`);\n- `borrow(title)` — выдать книгу: уменьшить её `copies` на 1. Если такой книги нет — `KeyError`, если экземпляров 0 — `ValueError`;\n- `give_back(title)` — вернуть книгу: увеличить `copies` на 1;\n- `available()` — отсортированный список названий, у которых `copies > 0`.",
+      "statement_qq": "**Kitapxana.** `Book(title, copies)` klassı atın hám nusqalar sanın saqlaydı. `Library` klassı kitaplardı `{atı: Book obyekti}` túrindegi `books` sózliginde saqlaydı. `Library` metodları:\n- `add(book)` — kitaptı qosıw (`Book` obyekti);\n- `borrow(title)` — kitaptı beriw: onıń `copies` in 1 ge azaytıw. Eger bunday kitap joq bolsa — `KeyError`, nusqalar 0 bolsa — `ValueError`;\n- `give_back(title)` — kitaptı qaytarıw: `copies` ti 1 ge kóbeytiw;\n- `available()` — `copies > 0` bolǵan atlardıń sortlanǵan dizimi.",
+      "hint_ru": "`add`: `self.books[book.title] = book`. В `borrow` возьмите `book = self.books[title]` — для неизвестного названия словарь сам выбросит `KeyError`. Потом проверьте `book.copies == 0`. Для `available` — генератор списка с условием и `sorted`.",
+      "hint_qq": "`add`: `self.books[book.title] = book`. `borrow` ta `book = self.books[title]` di alıń — belgisiz at ushın sózlik `KeyError` dı ózi ılaqtıradı. Keyin `book.copies == 0` di tekseriń. `available` ushın — shártli dizim generatorı hám `sorted`.",
+      "starter_code": "class Book:\n    def __init__(self, title, copies):\n        self.title = title\n        self.copies = copies\n\n\nclass Library:\n    def __init__(self):\n        self.books = {}\n\n    def add(self, book):\n        pass\n\n    def borrow(self, title):\n        pass\n\n    def give_back(self, title):\n        pass\n\n    def available(self):\n        pass\n",
+      "test_code": "lib = Library()\nb1 = Book(\"Python\", 2)\nlib.add(b1)\nlib.add(Book(\"SQL\", 1))\nlib.add(Book(\"Docker\", 0))\nassert lib.available() == [\"Python\", \"SQL\"]\nlib.borrow(\"SQL\")\nassert lib.available() == [\"Python\"]\nlib.borrow(\"Python\")\nlib.borrow(\"Python\")\nassert b1.copies == 0\ntry:\n    lib.borrow(\"Python\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"expected ValueError\")\ntry:\n    lib.borrow(\"Go\")\nexcept KeyError:\n    pass\nelse:\n    raise AssertionError(\"expected KeyError\")\nlib.give_back(\"Python\")\nassert lib.available() == [\"Python\"] and b1.copies == 1\nassert Library().available() == []\n",
+      "solution_code": "class Book:\n    def __init__(self, title, copies):\n        self.title = title\n        self.copies = copies\n\n\nclass Library:\n    def __init__(self):\n        self.books = {}\n\n    def add(self, book):\n        self.books[book.title] = book\n\n    def borrow(self, title):\n        book = self.books[title]\n        if book.copies == 0:\n            raise ValueError(f\"no copies of {title}\")\n        book.copies -= 1\n\n    def give_back(self, title):\n        self.books[title].copies += 1\n\n    def available(self):\n        return sorted(title for title, book in self.books.items() if book.copies > 0)\n",
+      "solution_explanation_ru": "Объекты работают вместе: `Library` хранит **ссылки** на объекты `Book`, а не их копии. Поэтому после `lib.borrow(\"Python\")` меняется тот самый `b1`, который создан снаружи, — тест проверяет `b1.copies`. Так устроены почти все программы: заказ ссылается на пользователя, урок — на модуль (модели Django, модуль 4).",
+      "solution_explanation_qq": "Obyektler birge isleydi: `Library` `Book` obyektleriniń kóshirmelerin emes, **siltemelerin** saqlaydı. Sonlıqtan `lib.borrow(\"Python\")` tan keyin sırtta jaratılǵan tap sol `b1` ózgeredi — test `b1.copies` ti tekseredi. Derlik barlıq baǵdarlamalar usılay dúzilgen: buyırtpa paydalanıwshıǵa, sabaq modulǵa silteme etedi (Django modelleri, 4-modul)."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Статус заказа.** Класс `Order(number)`: атрибут `status` начинается со `\"new\"`, атрибут `history` — список всех статусов, изначально `[\"new\"]`. Разрешённые переходы:\n- `pay()`: `new` → `paid`;\n- `ship()`: `paid` → `shipped`;\n- `deliver()`: `shipped` → `delivered`;\n- `cancel()`: из `new` или `paid` → `cancelled`.\n\nЛюбой другой переход — `ValueError`, статус и история не меняются. Совет: напишите один вспомогательный метод `_move(allowed_from, new_status)` и вызывайте его из четырёх остальных.",
+      "statement_qq": "**Buyırtpa statusı.** `Order(number)` klassı: `status` atributı `\"new\"` den baslanadı, `history` atributı — barlıq statuslar dizimi, baslanǵıshta `[\"new\"]`. Ruqsat etilgen ótiwler:\n- `pay()`: `new` → `paid`;\n- `ship()`: `paid` → `shipped`;\n- `deliver()`: `shipped` → `delivered`;\n- `cancel()`: `new` yamasa `paid` tan → `cancelled`.\n\nBasqa qálegen ótiw — `ValueError`, status hám tariyx ózgermeydi. Másláhát: bir járdemshi `_move(allowed_from, new_status)` metodın jazıń hám onı qalǵan tórteweinen shaqırıń.",
+      "hint_ru": "`_move`: если `self.status not in allowed_from` — `raise ValueError(...)`; иначе поменять `self.status` и добавить его в `self.history`. Тогда `pay` — одна строка: `self._move((\"new\",), \"paid\")`. Обратите внимание на запятую в `(\"new\",)` — это кортеж из одного элемента (урок 16).",
+      "hint_qq": "`_move`: eger `self.status not in allowed_from` bolsa — `raise ValueError(...)`; bolmasa `self.status` tı ózgertiw hám onı `self.history` ge qosıw. Sonda `pay` — bir qatar: `self._move((\"new\",), \"paid\")`. `(\"new\",)` taǵı útirge itibar beriń — bul bir elementli kortej (16-sabaq).",
+      "starter_code": "class Order:\n    def __init__(self, number):\n        self.number = number\n        self.status = \"new\"\n        self.history = [\"new\"]\n\n    def pay(self):\n        pass\n\n    def ship(self):\n        pass\n\n    def deliver(self):\n        pass\n\n    def cancel(self):\n        pass\n",
+      "test_code": "def must_fail(action):\n    try:\n        action()\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"expected ValueError\")\n\no = Order(1)\nassert o.number == 1 and o.status == \"new\" and o.history == [\"new\"]\no.pay()\no.ship()\no.deliver()\nassert o.status == \"delivered\"\nassert o.history == [\"new\", \"paid\", \"shipped\", \"delivered\"]\nfor action in (o.pay, o.cancel, o.ship, o.deliver):\n    must_fail(action)\nassert o.status == \"delivered\" and len(o.history) == 4\no2 = Order(2)\nmust_fail(o2.ship)\nmust_fail(o2.deliver)\no2.pay()\no2.cancel()\nassert o2.history == [\"new\", \"paid\", \"cancelled\"]\no3 = Order(3)\no3.cancel()\nassert o3.status == \"cancelled\"\nmust_fail(o3.pay)\nassert o3.history == [\"new\", \"cancelled\"]\n",
+      "solution_code": "class Order:\n    def __init__(self, number):\n        self.number = number\n        self.status = \"new\"\n        self.history = [\"new\"]\n\n    def _move(self, allowed_from, new_status):\n        if self.status not in allowed_from:\n            raise ValueError(f\"cannot go from {self.status} to {new_status}\")\n        self.status = new_status\n        self.history.append(new_status)\n\n    def pay(self):\n        self._move((\"new\",), \"paid\")\n\n    def ship(self):\n        self._move((\"paid\",), \"shipped\")\n\n    def deliver(self):\n        self._move((\"shipped\",), \"delivered\")\n\n    def cancel(self):\n        self._move((\"new\", \"paid\"), \"cancelled\")\n",
+      "solution_explanation_ru": "Это **конечный автомат**: у объекта есть набор состояний и правила переходов между ними. Вся логика проверки живёт в одном `_move`, а публичные методы только описывают правила — добавить новый статус (например, `returned`) можно одной строкой. Подчёркивание в имени `_move` — договорённость «служебный метод, снаружи не вызывать» (урок 28). Такой же автомат (FSM) управляет диалогами в Telegram-ботах (модуль 3).",
+      "solution_explanation_qq": "Bul **shekli avtomat**: obyekttiń jaǵdaylar toplamı hám olar arasındaǵı ótiw qaǵıydaları bar. Tekseriwdiń barlıq logikası bir `_move` ta jasaydı, al ashıq metodlar tek qaǵıydalardı táriyipleydi — jańa statustı (mısalı, `returned`) bir qatar menen qosıwǵa boladı. `_move` atındaǵı astı sızıqsha — «xızmetshi metod, sırttan shaqırmań» degen kelisim (28-sabaq). Telegram-botlardaǵı sáwbetlerdi de usınday avtomat (FSM) basqaradı (3-modul)."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Светофор.** Класс `TrafficLight(green=3, yellow=1, red=2)` — длительность каждого цвета в секундах. Светофор начинает с зелёного; атрибут `color` всегда показывает текущий цвет. Метод `tick()` проходит одну секунду и возвращает цвет **после** этой секунды. Цвета идут по кругу: `green` → `yellow` → `red` → `green` → … Например, при длительностях по умолчанию шесть вызовов `tick()` вернут: `green, green, yellow, red, red, green`.",
+      "statement_qq": "**Svetofor.** `TrafficLight(green=3, yellow=1, red=2)` klassı — hár reńniń sekundlardaǵı uzaqlıǵı. Svetofor jasıldan baslaydı; `color` atributı hár dayım házirgi reńdi kórsetedi. `tick()` metodı bir sekundtı ótkeredi hám usı sekundtan **keyingi** reńdi qaytaradı. Reńler sheńber boyınsha keledi: `green` → `yellow` → `red` → `green` → … Mısalı, ádettegi uzaqlıqlarda altı `tick()` shaqırıwı mınanı qaytaradı: `green, green, yellow, red, red, green`.",
+      "hint_ru": "Храните в объекте не «сколько прошло», а **сколько осталось** текущему цвету: `self.left`. Каждый `tick` уменьшает `self.left` на 1; когда он стал 0 — переключите цвет на следующий в списке `[\"green\", \"yellow\", \"red\"]` и заново заполните `self.left` длительностью нового цвета. Следующий индекс по кругу — `(i + 1) % 3`.",
+      "hint_qq": "Obyektte «qansha ótti» emes, házirgi reńge **qansha qaldı** — sonı saqlań: `self.left`. Hár `tick` `self.left` ti 1 ge azaytadı; ol 0 bolǵanda — reńdi `[\"green\", \"yellow\", \"red\"]` dizimindegi keyingisine almastırıń hám `self.left` ti jańa reńniń uzaqlıǵı menen qaytadan toltırıń. Sheńber boyınsha keyingi indeks — `(i + 1) % 3`.",
+      "starter_code": "class TrafficLight:\n    def __init__(self, green=3, yellow=1, red=2):\n        # remember the durations and start with green\n        pass\n\n    def tick(self):\n        # one second passes; return the current color\n        pass\n",
+      "test_code": "t = TrafficLight()\nassert t.color == \"green\"\nassert [t.tick() for _ in range(6)] == [\"green\", \"green\", \"yellow\", \"red\", \"red\", \"green\"]\nassert t.color == \"green\"\nfast = TrafficLight(green=1, yellow=1, red=1)\nassert [fast.tick() for _ in range(4)] == [\"yellow\", \"red\", \"green\", \"yellow\"]\nassert fast.color == \"yellow\"\nslow = TrafficLight(green=2, yellow=2, red=3)\nassert [slow.tick() for _ in range(8)] == [\"green\", \"yellow\", \"yellow\", \"red\", \"red\", \"red\", \"green\", \"green\"]\nassert t.color == \"green\"\n",
+      "solution_code": "class TrafficLight:\n    ORDER = [\"green\", \"yellow\", \"red\"]\n\n    def __init__(self, green=3, yellow=1, red=2):\n        self.durations = {\"green\": green, \"yellow\": yellow, \"red\": red}\n        self.color = \"green\"\n        self.left = green\n\n    def tick(self):\n        self.left -= 1\n        if self.left == 0:\n            i = self.ORDER.index(self.color)\n            self.color = self.ORDER[(i + 1) % 3]\n            self.left = self.durations[self.color]\n        return self.color\n",
+      "solution_explanation_ru": "Логика: состояние объекта — два атрибута, «какой цвет» и «сколько ему осталось». Каждая секунда — маленький шаг, который меняет только их. Порядок цветов — атрибут класса `ORDER`: он одинаков для всех светофоров и не меняется, а длительности у каждого свои — поэтому они в `__init__`. Проверьте себя на `slow`: зелёный горит 2 секунды, жёлтый 2, красный 3 — ровно столько одинаковых цветов подряд и в ответе.",
+      "solution_explanation_qq": "Logika: obyekttiń jaǵdayı — eki atribut, «qaysı reń» hám «oǵan qansha qaldı». Hár sekund — tek solardı ózgertetuǵın kishi qádem. Reńler tártibi — `ORDER` klass atributı: ol barlıq svetoforlar ushın birdey hám ózgermeydi, al uzaqlıqlar hárqaysısında óziniki — sonlıqtan olar `__init__` te. Ózińizdi `slow` penen tekseriń: jasıl 2 sekund, sarı 2, qızıl 3 sekund janadı — juwapta da izbe-iz tap sonsha birdey reń bar."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что такое `self` в методе класса?",
+      "text_qq": "Klass metodındaǵı `self` degen ne?",
+      "options_ru": [
+        "Имя класса",
+        "Объект, у которого вызвали метод",
+        "Ключевое слово, которое создаёт объект",
+        "Копия объекта, чтобы не испортить оригинал"
+      ],
+      "options_qq": [
+        "Klasstıń atı",
+        "Metod shaqırılǵan obyekt",
+        "Obyekt jaratatuǵın gilt sóz",
+        "Túp nusqanı buzbaw ushın obyekttiń kóshirmesi"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "При вызове `s.average()` Python передаёт `s` первым аргументом, и внутри метода он называется `self`. Это не копия: изменения через `self` меняют сам объект. И это не ключевое слово — просто общепринятое имя параметра.",
+      "explanation_qq": "`s.average()` shaqırılǵanda Python `s` ti birinshi argument etip beredi, hám metod ishinde ol `self` dep ataladı. Bul kóshirme emes: `self` arqalı ózgerisler obyekttiń ózin ózgertedi. Hám bul gilt sóz emes — ulıwma qabıllanǵan parametr atı ǵana."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет код?\n\n```python\nclass A:\n    def __init__(self, x):\n        self.x = x\n\na = A(1)\nb = a\nb.x = 5\nprint(a.x)\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\nclass A:\n    def __init__(self, x):\n        self.x = x\n\na = A(1)\nb = a\nb.x = 5\nprint(a.x)\n```",
+      "options_ru": [
+        "`1`",
+        "`AttributeError`",
+        "`5`",
+        "`None`"
+      ],
+      "options_qq": [
+        "`1`",
+        "`AttributeError`",
+        "`5`",
+        "`None`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`b = a` не создаёт новый объект — это второе имя того же самого. Объект один, поэтому `b.x = 5` видно и через `a`. Чтобы получить отдельный объект, нужно вызвать класс ещё раз: `A(1)`.",
+      "explanation_qq": "`b = a` jańa obyekt jaratpaydı — bul sol obyekttiń ekinshi atı. Obyekt bireew, sonlıqtan `b.x = 5` `a` arqalı da kórinedi. Bólek obyekt alıw ushın klasstı taǵı bir ret shaqırıw kerek: `A(1)`."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что произойдёт?\n\n```python\nclass Bot:\n    def hello():\n        return \"hi\"\n\nBot().hello()\n```",
+      "text_qq": "Ne boladı?\n\n```python\nclass Bot:\n    def hello():\n        return \"hi\"\n\nBot().hello()\n```",
+      "options_ru": [
+        "`TypeError`: метод принимает 0 аргументов, а передан 1",
+        "Вернётся `\"hi\"`",
+        "`NameError`: имя `self` не определено",
+        "Вернётся `None`"
+      ],
+      "options_qq": [
+        "`TypeError`: metod 0 argument qabıllaydı, al 1 berilgen",
+        "`\"hi\"` qaytadı",
+        "`NameError`: `self` atı anıqlanbaǵan",
+        "`None` qaytadı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "При вызове через объект Python всегда передаёт сам объект первым аргументом. Метод `hello()` объявлен без параметров, поэтому принять его некуда: `TypeError: Bot.hello() takes 0 positional arguments but 1 was given`. Нужно `def hello(self):`.",
+      "explanation_qq": "Obyekt arqalı shaqırǵanda Python hár dayım obyekttiń ózin birinshi argument etip beredi. `hello()` metodı parametrsiz járiyalanǵan, sonlıqtan onı qabıllaytuǵın orın joq: `TypeError: Bot.hello() takes 0 positional arguments but 1 was given`. `def hello(self):` kerek."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет код?\n\n```python\nclass C:\n    n = 0\n\nc1 = C()\nc2 = C()\nc1.n = 5\nprint(C.n, c2.n)\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\nclass C:\n    n = 0\n\nc1 = C()\nc2 = C()\nc1.n = 5\nprint(C.n, c2.n)\n```",
+      "options_ru": [
+        "`5 5`",
+        "`5 0`",
+        "`0 5`",
+        "`0 0`"
+      ],
+      "options_qq": [
+        "`5 5`",
+        "`5 0`",
+        "`0 5`",
+        "`0 0`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`c1.n = 5` создаёт **у объекта** `c1` собственный атрибут `n`, который заслоняет классный. Атрибут класса `C.n` остаётся `0`, и `c2`, у которого своего `n` нет, по-прежнему видит классный `0`.",
+      "explanation_qq": "`c1.n = 5` `c1` **obyektinde** klasstıkın jabıp turatuǵın óz `n` atributın jaratadı. `C.n` klass atributı `0` bolıp qaladı, al óz `n` i joq `c2` burınǵısınsha klasstaǵı `0` di kóredi."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет код?\n\n```python\nclass Team:\n    members = []\n\nt1 = Team()\nt2 = Team()\nt1.members.append(\"Maman\")\nprint(len(t2.members))\n```",
+      "text_qq": "Kod neni shıǵaradı?\n\n```python\nclass Team:\n    members = []\n\nt1 = Team()\nt2 = Team()\nt1.members.append(\"Maman\")\nprint(len(t2.members))\n```",
+      "options_ru": [
+        "`0`",
+        "`1`",
+        "`AttributeError`",
+        "`2`"
+      ],
+      "options_qq": [
+        "`0`",
+        "`1`",
+        "`AttributeError`",
+        "`2`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`members` — атрибут класса, список один на всех. `append` не создаёт новый атрибут (в отличие от `=`), а меняет общий список, поэтому `t2` тоже видит `Maman`. Правильно — `self.members = []` в `__init__`.",
+      "explanation_qq": "`members` — klass atributı, dizim hámmesi ushın bireew. `append` (`=` ten ayırmashılıǵı) jańa atribut jaratpaydı, al ulıwma dizimdi ózgertedi, sonlıqtan `t2` de `Maman` dı kóredi. Durısı — `__init__` te `self.members = []`."
+    },
+    {
+      "number": 6,
+      "text_ru": "Когда вызывается метод `__init__`?",
+      "text_qq": "`__init__` metodı qashan shaqırıladı?",
+      "options_ru": [
+        "Автоматически при создании объекта `Student(...)`",
+        "При первом вызове любого метода",
+        "Только если вызвать его вручную",
+        "Когда объект удаляется из памяти"
+      ],
+      "options_qq": [
+        "`Student(...)` obyekti jaratılǵanda avtomat túrde",
+        "Qálegen metod birinshi ret shaqırılǵanda",
+        "Tek onı qolda shaqırsa",
+        "Obyekt yadtan óshirilgende"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Вызов класса `Student(...)` создаёт пустой объект и сразу вызывает его `__init__`, передав туда аргументы из скобок. Вручную `__init__` почти никогда не вызывают.",
+      "explanation_qq": "`Student(...)` klassın shaqırıw bos obyekt jaratadı hám qawsırmadaǵı argumentlerdi berip, dárhal onıń `__init__` in shaqıradı. `__init__` ti qolda derlik hesh qashan shaqırmaydı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что напечатает `print(s)`, если `s` — объект класса `Student`, в котором нет метода `__str__`?",
+      "text_qq": "Eger `s` — `__str__` metodı joq `Student` klassınıń obyekti bolsa, `print(s)` neni shıǵaradı?",
+      "options_ru": [
+        "`Student`",
+        "Все атрибуты объекта",
+        "Что-то вроде `<__main__.Student object at 0x...>`",
+        "`None`"
+      ],
+      "options_qq": [
+        "`Student`",
+        "Obyekttiń barlıq atributları",
+        "`<__main__.Student object at 0x...>` sıyaqlı bir nárse",
+        "`None`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Без `__str__` Python не знает, как красиво показать объект, и печатает модуль, имя класса и адрес в памяти. Как это настроить — урок 30, а пока используйте свой метод вроде `describe()`.",
+      "explanation_qq": "`__str__` siz Python obyektti qalay sulıw kórsetiwdi bilmeydi hám moduldı, klass atın hám yadtaǵı adresti shıǵaradı. Onı qalay sazlaw — 30-sabaqta, al házirshe `describe()` sıyaqlı óz metodıńızdı qollanıń."
+    },
+    {
+      "number": 8,
+      "text_ru": "Какой вызов равносилен `Student.add_grade(s, 5)`?",
+      "text_qq": "Qaysı shaqırıw `Student.add_grade(s, 5)` ke teń kúshli?",
+      "options_ru": [
+        "`Student.add_grade(5)`",
+        "`s.add_grade(s, 5)`",
+        "`add_grade(s, 5)`",
+        "`s.add_grade(5)`"
+      ],
+      "options_qq": [
+        "`Student.add_grade(5)`",
+        "`s.add_grade(s, 5)`",
+        "`add_grade(s, 5)`",
+        "`s.add_grade(5)`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`s.add_grade(5)` — сокращение: Python сам берёт метод из класса и подставляет `s` в `self`. Вариант `s.add_grade(s, 5)` передаёт объект дважды, а просто `add_grade` вне класса не существует.",
+      "explanation_qq": "`s.add_grade(5)` — qısqartpa: Python metodtı klasstan ózi aladı hám `s` ti `self` ke qoyadı. `s.add_grade(s, 5)` variantı obyektti eki ret beredi, al klasstan tısqarı ápiwayı `add_grade` joq."
+    },
+    {
+      "number": 9,
+      "text_ru": "В классе `Student` есть `def __init__(self, name, age)`. Как правильно создать объект?",
+      "text_qq": "`Student` klassında `def __init__(self, name, age)` bar. Obyektti qalay durıs jaratıw kerek?",
+      "options_ru": [
+        "`Student(\"Maman\", 20)`",
+        "`Student(self, \"Maman\", 20)`",
+        "`Student.__init__(\"Maman\", 20)`",
+        "`new Student(\"Maman\", 20)`"
+      ],
+      "options_qq": [
+        "`Student(\"Maman\", 20)`",
+        "`Student(self, \"Maman\", 20)`",
+        "`Student.__init__(\"Maman\", 20)`",
+        "`new Student(\"Maman\", 20)`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`self` передаётся автоматически, поэтому указываем только `name` и `age`. Слова `new` в Python нет (оно есть в Java и JavaScript), а прямой вызов `__init__` не создаёт объект.",
+      "explanation_qq": "`self` avtomat túrde beriledi, sonlıqtan tek `name` hám `age` ti kórsetemiz. Python da `new` sózi joq (ol Java hám JavaScript te bar), al `__init__` ti tikkeley shaqırıw obyekt jaratpaydı."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что произойдёт?\n\n```python\nclass Student:\n    def __init__(self, name):\n        self.name = name\n\ns1 = Student(\"Maman\")\ns2 = Student(\"Ruslan\")\ns1.city = \"Нукус\"\nprint(s2.city)\n```",
+      "text_qq": "Ne boladı?\n\n```python\nclass Student:\n    def __init__(self, name):\n        self.name = name\n\ns1 = Student(\"Maman\")\ns2 = Student(\"Ruslan\")\ns1.city = \"Nókis\"\nprint(s2.city)\n```",
+      "options_ru": [
+        "Напечатается `Нукус`",
+        "Напечатается `None`",
+        "`AttributeError`",
+        "Напечатается пустая строка"
+      ],
+      "options_qq": [
+        "`Nókis` shıǵadı",
+        "`None` shıǵadı",
+        "`AttributeError`",
+        "Bos qatar shıǵadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Python позволяет добавить атрибут конкретному объекту в любой момент, но он появится только у `s1`. У `s2` и у класса атрибута `city` нет — `AttributeError: 'Student' object has no attribute 'city'`. Поэтому все атрибуты принято создавать в `__init__`: тогда они есть у каждого объекта.",
+      "explanation_qq": "Python anıq bir obyektke qálegen waqıtta atribut qosıwǵa ruqsat beredi, biraq ol tek `s1` de payda boladı. `s2` de hám klassta `city` atributı joq — `AttributeError: 'Student' object has no attribute 'city'`. Sonlıqtan barlıq atributlardı `__init__` te jaratıw qabıl etilgen: sonda olar hár obyektte boladı."
+    }
+  ]
+}

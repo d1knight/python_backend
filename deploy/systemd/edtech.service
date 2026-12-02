@@ -1,0 +1,30 @@
+[Unit]
+Description=EdTech Python Backend (Gunicorn)
+After=network.target postgresql.service redis-server.service
+Requires=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=edtech
+Group=www-data
+RuntimeDirectory=edtech
+RuntimeDirectoryMode=0755
+UMask=0027
+WorkingDirectory=/opt/edtech
+Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
+EnvironmentFile=/etc/edtech/edtech.env
+ExecStart=/opt/edtech/.venv/bin/gunicorn config.wsgi:application -c /opt/edtech/deploy/gunicorn.conf.py
+Restart=always
+RestartSec=3
+
+# Изоляция и лимиты на случай CODE_EXEC_ENABLED=True
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/edtech/media
+MemoryMax=1536M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

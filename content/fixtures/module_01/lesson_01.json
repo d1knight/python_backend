@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l01",
+    "order": 1,
+    "title_ru": "Введение в Python, переменные и типы данных",
+    "title_qq": "Python ke kirisiw, ózgeriwshiler hám maǵlıwmat túrleri",
+    "analogy_ru": "Представьте кухню, на которой стоят коробки с наклейками: «сахар», «соль», «чай». Наклейка — это **имя**, то, что лежит внутри, — **значение**. Когда рецепт говорит «возьми сахар», вам не нужно помнить, где он лежит: вы просто ищете коробку с нужной наклейкой.\n\n**Переменная в Python — это коробка с наклейкой.** Имя — наклейка, значение — содержимое. Вы можете высыпать сахар и насыпать соль, а наклейка останется прежней: `box = \"сахар\"`, затем `box = \"соль\"`.\n\nА **тип данных** — это вид коробки: в банку для молока не положишь хлеб, а в хлебницу не нальёшь молоко. Так и в Python: число, текст и «да/нет» — разные виды значений, и у каждого свои правила.",
+    "analogy_qq": "Asxanadaǵı qutılardı kóz aldıńızǵa keltiriń: olarǵa «qant», «duz», «shay» dep jazıw jabıstırılǵan. Jazıw — bul **at**, qutınıń ishindegi zat bolsa — **mán**. Retsept «qant al» dese, qant qayda jatqanın eslep júriwińiz shárt emes: ózińiz kerekli jazıwı bar qutını tabasız.\n\n**Python daǵı ózgeriwshi — jazıwı bar qutı.** At — jazıw, mán — qutınıń ishindegisi. Qanttı tógip, ornına duz salıwıńızǵa boladı, al jazıw burınǵıday qaladı: `box = \"qant\"`, keyin `box = \"duz\"`.\n\n**Maǵlıwmat túri** bolsa qutınıń túri: sút ushın bankaǵa nan salıwǵa bolmaydı, nan ushın qutıǵa sút quyıwǵa bolmaydı. Python da solay: san, tekst hám «awa/yaq» — bir-birinen ózgeshe mánler, hár qaysısınıń óz qaǵıydaları bar.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"Variable = name + value + type\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Переменная = имя (наклейка) + значение (содержимое) + тип</text><text data-l=\"qq\" x=\"380\" y=\"24\" text-anchor=\"middle\" class=\"dg-title\">Ózgeriwshi = at (jazıw) + mán (ishindegisi) + túr</text><rect x=\"15\" y=\"78\" width=\"130\" height=\"80\" rx=\"14\" class=\"dg-box dg-str\"/><text x=\"80.0\" y=\"125.0\" text-anchor=\"middle\" class=\"dg-val\" style=\"font-size:18px\">\"Neslixan\"</text><rect x=\"30\" y=\"64\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"80.0\" y=\"83\" text-anchor=\"middle\" class=\"dg-name\">name</text><rect x=\"35\" y=\"170\" width=\"90\" height=\"26\" rx=\"13\" class=\"dg-badge dg-str\"/><text x=\"80.0\" y=\"188\" text-anchor=\"middle\" class=\"dg-type\">str</text><rect x=\"165\" y=\"78\" width=\"130\" height=\"80\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"230.0\" y=\"127.0\" text-anchor=\"middle\" class=\"dg-val\">17</text><rect x=\"180\" y=\"64\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"230.0\" y=\"83\" text-anchor=\"middle\" class=\"dg-name\">age</text><rect x=\"185\" y=\"170\" width=\"90\" height=\"26\" rx=\"13\" class=\"dg-badge dg-int\"/><text x=\"230.0\" y=\"188\" text-anchor=\"middle\" class=\"dg-type\">int</text><rect x=\"315\" y=\"78\" width=\"130\" height=\"80\" rx=\"14\" class=\"dg-box dg-float\"/><text x=\"380.0\" y=\"127.0\" text-anchor=\"middle\" class=\"dg-val\">1.65</text><rect x=\"330\" y=\"64\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"380.0\" y=\"83\" text-anchor=\"middle\" class=\"dg-name\">height</text><rect x=\"335\" y=\"170\" width=\"90\" height=\"26\" rx=\"13\" class=\"dg-badge dg-float\"/><text x=\"380.0\" y=\"188\" text-anchor=\"middle\" class=\"dg-type\">float</text><rect x=\"465\" y=\"78\" width=\"130\" height=\"80\" rx=\"14\" class=\"dg-box dg-bool\"/><text x=\"530.0\" y=\"127.0\" text-anchor=\"middle\" class=\"dg-val\">True</text><rect x=\"480\" y=\"64\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"530.0\" y=\"83\" text-anchor=\"middle\" class=\"dg-name\">is_student</text><rect x=\"485\" y=\"170\" width=\"90\" height=\"26\" rx=\"13\" class=\"dg-badge dg-bool\"/><text x=\"530.0\" y=\"188\" text-anchor=\"middle\" class=\"dg-type\">bool</text><rect x=\"615\" y=\"78\" width=\"130\" height=\"80\" rx=\"14\" class=\"dg-box dg-none\"/><text x=\"680.0\" y=\"127.0\" text-anchor=\"middle\" class=\"dg-val\">None</text><rect x=\"630\" y=\"64\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"680.0\" y=\"83\" text-anchor=\"middle\" class=\"dg-name\">nothing</text><rect x=\"635\" y=\"170\" width=\"90\" height=\"26\" rx=\"13\" class=\"dg-badge dg-none\"/><text x=\"680.0\" y=\"188\" text-anchor=\"middle\" class=\"dg-type\">NoneType</text><line x1=\"40\" y1=\"228\" x2=\"720\" y2=\"228\" class=\"dg-line\"/><text x=\"380\" y=\"262\" text-anchor=\"middle\" class=\"dg-code\">age = age + 1</text><text data-l=\"ru\" x=\"380\" y=\"286\" text-anchor=\"middle\" class=\"dg-cap\">Сначала считается правая часть, потом результат кладётся обратно в ту же коробку</text><text data-l=\"qq\" x=\"380\" y=\"286\" text-anchor=\"middle\" class=\"dg-cap\">Aldın oń bólek esaplanadı, keyin nátiyje sol qutıǵa qaytadan salınadı</text><rect x=\"190\" y=\"322\" width=\"130\" height=\"60\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"255.0\" y=\"361.0\" text-anchor=\"middle\" class=\"dg-val\">17</text><rect x=\"205\" y=\"308\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"255.0\" y=\"327\" text-anchor=\"middle\" class=\"dg-name\">age</text><rect x=\"440\" y=\"322\" width=\"130\" height=\"60\" rx=\"14\" class=\"dg-box dg-int\"/><text x=\"505.0\" y=\"361.0\" text-anchor=\"middle\" class=\"dg-val\">18</text><rect x=\"455\" y=\"308\" width=\"100\" height=\"28\" rx=\"14\" class=\"dg-tag\"/><text x=\"505.0\" y=\"327\" text-anchor=\"middle\" class=\"dg-name\">age</text><line x1=\"332\" y1=\"352\" x2=\"428\" y2=\"352\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"380\" y=\"342\" text-anchor=\"middle\" class=\"dg-op\">+ 1</text><text data-l=\"ru\" x=\"255\" y=\"408\" text-anchor=\"middle\" class=\"dg-cap\">было</text><text data-l=\"qq\" x=\"255\" y=\"408\" text-anchor=\"middle\" class=\"dg-cap\">burın</text><text data-l=\"ru\" x=\"505\" y=\"408\" text-anchor=\"middle\" class=\"dg-cap\">стало</text><text data-l=\"qq\" x=\"505\" y=\"408\" text-anchor=\"middle\" class=\"dg-cap\">endi</text></svg>",
+    "theory_ru": "## Что такое программа и Python\n\n**Программа** — это пошаговая инструкция для компьютера. **Python** — язык, на котором такие инструкции пишутся почти как обычные английские слова. Компьютер читает код **сверху вниз, строка за строкой** и выполняет каждую команду по очереди.\n\nСамая первая команда — `print()`. Она выводит значение на экран:\n\n```python\nprint(\"Привет, мир!\")\n```\n\n## Переменная — коробка с наклейкой\n\n```python\nage = 17\n```\n\nЭта строка читается так: «положи число 17 в коробку с именем `age`». Знак `=` в Python — это **не** «равно», как в математике, а **присваивание**: справа стоит значение, слева — имя.\n\nЗначение можно заменить, старое при этом пропадает:\n\n```python\nage = 17\nage = 18      # теперь в коробке 18, а 17 больше нет\n```\n\nИмя можно использовать в вычислениях. Строка `age = age + 1` значит: «возьми то, что лежит в `age`, прибавь 1 и положи результат обратно в `age`». Справа всё вычисляется **первым**, и только потом результат записывается в коробку.\n\n## Правила имён\n\n- только буквы, цифры и подчёркивание `_`;\n- имя **не может начинаться с цифры** (`2name` — ошибка);\n- без пробелов и дефисов (`my name`, `my-name` — ошибка);\n- **регистр важен**: `age` и `Age` — две разные переменные;\n- нельзя использовать зарезервированные слова Python: `class`, `if`, `for`, `True`, `None` и другие;\n- принятый стиль — `snake_case`: `user_name`, `total_price`.\n\nХорошее имя объясняет, что лежит в коробке: `price` понятнее, чем `p`.\n\n## Типы данных\n\n| Тип | Что хранит | Примеры |\n|---|---|---|\n| `int` | целые числа | `17`, `-5`, `0` |\n| `float` | дробные числа (через точку!) | `1.65`, `3.14` |\n| `str` | текст в кавычках | `\"Привет\"`, `'abc'` |\n| `bool` | «да» или «нет» | `True`, `False` |\n| `NoneType` | «ничего», пустое значение | `None` |\n\nЧтобы узнать тип, используйте функцию `type()`:\n\n```python\nprint(type(17))       # <class 'int'>\nprint(type(\"17\"))     # <class 'str'>  — в кавычках это уже текст!\n```\n\nPython **сам определяет тип по значению**, а переменная не привязана к одному типу навсегда: сначала `x = 5`, потом `x = \"текст\"` — так можно.\n\n## Что можно делать со значениями\n\n- **Числа:** `+`, `-`, `*`, `/`. Обратите внимание: `/` всегда даёт `float` (`7 / 2` → `3.5`).\n- **Текст:** `+` склеивает, `*` повторяет: `\"ha\" + \"ha\"` → `\"haha\"`, `\"ha\" * 3` → `\"hahaha\"`.\n- **Смешивать типы нельзя:** `\"5\" + 3` вызовет ошибку `TypeError`. Нужно привести тип явно.\n- **Преобразование типов:** `int(\"42\")` → `42`, `float(\"3.5\")` → `3.5`, `str(10)` → `\"10\"`. Если превратить нельзя (`int(\"abc\")`), будет `ValueError`.\n- **Сравнения дают `bool`:** `5 > 3` → `True`, `2 > 9` → `False`.\n\n## f-строки: вставка переменных в текст\n\nПоставьте перед кавычками букву `f`, а переменные пишите в фигурных скобках:\n\n```python\nname = \"Neslixan\"\nprint(f\"Привет, {name}!\")     # Привет, Neslixan!\n```\n\nЭто удобнее, чем склеивать куски текста плюсами, и не требует `str()` для чисел.",
+    "theory_qq": "## Baǵdarlama hám Python degen ne\n\n**Baǵdarlama** — kompyuterge berilgen izbe-iz kórsetpe. **Python** — usınday kórsetpelerdi ápiwayı inglis sózleri sıyaqlı etip jazıwǵa múmkinshilik beretuǵın til. Kompyuter kodtı **joqarıdan tómenge qaray, qatarma-qatar** oqıp, hár komandanı náwbet penen orınlaydı.\n\nEń birinshi komanda — `print()`. Ol mándi ekranǵa shıǵaradı:\n\n```python\nprint(\"Sálem, dúnya!\")\n```\n\n## Ózgeriwshi — jazıwı bar qutı\n\n```python\nage = 17\n```\n\nBul qatar bılay oqıladı: «`age` atlı qutıǵa 17 sanın sal». Python da `=` belgisi matematikadaǵıday «teń» degeni **emes**, ol **mán beriw**: oń jaqta — mán, shep jaqta — at.\n\nMándi almastırıwǵa boladı, eski mán bolsa joǵaladı:\n\n```python\nage = 17\nage = 18      # endi qutıda 18, al 17 joq\n```\n\nAtın esaplawlarda qollanıwǵa boladı. `age = age + 1` qatarı bılay túsiniledi: «`age` ishindegini al, oǵan 1 qos hám nátiyjeni qaytadan `age` qutısına sal». Oń jaqtaǵı esap **birinshi** orınlanadı, usıdan keyin ǵana nátiyje qutıǵa jazıladı.\n\n## At qoyıw qaǵıydaları\n\n- tek háripler, sanlar hám tómengi sızıq `_` qollanıladı;\n- at **sannan baslanbaydı** (`2name` — qátelik);\n- probel hám defis bolmaydı (`my name`, `my-name` — qátelik);\n- **kishi hám úlken háripler ajıratıladı**: `age` hám `Age` — eki bólek ózgeriwshi;\n- Pythonnıń rezerv sózlerin (`class`, `if`, `for`, `True`, `None` hám basqaları) at retinde qollanıwǵa bolmaydı;\n- qabıl etilgen stil — `snake_case`: `user_name`, `total_price`.\n\nJaqsı at qutınıń ishinde ne bar ekenin túsindiredi: `price` degen at `p` degennen anıqraq.\n\n## Maǵlıwmat túrleri\n\n| Túri | Neni saqlaydı | Mısallar |\n|---|---|---|\n| `int` | pútin sanlar | `17`, `-5`, `0` |\n| `float` | bólshek sanlar (noqat penen!) | `1.65`, `3.14` |\n| `str` | tırnaqshadaǵı tekst | `\"Sálem\"`, `'abc'` |\n| `bool` | «awa» yamasa «yaq» | `True`, `False` |\n| `NoneType` | «hesh nárse», bos mán | `None` |\n\nTúrdi bilip alıw ushın `type()` funkciyasın qollanıń:\n\n```python\nprint(type(17))       # <class 'int'>\nprint(type(\"17\"))     # <class 'str'>  — tırnaqshada bolsa, bul tekst!\n```\n\nPython mánisine qarap túrin **ózi anıqlaydı**, al ózgeriwshi bir túrge máńgige baylanbaǵan: aldın `x = 5`, keyin `x = \"tekst\"` dep jazıwǵa boladı.\n\n## Mánler menen ne islewge boladı\n\n- **Sanlar:** `+`, `-`, `*`, `/`. Itibar beriń: `/` hár dayım `float` qaytaradı (`7 / 2` → `3.5`).\n- **Tekst:** `+` jalǵaydı, `*` qaytalaydı: `\"ha\" + \"ha\"` → `\"haha\"`, `\"ha\" * 3` → `\"hahaha\"`.\n- **Túrlerdi aralastırıwǵa bolmaydı:** `\"5\" + 3` `TypeError` qátesin beredi. Túrdi ashıq túrde ózgertiw kerek.\n- **Túrdi ózgertiw:** `int(\"42\")` → `42`, `float(\"3.5\")` → `3.5`, `str(10)` → `\"10\"`. Ózgertiw múmkin bolmasa (`int(\"abc\")`), `ValueError` payda boladı.\n- **Salıstırıwlar `bool` beredi:** `5 > 3` → `True`, `2 > 9` → `False`.\n\n## f-qatarlar: tekstke ózgeriwshi qoyıw\n\nTırnaqshanıń aldına `f` háribin qoyıń, al ózgeriwshilerdi pútin emes, buwırshaq `{}` ishine jazıń:\n\n```python\nname = \"Neslixan\"\nprint(f\"Sálem, {name}!\")     # Sálem, Neslixan!\n```\n\nBul tekst bólekterin plyus penen jalǵawdan qolaylı hám sanlar ushın `str()` jazıwdı talap etpeydi.",
+    "code_example_ru": "name = \"Neslixan\"            # str   - текст\nage = 17                  # int   - целое число\nheight = 1.65             # float - дробное число\nis_student = True         # bool  - да / нет\nnothing = None            # NoneType - «нет значения»\n\nprint(name, age)          # Neslixan 17\nprint(type(age))          # <class 'int'>\n\nage = age + 1             # в коробке \"age\" теперь 18\nprint(f\"Имя: {name}, возраст: {age}\")   # Имя: Neslixan, возраст: 18",
+    "code_example_qq": "name = \"Neslixan\"            # str   - tekst\nage = 17                  # int   - pútin san\nheight = 1.65             # float - bólshek san\nis_student = True         # bool  - awa / yaq\nnothing = None            # NoneType - «mán joq»\n\nprint(name, age)          # Neslixan 17\nprint(type(age))          # <class 'int'>\n\nage = age + 1             # \"age\" qutısında endi 18\nprint(f\"Atı: {name}, jası: {age}\")   # Atı: Neslixan, jası: 18",
+    "code_walkthrough_ru": "1. `name = \"Neslixan\"` — создаём переменную `name` и кладём в неё текст. Кавычки говорят Python: это `str`.\n2. `age = 17` — переменная `age` хранит целое число (`int`), кавычек нет.\n3. `height = 1.65` — число с точкой, поэтому тип `float`.\n4. `is_student = True` — логическое значение `bool`. Пишется с большой буквы: `True`, не `true`.\n5. `nothing = None` — специальное значение «ничего»; его тип — `NoneType`.\n6. `print(name, age)` — выводит оба значения через пробел: `Neslixan 17`.\n7. `print(type(age))` — `type()` возвращает тип значения, `print` показывает его: `<class 'int'>`.\n8. `age = age + 1` — сначала справа вычисляется `17 + 1 = 18`, затем 18 кладётся обратно в `age`. Старое значение 17 исчезает.\n9. `print(f\"Имя: {name}, возраст: {age}\")` — f-строка подставляет значения переменных вместо `{name}` и `{age}`: `Имя: Neslixan, возраст: 18`.",
+    "code_walkthrough_qq": "1. `name = \"Neslixan\"` — `name` ózgeriwshisin jaratıp, oǵan tekst salamız. Tırnaqsha Python ǵa bunıń `str` ekenin bildiredi.\n2. `age = 17` — `age` ózgeriwshisi pútin sandı (`int`) saqlaydı, tırnaqsha joq.\n3. `height = 1.65` — noqatlı san, sonıń ushın túri `float`.\n4. `is_student = True` — logikalıq mán `bool`. Úlken háripten jazıladı: `True`, `true` emes.\n5. `nothing = None` — «hesh nárse» degen arnawlı mán; onıń túri `NoneType`.\n6. `print(name, age)` — eki mándi de probel menen shıǵaradı: `Neslixan 17`.\n7. `print(type(age))` — `type()` mánniń túrin qaytaradı, `print` bolsa onı kórsetedi: `<class 'int'>`.\n8. `age = age + 1` — aldın oń jaqta `17 + 1 = 18` esaplanadı, keyin 18 qaytadan `age` ǵa salınadı. Eski 17 mán joǵaladı.\n9. `print(f\"Atı: {name}, jası: {age}\")` — f-qatar `{name}` hám `{age}` ornına ózgeriwshilerdiń mánlerin qoyadı: `Atı: Neslixan, jası: 18`.",
+    "common_mistakes_ru": "1. **Путают `=` и `==`.** Одно `=` — присвоить, двойное `==` — сравнить. Запись `5 = x` — ошибка: слева должно стоять имя.\n2. **Неправильное имя:** `2name`, `my name`, `my-name`, `class` — Python выдаст `SyntaxError`.\n3. **Путают регистр:** `Age = 17`, а потом `print(age)` → `NameError: name 'age' is not defined`.\n4. **Забыли кавычки у текста:** `name = Neslixan` — Python ищет переменную `Neslixan` и не находит (`NameError`).\n5. **Складывают текст с числом:** `\"Возраст: \" + 17` → `TypeError`. Решение: `\"Возраст: \" + str(17)` или f-строка.\n6. **Число в кавычках — это текст:** `\"5\" + \"3\"` даёт `\"53\"`, а не `8`. Преобразуйте: `int(\"5\") + int(\"3\")`.\n7. **Используют переменную до присваивания:** `print(total)` раньше, чем `total = 10`, — `NameError`. Код читается сверху вниз.\n8. **Запятая вместо точки в дробях:** `1,65` — это уже не число `1.65`.\n9. **`true` вместо `True`:** булевы значения и `None` пишутся с большой буквы.",
+    "common_mistakes_qq": "1. **`=` hám `==` ti aralastıradı.** Bir `=` — mán beriw, qos `==` — salıstırıw. `5 = x` jazıwı qátelik: shep jaqta at turıwı kerek.\n2. **Qáte at:** `2name`, `my name`, `my-name`, `class` — Python `SyntaxError` beredi.\n3. **Kishi hám úlken háripler aralasadı:** `Age = 17`, keyin `print(age)` → `NameError: name 'age' is not defined`.\n4. **Tekstke tırnaqsha qoyıwdı umıtadı:** `name = Neslixan` — Python `Neslixan` ózgeriwshisin izleydi hám tappaydı (`NameError`).\n5. **Tekstti san menen qosadı:** `\"Jası: \" + 17` → `TypeError`. Sheshimi: `\"Jası: \" + str(17)` yamasa f-qatar.\n6. **Tırnaqshadaǵı san — bul tekst:** `\"5\" + \"3\"` nátiyjesi `8` emes, `\"53\"`. Aldın ózgertiń: `int(\"5\") + int(\"3\")`.\n7. **Ózgeriwshi mán alıwdan aldın qollanıladı:** `total = 10` den aldın `print(total)` jazsańız, `NameError` boladı. Kod joqarıdan tómenge oqıladı.\n8. **Bólshekte noqattıń ornına útir qoyadı:** `1,65` degen endi `1.65` sanı emes.\n9. **`True` ornına `true` jazadı:** bool mánleri hám `None` úlken háripten jazıladı."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Создайте переменную `language` со значением-текстом `\"Python\"` и переменную `version` со значением-целым числом `3`.",
+      "statement_qq": "`language` ózgeriwshisine `\"Python\"` tekstin, `version` ózgeriwshisine `3` pútin sanın mán beriń.",
+      "hint_ru": "Имя слева, знак `=`, значение справа. Текст пишется в кавычках, число — без кавычек.",
+      "hint_qq": "Atı shep jaqta, `=` belgisi, mán oń jaqta. Tekst tırnaqshada, san tırnaqshasız jazıladı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "assert language == \"Python\"\nassert version == 3 and type(version) is int",
+      "solution_code": "language = \"Python\"\nversion = 3\n",
+      "solution_explanation_ru": "Каждая строка — одно присваивание. `\"Python\"` в кавычках — это `str`, а `3` без кавычек — `int`. Если написать `\"3\"` в кавычках, это будет уже текст, и проверка `type(version) is int` не пройдёт.",
+      "solution_explanation_qq": "Hár qatar — bir mán beriw. Tırnaqshadaǵı `\"Python\"` — `str`, al tırnaqshasız `3` — `int`. Eger `\"3\"` dep tırnaqshada jazsańız, bul tekst boladı hám `type(version) is int` tekseriwi ótpeydi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "В переменной `score` лежит `10`. Сначала прибавьте к ней `5`, затем умножьте результат на `2`. Итог должен остаться в `score`.",
+      "statement_qq": "`score` ózgeriwshisinde `10` jatır. Aldın oǵan `5` qosıń, keyin nátiyjeni `2` ge kóbeytiń. Juwmaq `score` ta qalıwı kerek.",
+      "hint_ru": "Используйте приём `x = x + ...`: справа вычисляется новое значение, слева оно записывается обратно в ту же переменную. Выполните два шага — две строки.",
+      "hint_qq": "`x = x + ...` usılın qollanıń: oń jaqta jańa mán esaplanadı, shep jaqta sol ózgeriwshige qaytadan jazıladı. Eki basqısh — eki qatar.",
+      "starter_code": "score = 10\n# write your code below\n",
+      "test_code": "assert score == 30",
+      "solution_code": "score = 10\nscore = score + 5\nscore = score * 2\n",
+      "solution_explanation_ru": "После первой строки `score` равен 15, после второй — 30. Каждый раз сначала считается правая часть и только потом результат кладётся в `score`.",
+      "solution_explanation_qq": "Birinshi qatardan keyin `score` 15 ke teń, ekinshisinen keyin — 30. Hár gezde aldın oń bólek esaplanadı, usıdan keyin ǵana nátiyje `score` qa salınadı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Дана строка `text = \"42\"`. Преобразуйте её в целое число и сохраните в переменную `number`, затем в переменную `total` положите `number + 8`.",
+      "statement_qq": "`text = \"42\"` qatarı berilgen. Onı pútin sanǵa ózgertip `number` ózgeriwshisine saqlań, keyin `total` ózgeriwshisine `number + 8` di salıń.",
+      "hint_ru": "Функция `int(...)` превращает текст из цифр в целое число. Складывать нужно уже число, а не текст.",
+      "hint_qq": "`int(...)` funkciyası cifrlardan ibarat tekstti pútin sanǵa ózgertedi. Qosıw tekstti emes, al sandı qosıw kerek.",
+      "starter_code": "text = \"42\"\n# write your code below\n",
+      "test_code": "assert text == \"42\"\nassert number == 42 and type(number) is int\nassert total == 50",
+      "solution_code": "text = \"42\"\nnumber = int(text)\ntotal = number + 8\n",
+      "solution_explanation_ru": "`int(text)` превращает `\"42\"` в число `42`. Если сложить `text + 8` без преобразования, будет `TypeError`. После преобразования `total = 42 + 8 = 50`.",
+      "solution_explanation_qq": "`int(text)` `\"42\"` tekstin `42` sanına aylandıradı. Ózgertpesten `text + 8` jazsańız, `TypeError` boladı. Ózgertiwden keyin `total = 42 + 8 = 50`."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Цена `price = 199.99`, количество `quantity = 3`. Посчитайте `total` — стоимость, округлённую до двух знаков после запятой (функция `round(число, 2)`), и составьте строку `message` вида `Total: 599.97 UZS` с помощью f-строки.",
+      "statement_qq": "Bahası `price = 199.99`, sanı `quantity = 3`. `total` di — eki xanalı onlıq bólshekke shekem jaqınlastırılǵan (`round(san, 2)` funkciyası) quw bahanı esaplań hám f-qatar járdeminde `Total: 599.97 UZS` túrindegi `message` qatarın jasań.",
+      "hint_ru": "`total = round(price * quantity, 2)`. Для строки: `f\"Total: {total} UZS\"` — переменная пишется в фигурных скобках.",
+      "hint_qq": "`total = round(price * quantity, 2)`. Qatar ushın: `f\"Total: {total} UZS\"` — ózgeriwshi buwırshaq `{}` ishine jazıladı.",
+      "starter_code": "price = 199.99\nquantity = 3\n# write your code below\n",
+      "test_code": "assert total == 599.97\nassert message == \"Total: 599.97 UZS\"",
+      "solution_code": "price = 199.99\nquantity = 3\ntotal = round(price * quantity, 2)\nmessage = f\"Total: {total} UZS\"\n",
+      "solution_explanation_ru": "Дробные числа хранятся приблизительно: `199.99 * 3` может дать `599.9699999999999`. `round(..., 2)` приводит результат к `599.97`. f-строка подставляет `total` в текст без `str()`.",
+      "solution_explanation_qq": "Bólshek sanlar shama menen saqlanadı: `199.99 * 3` `599.9699999999999` bere aladı. `round(..., 2)` nátiyjeni `599.97` ge keltiredi. f-qatar `total` di `str()` siz tekstke qoyadı."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Даны переменные `a = 7`, `b = 7.0`, `c = \"7\"`, `d = True`, `e = None`. Создайте переменные `type_a`, `type_b`, `type_c`, `type_d`, `type_e`, в которых лежит **название типа** соответствующей переменной в виде строки (например, `\"int\"`).",
+      "statement_qq": "`a = 7`, `b = 7.0`, `c = \"7\"`, `d = True`, `e = None` ózgeriwshileri berilgen. Sáykes ózgeriwshiniń **túrinıń atı** qatar túrinde (mısalı, `\"int\"`) jatatuǵın `type_a`, `type_b`, `type_c`, `type_d`, `type_e` ózgeriwshilerin jaratıń.",
+      "hint_ru": "`type(a)` возвращает сам тип, а у типа есть атрибут `__name__` с названием: `type(a).__name__` → `\"int\"`.",
+      "hint_qq": "`type(a)` túrdiń ózin qaytaradı, al túrdiń atı `__name__` atributında jatadı: `type(a).__name__` → `\"int\"`.",
+      "starter_code": "a = 7\nb = 7.0\nc = \"7\"\nd = True\ne = None\n# write your code below\n",
+      "test_code": "assert type_a == \"int\"\nassert type_b == \"float\"\nassert type_c == \"str\"\nassert type_d == \"bool\"\nassert type_e == \"NoneType\"",
+      "solution_code": "a = 7\nb = 7.0\nc = \"7\"\nd = True\ne = None\ntype_a = type(a).__name__\ntype_b = type(b).__name__\ntype_c = type(c).__name__\ntype_d = type(d).__name__\ntype_e = type(e).__name__\n",
+      "solution_explanation_ru": "Внешне `7`, `7.0` и `\"7\"` похожи, но это три разных типа: `int`, `float`, `str`. `True` — это `bool`, а `None` — единственное значение типа `NoneType`. Выражение `type(x).__name__` возвращает имя типа строкой.",
+      "solution_explanation_qq": "Sırtqı kórinisi boyınsha `7`, `7.0` hám `\"7\"` uqsas, biraq bular úsh túrli túr: `int`, `float`, `str`. `True` — `bool`, `None` bolsa `NoneType` túriniń birden-bir máni. `type(x).__name__` ańlatpası túrdiń atın qatar retinde qaytaradı."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Термометр.** Температура тела `celsius = 39.2` (в градусах Цельсия). Посчитайте `fahrenheit` по формуле `celsius * 9 / 5 + 32` и логическую переменную `is_fever`, которая равна `True`, если температура **больше** `37.5`, иначе `False`.",
+      "statement_qq": "**Termometr.** Deneniń temperaturası `celsius = 39.2` (Selsiy gradusında). `celsius * 9 / 5 + 32` formulası boyınsha `fahrenheit` ti hám temperatura `37.5` ten **úlken** bolsa `True`, bolmasa `False` bolatuǵın `is_fever` logikalıq ózgeriwshisin esaplań.",
+      "hint_ru": "Формулу можно записать почти дословно. Для `is_fever` не нужен `if`: сравнение `celsius > 37.5` само по себе даёт `True` или `False`.",
+      "hint_qq": "Formulanı derlik sol kóriniste jazıwǵa boladı. `is_fever` ushın `if` kerek emes: `celsius > 37.5` salıstırıwınıń ózi `True` yamasa `False` beredi.",
+      "starter_code": "celsius = 39.2\n# write your code below\n",
+      "test_code": "assert abs(fahrenheit - 102.56) < 0.001\nassert is_fever is True",
+      "solution_code": "celsius = 39.2\nfahrenheit = celsius * 9 / 5 + 32\nis_fever = celsius > 37.5\n",
+      "solution_explanation_ru": "`39.2 * 9 / 5 + 32 = 102.56`. Результат сравнения `39.2 > 37.5` — значение типа `bool`, его можно сразу положить в переменную. Так в реальных программах хранят «флаги»: есть температура или нет.",
+      "solution_explanation_qq": "`39.2 * 9 / 5 + 32 = 102.56`. `39.2 > 37.5` salıstırıwınıń nátiyjesi — `bool` túrindegi mán, onı tikkeley ózgeriwshige salıwǵa boladı. Haqıyqıy baǵdarlamalarda «bayraqlar» usılay saqlanadı: temperatura bar ma, joq pa."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Карточка пользователя.** Даны `first_name = \"Neslixan\"`, `last_name = \"Karimova\"`, `birth_year = 2008`, `current_year = 2025`. Создайте `full_name` (имя и фамилия через пробел), `age` (возраст как разность годов) и строку `card` вида `Neslixan Karimova, age: 17`.",
+      "statement_qq": "**Paydalanıwshı kartochkası.** `first_name = \"Neslixan\"`, `last_name = \"Karimova\"`, `birth_year = 2008`, `current_year = 2025` berilgen. `full_name` (at hám familiya probel arqalı), `age` (jas — jıllar ayırması) hám `Neslixan Karimova, age: 17` túrindegi `card` qatarın jaratıń.",
+      "hint_ru": "Склейка текста: `first_name + \" \" + last_name` — не забудьте пробел в кавычках. Возраст — обычное вычитание. Для `card` используйте f-строку с `{full_name}` и `{age}`.",
+      "hint_qq": "Tekstti jalǵaw: `first_name + \" \" + last_name` — tırnaqshadaǵı probeldi umıtpań. Jas — ápiwayı alıw ámeli. `card` ushın `{full_name}` hám `{age}` bar f-qatardı qollanıń.",
+      "starter_code": "first_name = \"Neslixan\"\nlast_name = \"Karimova\"\nbirth_year = 2008\ncurrent_year = 2025\n# write your code below\n",
+      "test_code": "assert full_name == \"Neslixan Karimova\"\nassert age == 17 and type(age) is int\nassert card == \"Neslixan Karimova, age: 17\"",
+      "solution_code": "first_name = \"Neslixan\"\nlast_name = \"Karimova\"\nbirth_year = 2008\ncurrent_year = 2025\nfull_name = first_name + \" \" + last_name\nage = current_year - birth_year\ncard = f\"{full_name}, age: {age}\"\n",
+      "solution_explanation_ru": "Тип `str` поддерживает `+` — склейку. Без `\" \"` получилось бы `NeslixanKarimova`. Возраст — `int`, потому что вычитаются два целых числа. Одну переменную (`full_name`) можно использовать при создании другой (`card`) — переменные строятся друг на друге.",
+      "solution_explanation_qq": "`str` túri `+` di — jalǵawdı qollaydı. `\" \"` bolmasa, `NeslixanKarimova` shıǵar edi. Jas — `int`, sebebi eki pútin san ayırıladı. Bir ózgeriwshini (`full_name`) ekinshisin (`card`) jaratıwda paydalanıwǵa boladı — ózgeriwshiler bir-birine súyenip quriladı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Ротация.** В трёх коробках лежат `a = 1`, `b = 2`, `c = 3`. Сдвиньте значения по кругу так, чтобы получилось `a = 2`, `b = 3`, `c = 1`. Нельзя просто записать новые числа: используйте только имена `a`, `b`, `c` и одну дополнительную переменную `tmp`, чтобы ни одно значение не потерялось.",
+      "statement_qq": "**Aylandırıw.** Úsh qutıda `a = 1`, `b = 2`, `c = 3` jatır. Mánlerdi sheńber boylap sıljıtıń, nátiyjede `a = 2`, `b = 3`, `c = 1` bolsın. Jańa sanlardı tikkeley jazıwǵa bolmaydı: tek `a`, `b`, `c` atların hám bir qosımsha `tmp` ózgeriwshisin qollanıń, hesh bir mán joǵalmawı kerek.",
+      "hint_ru": "Если сразу сделать `a = b`, прежнее значение `a` пропадёт. Сначала спрячьте его в `tmp`. Подумайте: в каком порядке надо перекладывать, чтобы каждое значение успело переехать до того, как его затрут?",
+      "hint_qq": "Eger birden `a = b` dep jazsańız, `a` nıń burınǵı máni joǵaladı. Aldın onı `tmp` ǵa jasırıń. Oylanıń: hár mán óshirilmesten aldın kóship úlgeriwi ushın qanday tártipte almastırıw kerek?",
+      "starter_code": "a = 1\nb = 2\nc = 3\n# write your code below\n",
+      "test_code": "assert (a, b, c) == (2, 3, 1)",
+      "solution_code": "a = 1\nb = 2\nc = 3\ntmp = a\na = b\nb = c\nc = tmp\n",
+      "solution_explanation_ru": "Порядок такой: сохраняем `a` в `tmp` → `a` получает значение `b` → `b` получает значение `c` → `c` получает старое `a` из `tmp`. Каждое значение перекладывается **до** того, как его перезапишут. Это же правило объясняет, почему `age = age + 1` работает: сначала читаем старое, потом записываем новое.",
+      "solution_explanation_qq": "Tártibi bılay: `a` nı `tmp` ǵa saqlaymız → `a` ǵa `b` nıń máni beriledi → `b` ǵa `c` nıń máni beriledi → `c` ǵa `tmp` tegi burınǵı `a` beriledi. Hár mán qayta jazılmastan **aldın** kóshiriledi. Sol qaǵıyda `age = age + 1` nıń nege isleytuǵının da túsindiredi: aldın eski mán oqıladı, keyin jańası jazıladı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что делает строка `x = 5` в Python?",
+      "text_qq": "Python da `x = 5` qatarı ne isleydi?",
+      "options_ru": [
+        "Сравнивает `x` и 5",
+        "Кладёт значение 5 в переменную `x` (присваивает)",
+        "Объявляет, что `x` — константа, которую нельзя менять",
+        "Выводит число 5 на экран"
+      ],
+      "options_qq": [
+        "`x` hám 5 ti salıstıradı",
+        "5 mánin `x` ózgeriwshisine saladı (mán beredi)",
+        "`x` ti ózgertiwge bolmaytuǵın turaqlı dep járiyalaydı",
+        "5 sanın ekranǵa shıǵaradı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Знак `=` в Python — это присваивание: справа значение, слева имя переменной. Сравнение записывается двойным `==`, вывод на экран делает `print()`, а констант в привычном смысле в Python нет — значение переменной можно заменить в любой момент.",
+      "explanation_qq": "Python da `=` belgisi — mán beriw: oń jaqta mán, shep jaqta ózgeriwshiniń atı. Salıstırıw qos `==` penen jazıladı, ekranǵa shıǵarıwdı `print()` isleydi, al Python da ádettegi mánistegi turaqlılar joq — ózgeriwshiniń mánin qálegen waqıtta almastırıwǵa boladı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Какой тип имеет значение `3.14`?",
+      "text_qq": "`3.14` mánisiniń túri qanday?",
+      "options_ru": [
+        "`int`",
+        "`str`",
+        "`bool`",
+        "`float`"
+      ],
+      "options_qq": [
+        "`int`",
+        "`str`",
+        "`bool`",
+        "`float`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Число с десятичной точкой — это `float` (дробное число). `int` — целые числа без дробной части, `str` — текст в кавычках, `bool` — только `True` и `False`.",
+      "explanation_qq": "Onlıq noqatı bar san — `float` (bólshek san). `int` — bólshek bólegi joq pútin sanlar, `str` — tırnaqshadaǵı tekst, `bool` — tek `True` hám `False`."
+    },
+    {
+      "number": 3,
+      "text_ru": "Какое из имён переменных допустимо в Python?",
+      "text_qq": "Python da tómendegi ózgeriwshi atlarınıń qaysısın qollanıwǵa boladı?",
+      "options_ru": [
+        "`2name`",
+        "`my-name`",
+        "`my_name`",
+        "`class`"
+      ],
+      "options_qq": [
+        "`2name`",
+        "`my-name`",
+        "`my_name`",
+        "`class`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Имя может состоять из букв, цифр и подчёркивания, но не должно начинаться с цифры (`2name`), содержать дефис (`my-name` Python прочитает как вычитание) или совпадать с зарезервированным словом (`class`). Имя `my_name` — правильное, в стиле snake_case.",
+      "explanation_qq": "At háripler, sanlar hám tómengi sızıqtan turıwı múmkin, biraq sannan baslanbawı (`2name`), defis qamtımawı (`my-name` di Python ayırıw dep oqıydı) hám rezerv sóz benen sáykes kelmewi (`class`) kerek. `my_name` — durıs at, snake_case stilinde."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что вернёт выражение `type(\"100\")`?",
+      "text_qq": "`type(\"100\")` ańlatpası ne qaytaradı?",
+      "options_ru": [
+        "`<class 'str'>`",
+        "`<class 'int'>`",
+        "`<class 'float'>`",
+        "`<class 'bool'>`"
+      ],
+      "options_qq": [
+        "`<class 'str'>`",
+        "`<class 'int'>`",
+        "`<class 'float'>`",
+        "`<class 'bool'>`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Всё, что записано в кавычках, — это текст (`str`), даже если внутри только цифры. Число `100` без кавычек было бы `int`.",
+      "explanation_qq": "Tırnaqshaǵa alınǵan hár qanday jazıw — tekst (`str`), ishinde tek cifrlar bolsa da. Tırnaqshasız `100` sanı `int` bolar edi."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет программа?\n```python\nx = 5\nx = x + 1\nprint(x)\n```",
+      "text_qq": "Baǵdarlama ne shıǵaradı?\n```python\nx = 5\nx = x + 1\nprint(x)\n```",
+      "options_ru": [
+        "5",
+        "51",
+        "Ошибку: `x` нельзя использовать в собственном присваивании",
+        "6"
+      ],
+      "options_qq": [
+        "5",
+        "51",
+        "Qátelik: `x` tı óz mán beriwinde qollanıwǵa bolmaydı",
+        "6"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Сначала вычисляется правая часть: `5 + 1 = 6`, затем результат записывается обратно в `x`. Использовать переменную в собственном присваивании можно — именно так наращивают счётчики.",
+      "explanation_qq": "Aldın oń bólek esaplanadı: `5 + 1 = 6`, keyin nátiyje qaytadan `x` ke jazıladı. Ózgeriwshini óz mán beriwinde qollanıwǵa boladı — sanaǵıshlar dál usılay arttıriladı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Чему равно выражение `\"5\" + \"3\"`?",
+      "text_qq": "`\"5\" + \"3\"` ańlatpası nege teń?",
+      "options_ru": [
+        "`8`",
+        "`\"53\"`",
+        "`\"8\"`",
+        "Будет ошибка `TypeError`"
+      ],
+      "options_qq": [
+        "`8`",
+        "`\"53\"`",
+        "`\"8\"`",
+        "`TypeError` qátesi shıǵadı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Оба операнда — тексты (`str`), а для текстов `+` означает склейку, поэтому получится `\"53\"`. Чтобы сложить как числа, нужно написать `int(\"5\") + int(\"3\")`, тогда результат будет `8`.",
+      "explanation_qq": "Eki operand ta tekst (`str`), al tekstler ushın `+` jalǵaw degeni, sonlıqtan `\"53\"` shıǵadı. Sanlar sıyaqlı qosıw ushın `int(\"5\") + int(\"3\")` dep jazıw kerek, sonda nátiyje `8` boladı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Чему равно выражение `int(\"12\") + 3`?",
+      "text_qq": "`int(\"12\") + 3` ańlatpası nege teń?",
+      "options_ru": [
+        "`\"123\"`",
+        "`15`",
+        "`\"15\"`",
+        "Будет ошибка `ValueError`"
+      ],
+      "options_qq": [
+        "`\"123\"`",
+        "`15`",
+        "`\"15\"`",
+        "`ValueError` qátesi shıǵadı"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`int(\"12\")` превращает текст в целое число `12`, и дальше это обычное сложение двух `int`: `12 + 3 = 15`. `ValueError` возникает, только если текст нельзя превратить в число, например `int(\"abc\")`.",
+      "explanation_qq": "`int(\"12\")` tekstti `12` pútin sanına aylandıradı, keyin bul eki `int` di ádettegi qosıw: `12 + 3 = 15`. `ValueError` tek tekstti sanǵa aylandırıw múmkin bolmasa, mısalı `int(\"abc\")` da payda boladı."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что означает значение `None` в Python?",
+      "text_qq": "Python da `None` mánisi ne ańlatadı?",
+      "options_ru": [
+        "Число ноль",
+        "Пустую строку `\"\"`",
+        "Отсутствие значения («ничего»), его тип — `NoneType`",
+        "Значение `False`"
+      ],
+      "options_qq": [
+        "Nol sanın",
+        "Bos qatar `\"\"` dı",
+        "Mánniń joqlıǵın («hesh nárse»), onıń túri — `NoneType`",
+        "`False` mánin"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`None` — особое значение «значения нет», единственное значение типа `NoneType`. Оно не равно ни `0`, ни пустой строке, ни `False`, хотя в логических проверках ведёт себя как «ложь».",
+      "explanation_qq": "`None` — «mán joq» degen arnawlı mán, `NoneType` túriniń birden-bir máni. Ol `0` ge de, bos qatarǵa da, `False` qa da teń emes, biraq logikalıq tekseriwlerde «jalǵan» sıyaqlı isleydi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что произойдёт при выполнении кода?\n```python\nAge = 17\nprint(age)\n```",
+      "text_qq": "Bul kod orınlanǵanda ne boladı?\n```python\nAge = 17\nprint(age)\n```",
+      "options_ru": [
+        "Выведется `17`, потому что регистр не важен",
+        "Выведется `None`",
+        "`NameError`: переменной `age` нет — `Age` и `age` это разные имена",
+        "`SyntaxError`: имя нельзя писать с большой буквы"
+      ],
+      "options_qq": [
+        "`17` shıǵadı, sebebi háripler úlkenligi áhmiyetsiz",
+        "`None` shıǵadı",
+        "`NameError`: `age` ózgeriwshisi joq — `Age` hám `age` bólek atlar",
+        "`SyntaxError`: atın úlken háripten jazıwǵa bolmaydı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Python различает строчные и заглавные буквы, поэтому `Age` и `age` — две разные переменные. Создана только `Age`, а `age` не существует, отсюда `NameError`. Писать имена с большой буквы можно, это не синтаксическая ошибка.",
+      "explanation_qq": "Python kishi hám úlken háripti ajıratadı, sonlıqtan `Age` hám `age` — eki bólek ózgeriwshi. Tek `Age` jaratılǵan, al `age` joq, usınıń saldarınan `NameError` shıǵadı. Atlardı úlken háripten jazıwǵa boladı, bul sintaksis qátesi emes."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет код?\n```python\nname = \"Iymanbay\"\nprint(f\"Hello, {name}!\")\n```",
+      "text_qq": "Kod ne shıǵaradı?\n```python\nname = \"Iymanbay\"\nprint(f\"Hello, {name}!\")\n```",
+      "options_ru": [
+        "`Hello, {name}!`",
+        "`Hello, name!`",
+        "`Hello, Iymanbay!`",
+        "Ошибку, потому что `name` — текст"
+      ],
+      "options_qq": [
+        "`Hello, {name}!`",
+        "`Hello, name!`",
+        "`Hello, Iymanbay!`",
+        "Qátelik, sebebi `name` — tekst"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Буква `f` перед кавычками включает f-строку: всё в фигурных скобках вычисляется и заменяется значением. Вместо `{name}` подставится `Iymanbay`, получится `Hello, Iymanbay!`. Без `f` скобки остались бы в тексте как есть.",
+      "explanation_qq": "Tırnaqshanıń aldındaǵı `f` háribi f-qatardı qosadı: buwırshaq `{}` ishindegi hámme nárse esaplanıp, mánine almastırıladı. `{name}` ornına `Iymanbay` qoyıladı, nátiyjede `Hello, Iymanbay!` shıǵadı. `f` bolmasa, buwırshaqlar tekstte ózgerissiz qalar edi."
+    }
+  ]
+}

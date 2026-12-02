@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l23",
+    "order": 23,
+    "title_ru": "Рекурсия и замыкания",
+    "title_qq": "Rekursiya hám tuyıqlanıwlar",
+    "analogy_ru": "**Рекурсия — это матрёшка.** Чтобы узнать, сколько всего кукол, вы открываете большую: внутри — такая же задача, только кукла поменьше. Открываете её — снова поменьше. Наконец попадается самая маленькая, цельная, которая не открывается, — это **базовый случай**: «одна кукла, и всё». Теперь вы идёте обратно и складываете ответ: 1, 2, 3…\n\nРекурсивная функция поступает так же: решает задачу, вызывая **саму себя** для задачи поменьше, пока не дойдёт до случая, ответ на который известен сразу. Без самой маленькой матрёшки открывание не закончилось бы никогда.\n\n**Замыкание — это рюкзак.** Функция, созданная внутри другой функции, уносит с собой «рюкзак» с переменными того места, где она родилась. Внешняя функция давно закончила работу, а внутренняя всё ещё помнит, что лежало в рюкзаке: например, `k = 3` у функции `triple`.",
+    "analogy_qq": "**Rekursiya — bul matryoshka.** Barlıǵı neshe quwırshaq ekenin biliw ushın siz úlkenin ashasız: ishinde — sonday másele, tek quwırshaǵı kishirek. Onı ashasız — jáne kishirek. Aqırında ashılmaytuǵın eń kishkene, pútin quwırshaq ushırasadı — bul **bazalıq jaǵday**: «bir quwırshaq, boldı». Endi siz keri qaytıp, juwaptı qosasız: 1, 2, 3…\n\nRekursiv funkciya da solay isleydi: máseleni kishirek másele ushın **óz-ózin** shaqırıp sheshedi, juwabı birden belgili jaǵdayǵa jetkenshe. Eń kishkene matryoshkasız ashıw hesh qashan tawsılmas edi.\n\n**Tuyıqlanıw (closure) — bul sómke.** Basqa funkciya ishinde jaratılǵan funkciya ózi tuwılǵan orınnıń ózgeriwshileri salınǵan «sómkeni» ózi menen alıp ketedi. Sırtqı funkciya áldeqashan islewin tawsqan, al ishkisi sómkede ne bolǵanın ele este saqlaydı: mısalı, `triple` funkciyasındaǵı `k = 3`.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 350\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"recursion call stack and a closure\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Рекурсия — матрёшка, замыкание — функция с «рюкзаком»</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Rekursiya — matryoshka, tuyıqlanıw — «sómkeli» funkciya</text><rect x=\"30\" y=\"44\" width=\"240\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"150\" y=\"70\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">factorial(3)</text><line x1=\"70\" y1=\"85\" x2=\"70\" y2=\"100\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"52\" y=\"102\" width=\"240\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"172\" y=\"128\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">3 * factorial(2)</text><line x1=\"92\" y1=\"143\" x2=\"92\" y2=\"158\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"74\" y=\"160\" width=\"240\" height=\"40\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"194\" y=\"186\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">2 * factorial(1)</text><line x1=\"114\" y1=\"201\" x2=\"114\" y2=\"216\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"96\" y=\"218\" width=\"240\" height=\"40\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"216\" y=\"244\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">factorial(1) → 1</text><text data-l=\"ru\" x=\"20\" y=\"290\" text-anchor=\"start\" class=\"dg-cap2\">↓ вызовы: задача уменьшается до базового случая (зелёный)</text><text data-l=\"qq\" x=\"20\" y=\"290\" text-anchor=\"start\" class=\"dg-cap2\">↓ shaqırıwlar: másele bazalıq jaǵdayǵa shekem kishireyedi (jasıl)</text><line x1=\"372\" y1=\"236\" x2=\"372\" y2=\"186\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"382\" y=\"214\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">1</text><line x1=\"372\" y1=\"178\" x2=\"372\" y2=\"128\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"382\" y=\"156\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">2</text><line x1=\"372\" y1=\"120\" x2=\"372\" y2=\"70\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><text x=\"382\" y=\"98\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">6</text><text data-l=\"ru\" x=\"20\" y=\"310\" text-anchor=\"start\" class=\"dg-cap2\">↑ возвраты: ответы 1 → 2 → 6 собираются наверх</text><text data-l=\"qq\" x=\"20\" y=\"310\" text-anchor=\"start\" class=\"dg-cap2\">↑ qaytıwlar: 1 → 2 → 6 juwapları joqarıǵa jıynaladı</text><line x1=\"410\" y1=\"40\" x2=\"410\" y2=\"276\" class=\"dg-line\"/><text data-l=\"ru\" x=\"580\" y=\"52\" text-anchor=\"middle\" class=\"dg-name\">Замыкание</text><text data-l=\"qq\" x=\"580\" y=\"52\" text-anchor=\"middle\" class=\"dg-name\">Tuyıqlanıw</text><rect x=\"440\" y=\"64\" width=\"280\" height=\"36\" rx=\"10\" class=\"dg-card\"/><text x=\"580\" y=\"88\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">triple = make_multiplier(3)</text><line x1=\"580\" y1=\"102\" x2=\"580\" y2=\"126\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"440\" y=\"130\" width=\"280\" height=\"84\" rx=\"12\" class=\"dg-box dg-float\"/><text x=\"456\" y=\"156\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">def multiply(x):</text><text x=\"456\" y=\"180\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    return x * k</text><rect x=\"600\" y=\"186\" width=\"104\" height=\"30\" rx=\"15\" class=\"dg-tag\"/><text x=\"652\" y=\"206\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">k = 3</text><text data-l=\"ru\" x=\"652\" y=\"236\" text-anchor=\"middle\" class=\"dg-cap2\">«рюкзак» функции</text><text data-l=\"qq\" x=\"652\" y=\"236\" text-anchor=\"middle\" class=\"dg-cap2\">funkciyanıń «sómkesi»</text><text x=\"456\" y=\"270\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">triple(5)  → 15</text><text data-l=\"ru\" x=\"580\" y=\"300\" text-anchor=\"middle\" class=\"dg-cap2\">k = 3 сохранилось и после выхода</text><text data-l=\"qq\" x=\"580\" y=\"300\" text-anchor=\"middle\" class=\"dg-cap2\">shıqqannan keyin de k = 3 saqlandı</text><text data-l=\"ru\" x=\"380\" y=\"336\" text-anchor=\"middle\" class=\"dg-cap\">Рекурсии нужен базовый случай; замыкание помнит переменные места, где его создали</text><text data-l=\"qq\" x=\"380\" y=\"336\" text-anchor=\"middle\" class=\"dg-cap\">Rekursiyaǵa bazalıq jaǵday kerek; tuyıqlanıw ózi jaratılǵan orınnıń ózgeriwshilerin este saqlaydı</text></svg>",
+    "theory_ru": "## Рекурсия: функция вызывает сама себя\n\nФакториал `5! = 5 · 4 · 3 · 2 · 1` можно описать через себя же: `5! = 5 · 4!`, а `4! = 4 · 3!` и так далее, пока не дойдём до `1! = 1`.\n\n```python\ndef factorial(n):\n    if n <= 1:                    # базовый случай: ответ известен сразу\n        return 1\n    return n * factorial(n - 1)   # рекурсивный шаг: та же задача, но меньше\n\nprint(factorial(5))   # 120\n```\n\nУ любой правильной рекурсивной функции **две части**:\n\n1. **Базовый случай** — условие, при котором функция отвечает сразу, без нового вызова.\n2. **Рекурсивный шаг** — вызов самой себя с **меньшей** задачей, которая приближает к базовому случаю.\n\n## Что происходит при вызове: стек\n\n```\nfactorial(3)\n= 3 * factorial(2)\n= 3 * (2 * factorial(1))\n= 3 * (2 * 1)          ← базовый случай\n= 3 * 2\n= 6\n```\n\nКаждый вызов ждёт ответа от следующего. Python хранит все ждущие вызовы в **стеке вызовов** — как стопку тарелок: последний положенный снимается первым. Когда базовый случай вернул `1`, ответы «поднимаются» обратно наверх.\n\n## Без базового случая — `RecursionError`\n\n```python\ndef forever(n):\n    return forever(n - 1)     # нет условия остановки\n\nforever(5)   # RecursionError: maximum recursion depth exceeded\n```\n\nPython ограничивает глубину стека (обычно около 1000 вызовов), чтобы бесконечная рекурсия не съела всю память. Та же ошибка возникнет, если шаг **не уменьшает** задачу или базовый случай недостижим (например, `factorial(-3)` с условием `n == 1`).\n\n## Когда рекурсия удобна\n\nДля `factorial` цикл ничуть не хуже. Рекурсия незаменима, когда **данные устроены вложенно**: список в списке, папка в папке, комментарии с ответами на ответы.\n\n```python\ndef total(items):\n    result = 0\n    for x in items:\n        if isinstance(x, list):     # элемент сам является списком?\n            result += total(x)      # тогда та же задача для него\n        else:\n            result += x\n    return result\n\nprint(total([1, [2, 3], [4, [5, 6]]]))   # 21\n```\n\n`isinstance(x, list)` проверяет, является ли `x` списком. Глубина вложенности заранее неизвестна — циклом такое решать неудобно, а рекурсией естественно.\n\n## Ловушка: повторные вычисления\n\n```python\ndef fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n```\n\nКод красивый, но `fib(35)` считается секунды: одни и те же значения пересчитываются миллионы раз. Лечится **запоминанием** уже посчитанного в словаре (урок 17):\n\n```python\ndef fib(n, memo=None):\n    if memo is None:\n        memo = {}\n    if n <= 1:\n        return n\n    if n not in memo:\n        memo[n] = fib(n - 1, memo) + fib(n - 2, memo)\n    return memo[n]\n\nprint(fib(80))   # 23416728348467685 — мгновенно\n```\n\nОбратите внимание: словарь создаётся через `None`, а не `memo={}` — помните ловушку из урока 22.\n\n## Вложенные функции\n\nФункцию можно объявить внутри другой функции. Она видит переменные внешней — это буква **E** (enclosing) в порядке поиска имён из урока 21: локальные → **внешней функции** → глобальные → встроенные.\n\n```python\ndef greet_all(names):\n    def greet(name):\n        return f\"Привет, {name}!\"\n    return [greet(n) for n in names]\n```\n\n## Замыкание: функция помнит, где родилась\n\n```python\ndef make_multiplier(k):\n    def multiply(x):\n        return x * k          # k — переменная внешней функции\n    return multiply           # возвращаем саму функцию, без скобок\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nprint(double(5), triple(5))   # 10 15\n```\n\n`make_multiplier` уже завершилась, но `multiply` по-прежнему знает своё `k`. Функция вместе с запомненными переменными называется **замыканием** (closure). Каждый вызов `make_multiplier` создаёт **новое** замыкание со своим `k`.\n\n## `nonlocal` — изменить переменную внешней функции\n\nЧитать внешнюю переменную можно свободно, а чтобы **изменить** её, нужно объявить `nonlocal` (иначе — `UnboundLocalError`, как с `global` в уроке 21):\n\n```python\ndef make_counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\nc1 = make_counter()\nc2 = make_counter()\nc1(); c1()\nprint(c1(), c2())   # 3 1 — у каждого счётчика своя count\n```\n\nТак получают «функцию с памятью» без глобальных переменных.\n\n## Ловушка: замыкание помнит переменную, а не значение\n\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])     # [2, 2, 2], а не [0, 1, 2]\n```\n\nВсе три `lambda` ссылаются на **одну** переменную `i`, которая к моменту вызова уже равна 2. Решение — «заморозить» значение параметром по умолчанию: `lambda i=i: i`.",
+    "theory_qq": "## Rekursiya: funkciya óz-ózin shaqıradı\n\n`5! = 5 · 4 · 3 · 2 · 1` faktorialın óziniń járdeminde súwretlewge boladı: `5! = 5 · 4!`, al `4! = 4 · 3!` hám taǵı basqa, `1! = 1` ge jetkenshe.\n\n```python\ndef factorial(n):\n    if n <= 1:                    # bazalıq jaǵday: juwap birden belgili\n        return 1\n    return n * factorial(n - 1)   # rekursiv qádem: sol másele, biraq kishirek\n\nprint(factorial(5))   # 120\n```\n\nHár bir durıs rekursiv funkciyanıń **eki bólegi** bar:\n\n1. **Bazalıq jaǵday** — funkciya jańa shaqırıwsız birden juwap beretuǵın shárt.\n2. **Rekursiv qádem** — bazalıq jaǵdayǵa jaqınlastıratuǵın **kishirek** másele menen óz-ózin shaqırıw.\n\n## Shaqırǵanda ne boladı: stek\n\n```\nfactorial(3)\n= 3 * factorial(2)\n= 3 * (2 * factorial(1))\n= 3 * (2 * 1)          ← bazalıq jaǵday\n= 3 * 2\n= 6\n```\n\nHár shaqırıw keyingisinen juwap kútedi. Python barlıq kútip turǵan shaqırıwlardı **shaqırıwlar stekinde** saqlaydı — tarelkalar ústine qoyılǵanday: eń sońǵı qoyılǵanı birinshi alınadı. Bazalıq jaǵday `1` di qaytarǵanda, juwaplar keri joqarıǵa «kóteriledi».\n\n## Bazalıq jaǵdaysız — `RecursionError`\n\n```python\ndef forever(n):\n    return forever(n - 1)     # toqtaw shárti joq\n\nforever(5)   # RecursionError: maximum recursion depth exceeded\n```\n\nSheksiz rekursiya pútkil yadtı jep qoymawı ushın Python stek tereńligin sheklaydı (ádette shama menen 1000 shaqırıw). Eger qádem máseleni **kishireytpese** yamasa bazalıq jaǵdayǵa jetip bolmasa da (mısalı, `n == 1` shárti menen `factorial(-3)`), sol qátelik payda boladı.\n\n## Rekursiya qashan qolaylı\n\n`factorial` ushın cikl hesh te jaman emes. Rekursiya **maǵlıwmat ishme-ish dúzilgende** almastırıp bolmaytuǵın: dizim ishinde dizim, papka ishinde papka, juwaplarǵa juwapları bar pikirler.\n\n```python\ndef total(items):\n    result = 0\n    for x in items:\n        if isinstance(x, list):     # elementtiń ózi dizim be?\n            result += total(x)      # onda ol ushın da sol másele\n        else:\n            result += x\n    return result\n\nprint(total([1, [2, 3], [4, [5, 6]]]))   # 21\n```\n\n`isinstance(x, list)` `x` tiń dizim ekenin tekseredi. Ishme-ishliktiń tereńligi aldınnan belgisiz — bunı cikl menen sheshiw qolaysız, al rekursiya menen tábiyiy.\n\n## Qaqpan: qaytalanatuǵın esaplawlar\n\n```python\ndef fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n```\n\nKod ádemi, biraq `fib(35)` sekundlap esaplanadı: birdey mánler million ret qayta esaplanadı. Bul esaplanǵandı sózlikte **este saqlaw** arqalı emlenedi (17-sabaq):\n\n```python\ndef fib(n, memo=None):\n    if memo is None:\n        memo = {}\n    if n <= 1:\n        return n\n    if n not in memo:\n        memo[n] = fib(n - 1, memo) + fib(n - 2, memo)\n    return memo[n]\n\nprint(fib(80))   # 23416728348467685 — birden\n```\n\nItibar beriń: sózlik `memo={}` arqalı emes, `None` arqalı jaratıladı — 22-sabaqtaǵı qaqpandı esleń.\n\n## Ishki funkciyalar\n\nFunkciyanı basqa funkciya ishinde járiyalawǵa boladı. Ol sırtqısınıń ózgeriwshilerin kóredi — bul 21-sabaqtaǵı atlardı izlew tártibindegi **E** (enclosing) háribi: lokal → **sırtqı funkciyanıki** → global → ishki.\n\n```python\ndef greet_all(names):\n    def greet(name):\n        return f\"Sálem, {name}!\"\n    return [greet(n) for n in names]\n```\n\n## Tuyıqlanıw: funkciya qay jerde tuwılǵanın este saqlaydı\n\n```python\ndef make_multiplier(k):\n    def multiply(x):\n        return x * k          # k — sırtqı funkciyanıń ózgeriwshisi\n    return multiply           # funkciyanıń ózin qaytaramız, qawsırmasız\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nprint(double(5), triple(5))   # 10 15\n```\n\n`make_multiplier` áldeqashan tawsıldı, biraq `multiply` óziniń `k` sın ele biledi. Este saqlanǵan ózgeriwshiler menen birge funkciya **tuyıqlanıw** (closure) dep ataladı. `make_multiplier` diń hár shaqırıwı óz `k` sı bar **jańa** tuyıqlanıw jaratadı.\n\n## `nonlocal` — sırtqı funkciyanıń ózgeriwshisin ózgertiw\n\nSırtqı ózgeriwshini erkin oqıwǵa boladı, al onı **ózgertiw** ushın `nonlocal` dep járiyalaw kerek (bolmasa — 21-sabaqtaǵı `global` sıyaqlı `UnboundLocalError`):\n\n```python\ndef make_counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\nc1 = make_counter()\nc2 = make_counter()\nc1(); c1()\nprint(c1(), c2())   # 3 1 — hár sanawıshtıń óz count ı bar\n```\n\nGlobal ózgeriwshilersiz «yadı bar funkciya» usılay alınadı.\n\n## Qaqpan: tuyıqlanıw mándi emes, ózgeriwshini este saqlaydı\n\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])     # [0, 1, 2] emes, [2, 2, 2]\n```\n\nÚsh `lambda` da shaqırılǵan waqıtta 2 ge teń bolǵan **bir** `i` ózgeriwshisine silteydi. Sheshimi — mándi ádettegi mánli parametr menen «qatırıw»: `lambda i=i: i`.",
+    "code_example_ru": "def factorial(n):\n    if n <= 1:                      # базовый случай\n        return 1\n    return n * factorial(n - 1)     # рекурсивный шаг\n\ndef total(items):\n    \"\"\"Сумма чисел во вложенных списках.\"\"\"\n    result = 0\n    for x in items:\n        if isinstance(x, list):\n            result += total(x)      # вложенный список — тот же вопрос\n        else:\n            result += x\n    return result\n\ndef make_multiplier(k):\n    def multiply(x):\n        return x * k                # k взят из внешней функции\n    return multiply\n\ndef make_counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\nn = int(input())\nprint(factorial(n))\nprint(total([1, [2, 3], [4, [5, 6]]]))\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nprint(double(n), triple(n))\n\ncounter = make_counter()\ncounter()\ncounter()\nprint(counter())",
+    "code_example_qq": "def factorial(n):\n    if n <= 1:                      # bazalıq jaǵday\n        return 1\n    return n * factorial(n - 1)     # rekursiv qádem\n\ndef total(items):\n    \"\"\"Ishki dizimlerdegi sanlardıń qosındısı.\"\"\"\n    result = 0\n    for x in items:\n        if isinstance(x, list):\n            result += total(x)      # ishki dizim — sol soraw\n        else:\n            result += x\n    return result\n\ndef make_multiplier(k):\n    def multiply(x):\n        return x * k                # k sırtqı funkciyadan alındı\n    return multiply\n\ndef make_counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\nn = int(input())\nprint(factorial(n))\nprint(total([1, [2, 3], [4, [5, 6]]]))\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nprint(double(n), triple(n))\n\ncounter = make_counter()\ncounter()\ncounter()\nprint(counter())",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `5`.\n\n1. `def factorial(n):` — базовый случай `n <= 1` возвращает `1` сразу; иначе функция вызывает себя для `n - 1`.\n2. `factorial(5)` раскручивается в `5 * 4 * 3 * 2 * 1`: пять вызовов уходят «вниз», затем ответы поднимаются обратно. Вывод: `120`.\n3. `def total(items):` — docstring `\"Сумма чисел во вложенных списках.\"` описывает функцию. Для каждого элемента: если он сам список (`isinstance(x, list)`), функция вызывает себя для него, иначе прибавляет число.\n4. `total([1, [2, 3], [4, [5, 6]]])` — рекурсия заходит в `[2, 3]`, в `[4, [5, 6]]` и глубже в `[5, 6]`. Итог `1 + 2 + 3 + 4 + 5 + 6 = 21`.\n5. `def make_multiplier(k):` — внутри объявлена `multiply`, которая использует `k` внешней функции. Возвращается сама функция `multiply` (без скобок).\n6. `double = make_multiplier(2)` и `triple = make_multiplier(3)` — два разных замыкания: у одного в «рюкзаке» `k = 2`, у другого `k = 3`.\n7. `print(double(n), triple(n))` — `5 * 2` и `5 * 3`: `10 15`.\n8. `def make_counter():` — `step` меняет внешнюю `count`, поэтому нужна строка `nonlocal count`.\n9. `counter = make_counter()` и два вызова `counter()` — `count` становится 1, затем 2 (результаты не печатаются).\n10. `print(counter())` — третий вызов: `3`. Значение сохранилось между вызовами без глобальной переменной.",
+    "code_walkthrough_qq": "Paydalanıwshı `5` kirgizdi dep esaplayıq.\n\n1. `def factorial(n):` — `n <= 1` bazalıq jaǵdayı birden `1` di qaytaradı; bolmasa funkciya óz-ózin `n - 1` ushın shaqıradı.\n2. `factorial(5)` `5 * 4 * 3 * 2 * 1` ge jayıladı: bes shaqırıw «tómenge» ketedi, keyin juwaplar keri kóteriledi. Shıǵarıw: `120`.\n3. `def total(items):` — `\"Ishki dizimlerdegi sanlardıń qosındısı.\"` docstringi funkciyanı táriyipleydi. Hár element ushın: eger ol ózi dizim bolsa (`isinstance(x, list)`), funkciya óz-ózin ol ushın shaqıradı, bolmasa sandı qosadı.\n4. `total([1, [2, 3], [4, [5, 6]]])` — rekursiya `[2, 3]` ke, `[4, [5, 6]]` ke hám tereńirek `[5, 6]` ǵa kiredi. Jámi `1 + 2 + 3 + 4 + 5 + 6 = 21`.\n5. `def make_multiplier(k):` — ishinde sırtqı funkciyanıń `k` sın qollanatuǵın `multiply` járiyalanǵan. `multiply` funkciyasınıń ózi qaytarıladı (qawsırmasız).\n6. `double = make_multiplier(2)` hám `triple = make_multiplier(3)` — eki ártúrli tuyıqlanıw: birewiniń «sómkesinde» `k = 2`, ekinshisinde `k = 3`.\n7. `print(double(n), triple(n))` — `5 * 2` hám `5 * 3`: `10 15`.\n8. `def make_counter():` — `step` sırtqı `count` tı ózgertedi, sonlıqtan `nonlocal count` qatarı kerek.\n9. `counter = make_counter()` hám eki `counter()` shaqırıwı — `count` 1 ge, keyin 2 ge teń boladı (nátiyjeler basılmaydı).\n10. `print(counter())` — úshinshi shaqırıw: `3`. Mán global ózgeriwshisiz shaqırıwlar arasında saqlandı.",
+    "common_mistakes_ru": "1. **Нет базового случая:** функция вызывает себя бесконечно → `RecursionError`.\n2. **Шаг не уменьшает задачу:** `return f(n)` или `f(n + 1)` вместо `f(n - 1)` — до базового случая не дойти.\n3. **Базовый случай недостижим:** условие `n == 0` при шаге `n - 2` и нечётном `n` перепрыгнет через ноль. Надёжнее `n <= 0`.\n4. **Забыли `return` перед рекурсивным вызовом:** `factorial(n - 1)` без `return` — результат теряется, функция вернёт `None`.\n5. **Экспоненциальные пересчёты:** «наивная» `fib(40)` работает очень долго. Запоминайте результаты в словаре.\n6. **`memo={}` в заголовке:** ловушка изменяемого значения по умолчанию из урока 22 — словарь будет общим между независимыми вызовами.\n7. **Рекурсия там, где хватит цикла:** для простого перебора от 1 до `n` цикл понятнее и не упрётся в предел глубины.\n8. **Возвращают вызов вместо функции:** `return multiply()` вместо `return multiply` — внешняя функция вернёт результат, а не замыкание.\n9. **`count += 1` без `nonlocal`:** `UnboundLocalError` — Python считает `count` локальной.\n10. **Лямбды в цикле:** все замыкания видят последнее значение переменной цикла. Фиксируйте значение: `lambda i=i: ...`.",
+    "common_mistakes_qq": "1. **Bazalıq jaǵday joq:** funkciya óz-ózin sheksiz shaqıradı → `RecursionError`.\n2. **Qádem máseleni kishireytpeydi:** `f(n - 1)` diń ornına `return f(n)` yamasa `f(n + 1)` — bazalıq jaǵdayǵa jetip bolmaydı.\n3. **Bazalıq jaǵdayǵa jetip bolmaydı:** `n - 2` qádemi hám taq `n` bolǵanda `n == 0` shárti nol arqalı sekirip ótedi. `n <= 0` isenimlirek.\n4. **Rekursiv shaqırıw aldında `return` umıtılǵan:** `return` siz `factorial(n - 1)` — nátiyje joǵaladı, funkciya `None` qaytaradı.\n5. **Eksponencial qayta esaplawlar:** «ápiwayı» `fib(40)` júdá uzaq isleydi. Nátiyjelerdi sózlikte este saqlań.\n6. **Atamada `memo={}`:** 22-sabaqtaǵı ózgeriwshi ádettegi mán qaqpanı — sózlik ǵárezsiz shaqırıwlar arasında ulıwma boladı.\n7. **Cikl jetkilikli bolǵan jerde rekursiya:** 1 den `n` ge shekem ápiwayı aylanıw ushın cikl túsiniklirek hám tereńlik shegarasına tirelmeydi.\n8. **Funkciyanıń ornına shaqırıwdı qaytarıw:** `return multiply` tiń ornına `return multiply()` — sırtqı funkciya tuyıqlanıwdı emes, nátiyjeni qaytaradı.\n9. **`nonlocal` siz `count += 1`:** `UnboundLocalError` — Python `count` tı lokal dep esaplaydı.\n10. **Cikldaǵı lambdalar:** barlıq tuyıqlanıwlar cikl ózgeriwshisiniń sońǵı mánin kóredi. Mándi bekitiń: `lambda i=i: ...`."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Напишите **рекурсивную** функцию `sum_to(n)`, которая возвращает сумму `1 + 2 + … + n`. Для `n = 0` ответ `0`. Циклы не используйте.",
+      "statement_qq": "**Rekursiv** `sum_to(n)` funkciyasın jazıń, ol `1 + 2 + … + n` qosındısın qaytarsın. `n = 0` ushın juwap `0`. Cikllardı qollanbań.",
+      "hint_ru": "Базовый случай: `if n == 0: return 0`. Шаг: `return n + sum_to(n - 1)` — сумма до `n` равна `n` плюс сумма до `n - 1`.",
+      "hint_qq": "Bazalıq jaǵday: `if n == 0: return 0`. Qádem: `return n + sum_to(n - 1)` — `n` ge shekemgi qosındı `n` plyus `n - 1` ge shekemgi qosındıǵa teń.",
+      "starter_code": "def sum_to(n):\n    # recursive: no loops\n    pass\n",
+      "test_code": "assert sum_to(0) == 0\nassert sum_to(1) == 1\nassert sum_to(5) == 15\nassert sum_to(100) == 5050\n",
+      "solution_code": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)\n",
+      "solution_explanation_ru": "Тот же шаблон, что у факториала: базовый случай и шаг, уменьшающий `n` на 1. `sum_to(100)` создаёт 101 вложенный вызов — это далеко от предела в ~1000.",
+      "solution_explanation_qq": "Faktorialdaǵı sol úlgi: bazalıq jaǵday hám `n` di 1 ge kishireytetuǵın qádem. `sum_to(100)` 101 ishme-ish shaqırıw jaratadı — bul ~1000 shegarasınan alıs."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Напишите рекурсивную функцию `power(base, exp)` для целого `exp >= 0` без оператора `**`. Подсказка из математики не нужна: `base` в степени `exp` — это `base`, умноженное на `base` в степени `exp - 1`.",
+      "statement_qq": "`**` operatorısız, pútin `exp >= 0` ushın rekursiv `power(base, exp)` funkciyasın jazıń. Matematikalıq kórsetpe kerek emes: `base` tiń `exp` dárejesi — bul `base` tiń `exp - 1` dárejesine kóbeytilgen `base`.",
+      "hint_ru": "Базовый случай: `exp == 0` → `1`. Шаг: `base * power(base, exp - 1)`.",
+      "hint_qq": "Bazalıq jaǵday: `exp == 0` → `1`. Qádem: `base * power(base, exp - 1)`.",
+      "starter_code": "def power(base, exp):\n    # recursive, without **\n    pass\n",
+      "test_code": "assert power(2, 10) == 1024\nassert power(5, 0) == 1\nassert power(3, 1) == 3\nassert power(-2, 3) == -8\n",
+      "solution_code": "def power(base, exp):\n    if exp == 0:\n        return 1\n    return base * power(base, exp - 1)\n",
+      "solution_explanation_ru": "Любое число в нулевой степени равно 1 — это и есть базовый случай. Каждый вызов уменьшает `exp` на 1, поэтому глубина рекурсии равна `exp`.",
+      "solution_explanation_qq": "Qálegen sannıń nolinshi dárejesi 1 ge teń — bul bazalıq jaǵday. Hár shaqırıw `exp` ti 1 ge kishireytedi, sonlıqtan rekursiya tereńligi `exp` ke teń."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Напишите рекурсивную функцию `reverse(s)`, которая возвращает строку задом наперёд. Срез `[::-1]` и циклы не используйте.",
+      "statement_qq": "Qatardı keri tártipte qaytaratuǵın rekursiv `reverse(s)` funkciyasın jazıń. `[::-1]` kesindisin hám cikllardı qollanbań.",
+      "hint_ru": "Строка из 0 или 1 символа уже перевёрнута. Иначе: последний символ + перевёрнутая остальная часть — `s[-1] + reverse(s[:-1])`.",
+      "hint_qq": "0 yamasa 1 belgili qatar áldeqashan keri burılǵan. Bolmasa: sońǵı belgi + qalǵan bóliminiń keri burılǵanı — `s[-1] + reverse(s[:-1])`.",
+      "starter_code": "def reverse(s):\n    # recursive, no [::-1]\n    pass\n",
+      "test_code": "assert reverse(\"Python\") == \"nohtyP\"\nassert reverse(\"\") == \"\"\nassert reverse(\"a\") == \"a\"\nassert reverse(\"Gulzira\") == \"arizluG\"\n",
+      "solution_code": "def reverse(s):\n    if len(s) <= 1:\n        return s\n    return s[-1] + reverse(s[:-1])\n",
+      "solution_explanation_ru": "Базовый случай `len(s) <= 1` закрывает сразу две ситуации — пустую строку и одну букву. Без случая пустой строки `reverse(\"\")` упал бы на `s[-1]` с `IndexError`.",
+      "solution_explanation_qq": "`len(s) <= 1` bazalıq jaǵdayı birden eki jaǵdaydı jabadı — bos qatardı hám bir háripti. Bos qatar jaǵdayısız `reverse(\"\")` `s[-1]` de `IndexError` penen toqtar edi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Напишите рекурсивную функцию `digit_sum(n)`, возвращающую сумму цифр неотрицательного целого числа. Превращать число в строку нельзя.",
+      "statement_qq": "Teris emes pútin sannıń cifrları qosındısın qaytaratuǵın rekursiv `digit_sum(n)` funkciyasın jazıń. Sandı qatarǵa aylandırıwǵa bolmaydı.",
+      "hint_ru": "Последняя цифра — `n % 10`, число без неё — `n // 10` (урок 5). Однозначное число — базовый случай: `if n < 10: return n`.",
+      "hint_qq": "Sońǵı cifr — `n % 10`, onsız san — `n // 10` (5-sabaq). Bir xanalı san — bazalıq jaǵday: `if n < 10: return n`.",
+      "starter_code": "def digit_sum(n):\n    # recursive, no str()\n    pass\n",
+      "test_code": "assert digit_sum(1234) == 10\nassert digit_sum(7) == 7\nassert digit_sum(0) == 0\nassert digit_sum(1000) == 1\nassert digit_sum(99999) == 45\n",
+      "solution_code": "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n",
+      "solution_explanation_ru": "Задача из урока 14 (там она была с ошибками), теперь решённая рекурсией: «сумма цифр = последняя цифра + сумма цифр остального». Базовый случай `n < 10` корректно обрабатывает и ноль.",
+      "solution_explanation_qq": "14-sabaqtaǵı tapsırma (onda qátelikler menen edi), endi rekursiya menen sheshilgen: «cifrlar qosındısı = sońǵı cifr + qalǵanınıń cifrları qosındısı». `n < 10` bazalıq jaǵdayı noldı da durıs isleydi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Напишите функцию `flatten(items)`, которая превращает список любой глубины вложенности в плоский список, сохраняя порядок: `flatten([1, [2, [3, 4]], 5])` → `[1, 2, 3, 4, 5]`.",
+      "statement_qq": "`flatten(items)` funkciyasın jazıń, ol qálegen tereńliktegi ishme-ish dizimdi tártipti saqlap, tegis dizimge aylandırsın: `flatten([1, [2, [3, 4]], 5])` → `[1, 2, 3, 4, 5]`.",
+      "hint_ru": "Создайте новый список `result`. Для каждого элемента: если `isinstance(x, list)` — `result.extend(flatten(x))`, иначе `result.append(x)`.",
+      "hint_qq": "Jańa `result` dizimin jaratıń. Hár element ushın: eger `isinstance(x, list)` bolsa — `result.extend(flatten(x))`, bolmasa `result.append(x)`.",
+      "starter_code": "def flatten(items):\n    # return a flat list\n    pass\n",
+      "test_code": "assert flatten([1, [2, [3, 4]], 5]) == [1, 2, 3, 4, 5]\nassert flatten([]) == []\nassert flatten([[[[\"a\"]]]]) == [\"a\"]\nassert flatten([1, 2, 3]) == [1, 2, 3]\ndata = [1, [2]]\nflatten(data)\nassert data == [1, [2]]\n",
+      "solution_code": "def flatten(items):\n    result = []\n    for x in items:\n        if isinstance(x, list):\n            result.extend(flatten(x))\n        else:\n            result.append(x)\n    return result\n",
+      "solution_explanation_ru": "Здесь базовый случай «спрятан»: элемент-не-список не вызывает рекурсию, а пустой список просто не заходит в цикл. `extend` добавляет элементы результата по одному (урок 15). Последний тест проверяет, что исходные данные не изменились.",
+      "solution_explanation_qq": "Bul jerde bazalıq jaǵday «jasırılǵan»: dizim emes element rekursiyanı shaqırmaydı, al bos dizim ciklǵa kirmeydi. `extend` nátiyje elementlerin birim-birim qosadı (15-sabaq). Sońǵı test dáslepki maǵlıwmattıń ózgermegenin tekseredi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Фабрика скидок.** Напишите функцию `make_discount(percent)`, которая возвращает **функцию** `apply(price)`, вычисляющую цену со скидкой: `price * (100 - percent) // 100`.\n\n```python\nsale10 = make_discount(10)\nsale10(1000)   # 900\n```",
+      "statement_qq": "**Arzanlatıw fabrikası.** `make_discount(percent)` funkciyasın jazıń, ol arzanlatılǵan bahanı esaplaytuǵın `apply(price)` **funkciyasın** qaytarsın: `price * (100 - percent) // 100`.\n\n```python\nsale10 = make_discount(10)\nsale10(1000)   # 900\n```",
+      "hint_ru": "Внутри `make_discount` объявите `def apply(price): return price * (100 - percent) // 100` и верните `apply` без скобок.",
+      "hint_qq": "`make_discount` ishinde `def apply(price): return price * (100 - percent) // 100` dep járiyalań hám `apply` tı qawsırmasız qaytarıń.",
+      "starter_code": "def make_discount(percent):\n    # return a function apply(price)\n    pass\n",
+      "test_code": "sale10 = make_discount(10)\nsale25 = make_discount(25)\nassert sale10(1000) == 900\nassert sale25(1000) == 750\nassert sale10(999) == 899\nassert make_discount(0)(500) == 500\nassert callable(sale10) and sale10 is not sale25\n",
+      "solution_code": "def make_discount(percent):\n    def apply(price):\n        return price * (100 - percent) // 100\n    return apply\n",
+      "solution_explanation_ru": "Каждый вызов `make_discount` создаёт новое замыкание со своим `percent` в «рюкзаке». Так в магазинах настраивают акции: правило создаётся один раз, а применяется к тысячам товаров. `callable` проверяет, что вернулась именно функция.",
+      "solution_explanation_qq": "`make_discount` tiń hár shaqırıwı «sómkesinde» óz `percent` i bar jańa tuyıqlanıw jaratadı. Dúkanlarda aksiyalar usılay sazlanadı: qaǵıyda bir ret jaratıladı, al mıńlaǵan tovarlarǵa qollanıladı. `callable` dál funkciya qaytqanın tekseredi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Ограничитель запросов.** Напишите функцию `make_limiter(limit)`, которая возвращает функцию `allow()`. Первые `limit` вызовов `allow()` возвращают `True`, все следующие — `False`. У каждого ограничителя свой счётчик.",
+      "statement_qq": "**Sorawlar sheklewshisi.** `make_limiter(limit)` funkciyasın jazıń, ol `allow()` funkciyasın qaytarsın. `allow()` tiń birinshi `limit` shaqırıwı `True`, keyingileriniń bári — `False` qaytarsın. Hár sheklewshiniń óz sanawıshı bar.",
+      "hint_ru": "Как `make_counter` в теории: внешняя переменная `used = 0`, во внутренней функции `nonlocal used`. Если `used < limit` — увеличьте и верните `True`, иначе `False`.",
+      "hint_qq": "Teoriyadaǵı `make_counter` sıyaqlı: sırtqı `used = 0` ózgeriwshisi, ishki funkciyada `nonlocal used`. Eger `used < limit` bolsa — arttırıp, `True` qaytarıń, bolmasa `False`.",
+      "starter_code": "def make_limiter(limit):\n    # return a function allow()\n    pass\n",
+      "test_code": "a = make_limiter(2)\nb = make_limiter(1)\nassert a() is True\nassert b() is True\nassert a() is True\nassert a() is False\nassert b() is False\nassert a() is False\nassert make_limiter(0)() is False\n",
+      "solution_code": "def make_limiter(limit):\n    used = 0\n    def allow():\n        nonlocal used\n        if used < limit:\n            used += 1\n            return True\n        return False\n    return allow\n",
+      "solution_explanation_ru": "Так устроена защита API от слишком частых запросов (rate limiting, модуль 6): у каждого клиента свой счётчик. Тесты чередуют вызовы `a` и `b`, проверяя, что счётчики независимы. Без `nonlocal` строка `used += 1` дала бы `UnboundLocalError`.",
+      "solution_explanation_qq": "API ni júdá jiyi sorawlardan qorǵaw usılay dúzilgen (rate limiting, 6-modul): hár klienttiń óz sanawıshı bar. Testler `a` hám `b` shaqırıwların almastırıp, sanawıshlardıń ǵárezsiz ekenin tekseredi. `nonlocal` siz `used += 1` qatarı `UnboundLocalError` berer edi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Лестница.** На лестницу из `n` ступенек можно подниматься шагами через **1** или через **2** ступеньки. Напишите функцию `ways(n)` — сколько существует разных способов подняться. Для `n = 3`: `1+1+1`, `1+2`, `2+1` — ответ `3`. Функция должна работать быстро и для `n = 80`.",
+      "statement_qq": "**Basqısh.** `n` basqıshlı basqıshqa **1** yamasa **2** basqısh arqalı adımlap kóteriliwge boladı. `ways(n)` funkciyasın jazıń — kóteriliwdiń neshe ártúrli usılı bar. `n = 3` ushın: `1+1+1`, `1+2`, `2+1` — juwap `3`. Funkciya `n = 80` ushın da tez islewi kerek.",
+      "hint_ru": "Последний шаг был либо на 1, либо на 2 ступеньки — значит, `ways(n) = ways(n - 1) + ways(n - 2)`, а `ways(0) = ways(1) = 1`. Чтобы не считать одно и то же миллионы раз, запоминайте ответы в словаре, переданном параметром (`memo=None`, как в теории).",
+      "hint_qq": "Sońǵı adım yamasa 1, yamasa 2 basqısh boldı — demek, `ways(n) = ways(n - 1) + ways(n - 2)`, al `ways(0) = ways(1) = 1`. Bir nárseni million ret esaplamaw ushın, juwaplardı parametr arqalı berilgen sózlikte este saqlań (teoriyadaǵıday `memo=None`).",
+      "starter_code": "def ways(n, memo=None):\n    # count the ways to climb n steps\n    pass\n",
+      "test_code": "assert ways(1) == 1\nassert ways(2) == 2\nassert ways(3) == 3\nassert ways(10) == 89\nassert ways(80) == 37889062373143906\nassert ways(0) == 1\n",
+      "solution_code": "def ways(n, memo=None):\n    if memo is None:\n        memo = {}\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = ways(n - 1, memo) + ways(n - 2, memo)\n    return memo[n]\n",
+      "solution_explanation_ru": "Логика без формул: любой путь наверх заканчивается последним шагом на 1 или на 2 ступеньки, поэтому число путей — сумма двух меньших задач. Без запоминания `ways(80)` не закончился бы и за годы; со словарём каждое значение считается один раз — 80 вызовов вместо триллионов.",
+      "solution_explanation_qq": "Formulasız logika: joqarıǵa qálegen jol 1 yamasa 2 basqıshlı sońǵı adım menen tawsıladı, sonlıqtan jollar sanı — eki kishi máseleniń qosındısı. Este saqlawsız `ways(80)` jıllar dawamında da tawsılmas edi; sózlik penen hár mán bir ret esaplanadı — trillionlardıń ornına 80 shaqırıw."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что такое базовый случай рекурсии?",
+      "text_qq": "Rekursiyanıń bazalıq jaǵdayı degen ne?",
+      "options_ru": [
+        "Первый вызов функции",
+        "Условие, при котором функция отвечает сразу, без вызова самой себя",
+        "Самый большой входной аргумент",
+        "Вызов функции с аргументом 0"
+      ],
+      "options_qq": [
+        "Funkciyanıń birinshi shaqırılıwı",
+        "Funkciya óz-ózin shaqırmay, birden juwap beretuǵın shárt",
+        "Eń úlken kiris argumenti",
+        "Funkciyanı 0 argumenti menen shaqırıw"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Базовый случай останавливает рекурсию: ответ на него известен без дальнейших вызовов. Он не обязан быть нулём — например, у факториала это `n <= 1`.",
+      "explanation_qq": "Bazalıq jaǵday rekursiyanı toqtatadı: oǵan juwap keyingi shaqırıwlarsız belgili. Ol nol bolıwı shárt emes — mısalı, faktorialda bul `n <= 1`."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что произойдёт при вызове `f(3)`?\n\ndef f(n):\n    return n * f(n - 1)",
+      "text_qq": "`f(3)` shaqırılǵanda ne boladı?\n\ndef f(n):\n    return n * f(n - 1)",
+      "options_ru": [
+        "Вернётся `6`",
+        "Вернётся `0`",
+        "`RecursionError`",
+        "Вернётся `None`"
+      ],
+      "options_qq": [
+        "`6` qaytadı",
+        "`0` qaytadı",
+        "`RecursionError`",
+        "`None` qaytadı"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Базового случая нет: `f(3)` вызывает `f(2)`, `f(1)`, `f(0)`, `f(-1)`… без конца, пока Python не прервёт глубокий стек ошибкой `RecursionError`.",
+      "explanation_qq": "Bazalıq jaǵday joq: `f(3)` `f(2)`, `f(1)`, `f(0)`, `f(-1)`… dı sheksiz shaqıradı, Python tereń stekti `RecursionError` qáteligi menen úzgenshe."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт `f(3)`?\n\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)",
+      "text_qq": "`f(3)` neni qaytaradı?\n\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)",
+      "options_ru": [
+        "`3`",
+        "`0`",
+        "`9`",
+        "`6`"
+      ],
+      "options_qq": [
+        "`3`",
+        "`0`",
+        "`9`",
+        "`6`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`f(3) = 3 + f(2) = 3 + 2 + f(1) = 3 + 2 + 1 + f(0) = 6`.",
+      "explanation_qq": "`f(3) = 3 + f(2) = 3 + 2 + f(1) = 3 + 2 + 1 + f(0) = 6`."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет `down(3)` (каждое число на своей строке)?\n\ndef down(n):\n    if n == 0:\n        return\n    print(n)\n    down(n - 1)",
+      "text_qq": "`down(3)` ne shıǵaradı (hár san óz qatarında)?\n\ndef down(n):\n    if n == 0:\n        return\n    print(n)\n    down(n - 1)",
+      "options_ru": [
+        "3 2 1",
+        "1 2 3",
+        "3 2 1 0",
+        "Ничего"
+      ],
+      "options_qq": [
+        "3 2 1",
+        "1 2 3",
+        "3 2 1 0",
+        "Hesh nárse"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`print` стоит **до** рекурсивного вызова, поэтому числа печатаются на пути «вниз»: 3, затем 2, затем 1. При `n == 0` функция просто возвращается.",
+      "explanation_qq": "`print` rekursiv shaqırıwdan **aldın** tur, sonlıqtan sanlar «tómenge» jolında basıladı: 3, keyin 2, keyin 1. `n == 0` bolǵanda funkciya tek qaytadı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет `up(3)` (каждое число на своей строке)?\n\ndef up(n):\n    if n == 0:\n        return\n    up(n - 1)\n    print(n)",
+      "text_qq": "`up(3)` ne shıǵaradı (hár san óz qatarında)?\n\ndef up(n):\n    if n == 0:\n        return\n    up(n - 1)\n    print(n)",
+      "options_ru": [
+        "3 2 1",
+        "1 2 3",
+        "0 1 2 3",
+        "3"
+      ],
+      "options_qq": [
+        "3 2 1",
+        "1 2 3",
+        "0 1 2 3",
+        "3"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Теперь `print` стоит **после** вызова: сначала рекурсия спускается до нуля, а печать происходит на обратном пути «вверх» — 1, 2, 3. Положение строки относительно вызова меняет порядок.",
+      "explanation_qq": "Endi `print` shaqırıwdan **keyin** tur: aldın rekursiya nolge shekem túsedi, al basıw keri «joqarıǵa» jolda boladı — 1, 2, 3. Qatardıń shaqırıwǵa salıstırǵanda ornı tártipti ózgertedi."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что вернёт `f()`?\n\ndef outer():\n    x = 5\n    def inner():\n        return x\n    return inner\n\nf = outer()",
+      "text_qq": "`f()` neni qaytaradı?\n\ndef outer():\n    x = 5\n    def inner():\n        return x\n    return inner\n\nf = outer()",
+      "options_ru": [
+        "`NameError`: x уже не существует",
+        "`None`",
+        "`inner`",
+        "`5`"
+      ],
+      "options_qq": [
+        "`NameError`: x endi joq",
+        "`None`",
+        "`inner`",
+        "`5`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`inner` — замыкание: оно запомнило переменную `x` внешней функции, хотя `outer` уже завершилась. Поэтому `f()` возвращает `5`.",
+      "explanation_qq": "`inner` — tuyıqlanıw: `outer` tawsılǵan bolsa da, ol sırtqı funkciyanıń `x` ózgeriwshisin este saqladı. Sonlıqtan `f()` `5` ti qaytaradı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Чему равно `make_multiplier(3)(4)`?\n\ndef make_multiplier(k):\n    def multiply(x):\n        return x * k\n    return multiply",
+      "text_qq": "`make_multiplier(3)(4)` nege teń?\n\ndef make_multiplier(k):\n    def multiply(x):\n        return x * k\n    return multiply",
+      "options_ru": [
+        "`12`",
+        "`7`",
+        "`TypeError`",
+        "`34`"
+      ],
+      "options_qq": [
+        "`12`",
+        "`7`",
+        "`TypeError`",
+        "`34`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`make_multiplier(3)` возвращает функцию с `k = 3`, а `(4)` сразу вызывает её с `x = 4`: `4 * 3 = 12`.",
+      "explanation_qq": "`make_multiplier(3)` `k = 3` li funkciyanı qaytaradı, al `(4)` onı birden `x = 4` penen shaqıradı: `4 * 3 = 12`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что произойдёт при вызове `step()`?\n\ndef make_counter():\n    count = 0\n    def step():\n        count += 1\n        return count\n    return step\n\nstep = make_counter()",
+      "text_qq": "`step()` shaqırılǵanda ne boladı?\n\ndef make_counter():\n    count = 0\n    def step():\n        count += 1\n        return count\n    return step\n\nstep = make_counter()",
+      "options_ru": [
+        "Вернётся `1`",
+        "`UnboundLocalError`",
+        "Вернётся `0`",
+        "`NameError`"
+      ],
+      "options_qq": [
+        "`1` qaytadı",
+        "`UnboundLocalError`",
+        "`0` qaytadı",
+        "`NameError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`count += 1` — присваивание, поэтому Python считает `count` локальной переменной `step`, а она ещё не задана. Нужна строка `nonlocal count`.",
+      "explanation_qq": "`count += 1` — mán beriw, sonlıqtan Python `count` tı `step` tiń lokal ózgeriwshisi dep esaplaydı, al ol ele berilmegen. `nonlocal count` qatarı kerek."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+      "text_qq": "Kod ne shıǵaradı?\n\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+      "options_ru": [
+        "`[2, 2, 2]`",
+        "`[0, 1, 2]`",
+        "`[0, 0, 0]`",
+        "`NameError`"
+      ],
+      "options_qq": [
+        "`[2, 2, 2]`",
+        "`[0, 1, 2]`",
+        "`[0, 0, 0]`",
+        "`NameError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Замыкание помнит **переменную**, а не её значение в момент создания. Когда лямбды вызываются, цикл уже закончился и `i = 2`. Исправление: `lambda i=i: i`.",
+      "explanation_qq": "Tuyıqlanıw jaratılǵan waqıttaǵı mánin emes, **ózgeriwshini** este saqlaydı. Lambdalar shaqırılǵanda cikl áldeqashan tawsılǵan hám `i = 2`. Dúzetiw: `lambda i=i: i`."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет код?\n\nc1 = make_counter()\nc2 = make_counter()\nc1()\nc1()\nprint(c2())\n\n(где `make_counter` — правильная версия с `nonlocal`)",
+      "text_qq": "Kod ne shıǵaradı?\n\nc1 = make_counter()\nc2 = make_counter()\nc1()\nc1()\nprint(c2())\n\n(bunda `make_counter` — `nonlocal` li durıs versiya)",
+      "options_ru": [
+        "`3`",
+        "`2`",
+        "`0`",
+        "`1`"
+      ],
+      "options_qq": [
+        "`3`",
+        "`2`",
+        "`0`",
+        "`1`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Каждый вызов `make_counter` создаёт **своё** замыкание со своей переменной `count`. Вызовы `c1` не влияют на `c2`, поэтому первый вызов `c2()` даёт `1`.",
+      "explanation_qq": "`make_counter` tiń hár shaqırıwı óz `count` ózgeriwshisi bar **óz** tuyıqlanıwın jaratadı. `c1` shaqırıwları `c2` ge tásir etpeydi, sonlıqtan `c2()` niń birinshi shaqırıwı `1` beredi."
+    }
+  ]
+}

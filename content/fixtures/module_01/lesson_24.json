@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l24",
+    "order": 24,
+    "title_ru": "Модули, пакеты, import и стандартная библиотека",
+    "title_qq": "Moduller, paketler, import hám standart kitapxana",
+    "analogy_ru": "Представьте **мастерскую**. Не нужно ковать молоток каждый раз, когда хочется забить гвоздь: инструменты лежат в ящиках на полке. Нужен — **достаёте**.\n\n- **Модуль** — это ящик с инструментами (один файл `.py` с функциями).\n- **Пакет** — шкаф, в котором несколько ящиков (папка с модулями).\n- **`import`** — достать ящик с полки: `import math` — принести весь ящик, `from math import sqrt` — взять из него один инструмент.\n- **Стандартная библиотека** — мастерская, которая приходит вместе с Python: математика, случайные числа, даты, удобные коллекции — всё уже есть, ничего устанавливать не нужно.\n\nХороший программист сначала проверяет, нет ли готового инструмента, и только потом пишет свой.",
+    "analogy_qq": "**Ustaxananı** kóz aldıńızǵa keltiriń. Shege qaǵıw kerek bolǵan sayın balǵa soǵıwdıń keregi joq: quralları sórede jáshiklerde jatır. Kerek bolsa — **alasız**.\n\n- **Modul** — quralı bar jáshik (funkciyaları bar bir `.py` fayl).\n- **Paket** — ishinde birneshe jáshik bar shkaf (modulleri bar papka).\n- **`import`** — jáshikti sóreden alıw: `import math` — pútkil jáshikti ákeliw, `from math import sqrt` — onnan bir quraldı alıw.\n- **Standart kitapxana** — Python menen birge keletuǵın ustaxana: matematika, tosınnan sanlar, sáneler, qolaylı kollekciyalar — bári bar, hesh nárse ornatıw kerek emes.\n\nJaqsı programmist aldın tayın qural bar-joǵın tekseredi hám tek sonnan keyin ózinikin jazadı.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 372\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"standard library modules and import forms\"><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Стандартная библиотека — мастерская с готовыми инструментами</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Standart kitapxana — tayın quralları bar ustaxana</text><rect x=\"20\" y=\"40\" width=\"175\" height=\"92\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"40\" width=\"175\" height=\"28\" rx=\"12\" class=\"dg-box dg-str\"/><text x=\"107\" y=\"59\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">math</text><text x=\"32\" y=\"92\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">sqrt  ceil  floor</text><text x=\"32\" y=\"114\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">pi  gcd  isclose</text><rect x=\"205\" y=\"40\" width=\"175\" height=\"92\" rx=\"12\" class=\"dg-card\"/><rect x=\"205\" y=\"40\" width=\"175\" height=\"28\" rx=\"12\" class=\"dg-box dg-int\"/><text x=\"292\" y=\"59\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">random</text><text x=\"217\" y=\"92\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">randint  choice</text><text x=\"217\" y=\"114\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">sample  seed</text><rect x=\"20\" y=\"142\" width=\"175\" height=\"92\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"142\" width=\"175\" height=\"28\" rx=\"12\" class=\"dg-box dg-float\"/><text x=\"107\" y=\"161\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">datetime</text><text x=\"32\" y=\"194\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">date  timedelta</text><text x=\"32\" y=\"216\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">today  strftime</text><rect x=\"205\" y=\"142\" width=\"175\" height=\"92\" rx=\"12\" class=\"dg-card\"/><rect x=\"205\" y=\"142\" width=\"175\" height=\"28\" rx=\"12\" class=\"dg-box dg-bool\"/><text x=\"292\" y=\"161\" text-anchor=\"middle\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">collections</text><text x=\"217\" y=\"194\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">Counter  deque</text><text x=\"217\" y=\"216\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">defaultdict</text><rect x=\"400\" y=\"40\" width=\"340\" height=\"194\" rx=\"12\" class=\"dg-card\"/><text x=\"416\" y=\"64\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">import math</text><text x=\"416\" y=\"84\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ math.sqrt(16)</text><text data-l=\"ru\" x=\"416\" y=\"104\" text-anchor=\"start\" class=\"dg-cap2\">весь модуль, имя через точку</text><text data-l=\"qq\" x=\"416\" y=\"104\" text-anchor=\"start\" class=\"dg-cap2\">pútkil modul, at noqat arqalı</text><text x=\"416\" y=\"124\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">from math import sqrt</text><text x=\"416\" y=\"144\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ sqrt(16)</text><text data-l=\"ru\" x=\"416\" y=\"164\" text-anchor=\"start\" class=\"dg-cap2\">одно имя напрямую</text><text data-l=\"qq\" x=\"416\" y=\"164\" text-anchor=\"start\" class=\"dg-cap2\">bir at tuwrıdan-tuwrı</text><text x=\"416\" y=\"184\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">import random as rnd</text><text x=\"416\" y=\"204\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ rnd.randint(1, 6)</text><text data-l=\"ru\" x=\"416\" y=\"224\" text-anchor=\"start\" class=\"dg-cap2\">короткий псевдоним</text><text data-l=\"qq\" x=\"416\" y=\"224\" text-anchor=\"start\" class=\"dg-cap2\">qısqa laqap at</text><line x1=\"20\" y1=\"252\" x2=\"740\" y2=\"252\" class=\"dg-line\"/><text data-l=\"ru\" x=\"20\" y=\"276\" text-anchor=\"start\" class=\"dg-cap2\">Свой пакет — папка с модулями:</text><text data-l=\"qq\" x=\"20\" y=\"276\" text-anchor=\"start\" class=\"dg-cap2\">Óz paketińiz — modulleri bar papka:</text><text data-l=\"ru\" x=\"420\" y=\"276\" text-anchor=\"start\" class=\"dg-cap2\">Импорт в main.py:</text><text data-l=\"qq\" x=\"420\" y=\"276\" text-anchor=\"start\" class=\"dg-cap2\">main.py ishinde import:</text><text x=\"20\" y=\"300\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">shop/</text><text x=\"20\" y=\"318\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    __init__.py</text><text x=\"20\" y=\"336\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">    prices.py   ← def total(...)</text><text x=\"420\" y=\"300\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">from shop.prices import total</text><text data-l=\"ru\" x=\"380\" y=\"362\" text-anchor=\"middle\" class=\"dg-cap\">Модуль — это .py-файл; import подключает его один раз и даёт доступ к его именам</text><text data-l=\"qq\" x=\"380\" y=\"362\" text-anchor=\"middle\" class=\"dg-cap\">Modul — bul .py fayl; import onı bir ret qosadı hám onıń atlarına jol ashadı</text></svg>",
+    "theory_ru": "## Модуль — это файл\n\nЛюбой файл `.py` — модуль. Его функции и переменные можно использовать в другом файле:\n\n```python\n# файл utils.py\ndef greet(name):\n    return f\"Привет, {name}!\"\n\nDISCOUNT = 10\n```\n\n```python\n# файл main.py (в той же папке)\nimport utils\n\nprint(utils.greet(\"Maman\"))    # Привет, Maman!\nprint(utils.DISCOUNT)          # 10\n```\n\n## Четыре способа импорта\n\n```python\nimport math                     # весь модуль; обращаемся через точку\nprint(math.sqrt(16))            # 4.0\n\nfrom math import sqrt, pi       # конкретные имена — без точки\nprint(sqrt(16), pi)\n\nimport datetime as dt           # псевдоним — короче писать\nprint(dt.date(2026, 9, 1))\n\nfrom math import *              # всё подряд — НЕ рекомендуется\n```\n\n`import *` засоряет программу десятками имён, и уже непонятно, откуда взялась функция. Чаще всего используют первые три формы.\n\nИмпорт выполняет модуль **один раз**: повторный `import` того же модуля ничего не пересчитывает, а берёт уже загруженный.\n\n## Пакет — папка с модулями\n\n```\nshop/\n    __init__.py      ← делает папку пакетом (может быть пустым)\n    prices.py        ← def total(items): ...\n    delivery.py\nmain.py\n```\n\n```python\nfrom shop.prices import total\nfrom shop import delivery\n```\n\nТак устроены все большие проекты — и Django-проект этой платформы (папки `apps/courses`, `apps/quizzes`…).\n\n## `if __name__ == \"__main__\":`\n\nУ каждого модуля есть переменная `__name__`. Если файл **запустили напрямую**, она равна `\"__main__\"`; если его **импортировали** — имени модуля.\n\n```python\ndef greet(name):\n    return f\"Привет, {name}!\"\n\nif __name__ == \"__main__\":      # только при прямом запуске\n    print(greet(\"Gulnara\"))     # при import utils этого вывода не будет\n```\n\nТак в одном файле живут и полезные функции, и «пробный запуск».\n\n## Ловушка: не называйте файлы как модули\n\nЕсли в папке с программой лежит ваш файл `random.py`, то `import random` подключит **его**, а не стандартный модуль: `AttributeError: module 'random' has no attribute 'randint'`. Не называйте свои файлы `math.py`, `random.py`, `datetime.py`, `collections.py`.\n\n## `math` — математика\n\n```python\nimport math\nprint(math.sqrt(16))                  # 4.0 — квадратный корень\nprint(math.ceil(4.1), math.floor(4.9))   # 5 4 — округление вверх / вниз\nprint(math.pi)                        # 3.141592653589793\nprint(math.gcd(12, 18))               # 6 — наибольший общий делитель\nprint(math.isclose(0.1 + 0.2, 0.3))   # True — правильное сравнение дробей (урок 9)\n```\n\n## `random` — случайность\n\n```python\nimport random\nrandom.seed(42)                         # «зерно»: одинаковые результаты при каждом запуске\nprint(random.randint(1, 6))             # целое от 1 до 6 включительно\nprint(random.choice([\"чай\", \"кофе\"]))   # случайный элемент\ncards = [1, 2, 3, 4, 5]\nrandom.shuffle(cards)                   # перемешать список на месте\nprint(random.sample(cards, 2))          # 2 разных случайных элемента\n```\n\nБез `seed` числа меняются при каждом запуске — это нормально для игр, но мешает тестам. С одинаковым `seed` последовательность всегда одна и та же.\n\n## `datetime` — даты\n\n```python\nfrom datetime import date, timedelta\n\nstart = date(2026, 9, 1)\nprint(start + timedelta(days=100))        # 2026-12-10\nprint((date(2026, 12, 31) - start).days)  # 121 — разность дат даёт timedelta\nprint(start.strftime(\"%d.%m.%Y\"))         # 01.09.2026\nprint(start.weekday())                    # 1 — вторник (понедельник = 0)\nprint(date.fromisoformat(\"2026-11-12\"))   # строка → дата\nprint(date.today())                       # сегодняшняя дата\n```\n\n## `collections` — продвинутые коллекции\n\n```python\nfrom collections import Counter, defaultdict, deque\n\nc = Counter(\"банан\")\nprint(c.most_common(1))          # [('а', 2)] — подсчёт в одну строку (вместо урока 17)\n\ngroups = defaultdict(list)       # отсутствующий ключ сам получает []\ngroups[\"Г\"].append(\"Gulnara\")    # без проверки «if key not in groups»\n\nqueue = deque([1, 2, 3])\nqueue.append(4)                  # в конец\nprint(queue.popleft())           # 1 — быстро забрать из начала (очередь)\n```\n\n`Counter` и `defaultdict` заменяют шаблоны подсчёта и группировки из урока 17. `deque` — очередь, из которой быстро берут с обоих концов.\n\n## Сторонние библиотеки\n\nКроме стандартной библиотеки есть сотни тысяч пакетов от сообщества (Django, requests, aiogram…). Их устанавливают командой `pip install` — об этом в уроке 32.",
+    "theory_qq": "## Modul — bul fayl\n\nQálegen `.py` fayl — modul. Onıń funkciyaların hám ózgeriwshilerin basqa faylda qollanıwǵa boladı:\n\n```python\n# utils.py faylı\ndef greet(name):\n    return f\"Sálem, {name}!\"\n\nDISCOUNT = 10\n```\n\n```python\n# main.py faylı (sol papkada)\nimport utils\n\nprint(utils.greet(\"Maman\"))    # Sálem, Maman!\nprint(utils.DISCOUNT)          # 10\n```\n\n## Import etiwdiń tórt usılı\n\n```python\nimport math                     # pútkil modul; noqat arqalı qollanamız\nprint(math.sqrt(16))            # 4.0\n\nfrom math import sqrt, pi       # anıq atlar — noqatsız\nprint(sqrt(16), pi)\n\nimport datetime as dt           # laqap at — jazıw qısqaraq\nprint(dt.date(2026, 9, 1))\n\nfrom math import *              # hámmesi — usınılmaydı\n```\n\n`import *` baǵdarlamanı onlaǵan atlar menen tolıqtıradı hám funkciyanıń qaydan kelgeni túsiniksiz boladı. Kóbinese birinshi úsh formanı qollanadı.\n\nImport moduldi **bir ret** orınlaydı: sol moduldi qayta `import` etiw hesh nárseni qayta esaplamaydı, júklengenin aladı.\n\n## Paket — modulleri bar papka\n\n```\nshop/\n    __init__.py      ← papkanı paketke aylandıradı (bos bolıwı múmkin)\n    prices.py        ← def total(items): ...\n    delivery.py\nmain.py\n```\n\n```python\nfrom shop.prices import total\nfrom shop import delivery\n```\n\nBarlıq úlken proektler usılay dúzilgen — usı platformanıń Django-proekti de (`apps/courses`, `apps/quizzes`… papkaları).\n\n## `if __name__ == \"__main__\":`\n\nHár moduldiń `__name__` ózgeriwshisi bar. Eger fayl **tuwrıdan-tuwrı iske túsirilse**, ol `\"__main__\"` ge teń; eger ol **import etilse** — moduldiń atına.\n\n```python\ndef greet(name):\n    return f\"Sálem, {name}!\"\n\nif __name__ == \"__main__\":      # tek tuwrıdan-tuwrı iske túsirgende\n    print(greet(\"Gulnara\"))     # import utils de bul shıǵarıw bolmaydı\n```\n\nBir faylda paydalı funkciyalar da, «sınaq iske túsiriw» de usılay birge jasaydı.\n\n## Qaqpan: fayllardı moduller sıyaqlı atamań\n\nEger baǵdarlama papkasında siziń `random.py` faylıńız bolsa, `import random` standart moduldi emes, **sonı** qosadı: `AttributeError: module 'random' has no attribute 'randint'`. Óz fayllarıńızdı `math.py`, `random.py`, `datetime.py`, `collections.py` dep atamań.\n\n## `math` — matematika\n\n```python\nimport math\nprint(math.sqrt(16))                  # 4.0 — kvadrat túbir\nprint(math.ceil(4.1), math.floor(4.9))   # 5 4 — joqarıǵa / tómenge dóńgeleklew\nprint(math.pi)                        # 3.141592653589793\nprint(math.gcd(12, 18))               # 6 — eń úlken ulıwma bóliwshi\nprint(math.isclose(0.1 + 0.2, 0.3))   # True — bólsheklerdi durıs salıstırıw (9-sabaq)\n```\n\n## `random` — tosınnanlıq\n\n```python\nimport random\nrandom.seed(42)                         # «tuqım»: hár iske túsiriwde birdey nátiyjeler\nprint(random.randint(1, 6))             # 1 den 6 ǵa shekemgi pútin san (qosıp)\nprint(random.choice([\"shay\", \"kofe\"]))  # tosınnan element\ncards = [1, 2, 3, 4, 5]\nrandom.shuffle(cards)                   # dizimdi óz ornında aralastırıw\nprint(random.sample(cards, 2))          # 2 ártúrli tosınnan element\n```\n\n`seed` siz sanlar hár iske túsiriwde ózgeredi — oyınlar ushın bul ádettegi jaǵday, biraq testlerge kesent beredi. Birdey `seed` penen izbe-izlik hár dayım birdey.\n\n## `datetime` — sáneler\n\n```python\nfrom datetime import date, timedelta\n\nstart = date(2026, 9, 1)\nprint(start + timedelta(days=100))        # 2026-12-10\nprint((date(2026, 12, 31) - start).days)  # 121 — sánelerdiń ayırması timedelta beredi\nprint(start.strftime(\"%d.%m.%Y\"))         # 01.09.2026\nprint(start.weekday())                    # 1 — siyshembi (dúyshembi = 0)\nprint(date.fromisoformat(\"2026-11-12\"))   # qatar → sáne\nprint(date.today())                       # búgingi sáne\n```\n\n## `collections` — rawajlanǵan kollekciyalar\n\n```python\nfrom collections import Counter, defaultdict, deque\n\nc = Counter(\"banan\")\nprint(c.most_common(1))          # [('a', 2)] — bir qatarda sanaw (17-sabaqtıń ornına)\n\ngroups = defaultdict(list)       # joq gilt ózi [] aladı\ngroups[\"G\"].append(\"Gulnara\")    # «if key not in groups» tekseriwisiz\n\nqueue = deque([1, 2, 3])\nqueue.append(4)                  # aqırına\nprint(queue.popleft())           # 1 — basınan tez alıw (gezek)\n```\n\n`Counter` hám `defaultdict` 17-sabaqtaǵı sanaw hám toparlaw úlgilerin almastıradı. `deque` — eki shetinen de tez alınatuǵın gezek.\n\n## Úshinshi tárep kitapxanaları\n\nStandart kitapxanadan basqa jámiyetlik tárepinen jaratılǵan júz mıńlaǵan paketler bar (Django, requests, aiogram…). Olar `pip install` buyrıǵı menen ornatıladı — bul haqqında 32-sabaqta.",
+    "code_example_ru": "import math\nimport random\nfrom datetime import date, timedelta\nfrom collections import Counter, defaultdict\n\nprint(math.sqrt(16), math.ceil(4.1), math.floor(4.9))\nprint(math.isclose(0.1 + 0.2, 0.3))\n\nrandom.seed(42)                 # одинаковые «случайные» числа при каждом запуске\nprint(random.randint(1, 6), random.choice([\"чай\", \"кофе\", \"сок\"]))\n\nstart = date(2026, 9, 1)\nexam = start + timedelta(days=100)\nprint(exam.strftime(\"%d.%m.%Y\"))\nprint((date(2026, 12, 31) - start).days)\n\nwords = input().split()\ncounts = Counter(words)\nprint(counts.most_common(2))\n\ngroups = defaultdict(list)      # новый ключ сразу получает пустой список\nfor w in words:\n    groups[len(w)].append(w)\nprint(dict(groups))",
+    "code_example_qq": "import math\nimport random\nfrom datetime import date, timedelta\nfrom collections import Counter, defaultdict\n\nprint(math.sqrt(16), math.ceil(4.1), math.floor(4.9))\nprint(math.isclose(0.1 + 0.2, 0.3))\n\nrandom.seed(42)                 # hár iske túsiriwde birdey «tosınnan» sanlar\nprint(random.randint(1, 6), random.choice([\"shay\", \"kofe\", \"sút\"]))\n\nstart = date(2026, 9, 1)\nexam = start + timedelta(days=100)\nprint(exam.strftime(\"%d.%m.%Y\"))\nprint((date(2026, 12, 31) - start).days)\n\nwords = input().split()\ncounts = Counter(words)\nprint(counts.most_common(2))\n\ngroups = defaultdict(list)      # jańa gilt birden bos dizim aladı\nfor w in words:\n    groups[len(w)].append(w)\nprint(dict(groups))",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `чай кофе чай сок чай кофе`.\n\n1. `import math`, `import random` — подключаем модули целиком; их функции вызываются через точку.\n2. `from datetime import date, timedelta` и `from collections import Counter, defaultdict` — берём только нужные имена, без точки.\n3. `math.sqrt(16), math.ceil(4.1), math.floor(4.9)` — `4.0 5 4`: корень, округление вверх и вниз.\n4. `math.isclose(0.1 + 0.2, 0.3)` — `True`: правильное сравнение дробей, в отличие от `==` (урок 9).\n5. `random.seed(42)` — фиксирует «случайность». Поэтому `random.randint(1, 6), random.choice([\"чай\", \"кофе\", \"сок\"])` при каждом запуске даёт одно и то же: `6 чай`.\n6. `start + timedelta(days=100)` — дата через 100 дней; `strftime(\"%d.%m.%Y\")` печатает её привычно: `10.12.2026`.\n7. `(date(2026, 12, 31) - start).days` — разность двух дат — это `timedelta`, у неё есть `.days`: `121`.\n8. `Counter(words)` считает слова, `most_common(2)` — два самых частых: `[('чай', 3), ('кофе', 2)]`.\n9. `defaultdict(list)` — при обращении к новому ключу сразу создаётся пустой список, проверка `if key not in groups` не нужна.\n10. `groups[len(w)].append(w)` группирует слова по длине. Вывод: `{3: ['чай', 'чай', 'сок', 'чай'], 4: ['кофе', 'кофе']}`.",
+    "code_walkthrough_qq": "Paydalanıwshı `shay kofe shay sút shay kofe` kirgizdi dep esaplayıq.\n\n1. `import math`, `import random` — modullerdi tolıq qosamız; olardıń funkciyaları noqat arqalı shaqırıladı.\n2. `from datetime import date, timedelta` hám `from collections import Counter, defaultdict` — noqatsız, tek kerekli atlardı alamız.\n3. `math.sqrt(16), math.ceil(4.1), math.floor(4.9)` — `4.0 5 4`: túbir, joqarıǵa hám tómenge dóńgeleklew.\n4. `math.isclose(0.1 + 0.2, 0.3)` — `True`: `==` ten ayırmashılıǵı, bólsheklerdi durıs salıstırıw (9-sabaq).\n5. `random.seed(42)` — «tosınnanlıqtı» bekitedi. Sonlıqtan `random.randint(1, 6), random.choice([\"shay\", \"kofe\", \"sút\"])` hár iske túsiriwde birdey nátiyje beredi: `6 shay`.\n6. `start + timedelta(days=100)` — 100 kúnnen keyingi sáne; `strftime(\"%d.%m.%Y\")` onı ádettegidey basadı: `10.12.2026`.\n7. `(date(2026, 12, 31) - start).days` — eki sáneniń ayırması — `timedelta`, onda `.days` bar: `121`.\n8. `Counter(words)` sózlerdi sanaydı, `most_common(2)` — eń jiyi ekewi: `[('shay', 3), ('kofe', 2)]`.\n9. `defaultdict(list)` — jańa giltti alǵanda birden bos dizim jaratıladı, `if key not in groups` tekseriwi kerek emes.\n10. `groups[len(w)].append(w)` sózlerdi uzınlıǵı boyınsha toparlaydı. Shıǵarıw: `{4: ['shay', 'kofe', 'shay', 'shay', 'kofe'], 3: ['sút']}`.",
+    "common_mistakes_ru": "1. **Свой файл с именем модуля:** `random.py` в папке проекта перекрывает стандартный `random` → `AttributeError`. Переименуйте файл (и удалите папку `__pycache__`).\n2. **Вызов без имени модуля:** после `import math` пишут `sqrt(9)` → `NameError`. Нужно `math.sqrt(9)` или `from math import sqrt`.\n3. **И наоборот:** после `from math import sqrt` пишут `math.sqrt(9)` → `NameError: name 'math' is not defined`.\n4. **`from module import *`:** имена «неизвестно откуда», легко случайно перезаписать свои переменные.\n5. **Забыли `seed` в тестах:** результат `random` меняется от запуска к запуску, и проверки «то проходят, то нет».\n6. **`random.randint(1, 6)` думают, что 6 не входит:** в отличие от `range`, у `randint` обе границы включены.\n7. **Сравнивают даты-строки:** `\"2026-9-1\" < \"2026-10-1\"` сравнивает текст, а не даты. Превращайте в `date`.\n8. **`timedelta(months=1)`:** такого параметра нет — `TypeError`. `timedelta` знает дни, часы, минуты, секунды, недели.\n9. **Код запуска без `if __name__ == \"__main__\":`:** при импорте модуля этот код неожиданно выполнится.\n10. **Изобретают велосипед:** пишут подсчёт, корень или работу с датами вручную, хотя готовое есть в стандартной библиотеке.",
+    "common_mistakes_qq": "1. **Modul atındaǵı óz faylıńız:** proekt papkasındaǵı `random.py` standart `random` tı jabadı → `AttributeError`. Fayldıń atın ózgertiń (hám `__pycache__` papkasın óshiriń).\n2. **Modul atısız shaqırıw:** `import math` ten keyin `sqrt(9)` dep jazadı → `NameError`. `math.sqrt(9)` yamasa `from math import sqrt` kerek.\n3. **Hám kerisinshe:** `from math import sqrt` ten keyin `math.sqrt(9)` dep jazadı → `NameError: name 'math' is not defined`.\n4. **`from module import *`:** atlar «qaydan kelgeni belgisiz», óz ózgeriwshilerińizdi tosınnan qayta jazıw ańsat.\n5. **Testlerde `seed` umıtılǵan:** `random` nátiyjesi iske túsiriwden iske túsiriwge ózgeredi hám tekseriwler «birde ótedi, birde ótpeydi».\n6. **`random.randint(1, 6)` da 6 kirmeydi dep oylaw:** `range` ten ayırmashılıǵı, `randint` te eki shegara da kiredi.\n7. **Sáne-qatarlardı salıstırıw:** `\"2026-9-1\" < \"2026-10-1\"` sánelerdi emes, tekstti salıstıradı. `date` ke aylandırıń.\n8. **`timedelta(months=1)`:** bunday parametr joq — `TypeError`. `timedelta` kúnlerdi, saatlardı, minutlardı, sekundlardı, háptelerdi biledi.\n9. **`if __name__ == \"__main__\":` siz iske túsiriw kodı:** moduldi import etkende bul kod kútilmegen jerden orınlanadı.\n10. **Velosiped oylap tabıw:** standart kitapxanada tayını bar bolsa da, sanawdı, túbirdi yamasa sáneler menen islewdi qolda jazadı."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Напишите функцию `hypotenuse(a, b)`, которая возвращает гипотенузу прямоугольного треугольника с катетами `a` и `b` по формуле `√(a² + b²)`, округлённую до 2 знаков. Используйте `math.sqrt`.",
+      "statement_qq": "`hypotenuse(a, b)` funkciyasın jazıń, ol katetleri `a` hám `b` bolǵan tuwrı múyeshli úshmúyeshliktiń gipotenuzasın `√(a² + b²)` formulası boyınsha, 2 xanaǵa shekem dóńgeleklep qaytarsın. `math.sqrt` qollanıń.",
+      "hint_ru": "В начале файла `import math`, внутри функции — `round(math.sqrt(a * a + b * b), 2)`.",
+      "hint_qq": "Fayldıń basında `import math`, funkciya ishinde — `round(math.sqrt(a * a + b * b), 2)`.",
+      "starter_code": "import math\n\ndef hypotenuse(a, b):\n    # use math.sqrt\n    pass\n",
+      "test_code": "assert hypotenuse(3, 4) == 5.0\nassert hypotenuse(1, 1) == 1.41\nassert hypotenuse(5, 12) == 13.0\nassert hypotenuse(0, 7) == 7.0\n",
+      "solution_code": "import math\n\ndef hypotenuse(a, b):\n    return round(math.sqrt(a * a + b * b), 2)\n",
+      "solution_explanation_ru": "`math.sqrt` всегда возвращает `float`, поэтому `hypotenuse(3, 4)` — это `5.0`. Импорт пишут в начале файла: так сразу видно, от каких модулей зависит программа.",
+      "solution_explanation_qq": "`math.sqrt` hár dayım `float` qaytaradı, sonlıqtan `hypotenuse(3, 4)` — bul `5.0`. Import fayldıń basında jazıladı: sonda baǵdarlamanıń qaysı modullerge ǵárezli ekeni birden kórinedi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "**Коробки.** Напишите `boxes_needed(items, per_box)` — сколько коробок нужно, чтобы упаковать `items` предметов, если в коробку помещается `per_box`. Неполная коробка тоже считается. Используйте `math.ceil`.",
+      "statement_qq": "**Qutılar.** `boxes_needed(items, per_box)` funkciyasın jazıń — eger qutıǵa `per_box` sıysa, `items` zattı salıw ushın neshe qutı kerek. Tolmaǵan qutı da esaplanadı. `math.ceil` qollanıń.",
+      "hint_ru": "`math.ceil` округляет вверх: `math.ceil(items / per_box)`. Например, `10 / 4 = 2.5` → `3` коробки.",
+      "hint_qq": "`math.ceil` joqarıǵa dóńgelekleydi: `math.ceil(items / per_box)`. Mısalı, `10 / 4 = 2.5` → `3` qutı.",
+      "starter_code": "import math\n\ndef boxes_needed(items, per_box):\n    # round up with math.ceil\n    pass\n",
+      "test_code": "assert boxes_needed(10, 4) == 3\nassert boxes_needed(12, 4) == 3\nassert boxes_needed(1, 50) == 1\nassert boxes_needed(0, 5) == 0\nassert boxes_needed(101, 10) == 11\n",
+      "solution_code": "import math\n\ndef boxes_needed(items, per_box):\n    return math.ceil(items / per_box)\n",
+      "solution_explanation_ru": "Обычное `//` округляет вниз и потеряло бы неполную коробку (`10 // 4 = 2`). `math.ceil` — «до ближайшего целого вверх». Ноль предметов — ноль коробок.",
+      "solution_explanation_qq": "Ádettegi `//` tómenge dóńgelekleydi hám tolmaǵan qutını joǵaltar edi (`10 // 4 = 2`). `math.ceil` — «joqarıǵa eń jaqın pútinge shekem». Nol zat — nol qutı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Напишите `days_between(d1, d2)`, которая получает две даты строками `\"ГГГГ-ММ-ДД\"` и возвращает количество дней между ними (всегда неотрицательное).",
+      "statement_qq": "`days_between(d1, d2)` funkciyasın jazıń, ol `\"JJJJ-AA-KK\"` túrindegi qatarlar retinde eki sáneni alıp, olardıń arasındaǵı kúnler sanın qaytarsın (hár dayım teris emes).",
+      "hint_ru": "`from datetime import date`. Строку превращает `date.fromisoformat(d1)`. Разность дат — `timedelta`, количество дней — `.days`, модуль — `abs`.",
+      "hint_qq": "`from datetime import date`. Qatardı `date.fromisoformat(d1)` aylandıradı. Sáneler ayırması — `timedelta`, kúnler sanı — `.days`, modul — `abs`.",
+      "starter_code": "from datetime import date\n\ndef days_between(d1, d2):\n    # return the number of days\n    pass\n",
+      "test_code": "assert days_between(\"2026-09-01\", \"2026-12-31\") == 121\nassert days_between(\"2026-12-31\", \"2026-09-01\") == 121\nassert days_between(\"2028-02-28\", \"2028-03-01\") == 2\nassert days_between(\"2026-11-12\", \"2026-11-12\") == 0\n",
+      "solution_code": "from datetime import date\n\ndef days_between(d1, d2):\n    first = date.fromisoformat(d1)\n    second = date.fromisoformat(d2)\n    return abs((second - first).days)\n",
+      "solution_explanation_ru": "Считать дни вручную очень трудно: разные длины месяцев, високосные годы (тест с 2028 годом — високосным, где есть 29 февраля). `datetime` всё это уже знает.",
+      "solution_explanation_qq": "Kúnlerdi qolda sanaw júdá qıyın: aylardıń ártúrli uzınlıǵı, kebise jılları (kebise 2028-jıl testi, onda 29-fevral bar). `datetime` bunıń bárin áldeqashan biledi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Напишите `top_words(text, k)`, которая возвращает список `k` самых частых слов строки в виде пар `(слово, количество)`. Используйте `collections.Counter`. При равенстве раньше идёт слово, встретившееся раньше.",
+      "statement_qq": "`top_words(text, k)` funkciyasın jazıń, ol qatardaǵı eń jiyi `k` sózdiń dizimin `(sóz, sanı)` jupları túrinde qaytarsın. `collections.Counter` qollanıń. Teń bolǵanda aldınıraq ushırasqan sóz aldın keledi.",
+      "hint_ru": "`Counter(text.split()).most_common(k)` — ровно то, что нужно: `most_common` при равенстве сохраняет порядок первого появления.",
+      "hint_qq": "`Counter(text.split()).most_common(k)` — dál kerekli nárse: teń bolǵanda `most_common` birinshi payda bolıw tártibin saqlaydı.",
+      "starter_code": "from collections import Counter\n\ndef top_words(text, k):\n    # use Counter\n    pass\n",
+      "test_code": "assert top_words(\"to be or not to be\", 2) == [(\"to\", 2), (\"be\", 2)]\nassert top_words(\"a b a c a b\", 1) == [(\"a\", 3)]\nassert top_words(\"x y z\", 5) == [(\"x\", 1), (\"y\", 1), (\"z\", 1)]\nassert top_words(\"\", 3) == []\n",
+      "solution_code": "from collections import Counter\n\ndef top_words(text, k):\n    return Counter(text.split()).most_common(k)\n",
+      "solution_explanation_ru": "Сравните с уроком 17, где подсчёт и поиск самых частых занимали десяток строк: `Counter` делает это одной. Если `k` больше числа разных слов, возвращаются все.",
+      "solution_explanation_qq": "Sanaw hám eń jiyilerdi izlew onlaǵan qatardı iyelegen 17-sabaq penen salıstırıń: `Counter` bunı bir qatarda isleydi. Eger `k` ártúrli sózler sanınan úlken bolsa, bári qaytarıladı."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Напишите `group_by_letter(words)` — словарь «первая буква → список слов на эту букву» в порядке появления. Используйте `defaultdict(list)` и верните обычный `dict`.",
+      "statement_qq": "`group_by_letter(words)` funkciyasın jazıń — «birinshi hárip → usı háripten baslanatuǵın sózler dizimi» sózligi, payda bolıw tártibinde. `defaultdict(list)` qollanıń hám ádettegi `dict` qaytarıń.",
+      "hint_ru": "`groups = defaultdict(list)`, затем в цикле `groups[w[0]].append(w)`. В конце `return dict(groups)`.",
+      "hint_qq": "`groups = defaultdict(list)`, keyin cikl ishinde `groups[w[0]].append(w)`. Aqırında `return dict(groups)`.",
+      "starter_code": "from collections import defaultdict\n\ndef group_by_letter(words):\n    # use defaultdict(list)\n    pass\n",
+      "test_code": "assert group_by_letter([\"Gulnara\", \"Ruslan\", \"Gulzira\", \"Suliwxan\", \"Shaxsanem\"]) == {\"G\": [\"Gulnara\", \"Gulzira\"], \"R\": [\"Ruslan\"], \"S\": [\"Suliwxan\", \"Shaxsanem\"]}\nassert group_by_letter([]) == {}\nassert type(group_by_letter([\"a\"])) is dict\n",
+      "solution_code": "from collections import defaultdict\n\ndef group_by_letter(words):\n    groups = defaultdict(list)\n    for w in words:\n        groups[w[0]].append(w)\n    return dict(groups)\n",
+      "solution_explanation_ru": "Шаблон группировки из урока 17 без проверки `if key not in groups`: `defaultdict` сам создаёт пустой список для нового ключа. `dict(groups)` превращает результат в обычный словарь — так безопаснее отдавать его наружу.",
+      "solution_explanation_qq": "17-sabaqtaǵı toparlaw úlgisi `if key not in groups` tekseriwisiz: `defaultdict` jańa gilt ushın bos dizimdi ózi jaratadı. `dict(groups)` nátiyjeni ádettegi sózlikke aylandıradı — onı sırtqa beriw usılay qáwipsizirek."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Срок сдачи.** Напишите `due_date(start, days)`: `start` — дата строкой `\"ГГГГ-ММ-ДД\"`, `days` — сколько дней даётся на задание. Верните дату сдачи строкой в формате `\"ДД.ММ.ГГГГ\"`. Если срок выпадает на воскресенье, перенесите его на понедельник.",
+      "statement_qq": "**Tapsırıw múddeti.** `due_date(start, days)` funkciyasın jazıń: `start` — `\"JJJJ-AA-KK\"` túrindegi qatar sáne, `days` — tapsırmaǵa neshe kún beriledi. Tapsırıw sánesin `\"KK.AA.JJJJ\"` formatındaǵı qatar retinde qaytarıń. Eger múddet ekshembige tuwra kelse, onı dúyshembige kóshiriń.",
+      "hint_ru": "`d = date.fromisoformat(start) + timedelta(days=days)`. Воскресенье — `d.weekday() == 6`, тогда `d += timedelta(days=1)`. Формат: `d.strftime(\"%d.%m.%Y\")`.",
+      "hint_qq": "`d = date.fromisoformat(start) + timedelta(days=days)`. Ekshembi — `d.weekday() == 6`, sonda `d += timedelta(days=1)`. Format: `d.strftime(\"%d.%m.%Y\")`.",
+      "starter_code": "from datetime import date, timedelta\n\ndef due_date(start, days):\n    # return \"DD.MM.YYYY\"\n    pass\n",
+      "test_code": "assert due_date(\"2026-09-01\", 100) == \"10.12.2026\"\nassert due_date(\"2026-11-12\", 3) == \"16.11.2026\"\nassert due_date(\"2026-12-30\", 5) == \"04.01.2027\"\nassert due_date(\"2026-11-12\", 0) == \"12.11.2026\"\n",
+      "solution_code": "from datetime import date, timedelta\n\ndef due_date(start, days):\n    d = date.fromisoformat(start) + timedelta(days=days)\n    if d.weekday() == 6:\n        d += timedelta(days=1)\n    return d.strftime(\"%d.%m.%Y\")\n",
+      "solution_explanation_ru": "12.11.2026 — четверг; через 3 дня получается воскресенье 15.11, и срок переносится на понедельник 16.11. Третий тест переходит через Новый год — `timedelta` сам меняет месяц и год. `weekday()` считает понедельник нулём, воскресенье — шестёркой.",
+      "solution_explanation_qq": "12.11.2026 — piyshembi; 3 kúnnen keyin ekshembi 15.11 shıǵadı hám múddet dúyshembi 16.11 ge kóshiriledi. Úshinshi test Jańa jıl arqalı ótedi — `timedelta` ay menen jıldı ózi ózgertedi. `weekday()` dúyshembini nol, ekshembini altı dep sanaydı."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Розыгрыш призов.** Напишите `draw_winners(names, k, seed)`, которая выбирает `k` **разных** победителей случайно, но воспроизводимо: сначала `random.seed(seed)`, затем `random.sample(names, k)`. Верните победителей, отсортированных по алфавиту.",
+      "statement_qq": "**Sıylıq oynatıw.** `draw_winners(names, k, seed)` funkciyasın jazıń, ol `k` **ártúrli** jeńimpazdı tosınnan, biraq qaytalanatuǵın etip tańlasın: aldın `random.seed(seed)`, keyin `random.sample(names, k)`. Jeńimpazlardı álipbe boyınsha tártiplep qaytarıń.",
+      "hint_ru": "`import random`; внутри функции `random.seed(seed)`, `winners = random.sample(names, k)` и `return sorted(winners)`. `sample` никогда не выбирает один элемент дважды.",
+      "hint_qq": "`import random`; funkciya ishinde `random.seed(seed)`, `winners = random.sample(names, k)` hám `return sorted(winners)`. `sample` bir elementti hesh qashan eki ret tańlamaydı.",
+      "starter_code": "import random\n\ndef draw_winners(names, k, seed):\n    # seed, then sample\n    pass\n",
+      "test_code": "import random as _r\nnames = [\"Maman\", \"Ruslan\", \"Iymanbay\", \"Ernazar\", \"Ajiniyaz\", \"Neslixan\", \"Suliwxan\", \"Gulzira\", \"Gulnara\", \"Shaxsanem\"]\nw = draw_winners(names, 3, 7)\nassert len(w) == 3 and len(set(w)) == 3 and set(w) <= set(names)\nassert w == sorted(w)\nassert draw_winners(names, 3, 7) == w\n_r.seed(7)\nassert w == sorted(_r.sample(names, 3))\nassert draw_winners(names, 10, 1) == sorted(names)\n",
+      "solution_code": "import random\n\ndef draw_winners(names, k, seed):\n    random.seed(seed)\n    winners = random.sample(names, k)\n    return sorted(winners)\n",
+      "solution_explanation_ru": "Честный розыгрыш должен быть **проверяемым**: зная `seed`, любой может повторить результат. Тесты проверяют это свойство — повторный вызов с тем же зерном даёт тех же победителей — и что победители разные и все из списка.",
+      "solution_explanation_qq": "Ádil oynatıw **tekseriletuǵın** bolıwı kerek: `seed` ti bilip, hár kim nátiyjeni qaytalay aladı. Testler usı qásiyetti tekseredi — sol tuqım menen qayta shaqırıw sol jeńimpazlardı beredi — hám jeńimpazlardıń ártúrli hám barlıǵı dizimnen ekenin."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Считалка.** Игроки стоят по кругу в порядке списка `names`. Начиная с первого, считают до `k`; `k`-й игрок выбывает, счёт продолжается со следующего. Напишите `elimination_order(names, k)`, которая возвращает список игроков в порядке выбывания (последний в списке — победитель). Используйте `collections.deque`.",
+      "statement_qq": "**Sanaw oyını.** Oyınshılar `names` dizimi tártibinde sheńber boyınsha turadı. Birinshisinen baslap `k` ǵa shekem sanaydı; `k`-oyınshı shıǵadı, sanaw keyingisinen dawam etedi. `elimination_order(names, k)` funkciyasın jazıń, ol oyınshılardı shıǵıw tártibinde qaytarsın (dizimdegi sońǵısı — jeńimpaz). `collections.deque` qollanıń.",
+      "hint_ru": "`queue = deque(names)`. Пока очередь не пуста: переставьте `k - 1` первых игроков в конец — `queue.rotate(-(k - 1))` (или `k - 1` раз `queue.append(queue.popleft())`) — затем `queue.popleft()` выбывает.",
+      "hint_qq": "`queue = deque(names)`. Gezek bos bolmaǵansha: birinshi `k - 1` oyınshını aqırına kóshiriń — `queue.rotate(-(k - 1))` (yamasa `k - 1` ret `queue.append(queue.popleft())`) — keyin `queue.popleft()` shıǵadı.",
+      "starter_code": "from collections import deque\n\ndef elimination_order(names, k):\n    # return players in the order they leave\n    pass\n",
+      "test_code": "assert elimination_order([\"A\", \"B\", \"C\", \"D\", \"E\"], 2) == ['B', 'D', 'A', 'E', 'C']\nassert elimination_order([\"Maman\", \"Ruslan\", \"Gulzira\"], 1) == [\"Maman\", \"Ruslan\", \"Gulzira\"]\nassert elimination_order(list(\"1234567\"), 3) == ['3', '6', '2', '7', '5', '1', '4']\nassert elimination_order([\"Maman\"], 5) == [\"Maman\"]\n",
+      "solution_code": "from collections import deque\n\ndef elimination_order(names, k):\n    queue = deque(names)\n    order = []\n    while queue:\n        queue.rotate(-(k - 1))\n        order.append(queue.popleft())\n    return order\n",
+      "solution_explanation_ru": "Круг удобно моделировать очередью: тех, кого «проскочил» счёт, переставляем из начала в конец, а `k`-го забираем. `deque` делает обе операции мгновенно, а у списка `pop(0)` медленный. Для `A B C D E` и `k = 2` выбывают `B D A E`, побеждает `C`.",
+      "solution_explanation_qq": "Sheńberdi gezek penen modellestiriw qolaylı: sanaw «ótip ketkenlerdi» basınan aqırına kóshiremiz, al `k`-nshisin alamız. `deque` eki ámeldi de birden isleydi, al dizimde `pop(0)` áste. `A B C D E` hám `k = 2` ushın `B D A E` shıǵadı, `C` jeńedi."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Как вызвать функцию `sqrt` после `import math`?",
+      "text_qq": "`import math` ten keyin `sqrt` funkciyasın qalay shaqırıw kerek?",
+      "options_ru": [
+        "`sqrt(9)`",
+        "`math.sqrt(9)`",
+        "`math(sqrt(9))`",
+        "`import.sqrt(9)`"
+      ],
+      "options_qq": [
+        "`sqrt(9)`",
+        "`math.sqrt(9)`",
+        "`math(sqrt(9))`",
+        "`import.sqrt(9)`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`import math` даёт доступ к модулю под именем `math`, а его функции вызываются через точку.",
+      "explanation_qq": "`import math` modulge `math` atı menen jol ashadı, al onıń funkciyaları noqat arqalı shaqırıladı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что произойдёт?\n\nfrom math import sqrt\nprint(math.sqrt(9))",
+      "text_qq": "Ne boladı?\n\nfrom math import sqrt\nprint(math.sqrt(9))",
+      "options_ru": [
+        "Выведется `3.0`",
+        "Выведется `3`",
+        "`AttributeError`",
+        "`NameError`: имя `math` не определено"
+      ],
+      "options_qq": [
+        "`3.0` shıǵadı",
+        "`3` shıǵadı",
+        "`AttributeError`",
+        "`NameError`: `math` atı anıqlanbaǵan"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`from math import sqrt` импортирует только имя `sqrt`. Само имя `math` в программе не появляется — нужно писать просто `sqrt(9)`.",
+      "explanation_qq": "`from math import sqrt` tek `sqrt` atın import etedi. Baǵdarlamada `math` atınıń ózi payda bolmaydı — tek `sqrt(9)` dep jazıw kerek."
+    },
+    {
+      "number": 3,
+      "text_ru": "После `import random as rnd` как получить случайное число от 1 до 6?",
+      "text_qq": "`import random as rnd` ten keyin 1 den 6 ǵa shekemgi tosınnan sandı qalay alıw kerek?",
+      "options_ru": [
+        "`rnd.randint(1, 6)`",
+        "`random.randint(1, 6)`",
+        "`randint(1, 6)`",
+        "`rnd(1, 6)`"
+      ],
+      "options_qq": [
+        "`rnd.randint(1, 6)`",
+        "`random.randint(1, 6)`",
+        "`randint(1, 6)`",
+        "`rnd(1, 6)`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Псевдоним заменяет имя модуля: модуль теперь доступен как `rnd`, а имя `random` не создаётся.",
+      "explanation_qq": "Laqap at modul atın almastıradı: modul endi `rnd` retinde qoljetimli, al `random` atı jaratılmaydı."
+    },
+    {
+      "number": 4,
+      "text_ru": "В папке с программой лежит ваш файл `random.py`. Почему `random.randint(1, 6)` падает с `AttributeError`?",
+      "text_qq": "Baǵdarlama papkasında siziń `random.py` faylıńız bar. Ne ushın `random.randint(1, 6)` `AttributeError` penen toqtaydı?",
+      "options_ru": [
+        "В Python нет функции `randint`",
+        "`import random` подключил ваш файл вместо стандартного модуля",
+        "Нужно сначала вызвать `random.seed()`",
+        "Модуль `random` нужно установить через pip"
+      ],
+      "options_qq": [
+        "Python da `randint` funkciyası joq",
+        "`import random` standart moduldiń ornına siziń faylıńızdı qostı",
+        "Aldın `random.seed()` shaqırıw kerek",
+        "`random` modulin pip arqalı ornatıw kerek"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Python сначала ищет модуль рядом с программой. Ваш `random.py` перекрывает стандартный модуль, а в нём нет `randint`. Переименуйте файл.",
+      "explanation_qq": "Python moduldi aldın baǵdarlamanıń janınan izleydi. Siziń `random.py` standart moduldi jabadı, al onda `randint` joq. Fayldıń atın ózgertiń."
+    },
+    {
+      "number": 5,
+      "text_ru": "Зачем нужно `if __name__ == \"__main__\":`?",
+      "text_qq": "`if __name__ == \"__main__\":` ne ushın kerek?",
+      "options_ru": [
+        "Чтобы ускорить программу",
+        "Без этого модуль нельзя импортировать",
+        "Чтобы код выполнялся только при прямом запуске файла, а не при его импорте",
+        "Это объявление главной функции, как в C"
+      ],
+      "options_qq": [
+        "Baǵdarlamanı tezletiw ushın",
+        "Onsız moduldi import etiwge bolmaydı",
+        "Kod fayl import etilgende emes, tek tuwrıdan-tuwrı iske túsirilgende orınlanıwı ushın",
+        "Bul C daǵıday bas funkciyanı járiyalaw"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "При прямом запуске `__name__` равно `\"__main__\"`, при импорте — имени модуля. Так «пробный» код не выполняется, когда файл подключают как библиотеку.",
+      "explanation_qq": "Tuwrıdan-tuwrı iske túsirgende `__name__` `\"__main__\"` ge teń, import etkende — modul atına. Sonda fayl kitapxana retinde qosılǵanda «sınaq» kodı orınlanbaydı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что вернёт `Counter(\"banana\").most_common(1)`?",
+      "text_qq": "`Counter(\"banana\").most_common(1)` neni qaytaradı?",
+      "options_ru": [
+        "`[('a', 3)]`",
+        "`('a', 3)`",
+        "`[('b', 1)]`",
+        "`{'a': 3}`"
+      ],
+      "options_qq": [
+        "`[('a', 3)]`",
+        "`('a', 3)`",
+        "`[('b', 1)]`",
+        "`{'a': 3}`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`Counter` считает символы, а `most_common(1)` возвращает **список** из одной пары — самый частый символ `a` встречается 3 раза.",
+      "explanation_qq": "`Counter` belgilerdi sanaydı, al `most_common(1)` bir juptan turatuǵın **dizim** qaytaradı — eń jiyi `a` belgisi 3 ret ushırasadı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Чему равно `(date(2026, 3, 1) - date(2026, 2, 1)).days`?",
+      "text_qq": "`(date(2026, 3, 1) - date(2026, 2, 1)).days` nege teń?",
+      "options_ru": [
+        "`30`",
+        "`1`",
+        "`28`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`30`",
+        "`1`",
+        "`28`",
+        "`TypeError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Разность дат — объект `timedelta`, а `.days` — число дней. 2026 год не високосный, в феврале 28 дней.",
+      "explanation_qq": "Sáneler ayırması — `timedelta` obyekti, al `.days` — kúnler sanı. 2026-jıl kebise emes, fevralda 28 kún."
+    },
+    {
+      "number": 8,
+      "text_ru": "Зачем вызывают `random.seed(42)`?",
+      "text_qq": "`random.seed(42)` ne ushın shaqırıladı?",
+      "options_ru": [
+        "Чтобы числа стали «более случайными»",
+        "Чтобы получить число 42",
+        "Это обязательно перед любым вызовом `random`",
+        "Чтобы последовательность «случайных» чисел повторялась при каждом запуске"
+      ],
+      "options_qq": [
+        "Sanlar «kóbirek tosınnan» bolıwı ushın",
+        "42 sanın alıw ushın",
+        "Bul `random` tıń hár shaqırıwınan aldın mindetli",
+        "«Tosınnan» sanlar izbe-izligi hár iske túsiriwde qaytalanıwı ushın"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`seed` задаёт начальную точку генератора. С одинаковым зерном получаются одинаковые числа — это нужно для тестов и проверяемых розыгрышей. Без `seed` `random` тоже работает.",
+      "explanation_qq": "`seed` generatordıń baslanǵısh noqatın beredi. Birdey tuqım menen birdey sanlar shıǵadı — bul testler hám tekseriletuǵın oynatıwlar ushın kerek. `seed` siz da `random` isleydi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет код?\n\nfrom collections import defaultdict\nd = defaultdict(int)\nd[\"x\"] += 1\nprint(d[\"x\"])",
+      "text_qq": "Kod ne shıǵaradı?\n\nfrom collections import defaultdict\nd = defaultdict(int)\nd[\"x\"] += 1\nprint(d[\"x\"])",
+      "options_ru": [
+        "`KeyError`",
+        "`1`",
+        "`0`",
+        "`None`"
+      ],
+      "options_qq": [
+        "`KeyError`",
+        "`1`",
+        "`0`",
+        "`None`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`defaultdict(int)` для нового ключа сам создаёт значение `int()`, то есть `0`. Затем `+= 1` даёт `1`. С обычным словарём была бы `KeyError`.",
+      "explanation_qq": "`defaultdict(int)` jańa gilt ushın `int()` mánin, yaǵnıy `0` di ózi jaratadı. Keyin `+= 1` `1` beredi. Ádettegi sózlik penen `KeyError` bolar edi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что вернёт `math.isclose(0.1 + 0.2, 0.3)`?",
+      "text_qq": "`math.isclose(0.1 + 0.2, 0.3)` neni qaytaradı?",
+      "options_ru": [
+        "`False`, как и `==`",
+        "`0.3`",
+        "`True`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`==` sıyaqlı `False`",
+        "`0.3`",
+        "`True`",
+        "`TypeError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`isclose` сравнивает дроби с допуском на неточность `float`, поэтому `0.30000000000000004` и `0.3` считаются равными. Именно так правильно сравнивать дробные числа (урок 9).",
+      "explanation_qq": "`isclose` bólsheklerdi `float` dálsizligine ruqsat penen salıstıradı, sonlıqtan `0.30000000000000004` hám `0.3` teń dep esaplanadı. Bólshek sanlardı dál usılay durıs salıstıradı (9-sabaq)."
+    }
+  ]
+}

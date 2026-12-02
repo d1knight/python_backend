@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l20",
+    "order": 20,
+    "title_ru": "Сортировка, key, lambda, map, filter, zip, enumerate",
+    "title_qq": "Tártiplew, key, lambda, map, filter, zip, enumerate",
+    "analogy_ru": "Библиотекарю нужно расставить книги на полке. «По порядку» — это по чему? По названию? По высоте корешка? По году издания? Пока не назван **признак сравнения**, расставить нельзя.\n\nВ Python этот признак задаёт параметр `key`: «сравнивай книги **по высоте**» — `key=height`. А если правило нужно один раз и оно короткое, его пишут прямо на месте, как записку на стикере, — это `lambda`.\n\nВ уроке ещё четыре помощника из той же «мастерской»:\n- `enumerate` — автомат, выдающий **номерки** по порядку: «1 — Maman, 2 — Ruslan»;\n- `zip` — **застёжка-молния**: сцепляет два ряда попарно;\n- `map` — **штамп**, который применяется к каждому элементу;\n- `filter` — **сито**, пропускающее только подходящие.",
+    "analogy_qq": "Kitapxanashıǵa kitaplardı sórege jaylastırıw kerek. «Tártip penen» — neniń boyınsha? Atı boyınsha ma? Arqasınıń biyikligi boyınsha ma? Basılıp shıqqan jılı boyınsha ma? **Salıstırıw belgisi** atalmaǵansha, jaylastırıwǵa bolmaydı.\n\nPython da bul belgini `key` parametri beredi: «kitaplardı **biyikligi boyınsha** salıstır» — `key=height`. Al qaǵıyda bir ret kerek hám qısqa bolsa, onı stikerdegi jazıwday tuwrıdan-tuwrı sol jerde jazadı — bul `lambda`.\n\nSabaqta sol «ustaxananıń» jáne tórt járdemshisi bar:\n- `enumerate` — tártip penen **nomershe** beretuǵın avtomat: «1 — Maman, 2 — Ruslan»;\n- `zip` — **molniya-ilmek**: eki qatardı jup-juptan biriktiredi;\n- `map` — hár elementke qollanılatuǵın **móhir**;\n- `filter` — tek sáykeslerin ótkizetuǵın **ǵalbır**.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 356\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"sorted with key, enumerate, zip, map and filter\"><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Четыре инструмента для работы с коллекциями</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Kollekciyalar menen islewdiń tórt quralı</text><rect x=\"20\" y=\"36\" width=\"350\" height=\"136\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"36\" width=\"350\" height=\"30\" rx=\"12\" class=\"dg-box dg-str\"/><rect x=\"390\" y=\"36\" width=\"350\" height=\"136\" rx=\"12\" class=\"dg-card\"/><rect x=\"390\" y=\"36\" width=\"350\" height=\"30\" rx=\"12\" class=\"dg-box dg-int\"/><rect x=\"20\" y=\"184\" width=\"350\" height=\"136\" rx=\"12\" class=\"dg-card\"/><rect x=\"20\" y=\"184\" width=\"350\" height=\"30\" rx=\"12\" class=\"dg-box dg-float\"/><rect x=\"390\" y=\"184\" width=\"350\" height=\"136\" rx=\"12\" class=\"dg-card\"/><rect x=\"390\" y=\"184\" width=\"350\" height=\"30\" rx=\"12\" class=\"dg-box dg-bool\"/><text x=\"34\" y=\"57\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">sorted(words, key=len)</text><text x=\"34\" y=\"92\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">[\"Gulzira\", \"Maman\", \"Ruslan\"]</text><text data-l=\"ru\" x=\"34\" y=\"118\" text-anchor=\"start\" class=\"dg-cap2\">ключ len →  7, 5, 6</text><text data-l=\"qq\" x=\"34\" y=\"118\" text-anchor=\"start\" class=\"dg-cap2\">len gilti →  7, 5, 6</text><text x=\"34\" y=\"146\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ [\"Maman\", \"Ruslan\", \"Gulzira\"]</text><text x=\"404\" y=\"57\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">enumerate(names, start=1)</text><text x=\"404\" y=\"92\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">[\"Maman\", \"Ruslan\"]</text><text x=\"404\" y=\"120\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ (1, \"Maman\")  (2, \"Ruslan\")</text><text data-l=\"ru\" x=\"404\" y=\"148\" text-anchor=\"start\" class=\"dg-cap2\">номер + элемент, без range(len())</text><text data-l=\"qq\" x=\"404\" y=\"148\" text-anchor=\"start\" class=\"dg-cap2\">nomer + element, range(len()) siz</text><text x=\"34\" y=\"205\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">zip(days, temps)</text><text x=\"34\" y=\"240\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">days  = [\"Mon\", \"Tue\", \"Wed\"]</text><text x=\"34\" y=\"264\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">temps = [21,    25,    19]</text><text x=\"34\" y=\"294\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ (\"Mon\",21) (\"Tue\",25) (\"Wed\",19)</text><text x=\"404\" y=\"205\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">map / filter</text><text x=\"404\" y=\"236\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">map(lambda x: x * 10, [1, 2, 3, 4])</text><text x=\"404\" y=\"256\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ 10, 20, 30, 40</text><text x=\"404\" y=\"284\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">filter(lambda x: x % 2 == 0, ...)</text><text x=\"404\" y=\"304\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">→ 2, 4</text><text data-l=\"ru\" x=\"380\" y=\"346\" text-anchor=\"middle\" class=\"dg-cap\">key — правило сравнения, lambda — короткая функция для этого правила</text><text data-l=\"qq\" x=\"380\" y=\"346\" text-anchor=\"middle\" class=\"dg-cap\">key — salıstırıw qaǵıydası, lambda — usı qaǵıyda ushın qısqa funkciya</text></svg>",
+    "theory_ru": "## `sort()` и `sorted()`\n\n```python\na = [3, 1, 2]\nb = sorted(a)       # новый список [1, 2, 3], a не изменился\na.sort()            # сортирует сам a, возвращает None (урок 15)\n```\n\n`sorted` работает с **любой** коллекцией и всегда возвращает список:\n\n```python\nprint(sorted(\"cab\"))                 # ['a', 'b', 'c']\nprint(sorted({3, 1, 2}))             # [1, 2, 3]\nprint(sorted({\"b\": 1, \"a\": 2}))      # ['a', 'b'] — ключи словаря\nprint(sorted([3, 1, 2], reverse=True))   # [3, 2, 1]\n```\n\n## Параметр `key` — по какому признаку сравнивать\n\n`key` — это **функция**, которая для каждого элемента возвращает значение для сравнения. Сами элементы при этом не меняются:\n\n```python\nwords = [\"Gulzira\", \"Maman\", \"Ruslan\"]\nprint(sorted(words, key=len))          # ['Maman', 'Ruslan', 'Gulzira'] — по длине: 5, 6, 7\n\nnames = [\"ruslan\", \"Maman\", \"gulzira\"]\nprint(sorted(names))                   # ['Maman', 'gulzira', 'ruslan'] — заглавные раньше!\nprint(sorted(names, key=str.lower))    # ['gulzira', 'Maman', 'ruslan'] — без учёта регистра\n```\n\nОбратите внимание: передаётся **сама функция** `len`, без скобок. Python сам вызовет её для каждого элемента.\n\n## `lambda` — короткая функция на месте\n\nЧасто нужного правила нет среди готовых функций. Тогда его записывают через `lambda`:\n\n```python\npairs = [(\"Neslixan\", 92), (\"Ruslan\", 78), (\"Gulzira\", 85)]\nby_score = sorted(pairs, key=lambda p: p[1])\n# [('Ruslan', 78), ('Gulzira', 85), ('Neslixan', 92)]\n```\n\n`lambda p: p[1]` читается как «функция, которая получает `p` и возвращает `p[1]`». После двоеточия — **одно выражение**, его значение и возвращается. Полноценные функции с `def` — в уроке 21.\n\n## Сортировка по нескольким признакам\n\nКлючом может быть кортеж — тогда работает поэлементное сравнение из урока 16:\n\n```python\nscores = {\"Neslixan\": 92, \"Ruslan\": 78, \"Gulzira\": 92}\nranking = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))\n# [('Gulzira', 92), ('Neslixan', 92), ('Ruslan', 78)]\n```\n\nМинус перед числом даёт убывание по баллам, а при равенстве сравниваются имена по алфавиту.\n\n**Сортировка в Python устойчивая:** элементы с одинаковым ключом сохраняют исходный порядок. `sorted([\"bb\", \"aa\", \"c\"], key=len)` → `['c', 'bb', 'aa']` — `bb` и `aa` остались в порядке ввода.\n\n## `min` и `max` с ключом\n\n```python\nwords = [\"Maman\", \"Gulzira\", \"Ruslan\", \"Shaxsanem\"]\nprint(max(words, key=len))      # Shaxsanem — самое длинное\nprint(min(words, key=len))      # Maman — самое короткое\n```\n\nПри равенстве возвращается **первый** подходящий элемент.\n\n## `enumerate` — номер и элемент\n\nВместо `for i in range(len(items))` (урок 12):\n\n```python\nnames = [\"Maman\", \"Ruslan\", \"Gulzira\"]\nfor i, name in enumerate(names, start=1):\n    print(f\"{i}. {name}\")       # 1. Maman  2. Ruslan  3. Gulzira\n```\n\n`enumerate` выдаёт пары `(номер, элемент)`, которые сразу распаковываются. `start=1` — нумерация с единицы, по умолчанию с нуля.\n\n## `zip` — сцепить коллекции попарно\n\n```python\ndays = [\"Пн\", \"Вт\", \"Ср\"]\ntemps = [21, 25, 19]\nfor day, t in zip(days, temps):\n    print(day, t)               # Пн 21, Вт 25, Ср 19\n\nbook = dict(zip([\"Maman\", \"Ruslan\"], [\"901\", \"912\"]))   # {'Maman': '901', 'Ruslan': '912'}\n```\n\n`zip` останавливается на **самой короткой** коллекции: лишние элементы длинной молча отбрасываются.\n\n## `map` и `filter`\n\n```python\nnums = list(map(int, input().split()))           # \"3 4 5\" → [3, 4, 5]\nsquares = list(map(lambda x: x * x, nums))       # [9, 16, 25]\nodds = list(filter(lambda x: x % 2 == 1, nums))  # [3, 5]\n```\n\n- `map(функция, коллекция)` применяет функцию к каждому элементу;\n- `filter(функция, коллекция)` оставляет элементы, для которых функция вернула истину.\n\nОба возвращают не список, а «ленивый» объект: `print(map(int, [\"1\"]))` напечатает `<map object at 0x…>`. Чтобы увидеть элементы, оберните в `list()` или пройдите циклом.\n\n## Генератор или `map`/`filter`?\n\nЭто одно и то же разными словами:\n\n```python\n[x * x for x in nums]          ↔  list(map(lambda x: x * x, nums))\n[x for x in nums if x % 2]     ↔  list(filter(lambda x: x % 2, nums))\n```\n\nВ Python чаще выбирают генераторы списков (урок 19) — они читаются легче. `map` удобен, когда функция уже есть: `map(int, …)`, `map(str.strip, …)`.",
+    "theory_qq": "## `sort()` hám `sorted()`\n\n```python\na = [3, 1, 2]\nb = sorted(a)       # jańa [1, 2, 3] dizimi, a ózgermedi\na.sort()            # a nıń ózin tártipleydi, None qaytaradı (15-sabaq)\n```\n\n`sorted` **qálegen** kollekciya menen isleydi hám hár dayım dizim qaytaradı:\n\n```python\nprint(sorted(\"cab\"))                 # ['a', 'b', 'c']\nprint(sorted({3, 1, 2}))             # [1, 2, 3]\nprint(sorted({\"b\": 1, \"a\": 2}))      # ['a', 'b'] — sózlik giltleri\nprint(sorted([3, 1, 2], reverse=True))   # [3, 2, 1]\n```\n\n## `key` parametri — qaysı belgi boyınsha salıstırıw\n\n`key` — bul hár element ushın salıstırıwǵa arnalǵan mándi qaytaratuǵın **funkciya**. Elementlerdiń ózi bunda ózgermeydi:\n\n```python\nwords = [\"Gulzira\", \"Maman\", \"Ruslan\"]\nprint(sorted(words, key=len))          # ['Maman', 'Ruslan', 'Gulzira'] — uzınlıǵı boyınsha: 5, 6, 7\n\nnames = [\"ruslan\", \"Maman\", \"gulzira\"]\nprint(sorted(names))                   # ['Maman', 'gulzira', 'ruslan'] — bas háripler aldın!\nprint(sorted(names, key=str.lower))    # ['gulzira', 'Maman', 'ruslan'] — registrge qaramay\n```\n\nItibar beriń: qawsırmasız **funkciyanıń ózi** `len` beriledi. Python onı hár element ushın ózi shaqıradı.\n\n## `lambda` — sol jerdegi qısqa funkciya\n\nKóbinese kerekli qaǵıyda tayın funkciyalar arasında bolmaydı. Sonda onı `lambda` arqalı jazadı:\n\n```python\npairs = [(\"Neslixan\", 92), (\"Ruslan\", 78), (\"Gulzira\", 85)]\nby_score = sorted(pairs, key=lambda p: p[1])\n# [('Ruslan', 78), ('Gulzira', 85), ('Neslixan', 92)]\n```\n\n`lambda p: p[1]` «`p` nı alıp, `p[1]` di qaytaratuǵın funkciya» dep oqıladı. Qos noqattan keyin — **bir ańlatpa**, onıń mánisi qaytarıladı. `def` penen tolıq funkciyalar — 21-sabaqta.\n\n## Birneshe belgi boyınsha tártiplew\n\nGilt kortej bolıwı múmkin — sonda 16-sabaqtaǵı element-element salıstırıw isleydi:\n\n```python\nscores = {\"Neslixan\": 92, \"Ruslan\": 78, \"Gulzira\": 92}\nranking = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))\n# [('Gulzira', 92), ('Neslixan', 92), ('Ruslan', 78)]\n```\n\nSan aldındaǵı minus ballar boyınsha kemeyiwdi beredi, al teń bolǵanda atlar álipbe boyınsha salıstırıladı.\n\n**Python da tártiplew turaqlı:** gilti birdey elementler dáslepki tártibin saqlaydı. `sorted([\"bb\", \"aa\", \"c\"], key=len)` → `['c', 'bb', 'aa']` — `bb` hám `aa` kirgiziw tártibinde qaldı.\n\n## Giltli `min` hám `max`\n\n```python\nwords = [\"Maman\", \"Gulzira\", \"Ruslan\", \"Shaxsanem\"]\nprint(max(words, key=len))      # Shaxsanem — eń uzını\nprint(min(words, key=len))      # Maman — eń qısqası\n```\n\nTeń bolǵanda **birinshi** sáykes element qaytarıladı.\n\n## `enumerate` — nomer hám element\n\n`for i in range(len(items))` (12-sabaq) ornına:\n\n```python\nnames = [\"Maman\", \"Ruslan\", \"Gulzira\"]\nfor i, name in enumerate(names, start=1):\n    print(f\"{i}. {name}\")       # 1. Maman  2. Ruslan  3. Gulzira\n```\n\n`enumerate` `(nomer, element)` jupların beredi, olar birden tarqatıladı. `start=1` — birden nomerlew, ádette nolden.\n\n## `zip` — kollekciyalardı jup-juptan biriktiriw\n\n```python\ndays = [\"dúyshembi\", \"siyshembi\", \"sárshembi\"]\ntemps = [21, 25, 19]\nfor day, t in zip(days, temps):\n    print(day, t)               # dúyshembi 21, siyshembi 25, sárshembi 19\n\nbook = dict(zip([\"Maman\", \"Ruslan\"], [\"901\", \"912\"]))   # {'Maman': '901', 'Ruslan': '912'}\n```\n\n`zip` **eń qısqa** kollekciyada toqtaydı: uzınınıń artıq elementleri únsiz taslanadı.\n\n## `map` hám `filter`\n\n```python\nnums = list(map(int, input().split()))           # \"3 4 5\" → [3, 4, 5]\nsquares = list(map(lambda x: x * x, nums))       # [9, 16, 25]\nodds = list(filter(lambda x: x % 2 == 1, nums))  # [3, 5]\n```\n\n- `map(funkciya, kollekciya)` funkciyanı hár elementke qollanadı;\n- `filter(funkciya, kollekciya)` funkciya haqıyqat qaytarǵan elementlerdi qaldıradı.\n\nEkewi de dizim emes, «erinshek» obyekt qaytaradı: `print(map(int, [\"1\"]))` `<map object at 0x…>` ti basadı. Elementlerdi kóriw ushın `list()` ke orań yamasa cikl menen aylanıń.\n\n## Generator be yamasa `map`/`filter` pe?\n\nBul bir nárseniń ártúrli sózler menen aytılıwı:\n\n```python\n[x * x for x in nums]          ↔  list(map(lambda x: x * x, nums))\n[x for x in nums if x % 2]     ↔  list(filter(lambda x: x % 2, nums))\n```\n\nPython da kóbinese dizim generatorların (19-sabaq) tańlaydı — olar ańsatıraq oqıladı. Funkciya tayın bolǵanda `map` qolaylı: `map(int, …)`, `map(str.strip, …)`.",
+    "code_example_ru": "names = [\"ruslan\", \"Maman\", \"gulzira\", \"Neslixan\"]\nprint(sorted(names))\nprint(sorted(names, key=str.lower))\nprint(sorted(names, key=len))\n\nscores = {\"Neslixan\": 92, \"Ruslan\": 78, \"Gulzira\": 92, \"Maman\": 85}\nranking = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))\nfor place, (name, score) in enumerate(ranking, start=1):\n    print(f\"{place}. {name} {score}\")\n\nnums = list(map(int, input().split()))\nodds = list(filter(lambda x: x % 2 == 1, nums))\nprint(nums, odds)\n\ndays = [\"Пн\", \"Вт\", \"Ср\"]\ntemps = [21, 25, 19]\nfor day, t in zip(days, temps):\n    print(day, t)\nprint(max(zip(temps, days)))",
+    "code_example_qq": "names = [\"ruslan\", \"Maman\", \"gulzira\", \"Neslixan\"]\nprint(sorted(names))\nprint(sorted(names, key=str.lower))\nprint(sorted(names, key=len))\n\nscores = {\"Neslixan\": 92, \"Ruslan\": 78, \"Gulzira\": 92, \"Maman\": 85}\nranking = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))\nfor place, (name, score) in enumerate(ranking, start=1):\n    print(f\"{place}. {name} {score}\")\n\nnums = list(map(int, input().split()))\nodds = list(filter(lambda x: x % 2 == 1, nums))\nprint(nums, odds)\n\ndays = [\"dúyshembi\", \"siyshembi\", \"sárshembi\"]\ntemps = [21, 25, 19]\nfor day, t in zip(days, temps):\n    print(day, t)\nprint(max(zip(temps, days)))",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3 4 5`.\n\n1. `sorted(names)` — обычное сравнение строк: заглавные буквы раньше строчных (урок 9). Вывод: `['Maman', 'Neslixan', 'gulzira', 'ruslan']`.\n2. `sorted(names, key=str.lower)` — сравниваются строчные версии, но в результат попадают исходные слова: `['gulzira', 'Maman', 'Neslixan', 'ruslan']`.\n3. `sorted(names, key=len)` — по длине 5, 6, 7, 8: `['Maman', 'ruslan', 'gulzira', 'Neslixan']`.\n4. `sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))` — пары «имя, балл»; ключ-кортеж: сначала балл по убыванию, при равенстве имя по алфавиту.\n5. `for place, (name, score) in enumerate(ranking, start=1):` — `enumerate` выдаёт `(1, ('Gulzira', 92))`, вложенная распаковка сразу раскладывает пару. Вывод: `1. Gulzira 92`, `2. Neslixan 92`, `3. Maman 85`, `4. Ruslan 78`.\n6. `nums = list(map(int, input().split()))` — `map` применяет `int` к каждой части: `[3, 4, 5]`.\n7. `odds = list(filter(lambda x: x % 2 == 1, nums))` — остаются нечётные: `[3, 5]`. Вывод: `[3, 4, 5] [3, 5]`.\n8. `for day, t in zip(days, temps):` — пары `Пн 21`, `Вт 25`, `Ср 19`.\n9. `max(zip(temps, days))` — кортежи `(21, 'Пн')`, `(25, 'Вт')`, `(19, 'Ср')` сравниваются по первому элементу: самый тёплый день — `(25, 'Вт')`.",
+    "code_walkthrough_qq": "Paydalanıwshı `3 4 5` kirgizdi dep esaplayıq.\n\n1. `sorted(names)` — qatarlardı ádettegi salıstırıw: bas háripler kishi háriplerden aldın (9-sabaq). Shıǵarıw: `['Maman', 'Neslixan', 'gulzira', 'ruslan']`.\n2. `sorted(names, key=str.lower)` — kishi háripli nusqaları salıstırıladı, biraq nátiyjege dáslepki sózler túsedi: `['gulzira', 'Maman', 'Neslixan', 'ruslan']`.\n3. `sorted(names, key=len)` — uzınlıǵı 5, 6, 7, 8 boyınsha: `['Maman', 'ruslan', 'gulzira', 'Neslixan']`.\n4. `sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))` — «at, ball» jupları; kortej-gilt: aldın ball kemeyiw boyınsha, teń bolǵanda at álipbe boyınsha.\n5. `for place, (name, score) in enumerate(ranking, start=1):` — `enumerate` `(1, ('Gulzira', 92))` beredi, ishki tarqatıw juptı birden jayadı. Shıǵarıw: `1. Gulzira 92`, `2. Neslixan 92`, `3. Maman 85`, `4. Ruslan 78`.\n6. `nums = list(map(int, input().split()))` — `map` `int` ti hár bólimge qollanadı: `[3, 4, 5]`.\n7. `odds = list(filter(lambda x: x % 2 == 1, nums))` — taqları qaladı: `[3, 5]`. Shıǵarıw: `[3, 4, 5] [3, 5]`.\n8. `for day, t in zip(days, temps):` — `dúyshembi 21`, `siyshembi 25`, `sárshembi 19` jupları.\n9. `max(zip(temps, days))` — `(21, 'dúyshembi')`, `(25, 'siyshembi')`, `(19, 'sárshembi')` kortejleri birinshi elementi boyınsha salıstırıladı: eń ıssı kún — `(25, 'siyshembi')`.",
+    "common_mistakes_ru": "1. **`key=len()` со скобками:** `len()` вызывается сразу и падает с `TypeError`. В `key` передаётся сама функция: `key=len`.\n2. **`a = a.sort()`:** `sort()` возвращает `None`. Нужен новый список — `sorted(a)`, нужно изменить старый — `a.sort()` без присваивания.\n3. **Ожидают, что `key` изменит элементы:** `sorted(words, key=str.lower)` вернёт исходные слова, ключ влияет только на порядок.\n4. **Печать `map`/`filter` без `list()`:** выводится `<map object at …>`. Оберните в `list()`.\n5. **Повторный проход по `map`/`filter`:** такой объект «расходуется» за один проход; второй цикл по нему ничего не выведет. Сохраните результат в список.\n6. **`zip` молча обрезает:** для коллекций разной длины лишние элементы теряются без ошибки. Проверяйте длины, если это важно.\n7. **`enumerate` начинает с 0:** для нумерации «как у людей» укажите `start=1`.\n8. **Сложная логика в `lambda`:** в `lambda` помещается только одно выражение. Если правило длинное — напишите функцию через `def` (урок 21).\n9. **Сортировка чисел-строк:** `sorted([\"10\", \"9\"])` → `['10', '9']`. Сортируйте числа или используйте `key=int`.",
+    "common_mistakes_qq": "1. **Qawsırmalı `key=len()`:** `len()` birden shaqırılıp, `TypeError` penen toqtaydı. `key` ke funkciyanıń ózi beriledi: `key=len`.\n2. **`a = a.sort()`:** `sort()` `None` qaytaradı. Jańa dizim kerek bolsa — `sorted(a)`, eskisin ózgertiw kerek bolsa — mán bermey `a.sort()`.\n3. **`key` elementlerdi ózgertedi dep kútiw:** `sorted(words, key=str.lower)` dáslepki sózlerdi qaytaradı, gilt tek tártipke tásir etedi.\n4. **`map`/`filter` di `list()` siz basıw:** `<map object at …>` shıǵadı. `list()` ke orań.\n5. **`map`/`filter` boyınsha qayta ótiw:** bunday obyekt bir ótiwde «jumsaladı»; ol boyınsha ekinshi cikl hesh nárse shıǵarmaydı. Nátiyjeni dizimge saqlań.\n6. **`zip` únsiz qısqartadı:** uzınlıǵı ártúrli kollekciyalarda artıq elementler qáteliksiz joǵaladı. Bul áhmiyetli bolsa, uzınlıqlardı tekseriń.\n7. **`enumerate` 0 den baslaydı:** «adamlardaǵıday» nomerlew ushın `start=1` kórsetiń.\n8. **`lambda` ishinde quramalı logika:** `lambda` ǵa tek bir ańlatpa sıyadı. Qaǵıyda uzın bolsa — `def` arqalı funkciya jazıń (21-sabaq).\n9. **San-qatarlardı tártiplew:** `sorted([\"10\", \"9\"])` → `['10', '9']`. Sanlardı tártipleń yamasa `key=int` qollanıń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Считайте строку слов и выведите слова, отсортированные **по длине** (от коротких к длинным), через пробел. Слова одинаковой длины оставьте в исходном порядке.",
+      "statement_qq": "Sózler qatarın oqıń hám sózlerdi **uzınlıǵı boyınsha** (qısqasınan uzınına) tártiplep, probel arqalı shıǵarıń. Uzınlıǵı birdey sózlerdi dáslepki tártipte qaldırıń.",
+      "hint_ru": "`sorted(words, key=len)` — функцию `len` передаём без скобок. Порядок равных сохранится сам: сортировка устойчивая.",
+      "hint_qq": "`sorted(words, key=len)` — `len` funkciyasın qawsırmasız beremiz. Teńlerdiń tártibi ózi saqlanadı: tártiplew turaqlı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: Shaxsanem Maman Ruslan Gulzira\nassert output == 'Maman Ruslan Gulzira Shaxsanem\\n'\n#---\n# stdin: bb aa c ddd\nassert output == 'c bb aa ddd\\n'\n#---\n# stdin: one\nassert output == 'one\\n'\n",
+      "solution_code": "words = input().split()\nprint(*sorted(words, key=len))\n",
+      "solution_explanation_ru": "`key=len` говорит «сравнивай по длине». Тест `bb aa c ddd` проверяет устойчивость: `bb` и `aa` одной длины, поэтому идут в порядке ввода, а не по алфавиту.",
+      "solution_explanation_qq": "`key=len` «uzınlıǵı boyınsha salıstır» dep aytadı. `bb aa c ddd` testi turaqlılıqtı tekseredi: `bb` hám `aa` nıń uzınlıǵı birdey, sonlıqtan olar álipbe boyınsha emes, kirgiziw tártibinde keledi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Сначала вводится `n`, затем `n` строк — дела на день. Выведите их с номерами в формате `1) <дело>`. Используйте `enumerate` вместо `range(len())`.",
+      "statement_qq": "Aldın `n`, keyin `n` qatar — kúnlik isler kirgiziledi. Olardı `1) <is>` formatında nomerler menen shıǵarıń. `range(len())` ornına `enumerate` qollanıń.",
+      "hint_ru": "Соберите список дел, затем `for i, task in enumerate(tasks, start=1): print(f\"{i}) {task}\")`.",
+      "hint_qq": "Isler dizimin jıynań, keyin `for i, task in enumerate(tasks, start=1): print(f\"{i}) {task}\")`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 3\n# stdin: call Ruslan\n# stdin: buy bread\n# stdin: read book\nassert output == '1) call Ruslan\\n2) buy bread\\n3) read book\\n'\n#---\n# stdin: 1\n# stdin: sleep\nassert output == '1) sleep\\n'\n",
+      "solution_code": "n = int(input())\ntasks = [input() for _ in range(n)]\nfor i, task in enumerate(tasks, start=1):\n    print(f\"{i}) {task}\")\n",
+      "solution_explanation_ru": "`enumerate` выдаёт пары `(номер, элемент)`, и не нужно вручную писать `tasks[i]` и `i + 1`. Параметр `start=1` избавляет от сдвига на единицу.",
+      "solution_explanation_qq": "`enumerate` `(nomer, element)` jupların beredi hám `tasks[i]` menen `i + 1` di qolda jazıwdıń keregi joq. `start=1` parametri bir birlikke jılıstırıwdan qutqaradı."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "В первой строке — имена через пробел, во второй — их баллы через пробел (столько же). Выведите пары `<имя>: <балл>`, каждую на своей строке. Используйте `zip`.",
+      "statement_qq": "Birinshi qatarda — probel arqalı atlar, ekinshisinde — olardıń balları probel arqalı (sonsha). `<at>: <ball>` jupların hár birin óz qatarında shıǵarıń. `zip` qollanıń.",
+      "hint_ru": "`for name, score in zip(names, scores):` — `zip` сцепляет два списка попарно.",
+      "hint_qq": "`for name, score in zip(names, scores):` — `zip` eki dizimdi jup-juptan biriktiredi.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: Neslixan Ruslan Gulzira\n# stdin: 92 78 85\nassert output == 'Neslixan: 92\\nRuslan: 78\\nGulzira: 85\\n'\n#---\n# stdin: Maman\n# stdin: 100\nassert output == 'Maman: 100\\n'\n",
+      "solution_code": "names = input().split()\nscores = input().split()\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")\n",
+      "solution_explanation_ru": "Без `zip` пришлось бы перебирать индексы и писать `names[i]`, `scores[i]`. `zip` делает «застёжку»: первый с первым, второй со вторым. Баллы не нужно превращать в числа — мы их только печатаем.",
+      "solution_explanation_qq": "`zip` siz indekslerdi aylanıp, `names[i]`, `scores[i]` dep jazıwǵa tuwra keler edi. `zip` «ilmek» jasaydı: birinshisi birinshisi menen, ekinshisi ekinshisi menen. Ballardı sanǵa aylandırıw kerek emes — biz olardı tek basamız."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Считайте строку слов и выведите две строки: `Longest: <самое длинное слово>` и `Shortest: <самое короткое>`. Если таких несколько, берите первое по порядку.",
+      "statement_qq": "Sózler qatarın oqıń hám eki qatar shıǵarıń: `Longest: <eń uzın sóz>` hám `Shortest: <eń qısqa sóz>`. Eger bunday sózler birneshe bolsa, tártip boyınsha birinshisin alıń.",
+      "hint_ru": "`max(words, key=len)` и `min(words, key=len)` — ключ работает и для `max`/`min`, при равенстве возвращается первый элемент.",
+      "hint_qq": "`max(words, key=len)` hám `min(words, key=len)` — gilt `max`/`min` ushın da isleydi, teń bolǵanda birinshi element qaytarıladı.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: Maman Gulzira Ruslan Shaxsanem\nassert output == 'Longest: Shaxsanem\\nShortest: Maman\\n'\n#---\n# stdin: ab cd e fg\nassert output == 'Longest: ab\\nShortest: e\\n'\n#---\n# stdin: solo\nassert output == 'Longest: solo\\nShortest: solo\\n'\n",
+      "solution_code": "words = input().split()\nprint(\"Longest:\", max(words, key=len))\nprint(\"Shortest:\", min(words, key=len))\n",
+      "solution_explanation_ru": "Без ключа `max(words)` вернул бы последнее слово **по алфавиту**, а не самое длинное. Тест `ab cd e fg` проверяет правило «первый из равных»: самые длинные — `ab`, `cd`, `fg`, ответ — `ab`.",
+      "solution_explanation_qq": "Giltsiz `max(words)` eń uzın sózdi emes, **álipbe boyınsha** sońǵı sózdi qaytarar edi. `ab cd e fg` testi «teńlerdiń birinshisi» qaǵıydasın tekseredi: eń uzınları — `ab`, `cd`, `fg`, juwap — `ab`."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Считайте целые числа в одной строке и выведите **сумму квадратов нечётных** чисел. Решите с помощью `map`, `filter` и `lambda` (без явного цикла). Для `1 2 3 4` — `10` (1 + 9).",
+      "statement_qq": "Bir qatardaǵı pútin sanlardı oqıń hám **taq sanlardıń kvadratlarınıń qosındısın** shıǵarıń. `map`, `filter` hám `lambda` járdeminde (anıq ciklsiz) sheshiń. `1 2 3 4` ushın — `10` (1 + 9).",
+      "hint_ru": "Цепочка: `map(int, …)` → `filter(lambda x: x % 2 == 1, …)` → `map(lambda x: x * x, …)` → `sum(…)`. `sum` сам пройдёт по «ленивому» объекту, `list()` не нужен.",
+      "hint_qq": "Dizbek: `map(int, …)` → `filter(lambda x: x % 2 == 1, …)` → `map(lambda x: x * x, …)` → `sum(…)`. `sum` «erinshek» obyektti ózi aylanıp shıǵadı, `list()` kerek emes.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 1 2 3 4\nassert output == '10\\n'\n#---\n# stdin: 2 4 6\nassert output == '0\\n'\n#---\n# stdin: -3 5\nassert output == '34\\n'\n",
+      "solution_code": "nums = map(int, input().split())\nodds = filter(lambda x: x % 2 == 1, nums)\nsquares = map(lambda x: x * x, odds)\nprint(sum(squares))\n",
+      "solution_explanation_ru": "Каждый шаг — «конвейер» из урока 19, только записанный функциями: превратить, отсеять, преобразовать, сложить. Для `-3` остаток `-3 % 2` в Python равен `1`, поэтому `-3` тоже нечётное. Эквивалент генератором: `sum(x * x for x in nums if x % 2 == 1)`.",
+      "solution_explanation_qq": "Hár qádem — 19-sabaqtaǵı «konveyer», tek funkciyalar menen jazılǵan: aylandırıw, súziw, ózgertiw, qosıw. `-3` ushın Python da `-3 % 2` qaldıǵı `1` ge teń, sonlıqtan `-3` te taq. Generator menen ekvivalenti: `sum(x * x for x in nums if x % 2 == 1)`."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Каталог товаров.** Сначала вводится `n`, затем `n` строк `<товар> <цена> <рейтинг>` (цена целая, рейтинг дробный). Выведите **топ-3**: по рейтингу по убыванию, при равном рейтинге — дешевле выше, при равной цене — по названию. Формат: `<место>. <товар> (<рейтинг>, <цена>)`.",
+      "statement_qq": "**Tovarlar katalogı.** Aldın `n`, keyin `<tovar> <baha> <reyting>` túrindegi `n` qatar kirgiziledi (baha pútin, reyting bólshek). **Top-3** ti shıǵarıń: reyting kemeyiw boyınsha, reyting teń bolǵanda — arzanı joqarıda, baha teń bolǵanda — atı boyınsha. Format: `<orın>. <tovar> (<reyting>, <baha>)`.",
+      "hint_ru": "Храните кортежи `(name, price, rating)`. Ключ: `lambda it: (-it[2], it[1], it[0])`. Первые три — срез `[:3]`, номера — `enumerate(…, start=1)`.",
+      "hint_qq": "`(name, price, rating)` kortejlerin saqlań. Gilt: `lambda it: (-it[2], it[1], it[0])`. Birinshi úshewi — `[:3]` kesindisi, nomerler — `enumerate(…, start=1)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\n# stdin: kettle 300000 4.5\n# stdin: mixer 250000 4.8\n# stdin: iron 150000 4.5\n# stdin: fan 90000 4.1\n# stdin: lamp 150000 4.5\nassert output == '1. mixer (4.8, 250000)\\n2. iron (4.5, 150000)\\n3. lamp (4.5, 150000)\\n'\n#---\n# stdin: 2\n# stdin: pen 5000 3.9\n# stdin: book 40000 4.9\nassert output == '1. book (4.9, 40000)\\n2. pen (3.9, 5000)\\n'\n",
+      "solution_code": "n = int(input())\nitems = []\nfor _ in range(n):\n    name, price, rating = input().split()\n    items.append((name, int(price), float(rating)))\ntop = sorted(items, key=lambda it: (-it[2], it[1], it[0]))[:3]\nfor place, (name, price, rating) in enumerate(top, start=1):\n    print(f\"{place}. {name} ({rating}, {price})\")\n",
+      "solution_explanation_ru": "Три правила сортировки — три элемента кортежа-ключа, в порядке важности. Минус только у рейтинга (по убыванию), цена и название — по возрастанию. У `iron` и `lamp` равны и рейтинг, и цена, поэтому их порядок решает название.",
+      "solution_explanation_qq": "Tártiplewdiń úsh qaǵıydası — áhmiyetliligi tártibindegi kortej-gilttiń úsh elementi. Minus tek reytingte (kemeyiw boyınsha), baha hám atı — ósiw boyınsha. `iron` hám `lamp` tıń reytingi de, bahası da teń, sonlıqtan olardıń tártibin atı sheshedi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Таблица лидеров.** Сначала вводится `n`, затем `n` строк `<имя> <очки>` — результаты отдельных игр (имя может повторяться). Сложите очки каждого игрока и выведите рейтинг: по сумме по убыванию, при равенстве — по имени. Формат: `<место>. <имя> <сумма>`.",
+      "statement_qq": "**Liderler kestesi.** Aldın `n`, keyin `<at> <ochko>` túrindegi `n` qatar — ayırım oyınlardıń nátiyjeleri kirgiziledi (at qaytalanıwı múmkin). Hár oyınshınıń ochkoların qosıp, reytingti shıǵarıń: qosındı boyınsha kemeyiw, teń bolǵanda — at boyınsha. Format: `<orın>. <at> <qosındı>`.",
+      "hint_ru": "Сначала словарь сумм: `points[name] = points.get(name, 0) + int(p)`. Затем `sorted(points.items(), key=lambda kv: (-kv[1], kv[0]))` и `enumerate(…, start=1)`.",
+      "hint_qq": "Aldın qosındılar sózligi: `points[name] = points.get(name, 0) + int(p)`. Keyin `sorted(points.items(), key=lambda kv: (-kv[1], kv[0]))` hám `enumerate(…, start=1)`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: 5\n# stdin: Ruslan 50\n# stdin: Neslixan 70\n# stdin: Ruslan 40\n# stdin: Gulnara 90\n# stdin: Neslixan 20\nassert output == '1. Gulnara 90\\n2. Neslixan 90\\n3. Ruslan 90\\n'\n#---\n# stdin: 2\n# stdin: Maman 10\n# stdin: Ernazar 10\nassert output == '1. Ernazar 10\\n2. Maman 10\\n'\n",
+      "solution_code": "n = int(input())\npoints = {}\nfor _ in range(n):\n    name, p = input().split()\n    points[name] = points.get(name, 0) + int(p)\nranking = sorted(points.items(), key=lambda kv: (-kv[1], kv[0]))\nfor place, (name, total) in enumerate(ranking, start=1):\n    print(f\"{place}. {name} {total}\")\n",
+      "solution_explanation_ru": "Типичная связка блока: словарь для подсчёта (урок 17), `sorted` с ключом-кортежем и `enumerate` для мест. В первом тесте у всех троих по 90 очков, поэтому порядок определяет алфавит: `Gulnara`, `Neslixan`, `Ruslan`.",
+      "solution_explanation_qq": "Bloktıń tipik baylanısı: sanaw ushın sózlik (17-sabaq), kortej-giltli `sorted` hám orınlar ushın `enumerate`. Birinshi testte úshewiniń de 90 nan ochkosı bar, sonlıqtan tártipti álipbe anıqlaydı: `Gulnara`, `Neslixan`, `Ruslan`."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Свой алфавит.** В первой строке дан порядок букв — строка, где каждая буква встречается один раз (например, `zyxwvutsrqponmlkjihgfedcba`). Во второй строке — слова из этих букв. Отсортируйте слова по **этому** алфавиту и выведите через пробел.",
+      "statement_qq": "**Óz álipbeńiz.** Birinshi qatarda háripler tártibi berilgen — hár hárip bir ret ushırasatuǵın qatar (mısalı, `zyxwvutsrqponmlkjihgfedcba`). Ekinshi qatarda — usı háriplerden turatuǵın sózler. Sózlerdi **usı** álipbe boyınsha tártiplep, probel arqalı shıǵarıń.",
+      "hint_ru": "Превратите слово в список номеров его букв в новом алфавите: `[order.index(c) for c in w]`. Списки сравниваются поэлементно, как кортежи, — значит, такой список и есть ключ: `key=lambda w: [order.index(c) for c in w]`.",
+      "hint_qq": "Sózdi onıń háripleriniń jańa álipbedegi nomerleriniń dizimine aylandırıń: `[order.index(c) for c in w]`. Dizimler kortejler sıyaqlı element-element menen salıstırıladı — demek, usınday dizim gilt boladı: `key=lambda w: [order.index(c) for c in w]`.",
+      "starter_code": "# write your code below\n",
+      "test_code": "# stdin: zyxwvutsrqponmlkjihgfedcba\n# stdin: apple banana cherry\nassert output == 'cherry banana apple\\n'\n#---\n# stdin: cba\n# stdin: a ab b ba c\nassert output == 'c b ba a ab\\n'\n#---\n# stdin: qwertyuiopasdfghjklzxcvbnm\n# stdin: python rust go java\nassert output == 'rust python go java\\n'\n",
+      "solution_code": "order = input()\nwords = input().split()\nresult = sorted(words, key=lambda w: [order.index(c) for c in w])\nprint(*result)\n",
+      "solution_explanation_ru": "Идея: заменить каждую букву её номером в новом алфавите — тогда обычное сравнение списков даст нужный порядок, включая правило «префикс раньше» (`b` раньше `ba`). Так сортируют строки на языках с особым алфавитом — например, каракалпакским, где после `a` идёт `á`.",
+      "solution_explanation_qq": "Ideya: hár háripti onıń jańa álipbedegi nomeri menen almastırıw — sonda dizimlerdi ádettegi salıstırıw kerekli tártipti beredi, «prefiks aldın» qaǵıydasın da qosıp (`b` `ba` dan aldın). Ayrıqsha álipbesi bar tillerdegi qatarlar usılay tártiplenedi — mısalı, `a` dan keyin `á` keletuǵın qaraqalpaq tilinde."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет код?\n\na = [3, 1, 2]\nb = sorted(a)\nprint(a, b)",
+      "text_qq": "Kod ne shıǵaradı?\n\na = [3, 1, 2]\nb = sorted(a)\nprint(a, b)",
+      "options_ru": [
+        "`[1, 2, 3] [1, 2, 3]`",
+        "`[3, 1, 2] [1, 2, 3]`",
+        "`[3, 1, 2] None`",
+        "`[1, 2, 3] None`"
+      ],
+      "options_qq": [
+        "`[1, 2, 3] [1, 2, 3]`",
+        "`[3, 1, 2] [1, 2, 3]`",
+        "`[3, 1, 2] None`",
+        "`[1, 2, 3] None`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`sorted` возвращает **новый** отсортированный список и не трогает исходный. `None` вернул бы метод `a.sort()`.",
+      "explanation_qq": "`sorted` **jańa** tártiplengen dizim qaytaradı hám dáslepkisine tiymeydi. `None` di `a.sort()` metodı qaytarar edi."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что вернёт `sorted([\"bb\", \"a\", \"ccc\"], key=len)`?",
+      "text_qq": "`sorted([\"bb\", \"a\", \"ccc\"], key=len)` neni qaytaradı?",
+      "options_ru": [
+        "`['a', 'bb', 'ccc']`",
+        "`[1, 2, 3]`",
+        "`['ccc', 'bb', 'a']`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`['a', 'bb', 'ccc']`",
+        "`[1, 2, 3]`",
+        "`['ccc', 'bb', 'a']`",
+        "`TypeError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Ключ `len` задаёт порядок по длине, но в результат попадают **сами строки**, а не их длины.",
+      "explanation_qq": "`len` gilti uzınlıǵı boyınsha tártipti beredi, biraq nátiyjege olardıń uzınlıqları emes, **qatarlardıń ózi** túsedi."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт `sorted(\"cab\")`?",
+      "text_qq": "`sorted(\"cab\")` neni qaytaradı?",
+      "options_ru": [
+        "`\"abc\"`",
+        "`TypeError`",
+        "`['a', 'b', 'c']`",
+        "`('a', 'b', 'c')`"
+      ],
+      "options_qq": [
+        "`\"abc\"`",
+        "`TypeError`",
+        "`['a', 'b', 'c']`",
+        "`('a', 'b', 'c')`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`sorted` принимает любую коллекцию, а возвращает всегда **список**. Строка перебирается посимвольно. Чтобы получить строку — `\"\".join(sorted(\"cab\"))`.",
+      "explanation_qq": "`sorted` qálegen kollekciyanı qabıl etedi, al hár dayım **dizim** qaytaradı. Qatar belgi-belgi menen aylanıp shıǵıladı. Qatar alıw ushın — `\"\".join(sorted(\"cab\"))`."
+    },
+    {
+      "number": 4,
+      "text_ru": "Чему равно `(lambda x: x * 2)(5)`?",
+      "text_qq": "`(lambda x: x * 2)(5)` nege teń?",
+      "options_ru": [
+        "`5`",
+        "`x * 2`",
+        "`SyntaxError`",
+        "`10`"
+      ],
+      "options_qq": [
+        "`5`",
+        "`x * 2`",
+        "`SyntaxError`",
+        "`10`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`lambda x: x * 2` создаёт функцию, а `(5)` сразу вызывает её с `x = 5`. Результат — значение выражения: `10`.",
+      "explanation_qq": "`lambda x: x * 2` funkciya jaratadı, al `(5)` onı birden `x = 5` penen shaqıradı. Nátiyje — ańlatpanıń mánisi: `10`."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что вернёт `list(enumerate(\"ab\", start=1))`?",
+      "text_qq": "`list(enumerate(\"ab\", start=1))` neni qaytaradı?",
+      "options_ru": [
+        "`[(0, 'a'), (1, 'b')]`",
+        "`[(1, 'a'), (2, 'b')]`",
+        "`[1, 2]`",
+        "`['a', 'b']`"
+      ],
+      "options_qq": [
+        "`[(0, 'a'), (1, 'b')]`",
+        "`[(1, 'a'), (2, 'b')]`",
+        "`[1, 2]`",
+        "`['a', 'b']`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`enumerate` выдаёт пары `(номер, элемент)`. `start=1` начинает нумерацию с единицы; без него было бы `0, 1`.",
+      "explanation_qq": "`enumerate` `(nomer, element)` jupların beredi. `start=1` nomerlewdi birden baslaydı; onsız `0, 1` bolar edi."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что вернёт `list(zip([1, 2, 3], \"ab\"))`?",
+      "text_qq": "`list(zip([1, 2, 3], \"ab\"))` neni qaytaradı?",
+      "options_ru": [
+        "`[(1, 'a'), (2, 'b'), (3, None)]`",
+        "`ValueError`",
+        "`[(1, 'a'), (2, 'b')]`",
+        "`[1, 'a', 2, 'b', 3]`"
+      ],
+      "options_qq": [
+        "`[(1, 'a'), (2, 'b'), (3, None)]`",
+        "`ValueError`",
+        "`[(1, 'a'), (2, 'b')]`",
+        "`[1, 'a', 2, 'b', 3]`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`zip` останавливается на самой короткой коллекции: в `\"ab\"` два элемента, поэтому пар две, а `3` молча отбрасывается — без ошибки.",
+      "explanation_qq": "`zip` eń qısqa kollekciyada toqtaydı: `\"ab\"` da eki element bar, sonlıqtan juplar ekew, al `3` únsiz taslanadı — qáteliksiz."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что напечатает `print(map(int, [\"1\", \"2\"]))`?",
+      "text_qq": "`print(map(int, [\"1\", \"2\"]))` neni basadı?",
+      "options_ru": [
+        "Что-то вроде `<map object at 0x…>`",
+        "`[1, 2]`",
+        "`1 2`",
+        "`TypeError`"
+      ],
+      "options_qq": [
+        "`<map object at 0x…>` sıyaqlı nárse",
+        "`[1, 2]`",
+        "`1 2`",
+        "`TypeError`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`map` возвращает «ленивый» объект, а не список. Элементы вычисляются только при переборе. Чтобы увидеть их — `list(map(...))`.",
+      "explanation_qq": "`map` dizim emes, «erinshek» obyekt qaytaradı. Elementler tek aylanıp shıǵıwda esaplanadı. Olardı kóriw ushın — `list(map(...))`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что вернёт `max([\"Maman\", \"Gulzira\", \"Ruslan\"], key=len)`?",
+      "text_qq": "`max([\"Maman\", \"Gulzira\", \"Ruslan\"], key=len)` neni qaytaradı?",
+      "options_ru": [
+        "`\"Ruslan\"`",
+        "`7`",
+        "`\"Maman\"`",
+        "`\"Gulzira\"`"
+      ],
+      "options_qq": [
+        "`\"Ruslan\"`",
+        "`7`",
+        "`\"Maman\"`",
+        "`\"Gulzira\"`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "С ключом `len` сравниваются длины 5, 7, 6, а возвращается сам элемент с наибольшей длиной — `\"Gulzira\"`. Без ключа победило бы `\"Ruslan\"` — последнее по алфавиту.",
+      "explanation_qq": "`len` gilti menen 5, 7, 6 uzınlıqları salıstırıladı, al eń uzın elementtiń ózi qaytarıladı — `\"Gulzira\"`. Giltsiz álipbe boyınsha sońǵısı — `\"Ruslan\"` utar edi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что вернёт `sorted([(\"a\", 3), (\"b\", 1)], key=lambda p: p[1])`?",
+      "text_qq": "`sorted([(\"a\", 3), (\"b\", 1)], key=lambda p: p[1])` neni qaytaradı?",
+      "options_ru": [
+        "`[('a', 3), ('b', 1)]`",
+        "`[1, 3]`",
+        "`[('b', 1), ('a', 3)]`",
+        "`['b', 'a']`"
+      ],
+      "options_qq": [
+        "`[('a', 3), ('b', 1)]`",
+        "`[1, 3]`",
+        "`[('b', 1), ('a', 3)]`",
+        "`['b', 'a']`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Ключ `p[1]` — второй элемент пары, то есть число. Пары упорядочиваются по числам 1 и 3, но в результат попадают целые пары.",
+      "explanation_qq": "`p[1]` gilti — juptıń ekinshi elementi, yaǵnıy san. Juplar 1 hám 3 sanları boyınsha tártiplenedi, biraq nátiyjege pútin juplar túsedi."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что вернёт `sorted([\"bb\", \"aa\", \"c\"], key=len)`?",
+      "text_qq": "`sorted([\"bb\", \"aa\", \"c\"], key=len)` neni qaytaradı?",
+      "options_ru": [
+        "`['c', 'bb', 'aa']`",
+        "`['c', 'aa', 'bb']`",
+        "`['aa', 'bb', 'c']`",
+        "`['bb', 'aa', 'c']`"
+      ],
+      "options_qq": [
+        "`['c', 'bb', 'aa']`",
+        "`['c', 'aa', 'bb']`",
+        "`['aa', 'bb', 'c']`",
+        "`['bb', 'aa', 'c']`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Сортировка в Python устойчивая: у `bb` и `aa` ключ одинаковый (2), поэтому они сохраняют исходный порядок. Алфавит здесь не участвует — ключ сравнивает только длину.",
+      "explanation_qq": "Python da tártiplew turaqlı: `bb` hám `aa` nıń gilti birdey (2), sonlıqtan olar dáslepki tártibin saqlaydı. Bul jerde álipbe qatnaspaydı — gilt tek uzınlıqtı salıstıradı."
+    }
+  ]
+}

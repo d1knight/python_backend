@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l21",
+    "order": 21,
+    "title_ru": "Функции: параметры, return, область видимости",
+    "title_qq": "Funkciyalar: parametrler, return, kóriniw aymaǵı",
+    "analogy_ru": "Представьте **кофемашину**. На ней есть кнопка «Капучино». Вы не думаете, как она нагревает воду, взбивает молоко и в каком порядке всё смешивает, — вы просто нажимаете кнопку.\n\n- Кнопка с названием — это **имя функции** (`make_cappuccino`).\n- То, что вы кладёте в машину (сколько сахара, какое молоко), — это **аргументы**; отверстия, куда их засыпают, — **параметры**.\n- Чашка, которую машина отдаёт вам в руки, — это **`return`**, результат функции.\n- То, что происходит **внутри** машины, снаружи не видно — это **локальная область видимости**.\n\nОдин раз собрали машину — и пользуетесь ею сколько угодно раз, с разными аргументами. Функция — это такая машина для кода: написали один раз, вызываете много раз.",
+    "analogy_qq": "**Kofe mashinasın** kóz aldıńızǵa keltiriń. Onda «Kapuchino» túymesi bar. Siz onıń suwdı qalay qızdıratuǵınına, sútti qalay kóbiklendiretuǵınına hám hámmesin qanday tártipte aralastıratuǵınına oylamaysız — tek túymeni basasız.\n\n- Atı bar túyme — bul **funkciyanıń atı** (`make_cappuccino`).\n- Mashinaǵa salatuǵın nárseńiz (qansha qant, qanday sút) — bul **argumentler**; olar salınatuǵın tesikler — **parametrler**.\n- Mashina qolıńızǵa beretuǵın kese — bul **`return`**, funkciyanıń nátiyjesi.\n- Mashinanıń **ishinde** ne bolıp atırǵanı sırttan kórinbeydi — bul **lokal kóriniw aymaǵı**.\n\nMashinanı bir ret jıynadıńız — hám onı ártúrli argumentler menen qansha ret bolsa da paydalanasız. Funkciya — kod ushın usınday mashina: bir ret jazdıńız, kóp ret shaqırasız.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 350\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"function call: arguments in, return value out; local scope\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Функция: аргументы входят через параметры, результат выходит через return</text><text data-l=\"qq\" x=\"380\" y=\"22\" text-anchor=\"middle\" class=\"dg-title\">Funkciya: argumentler parametrler arqalı kiredi, nátiyje return arqalı shıǵadı</text><text data-l=\"ru\" x=\"95\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">вызов</text><text data-l=\"qq\" x=\"95\" y=\"58\" text-anchor=\"middle\" class=\"dg-cap2\">shaqırıw</text><rect x=\"20\" y=\"68\" width=\"150\" height=\"40\" rx=\"10\" class=\"dg-card\"/><text x=\"95\" y=\"94\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">area(3, 4)</text><line x1=\"172\" y1=\"88\" x2=\"226\" y2=\"88\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"230\" y=\"40\" width=\"300\" height=\"118\" rx=\"14\" class=\"dg-box dg-none\"/><text x=\"246\" y=\"64\" text-anchor=\"start\" class=\"dg-name\" xml:space=\"preserve\" style=\"white-space:pre\">def area(width, height):</text><rect x=\"250\" y=\"76\" width=\"120\" height=\"30\" rx=\"8\" class=\"dg-box dg-int\"/><text x=\"310\" y=\"96\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">width = 3</text><rect x=\"384\" y=\"76\" width=\"130\" height=\"30\" rx=\"8\" class=\"dg-box dg-int\"/><text x=\"449\" y=\"96\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">height = 4</text><text x=\"262\" y=\"140\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">return width * height</text><line x1=\"532\" y1=\"134\" x2=\"586\" y2=\"134\" class=\"dg-arrow\" marker-end=\"url(#dg-arrow)\"/><rect x=\"590\" y=\"114\" width=\"150\" height=\"40\" rx=\"10\" class=\"dg-box dg-float\"/><text x=\"665\" y=\"140\" text-anchor=\"middle\" class=\"dg-val\" xml:space=\"preserve\" style=\"white-space:pre\">12</text><text data-l=\"ru\" x=\"665\" y=\"104\" text-anchor=\"middle\" class=\"dg-cap2\">результат</text><text data-l=\"qq\" x=\"665\" y=\"104\" text-anchor=\"middle\" class=\"dg-cap2\">nátiyje</text><text x=\"665\" y=\"178\" text-anchor=\"middle\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">s = area(3, 4)</text><rect x=\"20\" y=\"196\" width=\"720\" height=\"104\" rx=\"14\" class=\"dg-card\"/><text data-l=\"ru\" x=\"36\" y=\"220\" text-anchor=\"start\" class=\"dg-cap2\">глобальная область</text><text data-l=\"qq\" x=\"36\" y=\"220\" text-anchor=\"start\" class=\"dg-cap2\">global aymaq</text><text x=\"36\" y=\"250\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">counter = 0</text><text x=\"36\" y=\"276\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">print(counter)  # 0</text><rect x=\"300\" y=\"208\" width=\"426\" height=\"80\" rx=\"12\" class=\"dg-box dg-none\" stroke-dasharray=\"7 5\"/><text data-l=\"ru\" x=\"316\" y=\"230\" text-anchor=\"start\" class=\"dg-cap2\">локальная область bump() — живёт только во время вызова</text><text data-l=\"qq\" x=\"316\" y=\"230\" text-anchor=\"start\" class=\"dg-cap2\">bump() lokal aymaǵı — tek shaqırıw waqtında jasaydı</text><text x=\"316\" y=\"258\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">counter = 1   # new local variable</text><text x=\"316\" y=\"278\" text-anchor=\"start\" class=\"dg-mono-s\" xml:space=\"preserve\" style=\"white-space:pre\">return counter</text><text data-l=\"ru\" x=\"380\" y=\"330\" text-anchor=\"middle\" class=\"dg-cap\">Переменные внутри функции не видны снаружи и не портят внешние</text><text data-l=\"qq\" x=\"380\" y=\"330\" text-anchor=\"middle\" class=\"dg-cap\">Funkciya ishindegi ózgeriwshiler sırttan kórinbeydi hám sırtqılardı buzbaydı</text></svg>",
+    "theory_ru": "## Зачем нужны функции\n\nДо сих пор программы были «одним куском». Когда одно и то же действие нужно в нескольких местах, код приходится копировать — а потом исправлять ошибку во всех копиях. Функция решает это: **один раз** даём действию имя и **много раз** его вызываем.\n\nУже знакомые функции: `print`, `len`, `input`, `sorted`. Сегодня пишем свои.\n\n## Объявление и вызов\n\n```python\ndef area(width, height):\n    \"\"\"Площадь прямоугольника.\"\"\"\n    return width * height\n\ns = area(3, 4)       # вызов: width = 3, height = 4\nprint(s)             # 12\nprint(area(10, 2))   # 20\n```\n\n- `def` — «определить функцию», затем имя и в скобках **параметры**.\n- Двоеточие и тело с отступом — как у `if` и `for`.\n- Строка в тройных кавычках сразу после `def` — **docstring**, описание функции. Его видно в подсказках редактора и через `help(area)`.\n- `return` — что функция **отдаёт** тому, кто её вызвал.\n\n**Параметры** — имена в определении (`width`, `height`). **Аргументы** — конкретные значения при вызове (`3`, `4`).\n\nОбъявление функции само по себе ничего не выполняет — тело работает только при **вызове**. И вызвать функцию можно только **после** того, как Python дошёл до её `def`, иначе `NameError`.\n\n## Позиционные и именованные аргументы\n\n```python\ndef divide(a, b):\n    return a / b\n\nprint(divide(10, 2))          # 5.0 — по порядку: a = 10, b = 2\nprint(divide(b=2, a=10))      # 5.0 — по имени, порядок не важен\n```\n\n## `return` и `print` — не одно и то же\n\nЭто главное, что нужно понять в этом уроке:\n\n```python\ndef double_print(x):\n    print(x * 2)      # только показывает на экране\n\ndef double_return(x):\n    return x * 2      # отдаёт значение\n\na = double_print(5)   # на экране 10, но a = None\nb = double_return(5)  # на экране ничего, но b = 10\nprint(a, b)           # None 10\n```\n\n`print` — это «сказать вслух», результат пропадает. `return` — «вручить в руки»: значение можно сохранить в переменную, передать в другую функцию, сравнить. Если в функции нет `return`, она возвращает `None`.\n\n**Хорошая функция обычно возвращает результат, а печатает тот, кто её вызвал.** Так её можно использовать где угодно и легко проверить — именно так тесты платформы проверяют ваши функции: `assert area(3, 4) == 12`.\n\n## `return` завершает функцию\n\nКак только выполняется `return`, функция заканчивается — строки после него не выполняются. Этим удобно пользоваться для «ранних выходов»:\n\n```python\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 75:\n        return \"B\"\n    return \"C\"\n```\n\n`elif` здесь не нужен: если сработал первый `return`, до второго `if` дело не дойдёт.\n\n## Несколько значений — через кортеж\n\n```python\ndef min_max(nums):\n    return min(nums), max(nums)    # кортеж (урок 16)\n\nlow, high = min_max([4, 1, 7])     # распаковка: low = 1, high = 7\n```\n\n## Область видимости\n\nПеременные, созданные **внутри** функции (включая параметры), — **локальные**: они существуют только во время вызова и не видны снаружи.\n\n```python\ndef bump():\n    counter = 1          # новая локальная переменная\n    return counter\n\ncounter = 0\nprint(bump(), counter)   # 1 0 — внешний counter не изменился\nprint(width)             # NameError: width жила только внутри area\n```\n\nЧитать внешние (**глобальные**) переменные функция может. Но если внутри функции есть **присваивание** этому имени, Python считает его локальным во всей функции:\n\n```python\ntotal = 0\ndef add(x):\n    total += x           # UnboundLocalError: локальная total ещё не задана\n```\n\nМожно написать `global total`, но так делают редко: функции, которые меняют внешние переменные, трудно понимать и проверять. Правильный путь — **передать значение параметром и вернуть результат**:\n\n```python\ndef add(total, x):\n    return total + x\n\ntotal = add(total, 5)\n```\n\nPython ищет имя по порядку: сначала **локальная** область, потом внешние функции (урок 23), потом **глобальная**, потом **встроенные** имена (`len`, `print`). Поэтому не называйте свои переменные `list`, `sum`, `max` — вы закроете встроенные функции.\n\n## Функция — тоже значение\n\nИмя функции без скобок — это сама функция. Её можно передать в другую функцию — так работал `key` в уроке 20:\n\n```python\ndef last_letter(word):\n    return word[-1]\n\nprint(sorted([\"Maman\", \"Gulzira\", \"Ruslan\"], key=last_letter))\n# ['Gulzira', 'Maman', 'Ruslan'] — по последней букве: a, n, n\n```",
+    "theory_qq": "## Funkciyalar ne ushın kerek\n\nUsı waqıtqa shekem baǵdarlamalar «bir bólek» edi. Bir háreket birneshe orında kerek bolǵanda, kodtı kóshiriwge tuwra keledi — al keyin qátelikti barlıq kóshirmelerde dúzetiw kerek. Funkciya bunı sheshedi: háreketke **bir ret** at beremiz hám onı **kóp ret** shaqıramız.\n\nTanıs funkciyalar: `print`, `len`, `input`, `sorted`. Búgin ózimizdikin jazamız.\n\n## Járiyalaw hám shaqırıw\n\n```python\ndef area(width, height):\n    \"\"\"Tuwrı múyeshliktiń maydanı.\"\"\"\n    return width * height\n\ns = area(3, 4)       # shaqırıw: width = 3, height = 4\nprint(s)             # 12\nprint(area(10, 2))   # 20\n```\n\n- `def` — «funkciyanı anıqlaw», keyin atı hám qawsırmada **parametrler**.\n- Qos noqat hám sheginisli dene — `if` hám `for` taǵıday.\n- `def` ten keyin birden úsh tırnaqtaǵı qatar — **docstring**, funkciyanıń táriypi. Ol redaktor kórsetpelerinde hám `help(area)` arqalı kórinedi.\n- `return` — funkciya ózin shaqırǵanǵa neni **beredi**.\n\n**Parametrler** — anıqlamadaǵı atlar (`width`, `height`). **Argumentler** — shaqırǵandaǵı anıq mánler (`3`, `4`).\n\nFunkciyanı járiyalawdıń ózi hesh nárseni orınlamaydı — dene tek **shaqırǵanda** isleydi. Hám funkciyanı tek Python onıń `def` ine jetkennen **keyin** shaqırıwǵa boladı, bolmasa `NameError`.\n\n## Pozicionlıq hám atlı argumentler\n\n```python\ndef divide(a, b):\n    return a / b\n\nprint(divide(10, 2))          # 5.0 — tártip boyınsha: a = 10, b = 2\nprint(divide(b=2, a=10))      # 5.0 — atı boyınsha, tártip áhmiyetli emes\n```\n\n## `return` hám `print` — bir nárse emes\n\nBul sabaqta túsiniw kerek bolǵan eń bas nárse:\n\n```python\ndef double_print(x):\n    print(x * 2)      # tek ekranda kórsetedi\n\ndef double_return(x):\n    return x * 2      # mándi beredi\n\na = double_print(5)   # ekranda 10, biraq a = None\nb = double_return(5)  # ekranda hesh nárse joq, biraq b = 10\nprint(a, b)           # None 10\n```\n\n`print` — bul «dawıslap aytıw», nátiyje joǵaladı. `return` — «qolǵa tapsırıw»: mándi ózgeriwshige saqlawǵa, basqa funkciyaǵa beriwge, salıstırıwǵa boladı. Eger funkciyada `return` bolmasa, ol `None` qaytaradı.\n\n**Jaqsı funkciya ádette nátiyjeni qaytaradı, al onı shaqırǵan adam basadı.** Sonda onı qálegen jerde paydalanıwǵa hám ańsat tekseriwge boladı — platformanıń testleri siziń funkciyalarıńızdı dál usılay tekseredi: `assert area(3, 4) == 12`.\n\n## `return` funkciyanı tawsadı\n\n`return` orınlanıwı menen funkciya tawsıladı — onnan keyingi qatarlar orınlanbaydı. Bunı «erte shıǵıw» ushın qollanǵan qolaylı:\n\n```python\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 75:\n        return \"B\"\n    return \"C\"\n```\n\nBul jerde `elif` kerek emes: birinshi `return` islese, ekinshi `if` ke jetpeydi.\n\n## Birneshe mán — kortej arqalı\n\n```python\ndef min_max(nums):\n    return min(nums), max(nums)    # kortej (16-sabaq)\n\nlow, high = min_max([4, 1, 7])     # tarqatıw: low = 1, high = 7\n```\n\n## Kóriniw aymaǵı\n\nFunkciya **ishinde** jaratılǵan ózgeriwshiler (parametrler de) — **lokal**: olar tek shaqırıw waqtında bar hám sırttan kórinbeydi.\n\n```python\ndef bump():\n    counter = 1          # jańa lokal ózgeriwshi\n    return counter\n\ncounter = 0\nprint(bump(), counter)   # 1 0 — sırtqı counter ózgermedi\nprint(width)             # NameError: width tek area ishinde jasadı\n```\n\nFunkciya sırtqı (**global**) ózgeriwshilerdi oqıy aladı. Biraq eger funkciya ishinde bul atqa **mán beriw** bar bolsa, Python onı pútkil funkciyada lokal dep esaplaydı:\n\n```python\ntotal = 0\ndef add(x):\n    total += x           # UnboundLocalError: lokal total ele berilmegen\n```\n\n`global total` dep jazıwǵa boladı, biraq bunı siyrek isleydi: sırtqı ózgeriwshilerdi ózgertetuǵın funkciyalardı túsiniw hám tekseriw qıyın. Durıs jol — **mándi parametr arqalı beriw hám nátiyjeni qaytarıw**:\n\n```python\ndef add(total, x):\n    return total + x\n\ntotal = add(total, 5)\n```\n\nPython attı tártip penen izleydi: aldın **lokal** aymaq, keyin sırtqı funkciyalar (23-sabaq), keyin **global**, keyin **ishki** atlar (`len`, `print`). Sonlıqtan óz ózgeriwshilerińizdi `list`, `sum`, `max` dep atamań — ishki funkciyalardı jabıp qoyasız.\n\n## Funkciya da — mán\n\nQawsırmasız funkciya atı — funkciyanıń ózi. Onı basqa funkciyaǵa beriwge boladı — 20-sabaqta `key` usılay isledi:\n\n```python\ndef last_letter(word):\n    return word[-1]\n\nprint(sorted([\"Maman\", \"Gulzira\", \"Ruslan\"], key=last_letter))\n# ['Gulzira', 'Maman', 'Ruslan'] — sońǵı háribi boyınsha: a, n, n\n```",
+    "code_example_ru": "def area(width, height):\n    \"\"\"Площадь прямоугольника.\"\"\"\n    return width * height\n\ndef describe(width, height):\n    kind = \"квадрат\" if width == height else \"прямоугольник\"\n    return kind, area(width, height)\n\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 75:\n        return \"B\"\n    return \"C\"\n\nw, h = map(int, input().split())\nprint(area(w, h))\nkind, a = describe(w, h)\nprint(kind, a)\nprint(grade(95), grade(80), grade(50))\n\nresult = print(\"привет\")\nprint(result)\n\ncounter = 0\ndef bump():\n    counter = 1\n    return counter\nprint(bump(), counter)",
+    "code_example_qq": "def area(width, height):\n    \"\"\"Tuwrı múyeshliktiń maydanı.\"\"\"\n    return width * height\n\ndef describe(width, height):\n    kind = \"kvadrat\" if width == height else \"tuwrı múyeshlik\"\n    return kind, area(width, height)\n\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 75:\n        return \"B\"\n    return \"C\"\n\nw, h = map(int, input().split())\nprint(area(w, h))\nkind, a = describe(w, h)\nprint(kind, a)\nprint(grade(95), grade(80), grade(50))\n\nresult = print(\"sálem\")\nprint(result)\n\ncounter = 0\ndef bump():\n    counter = 1\n    return counter\nprint(bump(), counter)",
+    "code_walkthrough_ru": "Пусть пользователь ввёл `3 3`.\n\n1. `def area(width, height):` — объявление. Пока ничего не выполняется, Python лишь запоминает функцию под именем `area`.\n2. `return width * height` — результат, который получит вызывающий.\n3. `def describe(...)` — функция, которая **вызывает другую функцию** `area` и возвращает два значения кортежем.\n4. `def grade(score):` — несколько `return` с ранним выходом: первый сработавший завершает функцию.\n5. `w, h = map(int, input().split())` — `w = 3`, `h = 3`.\n6. `print(area(w, h))` — вызов: `width = 3`, `height = 3`, функция возвращает `9`, `print` его выводит.\n7. `kind, a = describe(w, h)` — кортеж `(\"квадрат\", 9)` распаковывается. Вывод: `квадрат 9`.\n8. `print(grade(95), grade(80), grade(50))` — три вызова: `A B C`.\n9. `result = print(\"привет\")` — `print` выводит `привет`, но **возвращает** `None`. Следующая строка печатает `None`.\n10. `counter = 0` и `def bump():` — внутри `bump` присваивание создаёт **локальную** `counter = 1`.\n11. `print(bump(), counter)` — `1 0`: функция вернула свою локальную переменную, а глобальная `counter` осталась нулём.",
+    "code_walkthrough_qq": "Paydalanıwshı `3 3` kirgizdi dep esaplayıq.\n\n1. `def area(width, height):` — járiyalaw. Házirshe hesh nárse orınlanbaydı, Python tek funkciyanı `area` atı menen este saqlaydı.\n2. `return width * height` — shaqırıwshı alatuǵın nátiyje.\n3. `def describe(...)` — **basqa funkciyanı** `area` nı shaqırıp, eki mándi kortej arqalı qaytaratuǵın funkciya.\n4. `def grade(score):` — erte shıǵıwlı birneshe `return`: birinshi islegeni funkciyanı tawsadı.\n5. `w, h = map(int, input().split())` — `w = 3`, `h = 3`.\n6. `print(area(w, h))` — shaqırıw: `width = 3`, `height = 3`, funkciya `9` dı qaytaradı, `print` onı shıǵaradı.\n7. `kind, a = describe(w, h)` — `(\"kvadrat\", 9)` korteji tarqatıladı. Shıǵarıw: `kvadrat 9`.\n8. `print(grade(95), grade(80), grade(50))` — úsh shaqırıw: `A B C`.\n9. `result = print(\"sálem\")` — `print` `sálem` dı shıǵaradı, biraq `None` **qaytaradı**. Keyingi qatar `None` dı basadı.\n10. `counter = 0` hám `def bump():` — `bump` ishinde mán beriw **lokal** `counter = 1` di jaratadı.\n11. `print(bump(), counter)` — `1 0`: funkciya óziniń lokal ózgeriwshisin qaytardı, al global `counter` nol bolıp qaldı.",
+    "common_mistakes_ru": "1. **`print` вместо `return`:** функция печатает результат, но возвращает `None`, и `x = f()` даёт `None`. Если значение нужно дальше — `return`.\n2. **Вызов без скобок:** `area` — это сама функция, а `area(3, 4)` — её вызов. `print(area)` выведет `<function area at …>`.\n3. **Вызов до объявления:** код выполняется сверху вниз; если вызвать функцию выше её `def` — `NameError`.\n4. **Неверное число аргументов:** `area(3)` → `TypeError: missing 1 required positional argument`.\n5. **Код после `return`:** он никогда не выполнится. Проверьте, что `return` стоит там, где действие действительно закончено.\n6. **`return` внутри цикла слишком рано:** функция завершится на первой итерации. Часто `return` нужен **после** цикла.\n7. **Ожидают, что локальная переменная видна снаружи:** после вызова её уже нет — верните значение через `return`.\n8. **`UnboundLocalError`:** присваивание глобальному имени внутри функции делает его локальным. Передайте значение параметром.\n9. **Имена встроенных функций для своих переменных:** `max = 5`, а потом `max(a, b)` → `TypeError: 'int' object is not callable`.\n10. **Изменение списка-аргумента:** функция получает **тот же** список, что и снаружи (урок 15), и `nums.append(...)` внутри меняет внешний список. Если это не задумано — работайте с копией.",
+    "common_mistakes_qq": "1. **`return` tiń ornına `print`:** funkciya nátiyjeni basadı, biraq `None` qaytaradı hám `x = f()` `None` beredi. Mán ári qaray kerek bolsa — `return`.\n2. **Qawsırmasız shaqırıw:** `area` — funkciyanıń ózi, al `area(3, 4)` — onı shaqırıw. `print(area)` `<function area at …>` shıǵaradı.\n3. **Járiyalawdan aldın shaqırıw:** kod joqarıdan tómenge orınlanadı; funkciyanı onıń `def` inen joqarıda shaqırsańız — `NameError`.\n4. **Argumentler sanı nadurıs:** `area(3)` → `TypeError: missing 1 required positional argument`.\n5. **`return` ten keyingi kod:** ol hesh qashan orınlanbaydı. `return` háreket haqıyqatında tawsılǵan jerde turǵanın tekseriń.\n6. **Cikl ishinde júdá erte `return`:** funkciya birinshi iteraciyada tawsıladı. Kóbinese `return` cikldan **keyin** kerek.\n7. **Lokal ózgeriwshi sırttan kórinedi dep kútiw:** shaqırıwdan keyin ol endi joq — mándi `return` arqalı qaytarıń.\n8. **`UnboundLocalError`:** funkciya ishinde global atqa mán beriw onı lokal etedi. Mándi parametr arqalı beriń.\n9. **Óz ózgeriwshilerińiz ushın ishki funkciyalardıń atları:** `max = 5`, al keyin `max(a, b)` → `TypeError: 'int' object is not callable`.\n10. **Dizim-argumentti ózgertiw:** funkciya sırttaǵı **sol** dizimdi aladı (15-sabaq) hám ishindegi `nums.append(...)` sırtqı dizimdi ózgertedi. Bul oylanbaǵan bolsa — kóshirmesi menen isleń."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Напишите функцию `greet(name)`, которая **возвращает** (не печатает!) строку `Hello, <name>!`. Например, `greet(\"Maman\")` должна вернуть `\"Hello, Maman!\"`.",
+      "statement_qq": "`greet(name)` funkciyasın jazıń, ol `Hello, <name>!` qatarın **qaytarsın** (baspasın!). Mısalı, `greet(\"Maman\")` `\"Hello, Maman!\"` qaytarıwı kerek.",
+      "hint_ru": "`return f\"Hello, {name}!\"`. Вызов функции в коде не нужен — тесты сами вызовут `greet` с разными именами.",
+      "hint_qq": "`return f\"Hello, {name}!\"`. Kodta funkciyanı shaqırıw kerek emes — testler `greet` ti ártúrli atlar menen ózi shaqıradı.",
+      "starter_code": "def greet(name):\n    # return the greeting\n    pass\n",
+      "test_code": "assert greet(\"Maman\") == \"Hello, Maman!\"\nassert greet(\"Gulnara\") == \"Hello, Gulnara!\"\nassert output == \"\", \"the function must return the string, not print it\"\n",
+      "solution_code": "def greet(name):\n    return f\"Hello, {name}!\"\n",
+      "solution_explanation_ru": "Тест проверяет и результат, и то, что функция **ничего не печатает** (`output == \"\"`). Если написать `print` вместо `return`, функция вернёт `None` — первая же проверка не пройдёт.",
+      "solution_explanation_qq": "Test nátiyjeni de, funkciyanıń **hesh nárse baspaytuǵının** da (`output == \"\"`) tekseredi. `return` tiń ornına `print` jazsańız, funkciya `None` qaytaradı — birinshi tekseriwdiń ózi ótpeydi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Напишите функцию `is_even(n)`, которая возвращает `True`, если число чётное, иначе `False`.",
+      "statement_qq": "`is_even(n)` funkciyasın jazıń, ol san jup bolsa `True`, bolmasa `False` qaytarsın.",
+      "hint_ru": "Сравнение само является значением `bool` (урок 9), поэтому достаточно одной строки: `return n % 2 == 0`.",
+      "hint_qq": "Salıstırıwdıń ózi `bool` mánisi (9-sabaq), sonlıqtan bir qatar jetkilikli: `return n % 2 == 0`.",
+      "starter_code": "def is_even(n):\n    # return True or False\n    pass\n",
+      "test_code": "assert is_even(4) is True\nassert is_even(7) is False\nassert is_even(0) is True\nassert is_even(-3) is False\n",
+      "solution_code": "def is_even(n):\n    return n % 2 == 0\n",
+      "solution_explanation_ru": "Новички часто пишут `if n % 2 == 0: return True else: return False` — это работает, но длинно: выражение `n % 2 == 0` уже равно `True` или `False`. Проверка `is True` в тесте убеждается, что возвращается именно `bool`, а не, например, `0` или `\"yes\"`.",
+      "solution_explanation_qq": "Baslawshılar kóbinese `if n % 2 == 0: return True else: return False` dep jazadı — bul isleydi, biraq uzın: `n % 2 == 0` ańlatpası áldeqashan `True` yamasa `False` qa teń. Testtegi `is True` tekseriwi dál `bool` qaytarılatuǵının tekseredi, mısalı `0` yamasa `\"yes\"` emes."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Напишите функцию `max3(a, b, c)`, которая возвращает наибольшее из трёх чисел. Встроенную `max` не используйте.",
+      "statement_qq": "`max3(a, b, c)` funkciyasın jazıń, ol úsh sannıń eń úlkenin qaytarsın. Ishki `max` funkciyasın qollanbań.",
+      "hint_ru": "Ранние выходы: `if a >= b and a >= c: return a`, затем `if b >= c: return b`, иначе `return c`.",
+      "hint_qq": "Erte shıǵıwlar: `if a >= b and a >= c: return a`, keyin `if b >= c: return b`, bolmasa `return c`.",
+      "starter_code": "def max3(a, b, c):\n    # return the largest of a, b, c\n    pass\n",
+      "test_code": "assert max3(3, 7, 5) == 7\nassert max3(9, 2, 9) == 9\nassert max3(-1, -5, -3) == -1\nassert max3(4, 4, 4) == 4\nassert max3(1, 2, 3) == 3\n",
+      "solution_code": "def max3(a, b, c):\n    if a >= b and a >= c:\n        return a\n    if b >= c:\n        return b\n    return c\n",
+      "solution_explanation_ru": "Это решение задачи из урока 10, но теперь оно «упаковано» в функцию: его можно вызвать с любыми числами сколько угодно раз. Ранний `return` делает `elif` ненужным.",
+      "solution_explanation_qq": "Bul 10-sabaqtaǵı tapsırmanıń sheshimi, biraq endi ol funkciyaǵa «oralǵan»: onı qálegen sanlar menen qansha ret bolsa da shaqırıwǵa boladı. Erte `return` `elif` ti keregi joq etedi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Напишите функцию `count_vowels(text)`, которая возвращает количество гласных `a, e, i, o, u` в строке без учёта регистра.",
+      "statement_qq": "`count_vowels(text)` funkciyasın jazıń, ol qatardaǵı `a, e, i, o, u` dawıslılarınıń sanın registrge qaramastan qaytarsın.",
+      "hint_ru": "Счётчик внутри функции, цикл по `text.lower()`, проверка `ch in \"aeiou\"`. `return` — **после** цикла, а не внутри него.",
+      "hint_qq": "Funkciya ishinde sanawısh, `text.lower()` boyınsha cikl, `ch in \"aeiou\"` tekseriwi. `return` — cikldıń ishinde emes, onnan **keyin**.",
+      "starter_code": "def count_vowels(text):\n    # return the number of vowels\n    pass\n",
+      "test_code": "assert count_vowels(\"banana\") == 3\nassert count_vowels(\"HELLO World\") == 3\nassert count_vowels(\"xyz\") == 0\nassert count_vowels(\"\") == 0\nassert count_vowels(\"Neslixan\") == 3\n",
+      "solution_code": "def count_vowels(text):\n    count = 0\n    for ch in text.lower():\n        if ch in \"aeiou\":\n            count += 1\n    return count\n",
+      "solution_explanation_ru": "Типичная ошибка — `return count` с отступом внутри цикла: функция вернётся после первого символа. Переменная `count` локальная: каждый вызов начинает счёт с нуля, вызовы не мешают друг другу.",
+      "solution_explanation_qq": "Tipik qátelik — cikl ishindegi sheginisli `return count`: funkciya birinshi belgiden keyin qaytadı. `count` ózgeriwshisi lokal: hár shaqırıw sanawdı nolden baslaydı, shaqırıwlar bir-birine kesent bermeydi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Напишите функцию `stats(nums)`, которая принимает непустой список чисел и возвращает **кортеж** из трёх значений: минимум, максимум и среднее, округлённое до 2 знаков (`round(x, 2)`).",
+      "statement_qq": "`stats(nums)` funkciyasın jazıń, ol sanlardıń bos emes dizimin qabıl etip, úsh mánnen turatuǵın **kortej** qaytarsın: eń kishisi, eń úlkeni hám 2 xanaǵa shekem dóńgelekletilgen ortasha (`round(x, 2)`).",
+      "hint_ru": "`return min(nums), max(nums), round(sum(nums) / len(nums), 2)` — запятые создают кортеж (урок 16).",
+      "hint_qq": "`return min(nums), max(nums), round(sum(nums) / len(nums), 2)` — útirler kortej jaratadı (16-sabaq).",
+      "starter_code": "def stats(nums):\n    # return (minimum, maximum, average)\n    pass\n",
+      "test_code": "assert stats([3, 1, 4, 1, 5]) == (1, 5, 2.8)\nassert stats([10]) == (10, 10, 10.0)\nassert stats([1, 2]) == (1, 2, 1.5)\nlow, high, avg = stats([-2, 7, 1])\nassert (low, high, avg) == (-2, 7, 2.0)\n",
+      "solution_code": "def stats(nums):\n    average = round(sum(nums) / len(nums), 2)\n    return min(nums), max(nums), average\n",
+      "solution_explanation_ru": "Функция возвращает одно значение — кортеж, а вызывающий может сразу распаковать его: `low, high, avg = stats(...)`. Последний тест проверяет именно такой способ использования.",
+      "solution_explanation_qq": "Funkciya bir mán — kortej qaytaradı, al shaqırıwshı onı birden tarqata aladı: `low, high, avg = stats(...)`. Sońǵı test dál usınday paydalanıw usılın tekseredi."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Промокоды.** Напишите функцию `cart_total(prices, promo)`: `prices` — список цен товаров (целые), `promo` — строка с промокодом. Верните итог к оплате (целое число):\n\n- `SALE10` — скидка 10% от суммы (`сумма * 90 // 100`);\n- `MINUS5000` — минус 5000, но итог не может быть меньше 0;\n- любой другой код — без скидки.",
+      "statement_qq": "**Promokodlar.** `cart_total(prices, promo)` funkciyasın jazıń: `prices` — tovarlar bahalarınıń dizimi (pútin), `promo` — promokodlı qatar. Tólenetuǵın jámi summanı (pútin san) qaytarıń:\n\n- `SALE10` — summadan 10% arzanlatıw (`summa * 90 // 100`);\n- `MINUS5000` — minus 5000, biraq jámi 0 den kem bola almaydı;\n- qálegen basqa kod — arzanlatıwsız.",
+      "hint_ru": "Сначала `total = sum(prices)`, затем ранние выходы по коду. Для «не меньше нуля» удобно `max(total - 5000, 0)`.",
+      "hint_qq": "Aldın `total = sum(prices)`, keyin kod boyınsha erte shıǵıwlar. «Nolden kem emes» ushın `max(total - 5000, 0)` qolaylı.",
+      "starter_code": "def cart_total(prices, promo):\n    # return the total to pay\n    pass\n",
+      "test_code": "assert cart_total([10000, 20000], \"SALE10\") == 27000\nassert cart_total([10000, 20000], \"MINUS5000\") == 25000\nassert cart_total([3000], \"MINUS5000\") == 0\nassert cart_total([10000, 20000], \"HELLO\") == 30000\nassert cart_total([], \"SALE10\") == 0\nassert cart_total([999], \"SALE10\") == 899\n",
+      "solution_code": "def cart_total(prices, promo):\n    total = sum(prices)\n    if promo == \"SALE10\":\n        return total * 90 // 100\n    if promo == \"MINUS5000\":\n        return max(total - 5000, 0)\n    return total\n",
+      "solution_explanation_ru": "Функция — удобная «единица бизнес-логики»: её легко проверить отдельно от ввода и вывода, что и делают тесты. Граничные случаи: пустая корзина, скидка больше суммы, неизвестный код. `999 * 90 // 100 = 899` — целочисленное деление округляет вниз.",
+      "solution_explanation_qq": "Funkciya — «biznes-logikanıń» qolaylı «birligi»: onı kirgiziw hám shıǵarıwdan bólek tekseriw ańsat, testler dál sonı isleydi. Shegaralıq jaǵdaylar: bos sebet, summadan úlken arzanlatıw, belgisiz kod. `999 * 90 // 100 = 899` — pútin bóliw tómenge dóńgelekleydi."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Проверка пароля.** Напишите функцию `check_password(pw)`, которая возвращает **первую** найденную проблему или `\"OK\"`. Правила проверяются по порядку:\n\n1. короче 8 символов — `\"too short\"`;\n2. нет цифры — `\"no digit\"`;\n3. нет заглавной латинской буквы — `\"no upper\"`.",
+      "statement_qq": "**Paroldi tekseriw.** `check_password(pw)` funkciyasın jazıń, ol tabılǵan **birinshi** máseleni yamasa `\"OK\"` qaytarsın. Qaǵıydalar tártip penen tekseriledi:\n\n1. 8 belgiden qısqa — `\"too short\"`;\n2. cifr joq — `\"no digit\"`;\n3. bas latın háribi joq — `\"no upper\"`.",
+      "hint_ru": "Ранние `return` по каждому правилу. Проверка «есть ли цифра»: `any(ch.isdigit() for ch in pw)` — `any` возвращает `True`, если хоть один элемент истинен. Можно и циклом с флагом, как в уроке 12.",
+      "hint_qq": "Hár qaǵıyda boyınsha erte `return`. «Cifr bar ma» tekseriwi: `any(ch.isdigit() for ch in pw)` — eger keminde bir element haqıyqat bolsa, `any` `True` qaytaradı. 12-sabaqtaǵıday flag penen cikl arqalı da boladı.",
+      "starter_code": "def check_password(pw):\n    # return \"too short\", \"no digit\", \"no upper\" or \"OK\"\n    pass\n",
+      "test_code": "assert check_password(\"Pass1\") == \"too short\"\nassert check_password(\"password\") == \"no digit\"\nassert check_password(\"password1\") == \"no upper\"\nassert check_password(\"Passw0rd\") == \"OK\"\nassert check_password(\"short\") == \"too short\"\nassert check_password(\"ABCDEFG1\") == \"OK\"\n",
+      "solution_code": "def check_password(pw):\n    if len(pw) < 8:\n        return \"too short\"\n    if not any(ch.isdigit() for ch in pw):\n        return \"no digit\"\n    if not any(\"A\" <= ch <= \"Z\" for ch in pw):\n        return \"no upper\"\n    return \"OK\"\n",
+      "solution_explanation_ru": "Задача из урока 12 превратилась в функцию с понятным «ответом». Ранние `return` формируют порядок проверок: `short` слишком короткий **и** без цифры, но вернётся только первая проблема. Так работают формы регистрации на сайтах.",
+      "solution_explanation_qq": "12-sabaqtaǵı tapsırma túsinikli «juwabı» bar funkciyaǵa aylandı. Erte `return` lar tekseriwler tártibin dúzedi: `short` júdá qısqa **hám** cifrsız, biraq tek birinshi másele qaytadı. Saytlardaǵı dizimnen ótiw formaları usılay isleydi."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Счастливые билеты.** Номер билета — 6 цифр. Билет «счастливый», если сумма первых трёх цифр равна сумме последних трёх (`123321`: 1+2+3 = 3+2+1).\n\n1. Напишите `is_lucky(ticket)` — получает строку из 6 цифр, возвращает `True`/`False`.\n2. Напишите `count_lucky(start, end)` — сколько счастливых билетов среди номеров от `start` до `end` включительно. Номера — целые числа, их нужно дополнить нулями до 6 цифр (`42` → `000042`) и проверить через `is_lucky`.",
+      "statement_qq": "**Baxıtlı biletler.** Bilet nomeri — 6 cifr. Eger birinshi úsh cifrdıń qosındısı sońǵı úsh cifrdıń qosındısına teń bolsa, bilet «baxıtlı» (`123321`: 1+2+3 = 3+2+1).\n\n1. `is_lucky(ticket)` jazıń — 6 cifrlı qatardı alıp, `True`/`False` qaytarsın.\n2. `count_lucky(start, end)` jazıń — `start` tan `end` ke shekemgi (kirgen halda) nomerler arasında neshe baxıtlı bilet bar. Nomerler — pútin sanlar, olardı nol menen 6 cifrǵa shekem toltırıp (`42` → `000042`), `is_lucky` arqalı tekseriw kerek.",
+      "hint_ru": "Сумма цифр среза: `sum(int(c) for c in ticket[:3])`. Дополнение нулями — спецификация формата из урока 7: `f\"{n:06d}\"`. Во второй функции вызывайте первую.",
+      "hint_qq": "Kesindi cifrlarınıń qosındısı: `sum(int(c) for c in ticket[:3])`. Nol menen toltırıw — 7-sabaqtaǵı format spetsifikaciyası: `f\"{n:06d}\"`. Ekinshi funkciyada birinshisin shaqırıń.",
+      "starter_code": "def is_lucky(ticket):\n    # return True if the ticket is lucky\n    pass\n\ndef count_lucky(start, end):\n    # count lucky tickets from start to end\n    pass\n",
+      "test_code": "assert is_lucky(\"123321\") is True\nassert is_lucky(\"123456\") is False\nassert is_lucky(\"000000\") is True\nassert count_lucky(0, 999) == 1\nassert count_lucky(1000, 1999) == 3\nassert count_lucky(123321, 123321) == 1\nassert count_lucky(100000, 109999) == 282\n",
+      "solution_code": "def is_lucky(ticket):\n    left = sum(int(c) for c in ticket[:3])\n    right = sum(int(c) for c in ticket[3:])\n    return left == right\n\ndef count_lucky(start, end):\n    count = 0\n    for n in range(start, end + 1):\n        if is_lucky(f\"{n:06d}\"):\n            count += 1\n    return count\n",
+      "solution_explanation_ru": "Большая задача разбита на две маленькие: одна функция отвечает на вопрос про **один** билет, другая перебирает диапазон и **переиспользует** первую. Так пишут настоящие программы — из небольших, отдельно проверяемых функций. Среди `000000…000999` счастливый только `000000`: первая половина `000` даёт сумму 0.",
+      "solution_explanation_qq": "Úlken másele eki kishkenesine bólingen: bir funkciya **bir** bilet haqqındaǵı sorawǵa juwap beredi, ekinshisi diapazondı aylanıp, birinshisin **qayta paydalanadı**. Haqıyqıy baǵdarlamalar usılay — kishi, bólek tekseriletuǵın funkciyalardan jazıladı. `000000…000999` arasında tek `000000` baxıtlı: `000` birinshi yarımı 0 qosındısın beredi."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет код?\n\ndef f():\n    x = 1\n\nprint(f())",
+      "text_qq": "Kod ne shıǵaradı?\n\ndef f():\n    x = 1\n\nprint(f())",
+      "options_ru": [
+        "`1`",
+        "`x`",
+        "`None`",
+        "Ничего"
+      ],
+      "options_qq": [
+        "`1`",
+        "`x`",
+        "`None`",
+        "Hesh nárse"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "В функции нет `return`, поэтому она возвращает `None`. Локальная `x` исчезает после вызова.",
+      "explanation_qq": "Funkciyada `return` joq, sonlıqtan ol `None` qaytaradı. Lokal `x` shaqırıwdan keyin joǵaladı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что будет в переменной `y` и что появится на экране?\n\ndef f():\n    print(5)\n\ny = f()",
+      "text_qq": "`y` ózgeriwshisinde ne boladı hám ekranda ne payda boladı?\n\ndef f():\n    print(5)\n\ny = f()",
+      "options_ru": [
+        "`y = 5`, на экране ничего",
+        "`y = None`, на экране `5`",
+        "`y = 5`, на экране `5`",
+        "`y = None`, на экране ничего"
+      ],
+      "options_qq": [
+        "`y = 5`, ekranda hesh nárse joq",
+        "`y = None`, ekranda `5`",
+        "`y = 5`, ekranda `5`",
+        "`y = None`, ekranda hesh nárse joq"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "`print` показывает `5` на экране, но не возвращает его. Без `return` функция отдаёт `None`.",
+      "explanation_qq": "`print` `5` ti ekranda kórsetedi, biraq onı qaytarmaydı. `return` siz funkciya `None` beredi."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что вернёт вызов?\n\ndef f(a, b):\n    return a - b\n\nf(b=1, a=5)",
+      "text_qq": "Shaqırıw neni qaytaradı?\n\ndef f(a, b):\n    return a - b\n\nf(b=1, a=5)",
+      "options_ru": [
+        "`-4`",
+        "`TypeError`",
+        "`1`",
+        "`4`"
+      ],
+      "options_qq": [
+        "`-4`",
+        "`TypeError`",
+        "`1`",
+        "`4`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Именованные аргументы связываются по имени, а не по порядку: `a = 5`, `b = 1`, `5 - 1 = 4`.",
+      "explanation_qq": "Atlı argumentler tártip boyınsha emes, atı boyınsha baylanadı: `a = 5`, `b = 1`, `5 - 1 = 4`."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что произойдёт при вызове `f()`?\n\ndef f():\n    return 1\n    print(\"after\")",
+      "text_qq": "`f()` shaqırılǵanda ne boladı?\n\ndef f():\n    return 1\n    print(\"after\")",
+      "options_ru": [
+        "Вернётся `1`, `after` не напечатается",
+        "Напечатается `after`, вернётся `1`",
+        "`SyntaxError`",
+        "Вернётся `None`"
+      ],
+      "options_qq": [
+        "`1` qaytadı, `after` basılmaydı",
+        "`after` basıladı, `1` qaytadı",
+        "`SyntaxError`",
+        "`None` qaytadı"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`return` сразу завершает функцию. Код после него недостижим и никогда не выполняется, но ошибкой это не считается.",
+      "explanation_qq": "`return` funkciyanı birden tawsadı. Onnan keyingi kodqa jetip bolmaydı hám ol hesh qashan orınlanbaydı, biraq bul qátelik dep esaplanbaydı."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет код?\n\nx = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+      "text_qq": "Kod ne shıǵaradı?\n\nx = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+      "options_ru": [
+        "`10`",
+        "`5`",
+        "`None`",
+        "`UnboundLocalError`"
+      ],
+      "options_qq": [
+        "`10`",
+        "`5`",
+        "`None`",
+        "`UnboundLocalError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Присваивание внутри функции создаёт **локальную** `x`, которая исчезает после вызова. Глобальная `x` осталась `5`.",
+      "explanation_qq": "Funkciya ishindegi mán beriw **lokal** `x` ti jaratadı, ol shaqırıwdan keyin joǵaladı. Global `x` `5` bolıp qaldı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что произойдёт?\n\ncount = 0\ndef inc():\n    count += 1\ninc()",
+      "text_qq": "Ne boladı?\n\ncount = 0\ndef inc():\n    count += 1\ninc()",
+      "options_ru": [
+        "`count` станет `1`",
+        "Ничего не изменится",
+        "`NameError`",
+        "`UnboundLocalError`"
+      ],
+      "options_qq": [
+        "`count` `1` ge aylanadı",
+        "Hesh nárse ózgermeydi",
+        "`NameError`",
+        "`UnboundLocalError`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`count += 1` — это присваивание, поэтому Python считает `count` локальной во всей функции. Но прочитать её значение до присваивания нельзя — `UnboundLocalError`. Решение — передать значение параметром и вернуть результат.",
+      "explanation_qq": "`count += 1` — bul mán beriw, sonlıqtan Python `count` tı pútkil funkciyada lokal dep esaplaydı. Biraq onıń mánin mán beriwden aldın oqıwǵa bolmaydı — `UnboundLocalError`. Sheshimi — mándi parametr arqalı berip, nátiyjeni qaytarıw."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что вернёт `f()`?\n\ndef f():\n    return 1, 2",
+      "text_qq": "`f()` neni qaytaradı?\n\ndef f():\n    return 1, 2",
+      "options_ru": [
+        "Только `1`",
+        "`(1, 2)` — кортеж",
+        "`[1, 2]` — список",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "Tek `1`",
+        "`(1, 2)` — kortej",
+        "`[1, 2]` — dizim",
+        "`SyntaxError`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Значения через запятую образуют кортеж (урок 16). Функция возвращает **один** объект — кортеж `(1, 2)`, который удобно распаковать: `a, b = f()`.",
+      "explanation_qq": "Útir arqalı mánler kortej payda etedi (16-sabaq). Funkciya **bir** obyekt — `(1, 2)` kortejin qaytaradı, onı tarqatqan qolaylı: `a, b = f()`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что произойдёт при запуске?\n\nprint(square(3))\n\ndef square(x):\n    return x * x",
+      "text_qq": "Iske túsirgende ne boladı?\n\nprint(square(3))\n\ndef square(x):\n    return x * x",
+      "options_ru": [
+        "Выведется `9`",
+        "Выведется `None`",
+        "`NameError`",
+        "`SyntaxError`"
+      ],
+      "options_qq": [
+        "`9` shıǵadı",
+        "`None` shıǵadı",
+        "`NameError`",
+        "`SyntaxError`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Код выполняется сверху вниз. В момент вызова Python ещё не дошёл до `def square`, поэтому имя `square` неизвестно — `NameError`.",
+      "explanation_qq": "Kod joqarıdan tómenge orınlanadı. Shaqırıw waqtında Python ele `def square` qa jetpegen, sonlıqtan `square` atı belgisiz — `NameError`."
+    },
+    {
+      "number": 9,
+      "text_ru": "В коде `def f(x): ...` и затем `f(5)`. Как правильно назвать `x` и `5`?",
+      "text_qq": "Kodta `def f(x): ...` hám keyin `f(5)`. `x` hám `5` ti qalay durıs ataw kerek?",
+      "options_ru": [
+        "`x` — аргумент, `5` — параметр",
+        "Оба — параметры",
+        "`x` — параметр, `5` — аргумент",
+        "Оба — аргументы"
+      ],
+      "options_qq": [
+        "`x` — argument, `5` — parametr",
+        "Ekewi de — parametrler",
+        "`x` — parametr, `5` — argument",
+        "Ekewi de — argumentler"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Параметр — имя в определении функции, «пустое место». Аргумент — конкретное значение, которое кладут в это место при вызове.",
+      "explanation_qq": "Parametr — funkciya anıqlamasındaǵı at, «bos orın». Argument — shaqırǵanda usı orınǵa salınatuǵın anıq mán."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет код?\n\ndef first(word):\n    return word[0]\n\nprint(sorted([\"bc\", \"ab\", \"ca\"], key=first))",
+      "text_qq": "Kod ne shıǵaradı?\n\ndef first(word):\n    return word[0]\n\nprint(sorted([\"bc\", \"ab\", \"ca\"], key=first))",
+      "options_ru": [
+        "`['ab', 'bc', 'ca']`",
+        "`['a', 'b', 'c']`",
+        "`TypeError`",
+        "`['ca', 'bc', 'ab']`"
+      ],
+      "options_qq": [
+        "`['ab', 'bc', 'ca']`",
+        "`['a', 'b', 'c']`",
+        "`TypeError`",
+        "`['ca', 'bc', 'ab']`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Свою функцию можно передать в `key` так же, как `len`: без скобок. Слова сортируются по первой букве, но в результат попадают сами слова.",
+      "explanation_qq": "Óz funkciyańızdı `key` ke `len` sıyaqlı qawsırmasız beriwge boladı. Sózler birinshi háribi boyınsha tártiplenedi, biraq nátiyjege sózlerdiń ózi túsedi."
+    }
+  ]
+}

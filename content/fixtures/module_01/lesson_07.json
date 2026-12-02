@@ -1,0 +1,321 @@
+{
+  "module_order": 1,
+  "lesson": {
+    "slug": "m1-l07",
+    "order": 7,
+    "title_ru": "Форматирование строк: f-строки и спецификации",
+    "title_qq": "Qatardı formatlaw: f-qatarlar hám spetsifikaciyalar",
+    "analogy_ru": "Вспомните **бланк заявления** с пропусками: «Я, `______`, прошу выдать справку на `______` рублей». Бланк напечатан один раз, а в пропуски каждый вписывает своё. f-строка — такой же бланк: текст остаётся неизменным, а в `{фигурные скобки}` подставляются значения.\n\nА **спецификация формата** — это правила заполнения пропуска: «писать печатными буквами», «в клетке шириной 10 символов», «дробь с двумя знаками», «выровнять по правому краю». Так, один и тот же бланк выдаёт и аккуратный чек, и красивую таблицу.",
+    "analogy_qq": "Boslıqları bar **arza blanki** esińizge túsiriń: «Men, `______`, `______` swmǵa anıqtama berwińizdi soraymán». Blank bir ret basılǵan, al boslıqlarǵa hár kim óz mánin jazadı. f-qatar da sonday blank: tekst ózgermey qaladı, al `{buwırshaqlar}` ishine mánler qoyıladı.\n\n**Format spetsifikaciyası** bolsa boslıqtı tolıtırıw qaǵıydaları: «bas háriplerde jazıw», «10 belgi keńlikli katakta», «eki xanalı bólshek», «ońǵı shetke tegislew». Usılay bir blank anıq chekti de, kórkem keste de beredi.",
+    "diagram_format": "svg",
+    "diagram": "<svg viewBox=\"0 0 760 345\" xmlns=\"http://www.w3.org/2000/svg\" class=\"dg\" role=\"img\" aria-label=\"format spec anatomy\"><defs><marker id=\"dg-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"dg-arrowhead\"/></marker></defs><text data-l=\"ru\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">Как устроено поле в f-строке: f\"Total: {price:>10,.2f} UZS\"</text><text data-l=\"qq\" x=\"380\" y=\"26\" text-anchor=\"middle\" class=\"dg-title\">f-qatardaǵı maydan qalay qurılǵan: f\"Total: {price:>10,.2f} UZS\"</text><rect x=\"90.0\" y=\"58\" width=\"44\" height=\"54\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"112.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">{</text><rect x=\"142.0\" y=\"58\" width=\"100\" height=\"54\" rx=\"10\" class=\"dg-box dg-str\"/><text x=\"192.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">price</text><line x1=\"192.0\" y1=\"114\" x2=\"192.0\" y2=\"128\" class=\"dg-link\"/><text data-l=\"ru\" x=\"192.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">значение</text><text data-l=\"qq\" x=\"192.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">mán</text><rect x=\"250.0\" y=\"58\" width=\"44\" height=\"54\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"272.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">:</text><rect x=\"302.0\" y=\"58\" width=\"56\" height=\"54\" rx=\"10\" class=\"dg-box dg-float\"/><text x=\"330.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">></text><line x1=\"330.0\" y1=\"114\" x2=\"330.0\" y2=\"128\" class=\"dg-link\"/><text data-l=\"ru\" x=\"330.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">вправо</text><text data-l=\"qq\" x=\"330.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">ońǵa</text><rect x=\"366.0\" y=\"58\" width=\"56\" height=\"54\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"394.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">10</text><line x1=\"394.0\" y1=\"114\" x2=\"394.0\" y2=\"128\" class=\"dg-link\"/><text data-l=\"ru\" x=\"394.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">ширина</text><text data-l=\"qq\" x=\"394.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">keńlik</text><rect x=\"430.0\" y=\"58\" width=\"56\" height=\"54\" rx=\"10\" class=\"dg-box dg-bool\"/><text x=\"458.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">,</text><line x1=\"458.0\" y1=\"114\" x2=\"458.0\" y2=\"128\" class=\"dg-link\"/><text data-l=\"ru\" x=\"458.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">тысячи</text><text data-l=\"qq\" x=\"458.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">mıńlıq</text><rect x=\"494.0\" y=\"58\" width=\"60\" height=\"54\" rx=\"10\" class=\"dg-box dg-int\"/><text x=\"524.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">.2</text><line x1=\"524.0\" y1=\"114\" x2=\"524.0\" y2=\"128\" class=\"dg-link\"/><text data-l=\"ru\" x=\"524.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">2 знака</text><text data-l=\"qq\" x=\"524.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">2 xana</text><rect x=\"562.0\" y=\"58\" width=\"56\" height=\"54\" rx=\"10\" class=\"dg-box dg-bool\"/><text x=\"590.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">f</text><line x1=\"590.0\" y1=\"114\" x2=\"590.0\" y2=\"128\" class=\"dg-link\"/><text data-l=\"ru\" x=\"590.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">дробное</text><text data-l=\"qq\" x=\"590.0\" y=\"146\" text-anchor=\"middle\" class=\"dg-cap2\">bólshek</text><rect x=\"626.0\" y=\"58\" width=\"44\" height=\"54\" rx=\"10\" class=\"dg-box dg-none\"/><text x=\"648.0\" y=\"93.0\" text-anchor=\"middle\" class=\"dg-code\">}</text><line x1=\"40\" y1=\"176\" x2=\"720\" y2=\"176\" class=\"dg-line\"/><text data-l=\"ru\" x=\"380\" y=\"206\" text-anchor=\"middle\" class=\"dg-cap\">Если price = 1234.5, получится:</text><text data-l=\"qq\" x=\"380\" y=\"206\" text-anchor=\"middle\" class=\"dg-cap\">Eger price = 1234.5 bolsa, mınaw shıǵadı:</text><rect x=\"205\" y=\"226\" width=\"162\" height=\"48\" rx=\"8\" class=\"dg-box dg-float\"/><text x=\"90\" y=\"258\" class=\"dg-code\" style=\"white-space:pre;font-size:24px\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">Total: </text><text x=\"211\" y=\"258\" class=\"dg-code\" style=\"white-space:pre;font-size:24px\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">  1,234.50</text><text x=\"373\" y=\"258\" class=\"dg-code\" style=\"white-space:pre;font-size:24px\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\"> UZS</text><text data-l=\"ru\" x=\"285\" y=\"314\" text-anchor=\"middle\" class=\"dg-cap2\">ровно 10 символов, выровнено вправо</text><text data-l=\"qq\" x=\"285\" y=\"314\" text-anchor=\"middle\" class=\"dg-cap2\">dál 10 belgi, ońǵa tegislengen</text><path d=\"M205 282 q0 6 6 6 H355 q6 0 6 -6\" class=\"dg-brace\" style=\"stroke-width:2\"/></svg>",
+    "theory_ru": "## Повторим: f-строки\n\nПеред кавычками ставится `f`, а значения подставляются в фигурные скобки. Внутри скобок может стоять не только имя, но и любое **выражение**:\n\n```python\nname, a, b = \"Neslixan\", 3, 4\nprint(f\"Привет, {name}!\")          # Привет, Neslixan!\nprint(f\"{a} + {b} = {a + b}\")      # 3 + 4 = 7\nprint(f\"{name.upper()}\")           # NESLIXAN\n```\n\n## Спецификация формата\n\nПосле значения ставится двоеточие, а за ним — правила оформления:\n\n```text\n{значение : [заполнитель][выравнивание][знак][ширина][,][.точность][тип]}\n```\n\nКаждая часть необязательна. Разберём самые полезные.\n\n### Точность и тип: `.2f`\n\n```python\nx = 3.14159\nprint(f\"{x:.2f}\")     # 3.14   — 2 знака после точки\nprint(f\"{x:.0f}\")     # 3      — без дробной части\nprint(f\"{x:.3f}\")     # 3.142  — с округлением\n```\n\nНе пишите `.2` без буквы `f`: это «две значащие цифры», и результат может оказаться в научной записи.\n\n### Ширина и выравнивание\n\n| Символ | Выравнивание |\n|---|---|\n| `<` | по левому краю (для текста по умолчанию) |\n| `>` | по правому краю (для чисел по умолчанию) |\n| `^` | по центру |\n\n```python\nprint(f\"[{'Tea':<8}]\")    # [Tea     ]\nprint(f\"[{'Tea':>8}]\")    # [     Tea]\nprint(f\"[{'Tea':^8}]\")    # [  Tea   ]\nprint(f\"[{'Tea':*^9}]\")   # [***Tea***]   — свой заполнитель\n```\n\nЕсли значение длиннее ширины, оно **не обрезается**: ширина — это минимум.\n\n### Ведущие нули и знак\n\n```python\nprint(f\"{7:03d}\")    # 007\nprint(f\"{5:+d}\")     # +5\n```\n\n### Разделитель тысяч и проценты\n\n```python\nprint(f\"{1234567:,}\")    # 1,234,567\nprint(f\"{0.256:.1%}\")    # 25.6%   — число умножается на 100 само\n```\n\n### Другие системы счисления\n\n`{10:b}` → `1010` (двоичная), `{255:x}` → `ff` (шестнадцатеричная).\n\n## Полезные приёмы\n\n```python\nx = 5\nprint(f\"{x=}\")                  # x=5   — удобно для отладки\nprint(f\"{{x}}\")                 # {x}   — удвоенные скобки выводят сами скобки\nw = 10\nprint(f\"{'hi':>{w}}\")           # \"        hi\" — ширина берётся из переменной\n```\n\n## Метод `format` и старый стиль\n\nДо f-строк форматирование делали методом `format`:\n\n```python\nprint(\"{} costs {:.1f}\".format(\"Tea\", 1234.5))   # Tea costs 1234.5\nprint(\"{0} and {0}\".format(\"a\"))                  # a and a\n```\n\nВстречается он в старом коде, поэтому его нужно уметь читать. В новом коде используйте f-строки.\n\n## Результат — всегда строка\n\n`f\"{3.14159:.2f}\"` — это строка `\"3.14\"`, а не число. Считайте до форматирования, а форматируйте только для вывода.",
+    "theory_qq": "## Qaytalap alayıq: f-qatarlar\n\nTırnaqshanıń aldına `f` qoyıladı, al mánler buwırshaqlarǵa qoyıladı. Buwırshaq ishinde tek at emes, qálegen **ańlatpa** bolıwı múmkin:\n\n```python\nname, a, b = \"Neslixan\", 3, 4\nprint(f\"Sálem, {name}!\")          # Sálem, Neslixan!\nprint(f\"{a} + {b} = {a + b}\")      # 3 + 4 = 7\nprint(f\"{name.upper()}\")           # NESLIXAN\n```\n\n## Format spetsifikaciyası\n\nMánnen keyin eki noqat qoyıladı, onnan keyin — bezew qaǵıydaları:\n\n```text\n{mán : [toltırıwshı][tegislew][belgi][keńlik][,][.dálilik][túr]}\n```\n\nHár bólek májbúriy emes. Eń paydalılarına toqtalamız.\n\n### Dálilik hám túr: `.2f`\n\n```python\nx = 3.14159\nprint(f\"{x:.2f}\")     # 3.14   — noqattan keyin 2 xana\nprint(f\"{x:.0f}\")     # 3      — bólshek bólegisiz\nprint(f\"{x:.3f}\")     # 3.142  — jaqınlastırıw menen\n```\n\n`f` háribisiz `.2` dep jazbań: bul «eki mánisli cifr» degeni, nátiyje ilimiy jazıwda shıǵıwı múmkin.\n\n### Keńlik hám tegislew\n\n| Belgi | Tegislew |\n|---|---|\n| `<` | shep shetke (tekst ushın ádette) |\n| `>` | oń shetke (sanlar ushın ádette) |\n| `^` | ortaǵa |\n\n```python\nprint(f\"[{'Tea':<8}]\")    # [Tea     ]\nprint(f\"[{'Tea':>8}]\")    # [     Tea]\nprint(f\"[{'Tea':^8}]\")    # [  Tea   ]\nprint(f\"[{'Tea':*^9}]\")   # [***Tea***]   — óz toltırıwshımız\n```\n\nMán keńlikten uzın bolsa, ol **qıyılmaydı**: keńlik — eń kemi.\n\n### Aldıńǵı nollar hám belgi\n\n```python\nprint(f\"{7:03d}\")    # 007\nprint(f\"{5:+d}\")     # +5\n```\n\n### Mıńlıq ajıratqısh hám procentler\n\n```python\nprint(f\"{1234567:,}\")    # 1,234,567\nprint(f\"{0.256:.1%}\")    # 25.6%   — san ózi 100 ge kóbeytiledi\n```\n\n### Basqa sanaq sistemaları\n\n`{10:b}` → `1010` (eki tiykarlı), `{255:x}` → `ff` (on altı tiykarlı).\n\n## Paydalı usıllar\n\n```python\nx = 5\nprint(f\"{x=}\")                  # x=5   — jazıwdı tekseriwge qolaylı\nprint(f\"{{x}}\")                 # {x}   — eki ese buwırshaq buwırshaqtıń ózin shıǵaradı\nw = 10\nprint(f\"{'hi':>{w}}\")           # \"        hi\" — keńlik ózgeriwshiden alınadı\n```\n\n## `format` metodı hám eski stil\n\nf-qatarlardan aldın formatlawdı `format` metodı menen islegen:\n\n```python\nprint(\"{} costs {:.1f}\".format(\"Tea\", 1234.5))   # Tea costs 1234.5\nprint(\"{0} and {0}\".format(\"a\"))                  # a and a\n```\n\nOl eski kodta ushırasadı, sonlıqtan onı oqıy bilgen jaqsı. Jańa kodta f-qatarlardı qollanıń.\n\n## Nátiyje — hár dayım qatar\n\n`f\"{3.14159:.2f}\"` — bul `\"3.14\"` qatarı, san emes. Esaplawdı formatlawdan aldın islep, formatlawdı tek shıǵarıw ushın qollanıń.",
+    "code_example_ru": "name, price, pct = \"Чай\", 1234.5, 0.256\nprint(f\"{name}: {price:.2f}\")                    # Чай: 1234.50\nprint(f\"{price:,.2f}\")                           # 1,234.50\nprint(f\"{pct:.1%}\")                              # 25.6%\nprint(f\"[{name:<8}] [{name:>8}] [{name:^8}]\")    # [Чай     ] [     Чай] [  Чай   ]\nprint(f\"{7:03d}\")                                # 007\nprint(f\"{name:*^9}\")                             # ***Чай***\nprint(f\"{price=}\")                               # price=1234.5\nprint(\"{} стоит {:.1f}\".format(name, price))     # Чай стоит 1234.5",
+    "code_example_qq": "name, price, pct = \"Shay\", 1234.5, 0.256\nprint(f\"{name}: {price:.2f}\")                    # Shay: 1234.50\nprint(f\"{price:,.2f}\")                           # 1,234.50\nprint(f\"{pct:.1%}\")                              # 25.6%\nprint(f\"[{name:<8}] [{name:>8}] [{name:^8}]\")    # [Shay    ] [    Shay] [  Shay  ]\nprint(f\"{7:03d}\")                                # 007\nprint(f\"{name:*^9}\")                             # **Shay***\nprint(f\"{price=}\")                               # price=1234.5\nprint(\"{} bahası {:.1f}\".format(name, price))     # Shay bahası 1234.5",
+    "code_walkthrough_ru": "1. `name, price, pct = ...` — три переменные: текст, цена и доля (0,256).\n2. `{price:.2f}` — число с двумя знаками после точки: `1234.50`. Нули добавляются, если не хватает цифр.\n3. `{price:,.2f}` — добавляется разделитель тысяч: `1,234.50`.\n4. `{pct:.1%}` — доля превращается в проценты (умножение на 100 происходит само) с одним знаком: `25.6%`.\n5. `{name:<8}`, `{name:>8}`, `{name:^8}` — поле шириной 8 символов с выравниванием влево, вправо и по центру.\n6. `{7:03d}` — число 7 в поле ширины 3, дополненное нулями слева: `007`.\n7. `{name:*^9}` — по центру в поле ширины 9, пустые места заполнены звёздочками: `***Чай***`.\n8. `{price=}` — выводит и имя, и значение: `price=1234.5`. Удобно при отладке.\n9. `\"{} стоит {:.1f}\".format(...)` — то же самое, но старым способом: значения подставляются в `{}` по порядку.",
+    "code_walkthrough_qq": "1. `name, price, pct = ...` — úsh ózgeriwshi: tekst, baha hám úles (0,256).\n2. `{price:.2f}` — noqattan keyin eki xanalı san: `1234.50`. Cifr jetispese, nollar qosıladı.\n3. `{price:,.2f}` — mıńlıq ajıratqısh qosıladı: `1,234.50`.\n4. `{pct:.1%}` — úles procentke aylanadı (100 ge kóbeytiw ózi isleydi) bir xana menen: `25.6%`.\n5. `{name:<8}`, `{name:>8}`, `{name:^8}` — keńligi 8 belgi bolǵan maydan: shepke, ońǵa hám ortaǵa tegislew.\n6. `{7:03d}` — 7 sanı keńligi 3 bolǵan maydanda, shep jaǵınan nollar menen toltırılǵan: `007`.\n7. `{name:*^9}` — keńligi 9 bolǵan maydanda ortaǵa, bos orınlar juldızshalar menen toltırılǵan: `**Shay***`.\n8. `{price=}` — atın da, mándi de shıǵaradı: `price=1234.5`. Tekseriwde qolaylı.\n9. `\"{} bahası {:.1f}\".format(...)` — sol nárse, biraq eski usılda: mánler `{}` ge tártip penen qoyıladı.",
+    "common_mistakes_ru": "1. **Забыли букву `f`:** `print(\"{name}\")` выведет `{name}` как обычный текст. Нужно `print(f\"{name}\")`.\n2. **`.2` вместо `.2f`:** `f\"{1234.5:.2}\"` даёт `1.2e+03`, потому что `.2` — это «две значащие цифры».\n3. **Тип не подходит:** `f\"{3.5:d}\"` и `f\"{'abc':.2f}\"` вызывают `ValueError`: `d` — только для целых, `f` — только для чисел.\n4. **Неправильный порядок частей:** запятая-разделитель идёт перед точностью: `{x:,.2f}`, а не `{x:.2,f}`.\n5. **Ждут, что ширина обрежет текст:** `f\"{'Python':3}\"` даёт `Python` целиком, потому что ширина — минимальная.\n6. **Проценты умножают сами:** `f\"{25:.1%}\"` даёт `2500.0%`. Передавайте долю (`0.25`), а не число процентов.\n7. **Одни и те же кавычки внутри f-строки:** `f\"{d[\"key\"]}\"` — ошибка в версиях до Python 3.12. Используйте разные кавычки: `f\"{d['key']}\"`.\n8. **Хотят вывести скобки:** `f\"{x}\"` подставит значение. Чтобы напечатать сами скобки, удвойте их: `{{` и `}}`.\n9. **Считают отформатированное значение числом:** `f\"{3.14159:.2f}\"` — строка, и складывать её с числом нельзя.",
+    "common_mistakes_qq": "1. **`f` háribin umıtadı:** `print(\"{name}\")` `{name}` di ádettegi tekst retinde shıǵaradı. `print(f\"{name}\")` kerek.\n2. **`.2f` ornına `.2`:** `f\"{1234.5:.2}\"` `1.2e+03` beredi, sebebi `.2` — «eki mánisli cifr».\n3. **Túr sáykes kelmeydi:** `f\"{3.5:d}\"` hám `f\"{'abc':.2f}\"` `ValueError` beredi: `d` — tek pútin sanlar ushın, `f` — tek sanlar ushın.\n4. **Bólekler tártibi qáte:** mıńlıq ajıratqısh útir dálillikten aldın turadı: `{x:,.2f}`, `{x:.2,f}` emes.\n5. **Keńlik tekstti qıyadı dep kútedi:** `f\"{'Python':3}\"` `Python` dı tolıǵı menen beredi, sebebi keńlik — eń kemi.\n6. **Procentti ózi kóbeytedi:** `f\"{25:.1%}\"` `2500.0%` beredi. Procent sanın emes, úlesti (`0.25`) beriń.\n7. **f-qatar ishinde birdey tırnaqsha:** `f\"{d[\"key\"]}\"` — Python 3.12 den burınǵı versiyalarda qátelik. Túrli tırnaqsha qollanıń: `f\"{d['key']}\"`.\n8. **Buwırshaqtı shıǵarǵısı keledi:** `f\"{x}\"` mándi qoyadı. Buwırshaqlardıń ózin basıw ushın olardı eki ese jazıń: `{{` hám `}}`.\n9. **Formatlanǵan mándi san dep esaplaydı:** `f\"{3.14159:.2f}\"` — qatar, onı san menen qosıwǵa bolmaydı."
+  },
+  "exercises": [
+    {
+      "difficulty": 1,
+      "statement_ru": "Даны `name = \"Neslixan\"` и `age = 17`. Составьте f-строкой `msg` вида `Neslixan is 17`.",
+      "statement_qq": "`name = \"Neslixan\"` hám `age = 17` berilgen. f-qatar menen `Neslixan is 17` kórinisindegi `msg` jasań.",
+      "hint_ru": "Перед кавычками поставьте `f`, а имена переменных запишите в фигурных скобках: `f\"{name} is {age}\"`.",
+      "hint_qq": "Tırnaqshanıń aldına `f` qoyıń, al ózgeriwshi atların buwırshaqlarǵa jazıń: `f\"{name} is {age}\"`.",
+      "starter_code": "name = \"Neslixan\"\nage = 17\n# write your code below\n",
+      "test_code": "assert msg == \"Neslixan is 17\"",
+      "solution_code": "name = \"Neslixan\"\nage = 17\nmsg = f\"{name} is {age}\"\n",
+      "solution_explanation_ru": "f-строка подставляет значения переменных вместо `{name}` и `{age}`. Число `17` не нужно превращать в текст вручную: f-строка делает это сама.",
+      "solution_explanation_qq": "f-qatar `{name}` hám `{age}` ornına ózgeriwshilerdiń mánlerin qoyadı. `17` sanın qolda tekstke aylandırıw shárt emes: f-qatar ózi isleydi."
+    },
+    {
+      "difficulty": 2,
+      "statement_ru": "Дано `pi = 3.14159265`. Запишите в `pi_text` строку, в которой число округлено до двух знаков после точки.",
+      "statement_qq": "`pi = 3.14159265` berilgen. `pi_text` qa sannıń noqattan keyin eki xanaǵa shekem jaqınlastırılǵan qatardı jazıń.",
+      "hint_ru": "Спецификация `.2f` внутри скобок: `f\"{pi:.2f}\"`.",
+      "hint_qq": "Buwırshaq ishinde `.2f` spetsifikaciyası: `f\"{pi:.2f}\"`.",
+      "starter_code": "pi = 3.14159265\n# write your code below\n",
+      "test_code": "assert pi_text == \"3.14\" and type(pi_text) is str",
+      "solution_code": "pi = 3.14159265\npi_text = f\"{pi:.2f}\"\n",
+      "solution_explanation_ru": "`:.2f` значит «дробное число с двумя знаками после точки». Результат — строка `\"3.14\"`, а не число, а переменная `pi` не изменилась.",
+      "solution_explanation_qq": "`:.2f` «noqattan keyin eki xanalı bólshek san» degendi bildiredi. Nátiyje — `\"3.14\"` qatarı, san emes, al `pi` ózgeriwshisi ózgermedi."
+    },
+    {
+      "difficulty": 3,
+      "statement_ru": "Дано `n = 7`. Запишите в `code` строку из пяти символов с ведущими нулями (`00007`), а в `signed` — число со знаком (`+7`).",
+      "statement_qq": "`n = 7` berilgen. `code` qa aldıńǵı nollı bes belgili qatardı (`00007`), al `signed` ke belgili sandı (`+7`) jazıń.",
+      "hint_ru": "Ведущие нули: ширина 5 с флагом `0` и типом `d` — `{n:05d}`. Знак: `{n:+d}`.",
+      "hint_qq": "Aldıńǵı nollar: keńlik 5, `0` belgisi hám `d` túri — `{n:05d}`. Belgi: `{n:+d}`.",
+      "starter_code": "n = 7\n# write your code below\n",
+      "test_code": "assert code == \"00007\" and signed == \"+7\"",
+      "solution_code": "n = 7\ncode = f\"{n:05d}\"\nsigned = f\"{n:+d}\"\n",
+      "solution_explanation_ru": "`05d` читается так: `0` — дополнять нулями, `5` — общая ширина, `d` — целое число. `+d` всегда показывает знак, даже у положительных чисел.",
+      "solution_explanation_qq": "`05d` bılay oqıladı: `0` — nollar menen toltırıw, `5` — ulıwma keńlik, `d` — pútin san. `+d` oń sanlarda da belgini kórsetedi."
+    },
+    {
+      "difficulty": 4,
+      "statement_ru": "Дано `price = 1234567`. Запишите в `price_text` строку с запятыми-разделителями тысяч (`1,234,567`), а в `price_spaced` — то же, но с пробелами (`1 234 567`).",
+      "statement_qq": "`price = 1234567` berilgen. `price_text` ke mıńlıq útirli qatardı (`1,234,567`), al `price_spaced` ke sol qatardı probellermen (`1 234 567`) jazıń.",
+      "hint_ru": "Разделитель тысяч — `{price:,}`. Для пробелов замените запятые методом `replace`.",
+      "hint_qq": "Mıńlıq ajıratqısh — `{price:,}`. Probeller ushın útirlerdi `replace` metodı menen almastırıń.",
+      "starter_code": "price = 1234567\n# write your code below\n",
+      "test_code": "assert price_text == \"1,234,567\"\nassert price_spaced == \"1 234 567\"",
+      "solution_code": "price = 1234567\nprice_text = f\"{price:,}\"\nprice_spaced = price_text.replace(\",\", \" \")\n",
+      "solution_explanation_ru": "Спецификация `,` расставляет запятые между тысячами. Строка — это обычная строка, поэтому к ней применим `replace`. Так делают и в реальных интерфейсах, где принят пробел.",
+      "solution_explanation_qq": "`,` spetsifikaciyası mıńlıqlar arasına útir qoyadı. Qatar — ádettegi qatar, sonlıqtan oǵan `replace` qollanıladı. Haqıyqıy interfeysler de, probel qabıl etilgen jerde, usılay isleydi."
+    },
+    {
+      "difficulty": 5,
+      "statement_ru": "Выполнено `done = 37` заданий из `total = 120`. Запишите в `pct` строку с долей выполненного в процентах с одним знаком после точки (`30.8%`).",
+      "statement_qq": "`total = 120` tapsırmadan `done = 37` orınlandı. `pct` qa orınlanǵan úlesti procentte, noqattan keyin bir xana menen (`30.8%`) jazıń.",
+      "hint_ru": "Разделите `done / total` и примените спецификацию `.1%`: `f\"{done / total:.1%}\"`.",
+      "hint_qq": "`done / total` nı bóliń hám `.1%` spetsifikaciyasın qollanıń: `f\"{done / total:.1%}\"`.",
+      "starter_code": "done = 37\ntotal = 120\n# write your code below\n",
+      "test_code": "assert pct == \"30.8%\"",
+      "solution_code": "done = 37\ntotal = 120\npct = f\"{done / total:.1%}\"\n",
+      "solution_explanation_ru": "`37 / 120 = 0.30833…`. Спецификация `%` сама умножает на 100 и добавляет знак процента, а `.1` оставляет один знак после точки: `30.8%`.",
+      "solution_explanation_qq": "`37 / 120 = 0.30833…`. `%` spetsifikaciyası ózi 100 ge kóbeytip, procent belgisin qosadı, al `.1` noqattan keyin bir xananı qaldıradı: `30.8%`."
+    },
+    {
+      "difficulty": 6,
+      "statement_ru": "**Строка таблицы.** Даны `name = \"Tea\"` и `price = 5000`. Запишите в `line` строку: название в поле шириной 10, выровненное влево, затем цена в поле шириной 8, выровненная вправо.",
+      "statement_qq": "**Keste qatarı.** `name = \"Tea\"` hám `price = 5000` berilgen. `line` ge qatardı jazıń: atı keńligi 10 bolǵan maydanda shepke tegislengen, keyin baha keńligi 8 bolǵan maydanda ońǵa tegislengen.",
+      "hint_ru": "Две вставки подряд: `{name:<10}` и `{price:>8}`.",
+      "hint_qq": "Izbe-iz eki qoyıw: `{name:<10}` hám `{price:>8}`.",
+      "starter_code": "name = \"Tea\"\nprice = 5000\n# write your code below\n",
+      "test_code": "assert line == \"Tea\".ljust(10) + \"5000\".rjust(8)\nassert len(line) == 18",
+      "solution_code": "name = \"Tea\"\nprice = 5000\nline = f\"{name:<10}{price:>8}\"\n",
+      "solution_explanation_ru": "Каждое поле занимает ровно столько символов, сколько указано в ширине, поэтому столбцы таблицы выстраиваются ровно. Длина строки: `10 + 8 = 18`.",
+      "solution_explanation_qq": "Hár maydan keńlikte kórsetilgen belgi sanın dál iyeleydi, sonlıqtan keste baǵanaları tegis tizilip turadı. Qatar uzınlıǵı: `10 + 8 = 18`."
+    },
+    {
+      "difficulty": 7,
+      "statement_ru": "**Строка чека.** Даны `item = \"Bread\"`, `qty = 3`, `price = 2.5`. Запишите в `line` строку `Bread: 3 x 2.50 = 7.50`, где цена и сумма имеют по два знака после точки, а сумма вычисляется прямо в f-строке.",
+      "statement_qq": "**Chek qatarı.** `item = \"Bread\"`, `qty = 3`, `price = 2.5` berilgen. `line` ge `Bread: 3 x 2.50 = 7.50` qatarın jazıń, bunda baha hám summa noqattan keyin eki xanadan boladı, al summa f-qatardıń ishinde esaplanadı.",
+      "hint_ru": "В скобках можно писать выражение со спецификацией: `{qty * price:.2f}`.",
+      "hint_qq": "Buwırshaq ishinde spetsifikaciyalı ańlatpa jazıwǵa boladı: `{qty * price:.2f}`.",
+      "starter_code": "item = \"Bread\"\nqty = 3\nprice = 2.5\n# write your code below\n",
+      "test_code": "assert line == \"Bread: 3 x 2.50 = 7.50\"",
+      "solution_code": "item = \"Bread\"\nqty = 3\nprice = 2.5\nline = f\"{item}: {qty} x {price:.2f} = {qty * price:.2f}\"\n",
+      "solution_explanation_ru": "Внутри `{}` вычисляется `qty * price = 7.5`, и спецификация `.2f` выводит это как `7.50`. Одна f-строка заменяет и вычисление, и оформление.",
+      "solution_explanation_qq": "`{}` ishinde `qty * price = 7.5` esaplanadı, al `.2f` spetsifikaciyası ol nátiyjeni `7.50` retinde shıǵaradı. Bir f-qatar esaplawdı da, bezewdi de almastıradı."
+    },
+    {
+      "difficulty": 8,
+      "statement_ru": "**Рамка для заголовка.** Даны `title = \"MENU\"` и `width = 20`. Выведите тремя `print` рамку шириной ровно 20 символов с заголовком по центру:\n```text\n+------------------+\n|       MENU       |\n+------------------+\n```\nШирину внутри рамки берите из переменной `width`, а не пишите числом.",
+      "statement_qq": "**Tema ushın shereje.** `title = \"MENU\"` hám `width = 20` berilgen. Úsh `print` penen keńligi dál 20 belgi bolǵan, tema ortada turatuǵın shereje shıǵarıń:\n```text\n+------------------+\n|       MENU       |\n+------------------+\n```\nShereje ishindegi keńlikti `width` ózgeriwshisinen alıń, sanmenen jazbań.",
+      "hint_ru": "Границу собирайте так: `\"+\" + \"-\" * (width - 2) + \"+\"`. Среднюю строку: `f\"|{title:^{width - 2}}|\"` — ширина поля может быть выражением во вложенных скобках.",
+      "hint_qq": "Shegarani bılay jıyıń: `\"+\" + \"-\" * (width - 2) + \"+\"`. Ortańǵı qatar: `f\"|{title:^{width - 2}}|\"` — maydan keńligi ishki buwırshaqlarda ańlatpa bolıwı múmkin.",
+      "starter_code": "title = \"MENU\"\nwidth = 20\n# write your code below\n",
+      "test_code": "assert output == \"+------------------+\\n|       MENU       |\\n+------------------+\\n\"",
+      "solution_code": "title = \"MENU\"\nwidth = 20\nborder = \"+\" + \"-\" * (width - 2) + \"+\"\nprint(border)\nprint(f\"|{title:^{width - 2}}|\")\nprint(border)\n",
+      "solution_explanation_ru": "Внутри рамки остаётся `20 - 2 = 18` символов. Спецификация `^` центрирует заголовок в этом поле, а `{width - 2}` во вложенных скобках подставляет ширину из выражения. Если изменить `width` или `title`, рамка перестроится сама.",
+      "solution_explanation_qq": "Shereje ishinde `20 - 2 = 18` belgi qaladı. `^` spetsifikaciyası temanı usı maydanda ortaǵa qoyadı, al ishki buwırshaqlardaǵı `{width - 2}` keńlikti ańlatpadan qoyadı. `width` yamasa `title` ózgerse, shereje ózi qayta quraladı."
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "text_ru": "Что выведет `print(f\"{3.14159:.2f}\")`?",
+      "text_qq": "`print(f\"{3.14159:.2f}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`3.1`",
+        "`3.142`",
+        "`3.14`",
+        "`3.15`"
+      ],
+      "options_qq": [
+        "`3.1`",
+        "`3.142`",
+        "`3.14`",
+        "`3.15`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`.2f` оставляет два знака после точки с округлением: `3.14159` → `3.14`. Третья цифра после точки — `1`, она меньше 5, поэтому округление вниз.",
+      "explanation_qq": "`.2f` noqattan keyin eki xananı jaqınlastırıw menen qaldıradı: `3.14159` → `3.14`. Noqattan keyingi úshinshi cifr — `1`, ol 5 ten kishi, sonlıqtan tómenge jaqınlastırıladı."
+    },
+    {
+      "number": 2,
+      "text_ru": "Что выведет `print(f\"{5:03d}\")`?",
+      "text_qq": "`print(f\"{5:03d}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`005`",
+        "`500`",
+        "`5`",
+        "`0.05`"
+      ],
+      "options_qq": [
+        "`005`",
+        "`500`",
+        "`5`",
+        "`0.05`"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "`03d` означает: целое число (`d`), общая ширина 3, недостающее место заполняется нулями слева. Получается `005`.",
+      "explanation_qq": "`03d` bılay: pútin san (`d`), ulıwma keńlik 3, jetispeytuǵın orın shep jaǵınan nollar menen toltırıladı. `005` shıǵadı."
+    },
+    {
+      "number": 3,
+      "text_ru": "Что выведет `print(f\"{1000:,}\")`?",
+      "text_qq": "`print(f\"{1000:,}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`1000`",
+        "`1.000`",
+        "`1 000`",
+        "`1,000`"
+      ],
+      "options_qq": [
+        "`1000`",
+        "`1.000`",
+        "`1 000`",
+        "`1,000`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "Спецификация `,` ставит запятую в качестве разделителя тысяч: `1,000`. Пробел или точку нужно подставлять отдельно, например через `replace`.",
+      "explanation_qq": "`,` spetsifikaciyası mıńlıq ajıratqısh retinde útir qoyadı: `1,000`. Probel yamasa noqattı bólek qoyıw kerek, mısalı `replace` arqalı."
+    },
+    {
+      "number": 4,
+      "text_ru": "Что выведет `print(f\"{0.25:.0%}\")`?",
+      "text_qq": "`print(f\"{0.25:.0%}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`0%`",
+        "`25%`",
+        "`0.25%`",
+        "`2500%`"
+      ],
+      "options_qq": [
+        "`0%`",
+        "`25%`",
+        "`0.25%`",
+        "`2500%`"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Спецификация `%` сама умножает число на 100 и добавляет знак процента. `.0` — без дробной части, поэтому `25%`.",
+      "explanation_qq": "`%` spetsifikaciyası sandı ózi 100 ge kóbeytip, procent belgisin qosadı. `.0` — bólshek bólegisiz, sonlıqtan `25%`."
+    },
+    {
+      "number": 5,
+      "text_ru": "Что выведет `print(\"{} {}\".format(\"a\", \"b\"))`?",
+      "text_qq": "`print(\"{} {}\".format(\"a\", \"b\"))` ne shıǵaradı?",
+      "options_ru": [
+        "`{} {}`",
+        "`b a`",
+        "`a b`",
+        "Ошибку"
+      ],
+      "options_qq": [
+        "`{} {}`",
+        "`b a`",
+        "`a b`",
+        "Qátelik"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "Метод `format` подставляет аргументы в пустые `{}` по порядку: сначала `a`, затем `b`. Получается `a b`.",
+      "explanation_qq": "`format` metodı argumentlerdi bos `{}` ge tártip penen qoyadı: aldın `a`, keyin `b`. `a b` shıǵadı."
+    },
+    {
+      "number": 6,
+      "text_ru": "Что выведет `print(f\"{{x}}\")`?",
+      "text_qq": "`print(f\"{{x}}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`{x}`",
+        "`x`",
+        "`{{x}}`",
+        "Значение переменной `x`"
+      ],
+      "options_qq": [
+        "`{x}`",
+        "`x`",
+        "`{{x}}`",
+        "`x` ózgeriwshisiniń máni"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Удвоенные фигурные скобки в f-строке означают сами скобки. `{{` превращается в `{`, а `}}` — в `}`, поэтому выводится `{x}`, и переменная не подставляется.",
+      "explanation_qq": "f-qatarda eki ese buwırshaq buwırshaqtıń ózin bildiredi. `{{` `{` ke, al `}}` `}` ge aylanadı, sonlıqtan `{x}` shıǵadı, al ózgeriwshi qoyılmaydı."
+    },
+    {
+      "number": 7,
+      "text_ru": "Что выведет `print(f\"[{'ab':>5}]\")`?",
+      "text_qq": "`print(f\"[{'ab':>5}]\")` ne shıǵaradı?",
+      "options_ru": [
+        "`[ab   ]`",
+        "`[  ab ]`",
+        "`[ab]`",
+        "`[   ab]`"
+      ],
+      "options_qq": [
+        "`[ab   ]`",
+        "`[  ab ]`",
+        "`[ab]`",
+        "`[   ab]`"
+      ],
+      "correct_option": 4,
+      "explanation_ru": "`>5` выравнивает по правому краю в поле шириной 5. Для `ab` нужно добавить три пробела слева: `[   ab]`.",
+      "explanation_qq": "`>5` keńligi 5 bolǵan maydanda oń shetke tegisleydi. `ab` ushın shep jaǵınan úsh probel qosıw kerek: `[   ab]`."
+    },
+    {
+      "number": 8,
+      "text_ru": "Что выведет код?\n```python\nx = 5\nprint(f\"{x=}\")\n```",
+      "text_qq": "Kod ne shıǵaradı?\n```python\nx = 5\nprint(f\"{x=}\")\n```",
+      "options_ru": [
+        "`5`",
+        "`x=5`",
+        "`x = 5` с пробелами",
+        "Ошибку `SyntaxError`"
+      ],
+      "options_qq": [
+        "`5`",
+        "`x=5`",
+        "`x = 5` probellermen",
+        "`SyntaxError` qátesin"
+      ],
+      "correct_option": 2,
+      "explanation_ru": "Запись `{x=}` — приём для отладки: выводится и выражение, и его значение: `x=5`. Он работает в Python 3.8 и новее.",
+      "explanation_qq": "`{x=}` jazıwı — tekseriw usılı: ańlatpa da, onıń máni de shıǵadı: `x=5`. Ol Python 3.8 hám jańa versiyalarda isleydi."
+    },
+    {
+      "number": 9,
+      "text_ru": "Что выведет `print(f\"{'hi':*^6}\")`?",
+      "text_qq": "`print(f\"{'hi':*^6}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`hi****`",
+        "`****hi`",
+        "`**hi**`",
+        "`*hi***`"
+      ],
+      "options_qq": [
+        "`hi****`",
+        "`****hi`",
+        "`**hi**`",
+        "`*hi***`"
+      ],
+      "correct_option": 3,
+      "explanation_ru": "`*` — заполнитель, `^` — по центру, `6` — ширина. Для `hi` остаётся 4 свободных места, они делятся поровну: две звёздочки слева и две справа.",
+      "explanation_qq": "`*` — toltırıwshı, `^` — ortaǵa, `6` — keńlik. `hi` ushın 4 bos orın qaladı, olar teń bólinedi: shepte eki, ońda eki juldızsha."
+    },
+    {
+      "number": 10,
+      "text_ru": "Что выведет `print(f\"{2 + 3}\")`?",
+      "text_qq": "`print(f\"{2 + 3}\")` ne shıǵaradı?",
+      "options_ru": [
+        "`5`",
+        "`2 + 3`",
+        "`23`",
+        "Ошибку"
+      ],
+      "options_qq": [
+        "`5`",
+        "`2 + 3`",
+        "`23`",
+        "Qátelik"
+      ],
+      "correct_option": 1,
+      "explanation_ru": "Внутри фигурных скобок f-строки вычисляются выражения: `2 + 3 = 5`, поэтому выводится `5`. Без буквы `f` вывелось бы `{2 + 3}` как обычный текст.",
+      "explanation_qq": "f-qatardıń buwırshaqları ishinde ańlatpalar esaplanadı: `2 + 3 = 5`, sonlıqtan `5` shıǵadı. `f` háribisiz `{2 + 3}` ádettegi tekst retinde shıǵar edi."
+    }
+  ]
+}
