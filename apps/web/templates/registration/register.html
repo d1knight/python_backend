@@ -17,11 +17,40 @@
       <p class="muted small">{% bi "Создайте аккаунт для сохранения прогресса" "Rawajlanıwdı saqlaw ushın akkaunt jaratıń" %}</p>
     </div>
   </div>
+
+  <div class="pw-rules small">
+    <strong>{% bi "Требования к паролю:" "Parol talapları:" %}</strong>
+    {% bi "минимум 8 символов — обязательно буквы, цифры и спецсимволы (!@#$%_+-)" "keminde 8 belgi — háripler, sanlar hám arnawlı belgiler (!@#$%_+-)" %}
+  </div>
+
   <form method="post" class="form">
     {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     {{ form.as_p }}
     <button class="btn btn--block">{% bi "Создать аккаунт" "Akkaunt jaratıw" %}</button>
   </form>
+
+  <div class="auth-divider"><span>{% bi "или через Telegram" "yamasa Telegram arqalı" %}</span></div>
+
+  {% if bot_username %}
+    <form method="post" action="{% url 'telegram_login_start' %}">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit" class="btn btn--tg btn--block">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+        </svg>
+        <span>{% bi "Быстрая регистрация через Telegram" "Telegram arqalı tez dizimnen ótiw" %}</span>
+      </button>
+    </form>
+    <p class="muted small center authbox__hint">
+      {% bi "Либо откройте" "Yamasa ashıń" %} <a href="https://t.me/{{ bot_username }}" target="_blank" rel="noopener">@{{ bot_username }}</a>
+      {% bi "и отправьте команду" "hám jiberiń" %} <code>/register</code>.
+    </p>
+  {% else %}
+    <p class="muted small center">{% bi "Регистрация через Telegram будет доступна после настройки BOT_USERNAME." "Telegram arqalı dizimnen ótiw BOT_USERNAME sazlanǵannan keyin ashıladı." %}</p>
+  {% endif %}
+
   <p class="authbox__foot muted">{% bi "Уже есть аккаунт?" "Akkauntıńız bar ma?" %} <a href="{% url 'login' %}">{% bi "Войти" "Kiriw" %}</a></p>
 </div>
 {% endblock %}

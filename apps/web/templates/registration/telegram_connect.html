@@ -1,0 +1,102 @@
+{% extends "web/base.html" %}
+{% load web_extras %}
+{% block title %}Telegram & Profile{% endblock %}
+{% block content %}
+<div class="authbox authbox--wide">
+  <div class="authbox__head">
+    <span class="authbox__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </span>
+    <div>
+      <h1>{% bi "Профиль и Telegram" "Profil hám Telegram" %}</h1>
+      <p class="muted small">{% bi "Логин:" "Login:" %} <strong>{{ request.user.username }}</strong></p>
+    </div>
+  </div>
+
+  {% if welcome %}
+    <div class="notice auth-msg">
+      {% bi "Аккаунт создан! Привяжите Telegram в 1 клик, чтобы легко восстанавливать пароль при необходимости." "Akkaunt jaratıldı! Kerek waqtında paroldi ańsat tiklew ushın Telegram-dı 1 basıwda baylanıstırıń." %}
+    </div>
+  {% endif %}
+
+  {% if status_msg %}
+    <div class="out out--ok auth-msg">{{ status_msg }}</div>
+  {% endif %}
+  {% if error_msg %}
+    <div class="out out--bad auth-msg">{{ error_msg }}</div>
+  {% endif %}
+
+  <div class="profile-sec">
+    <h2>{% bi "Привязка Telegram" "Telegram baylanısı" %}</h2>
+    {% if profile %}
+      <p class="status-line">
+        <span class="pill pill--ok">{% bi "Привязан" "Baylanıstırılǵan" %}</span>
+        <strong>{% if profile.telegram_username %}@{{ profile.telegram_username }}{% else %}ID {{ profile.telegram_id }}{% endif %}</strong>
+      </p>
+      <p class="muted small">{% bi "Восстановление пароля активно через бота." "Paroldi tiklew bot arqalı islep tur." %}</p>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="unlink">
+        <button type="submit" class="btn btn--soft btn--sm">{% bi "Отвязать Telegram" "Telegram-dı ajıratıw" %}</button>
+      </form>
+    {% else %}
+      <p class="status-line">
+        <span class="pill">{% bi "Не привязан" "Baylanıstırılmaǵan" %}</span>
+      </p>
+      {% if link_deep_link %}
+        <a class="btn btn--tg btn--block" href="{{ link_deep_link }}" target="_blank" rel="noopener">
+          {% bi "Привязать Telegram" "Telegram-dı baylanıstırıw" %} (@{{ bot_username }})
+        </a>
+        <p class="muted small auth-msg">{% bi "Откройте ссылку, нажмите Start в боте — страница обновится сама." "Siltemeni ashıp botta Start basıń — bet ózi jańalanadı." %}</p>
+      {% else %}
+        <p class="muted small">{% bi "Укажите BOT_USERNAME в настройках, чтобы включить привязку." "Baylanıstırıw ushın BOT_USERNAME sazlawın kórsetiń." %}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="profile-sec">
+    <h2>
+      {% if request.user.has_usable_password %}
+        {% bi "Сменить пароль" "Paroldi ózgertiw" %}
+      {% else %}
+        {% bi "Задать пароль для входа по логину" "Login arqalı kiriw ushın parol ornatıw" %}
+      {% endif %}
+    </h2>
+    <div class="pw-rules small">
+      {% bi "Минимум 8 символов: буквы, цифры и спецсимволы (!@#$%_+-)" "Keminde 8 belgi: háripler, sanlar hám arnawlı belgiler (!@#$%_+-)" %}
+    </div>
+    <form method="post" class="form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="password">
+      {{ pw_form.as_p }}
+      <button type="submit" class="btn btn--soft btn--block">{% bi "Сохранить пароль" "Paroldi saqlaw" %}</button>
+    </form>
+  </div>
+
+  <p class="authbox__foot"><a class="btn btn--block" href="{% url 'home' %}">{% bi "Перейти к курсам →" "Kurslarǵa ótiw →" %}</a></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if not profile and link_deep_link %}
+<script>
+(function () {
+  var statusUrl = "{% url 'telegram_link_status' %}";
+  var timer = setInterval(function () {
+    fetch(statusUrl, { credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.linked) {
+          clearInterval(timer);
+          window.location.href = "{% url 'telegram_connect' %}";
+        }
+      })
+      .catch(function () {});
+  }, 1800);
+})();
+</script>
+{% endif %}
+{% endblock %}

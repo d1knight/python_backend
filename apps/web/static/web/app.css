@@ -1093,3 +1093,64 @@ html[data-theme="dark"] {
 .dg-cap2 { fill: var(--dg-ink); font-size: 13px; }
 .dg-candy { fill: #f59e0b; stroke: #b45309; stroke-width: 2; }
 .dg-brace { fill: none; stroke: var(--dg-stroke); stroke-width: 3; }
+
+/* ===== Telegram Auth, Password Rules & Profile ===== */
+.authbox--wide { max-width: 520px; }
+.authbox__ico--tg { background: rgba(34, 158, 217, 0.14); color: #229ED9; }
+.authbox__reset { margin: 10px 0 4px; text-align: right; }
+.authbox__hint { margin: 10px 0 0; }
+.auth-msg { margin: 12px 0; }
+.center { text-align: center; }
+
+.btn--tg {
+  background: #229ED9;
+  color: #FFFFFF;
+  border-color: #229ED9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn--tg:hover { background: #1c88bd; border-color: #1c88bd; color: #FFFFFF; }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.pw-rules {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  color: var(--text-2);
+}
+
+.profile-sec {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.profile-sec h2 {
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+}
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+.pill--ok { background: var(--ok-soft); color: var(--ok-dark); }

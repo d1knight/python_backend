@@ -1,0 +1,71 @@
+{% extends "web/base.html" %}
+{% load web_extras %}
+{% block title %}Telegram{% endblock %}
+{% block content %}
+<div class="authbox">
+  <div class="authbox__head">
+    <span class="authbox__ico authbox__ico--tg" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+      </svg>
+    </span>
+    <div>
+      <h1>{% bi "Подтверждение в Telegram" "Telegram-da tastıyıqlaw" %}</h1>
+      <p class="muted small">{% bi "Откройте бота и нажмите Start" "Bottı ashıp Start túymesin basıń" %}</p>
+    </div>
+  </div>
+
+  {% if expired %}
+    <div class="out out--bad">{% bi "Срок ссылки истёк. Начните вход заново." "Silteme múddeti ótti. Kiriwdi jańadan baslań." %}</div>
+    <p class="authbox__foot"><a class="btn btn--block" href="{% url 'login' %}">{% bi "Вернуться ко входу" "Kiriw betine qaytıw" %}</a></p>
+  {% elif not deep_link %}
+    <div class="out out--bad">{% bi "Бот не настроен (BOT_USERNAME пуст)." "Bot sazlanbaǵan (BOT_USERNAME bos)." %}</div>
+  {% else %}
+    <a class="btn btn--tg btn--block" href="{{ deep_link }}" target="_blank" rel="noopener">
+      <span>{% bi "Открыть @" "" %}@{{ bot_username }} {% bi "в Telegram" "Telegram-da ashıw" %}</span>
+    </a>
+
+    <div id="tg-wait-status" class="notice auth-msg">
+      {% bi "Ожидаем подтверждения от бота… Эта страница обновится сама." "Bottan tastıyıqlaw kútilmekte… Bul bet ózi jańalanadı." %}
+    </div>
+
+    <button type="button" id="tg-check-btn" class="btn btn--soft btn--block">
+      {% bi "Я нажал Start — проверить" "Men Start bastım — tekseriw" %}
+    </button>
+  {% endif %}
+
+  <p class="authbox__foot muted"><a href="{% url 'login' %}">{% bi "Вернуться ко входу по логину" "Login arqalı kiriwge qaytıw" %}</a></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if not expired and deep_link %}
+<script>
+(function () {
+  var pollUrl = "{% url 'telegram_poll' auth_session.token %}";
+  var statusBox = document.getElementById("tg-wait-status");
+  var btn = document.getElementById("tg-check-btn");
+  var timer = null;
+
+  function check() {
+    fetch(pollUrl, { credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.status === "authenticated") {
+          clearInterval(timer);
+          window.location.href = data.redirect || "/";
+        } else if (data.status === "expired" || data.status === "forbidden") {
+          clearInterval(timer);
+          statusBox.className = "out out--bad auth-msg";
+          statusBox.textContent = "Сессия истекла / Silteme múddeti ótti.";
+        }
+      })
+      .catch(function () {});
+  }
+
+  timer = setInterval(check, 1500);
+  if (btn) btn.addEventListener("click", check);
+})();
+</script>
+{% endif %}
+{% endblock %}

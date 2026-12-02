@@ -16,12 +16,39 @@
       <p class="muted small">{% bi "Войдите в свой учебный профиль" "Oqıw profilińizge kiriń" %}</p>
     </div>
   </div>
+
+  {% if request.GET.reset == "1" %}
+    <div class="notice auth-msg">{% bi "Пароль успешно обновлён! Войдите с новым паролем." "Parol tabıslı jańalandı! Jańa parol menen kiriń." %}</div>
+  {% endif %}
+
   <form method="post" class="form">
     {% csrf_token %}
     {{ form.as_p }}
     <input type="hidden" name="next" value="{{ next }}">
     <button class="btn btn--block">{% bi "Войти" "Kiriw" %}</button>
   </form>
+
+  <p class="authbox__reset small">
+    <a href="{% url 'password_reset_request' %}">{% bi "Забыли пароль? Восстановить через Telegram" "Paroldi umıttıńız ba? Telegram arqalı tiklew" %}</a>
+  </p>
+
+  <div class="auth-divider"><span>{% bi "или" "yamasa" %}</span></div>
+
+  {% if bot_username %}
+    <form method="post" action="{% url 'telegram_login_start' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn--tg btn--block">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+        </svg>
+        <span>{% bi "Войти через Telegram" "Telegram arqalı kiriw" %} (@{{ bot_username }})</span>
+      </button>
+    </form>
+  {% else %}
+    <p class="muted small center">{% bi "Вход через Telegram скоро станет доступен после настройки BOT_USERNAME." "Telegram arqalı kiriw BOT_USERNAME sazlanǵannan keyin ashıladı." %}</p>
+  {% endif %}
+
   <p class="authbox__foot muted">{% bi "Нет аккаунта?" "Akkauntıńız joq pa?" %} <a href="{% url 'register' %}">{% bi "Регистрация" "Dizimnen ótiw" %}</a></p>
 </div>
 {% endblock %}

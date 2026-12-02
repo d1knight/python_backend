@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "django_filters",
+    "apps.accounts",
     "apps.courses",
     "apps.practice",
     "apps.quizzes",
@@ -89,9 +90,9 @@ else:
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 8}},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "apps.accounts.validators.ComplexPasswordValidator"},
 ]
 
 # Интерфейс админки — русский. Контент хранится в полях *_ru / *_qq (см. apps/core).
@@ -119,3 +120,8 @@ LOGOUT_REDIRECT_URL = "home"
 # а не песочница: по умолчанию включён только при DEBUG (см. apps/web/services.py).
 CODE_EXEC_ENABLED = env.bool("CODE_EXEC_ENABLED", default=DEBUG)
 CODE_EXEC_MEM_MB = env.int("CODE_EXEC_MEM_MB", default=512)
+
+# Telegram-бот для регистрации, входа и восстановления пароля
+TELEGRAM_BOT_TOKEN = env("BOT_TOKEN", default="").strip()
+TELEGRAM_BOT_USERNAME = env("BOT_USERNAME", default="").strip().lstrip("@")
+TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET", default="").strip()
