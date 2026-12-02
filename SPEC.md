@@ -212,12 +212,12 @@ d:/edtech/python-backend/
 | 1 | `python-base` | Python Base (с нуля до ООП) | 32 | **32 / 32** |
 | 2 | `sql-postgresql` | SQL и PostgreSQL | 18 | **18 / 18** |
 | 3 | `telegram-bots` | Telegram-боты (Aiogram 3, FSM, Middlewares, БД) | 15 | **15 / 15** |
-| 4 | `django-drf` | Django и DRF (ORM, Serializers, JWT, select/prefetch_related) | 22 | **7 / 22** *(следующий: `M4-L08`)* |
-| 5 | `fastapi-sqlalchemy` | FastAPI и Async SQLAlchemy 2.0 | 16 | 0 / 16 |
+| 4 | `django-drf` | Django и DRF (ORM, Serializers, JWT, select/prefetch_related) | 22 | **22 / 22** |
+| 5 | `fastapi-sqlalchemy` | FastAPI и Async SQLAlchemy 2.0 | 16 | 0 / 16 *(следующий: `M5-L01`)* |
 | 6 | `redis-celery` | Redis и Celery / Celery Beat | 11 | 0 / 11 |
 | 7 | `senior-architecture` | Senior Architecture, Pytest, Highload | 18 | 0 / 18 |
 | 8 | `linux-docker-deploy` | Linux, Docker, Docker Compose, Nginx, SSL, CI/CD Deploy | 16 | 0 / 16 |
-| **Итого** | | | **148** | **72 / 148** |
+| **Итого** | | | **148** | **87 / 148** |
 
 ---
 

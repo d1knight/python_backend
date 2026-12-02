@@ -11,100 +11,31 @@
         if (localStorage.getItem("theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
         }
-        if (localStorage.getItem("sidebarCollapsed") === "1") {
-          document.documentElement.classList.add("sidebar-collapsed");
-        }
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="{% static 'web/app.css' %}?v=5">
+  <link rel="stylesheet" href="{% static 'web/app.css' %}?v=6">
   <link rel="stylesheet" href="{% static 'web/pygments.css' %}?v=4">
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar" id="app-sidebar" aria-label="Navigation">
-    <div class="sidebar__head">
-      <a class="brand" href="{% url 'home' %}">
-        <span class="brand__badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="8 7 3 12 8 17"/>
-            <polyline points="16 7 21 12 16 17"/>
-            <line x1="13.5" y1="5" x2="10.5" y2="19"/>
-          </svg>
-        </span>
-        <span class="brand__meta">
-          <span class="brand__title">Python Backend</span>
-          <span class="brand__sub">0 → Senior · RU / QQ</span>
-        </span>
-      </a>
-    </div>
-
-    <nav class="sidebar__nav">
-      <a class="nav-item{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}" href="{% url 'home' %}" data-title-ru="Главная" data-title-qq="Bas bet">
-        <span class="nav-item__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-          </svg>
-        </span>
-        <span class="nav-item__label">{% bi "Главная" "Bas bet" %}</span>
-      </a>
-
-      <div class="sidebar__section">{% bi "Модули курса" "Kurs modulleri" %}</div>
-
-      {% for m in NAV_MODULES %}
-        {% if m.is_published or user.is_staff %}
-          <a class="nav-item{% if module.slug == m.slug or lesson.module.slug == m.slug %} is-active{% endif %}" href="{% url 'module' m.slug %}" data-title-ru="{{ m.title_ru }}" data-title-qq="{{ m.title_qq }}">
-            <span class="nav-item__num">{{ m.order }}</span>
-            <span class="nav-item__label">{% tr m "title" %}</span>
-          </a>
-        {% else %}
-          <span class="nav-item nav-item--disabled" data-title-ru="{{ m.title_ru }}" data-title-qq="{{ m.title_qq }}">
-            <span class="nav-item__num">{{ m.order }}</span>
-            <span class="nav-item__label">{% tr m "title" %}</span>
-          </span>
-        {% endif %}
-      {% endfor %}
-
-      {% if user.is_staff %}
-        <div class="sidebar__divider"></div>
-        <a class="nav-item" href="/admin/" data-title-ru="Админ-панель" data-title-qq="Admin-panel">
-          <span class="nav-item__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
-          </span>
-          <span class="nav-item__label">{% bi "Админ-панель" "Admin-panel" %}</span>
-        </a>
-      {% endif %}
-    </nav>
-
-    <div class="sidebar__foot">
-      <button type="button" class="collapse-btn" data-sidebar-toggle aria-label="Toggle sidebar">
-        <svg class="collapse-btn__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        <span class="collapse-btn__label">{% bi "Свернуть" "Jıynaw" %}</span>
-      </button>
-    </div>
-  </aside>
-
-  <div class="sidebar-backdrop" data-mobile-close></div>
-
   <div class="app-main">
     <header class="topbar">
       <div class="topbar__inner">
         <div class="topbar__left">
-          <button type="button" class="icon-btn mobile-menu-btn" data-mobile-nav aria-label="Open menu">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
-          </button>
+          <a class="brand" href="{% url 'home' %}">
+            <span class="brand__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 7 3 12 8 17"/>
+                <polyline points="16 7 21 12 16 17"/>
+                <line x1="13.5" y1="5" x2="10.5" y2="19"/>
+              </svg>
+            </span>
+            <span class="brand__meta">
+              <span class="brand__title">Python Backend</span>
+              <span class="brand__sub">0 → Senior · RU / QQ</span>
+            </span>
+          </a>
         </div>
 
         <nav class="topbar__right">
@@ -238,7 +169,7 @@
     <footer class="footer page-wrap">© Python Backend · RU / QQ</footer>
   </div>
 </div>
-<script src="{% static 'web/app.js' %}?v=4"></script>
+<script src="{% static 'web/app.js' %}?v=5"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

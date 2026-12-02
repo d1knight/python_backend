@@ -1,4 +1,4 @@
-/* Общие утилиты: язык, тема, сайдбар, выпадающие меню, фильтры, CSRF, DOM-хелперы. */
+/* Общие утилиты: язык, тема, выпадающие меню, фильтры, CSRF, DOM-хелперы. */
 (function () {
   const root = document.documentElement;
 
@@ -67,23 +67,6 @@
       closeDropdowns();
     }
 
-    const sidebarToggle = e.target.closest("[data-sidebar-toggle]");
-    if (sidebarToggle) {
-      const collapsed = root.classList.toggle("sidebar-collapsed");
-      try { localStorage.setItem("sidebarCollapsed", collapsed ? "1" : "0"); } catch (err) {}
-      return;
-    }
-
-    if (e.target.closest("[data-mobile-nav]")) {
-      root.classList.add("sidebar-mobile-open");
-      return;
-    }
-
-    if (e.target.closest("[data-mobile-close]")) {
-      root.classList.remove("sidebar-mobile-open");
-      return;
-    }
-
     const themeBtn = e.target.closest("[data-theme-toggle]");
     if (themeBtn) {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -108,7 +91,6 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeDropdowns();
-      root.classList.remove("sidebar-mobile-open");
     }
   });
 
