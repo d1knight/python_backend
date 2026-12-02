@@ -87,11 +87,17 @@ cd /opt/edtech && sudo bash -c 'set -a; source /etc/edtech/edtech.env; set +a; D
 
 ---
 
-## 5. Обновление уроков, логи и резервная копия БД
-- **Обновить код и загрузить новые уроки** после `git push`:
+## 5. Обновление одной командой (`deploy-python`), логи и бэкап
+- **Один раз создайте глобальную команду `deploy-python` на сервере**:
   ```bash
-  sudo bash /opt/edtech/deploy/update.sh
+  ln -sf /var/www/python_backend/deploy/update.sh /usr/local/bin/deploy-python
+  chmod +x /var/www/python_backend/deploy/update.sh
   ```
+- **Дальнейшее обновление после любого `git push`** (загружает код, ставит новые пакеты только при изменении `requirements/`, применяет миграции, собирает статику, загружает уроки при изменении `content/fixtures/`, перезапускает **только** `edtech.service` и проверяет `/healthz/`):
+  ```bash
+  deploy-python
+  ```
+  *(При необходимости принудительно переустановить зависимости и перегрузить все уроки: `deploy-python --full`.)*
 - **Посмотреть логи приложения и Nginx**:
   ```bash
   sudo journalctl -u edtech -n 100 -f
@@ -99,9 +105,9 @@ cd /opt/edtech && sudo bash -c 'set -a; source /etc/edtech/edtech.env; set +a; D
   ```
 - **Проверить работоспособность**:
   ```bash
-  curl -i https://learn.example.uz/healthz/
+  curl -i https://python.mdauletov.uz/healthz/
   ```
-- **Резервная копия PostgreSQL**:
+- **Резервная копия БД**:
   ```bash
-  sudo -u postgres pg_dump -Fc edtech > /root/edtech_$(date +%F).dump
+  sqlite3 /var/lib/edtech/db.sqlite3 ".backup '/root/edtech_$(date +%F).sqlite3'"
   ```
